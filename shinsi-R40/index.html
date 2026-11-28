@@ -3336,7 +3336,8 @@
     //  edgeFade: 동작별 [시작, 끝] (원본 폭 비율) — 원화의 불길이 캔버스 끝에서 세로 직선으로 잘려 있어 굽는 순간 그 구간을 투명하게 흐린다
     // [R20] 5차 패키지 — 5시대 조선: 주인공 조선 도원수 권율(R21 개명 · R20 4프레임 → R21 8프레임 질주 run ~ run8) ·
     //  Z2 중간보스 임진 왜장(MB_WAJANG · walk1/walk2 · 불꽃 베기 cone · 조총 일제사격 volley) · Z4 보스 청 팔기군 대장 용골대(bannerman · 기마 · walk1/walk2 · 돌격 charge · 기사 화살 arrowfan)
-    era5_hero: { role: "hero", kind: "hero", poses: ["idle", "run", "atk1", "atk2", "hit"], extra: ["run2", "run3", "run4", "run5", "run6", "run7", "run8"], groundY: 470, anchorX: 228, view: 0.29, topY: 22, footW: 70, feet: 28, swing: { atk1: { c: [286, 216], r: 186, a: [-55, 145] }, atk2: { c: [286, 204], r: 190, a: [-80, 150] } } },
+    // [R40 P5] 권율 달리기 = 최종 아트팩의 남색 찰갑 8프레임(webp · 옛 3포즈 PNG 8장 삭제). poseDX = 프레임별 윗몸 좌우 흔들림(원본 12px) 고정
+    era5_hero: { role: "hero", kind: "hero", poses: ["idle", "run", "atk1", "atk2", "hit"], extra: ["run2", "run3", "run4", "run5", "run6", "run7", "run8"], extPose: { run: "webp", run2: "webp", run3: "webp", run4: "webp", run5: "webp", run6: "webp", run7: "webp", run8: "webp" }, poseDX: { run: -7, run2: 1, run3: -3, run4: -3, run5: -3, run6: 5, run7: 5, run8: 3 }, groundY: 470, anchorX: 228, view: 0.29, topY: 22, footW: 70, feet: 28, swing: { atk1: { c: [286, 216], r: 186, a: [-55, 145] }, atk2: { c: [286, 204], r: 190, a: [-80, 150] } } },
     waejang: { role: "mid", kind: "MB_WAJANG", poses: ["idle", "cone", "volley", "hit"], extra: ["walk1", "walk2"], groundY: 600, anchorX: 332, view: 0.33, topY: 24, footW: 116, gait: 9, feet: [58, -67] },
     yonggoldae: { role: "boss", kind: "bannerman", poses: ["idle", "charge", "arrowfan", "hit"], extra: ["walk1", "walk2"], groundY: 600, anchorX: 500, view: 0.49, topY: 26, footW: 160, gait: 8, feet: [53, -90] },
     // [R33] 철갑 공성 사령관(siege) → 최종 보스 파두반으로 교체 — 원화는 남겨 두고 읽지 않음(skip)

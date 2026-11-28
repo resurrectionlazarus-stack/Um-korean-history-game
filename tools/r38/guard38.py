@@ -14,6 +14,16 @@ import sys
 
 A, B = sys.argv[1], sys.argv[2]
 fails = []
+# [R40 최종 아트팩] --allow <json>: 오너가 발주서로 명시 승인한 변경만 '승인된 변경'으로 통과시킨다(그 밖의 구간 · 에셋은 그대로 비교).
+#  spans[이름].sha = 새 빌드에서 그 구간이 가져야 하는 해시(다르면 FAIL — 승인 뒤의 우발적 수정을 잡는다)
+#  heroSprites = 권율 스프라이트: keep 은 바이트 동일, new 는 pack 목록(sha256)과 같아야 함 / manifest = 옛 항목 보존 + 승인된 삭제 · 추가만
+#  sfx = 승인된 효과음 표 변경(바뀐 파일 이름 목록) · counts[라벨] = 승인된 표식 · 호출 수
+ALLOW = {}
+if "--allow" in sys.argv:
+    import json
+
+    ALLOW = json.load(open(sys.argv[sys.argv.index("--allow") + 1], encoding="utf-8"))
+REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 
 
 def lines_of(root):
@@ -63,6 +73,10 @@ for name, start, end_re in SPANS:
     ha, hb = sha("\n".join(sa)), sha("\n".join(sb))
     r38mark = sum(1 for ln in sb if "[R38]" in ln)
     ok = ha == hb and r38mark == 0
+    al = (ALLOW.get("spans") or {}).get(name)
+    if not ok and al and al.get("sha") == hb and r38mark == 0:
+        print(f"PASS  {name}: 승인된 변경(sha {hb}) — {al.get('why', '')}")
+        continue
     if not ok:
         fails.append(name)
     print(f"{'PASS' if ok else 'FAIL'}  {name}: {len(sa)}줄 R37 {ra[0]}~{ra[1]} / R38 {rb[0]}~{rb[1]} · sha {ha} {'=' if ha == hb else '≠'} {hb} · [R38] 표식 {r38mark}")
@@ -104,6 +118,38 @@ def tree(root, sub, pat):
 for label, sub, pat in [("권율 스프라이트 assets/hero/era5_hero_*", "assets/hero", r"^era5_hero_.*\.(png|webp)$"), ("효과음 assets/sfx/*(MP3 64 + WAV 57 + sfx_manifest.json)", "assets/sfx", r"."), ("MANIFEST.json", "assets", r"^MANIFEST\.json$")]:
     xa, xb = tree(A, sub, pat), tree(B, sub, pat)
     ok = xa == xb and len(xa) > 0
+    if not ok and ALLOW:
+        import json
+
+        if label.startswith("권율") and ALLOW.get("heroSprites"):
+            H = ALLOW["heroSprites"]
+            pack = json.load(open(os.path.join(REPO, H["pack"]), encoding="utf-8"))["files"]
+            keep_ok = all(xa.get(f) and xa.get(f) == xb.get(f) for f in H["keep"])
+            new_ok = all(xb.get(f) == pack.get("assets/hero/" + f, {}).get("sha256") for f in H["new"])
+            only = sorted(xb) == sorted(H["keep"] + H["new"])
+            if keep_ok and new_ok and only:
+                print(f"PASS  {label}: 승인된 변경 — 보존 {len(H['keep'])}장 바이트 동일 · 새 달리기 {len(H['new'])}장(webp)은 최종 아트팩 sha256 과 동일 · 옛 달리기 PNG 없음 — {H.get('why', '')}")
+                continue
+        if label.startswith("MANIFEST") and ALLOW.get("manifest"):
+            M = ALLOW["manifest"]
+            pack = json.load(open(os.path.join(REPO, M["pack"]), encoding="utf-8"))["files"]
+            ma = json.load(open(os.path.join(A, "assets", "MANIFEST.json"), encoding="utf-8"))
+            mb = json.load(open(os.path.join(B, "assets", "MANIFEST.json"), encoding="utf-8"))
+            fa, fb = ma["files"], mb["files"]
+            kept = [k for k in fa if k not in M["removed"]]
+            same = all(k in fb and fb[k] == fa[k] for k in kept)
+            gone = all(k not in fb for k in M["removed"])
+            newk = sorted(k for k in fb if k not in fa)
+            tops = all(mb.get(k) == v for k, v in ma.items() if k != "files")
+            if same and gone and newk == sorted(pack) and tops:
+                print(f"PASS  {label}: 승인된 변경 — 옛 항목 {len(kept)}개 값까지 동일 · 삭제 {len(M['removed'])}개(옛 권율 달리기 PNG) · 추가 {len(newk)}개 = 최종 아트팩 목록 · files {len(fb)} — {M.get('why', '')}")
+                continue
+        if label.startswith("효과음") and ALLOW.get("sfx"):
+            X = ALLOW["sfx"]
+            diff_now = sorted(set(xa) ^ set(xb)) + sorted(k for k in xa if k in xb and xa[k] != xb[k])
+            if sorted(diff_now) == sorted(X["changed"]):
+                print(f"PASS  {label}: 승인된 변경 — 바뀐 파일 {len(diff_now)}개({', '.join(diff_now)}) · 나머지 {len(xb) - len(diff_now)}개 바이트 동일 — {X.get('why', '')}")
+                continue
     if not ok:
         fails.append(label)
     diff = sorted(set(xa) ^ set(xb)) + sorted(k for k in xa if k in xb and xa[k] != xb[k])
@@ -131,5 +177,5 @@ for label, pat in [("R38_HP_K mob 2.2 · mid 1.5 · boss 1.35", r"var R38_HP_K =
     print(f"{'PASS' if ok else 'FAIL'}  {label}: 이전 {ca} · 새 빌드 {cb}")
 
 print()
-print("RESULT", "PASS — 보존 구간 · 에셋 · 상수 모두 동일" if not fails else "FAIL — " + " / ".join(fails))
+print("RESULT", ("PASS — 승인된 변경(--allow 목록) 외 보존 구간 · 에셋 · 상수 모두 동일" if ALLOW else "PASS — 보존 구간 · 에셋 · 상수 모두 동일") if not fails else "FAIL — " + " / ".join(fails))
 sys.exit(1 if fails else 0)

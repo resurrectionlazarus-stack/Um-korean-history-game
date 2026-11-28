@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """R40 빌드 점검 — ① check39(iOS 핫픽스 표식 19 + R39 Phase 1~3 표식) 회귀 ② R40 Phase 표식 ③ R39 핵심 상수 보존.
 
-사용: python -I tools/r40/check40.py shinsi-R40 [phase]   (phase = 1 · 2 · 3 · 4)
+사용: python -I tools/r40/check40.py shinsi-R40 [phase]   (phase = 1 · 2 · 3 · 4 · 5~8 = 최종 아트팩 STEP 1~4)
 끝에 PASS/FAIL. 하나라도 FAIL이면 종료 코드 1. 문법은 브라우저 V8(new Function)로 따로 확인한다(tools/r39/syntax_browser.js)."""
 import os
 import re
@@ -36,6 +36,7 @@ need = {
     2: [("성물 효과 엔진", r"var r40Has = "), ("갈림길 데이터", r"var R40_BRANCHES = "), ("갈림길 상태", r'setStateNow\("BRANCH"\)'), ("HUD 성물 칩", r'"data-testid": "relic-chips"')],
     3: [("시네마틱 엔진", r'setStateNow\("CINEMA"\)'), ("10초 저격 미니게임", r'setStateNow\("SNIPE"\)'), ("컷신 대본 5종", r"var R40_CINE = "), ("장태 기믹", r"g\.r40jt = "), ("수자기 컷신", r"sujagi: \{ shots"), ("개틀링 컷신", r"gatling: \{ shots"), ("삼전도 컷신", r"samjeondo: \{ shots"), ("궁예 · 고려 건국 컷신", r"goryeo: \{ shots"), ("아지발도 · 위화도 컷신", r"wihwado: \{ shots"), ("청해진 포격 반사", r"r40ShipHit\(g\)"), ("의병 봉기", r"r40UprisingRise"), ("봉오동 매복 신호", r"r40SignalFire"), ("간도 피란민 호위", r"r40RefugeeStart"), ("스테이지 구역 매핑", r"var R40_ROSTER_MAP = ")],
     4: [("CHANGELOG 생성은 파일로", None)],
+    5: [],
 }
 for ph in range(1, phase + 1):
     for label, pat in need.get(ph, []):
@@ -82,7 +83,33 @@ if phase >= 4:
     C = doc("R40_CHANGELOG.md")
     chk("P4 R40_CHANGELOG.md Phase 1~4", C is not None and all(("## Phase %d" % i) in C for i in (1, 2, 3, 4)))
     chk("P4 통합 QA 스크립트", os.path.exists(os.path.join(here, "qa40_console.js")))
-    chk("P4 컷신 원화 요청 0(art 키를 단 샷 없음)", len(re.findall(r'art: "assets/cine/', t)) == 0)
+    if phase == 4:
+        chk("P4 컷신 원화 요청 0(art 키를 단 샷 없음)", len(re.findall(r'art: "assets/cine/', t)) == 0)
+
+if phase >= 5:
+    print("== ②-5 최종 마스터 아트팩 STEP 1(220장 반영 · MANIFEST 병합 · 권율 새 달리기) ==")
+    import json
+
+    repo = os.path.join(here, "..", "..")
+    man = json.load(open(os.path.join(root, "assets", "MANIFEST.json"), encoding="utf-8"))["files"]
+    disk = []
+    for d, _, fs in os.walk(os.path.join(root, "assets")):
+        for f in fs:
+            rel = os.path.relpath(os.path.join(d, f), root).replace("\\", "/")
+            if rel != "assets/MANIFEST.json":
+                disk.append(rel)
+    dead = sorted(k for k in man if k not in set(disk))
+    loose = sorted(k for k in disk if k not in man)
+    chk("P5 MANIFEST = 디스크(죽은 경로 0 · 목록 밖 파일 0)", not dead and not loose, f"MANIFEST {len(man)} · 디스크 {len(disk)}" + (" · 죽은 경로 " + ", ".join(dead[:3]) if dead else "") + (" · 목록 밖 " + ", ".join(loose[:3]) if loose else ""))
+    pack = json.load(open(os.path.join(here, "final", "pack220.json"), encoding="utf-8"))["files"]
+    chk("P5 최종 아트팩 220장이 모두 MANIFEST · 디스크에 있음", len(pack) == 220 and all(k in man and k in set(disk) for k in pack), f"{sum(1 for k in pack if k in man)}/220")
+    old_run = [k for k in disk if re.search(r"assets/hero/era5_hero_run\d?\.png$", k)]
+    chk("P5 구 권율 달리기 PNG 8장 제거", not old_run and not [k for k in man if re.search(r"era5_hero_run\d?\.png$", k)], ", ".join(old_run[:3]))
+    chk("P5 권율 달리기 webp 8장 연결(extPose · poseDX)", len(re.findall(r'era5_hero: \{ role: "hero".*extPose: \{ run: "webp".*poseDX: \{ run: -7', t)) == 1)
+    r5 = subprocess.run([sys.executable, "-I", "-X", "utf8", "-W", "ignore", os.path.join(here, "final", "audit_pack.py"), root, "--list", os.path.join(here, "final", "pack220.json")], capture_output=True, text=True, encoding="utf-8")
+    chk("P5 220장 규격 감사(audit_pack: 크기 · WebP · 알파 · 접지 · 잘림 · 흰 바탕)", r5.returncode == 0, (r5.stdout.strip().splitlines() or [""])[-1])
+    tune = os.path.join(here, "final", "bg_tune.json")
+    chk("P5 배경 11장 시인성 정책표(bg_tune.json)", os.path.exists(tune) and len(json.load(open(tune, encoding="utf-8"))) == 11)
 
 print("== ③ R39 핵심 보존(회귀 금지) ==")
 for label, pat, mn in [

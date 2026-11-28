@@ -1,0 +1,17 @@
+{
+ "note": "2026-11-29 오너 발주 [SHINSI R40 최종 마스터 아트팩 직접 업로드 통합]으로 명시 승인된 변경만 통과시킨다. 그 밖의 보존 구간(걸음 리듬 · 걸음 프레임 · 이동 적분 · 주인공 그리기 · R37 효과음 엔진 본체)과 에셋은 shinsi-R39 와 그대로 비교한다.",
+ "spans": {
+  "ACTOR_SPEC.era5_hero(권율 원화 사양 · run~run8)": {"sha": "7b4db0149fee922f", "why": "STEP 1-3: 달리기 8장을 webp 로 읽고(extPose) 프레임별 윗몸 흔들림을 poseDX 로 고정"}
+ },
+ "heroSprites": {
+  "keep": ["era5_hero_idle.png", "era5_hero_atk1.png", "era5_hero_atk2.png", "era5_hero_hit.png"],
+  "new": ["era5_hero_run.webp", "era5_hero_run2.webp", "era5_hero_run3.webp", "era5_hero_run4.webp", "era5_hero_run5.webp", "era5_hero_run6.webp", "era5_hero_run7.webp", "era5_hero_run8.webp"],
+  "pack": "tools/r40/final/pack220.json",
+  "why": "STEP 1-3: 구 3포즈 달리기 PNG 8장 제거 · 새 남색 찰갑 8프레임 교체"
+ },
+ "manifest": {
+  "removed": ["assets/hero/era5_hero_run.png", "assets/hero/era5_hero_run2.png", "assets/hero/era5_hero_run3.png", "assets/hero/era5_hero_run4.png", "assets/hero/era5_hero_run5.png", "assets/hero/era5_hero_run6.png", "assets/hero/era5_hero_run7.png", "assets/hero/era5_hero_run8.png"],
+  "pack": "tools/r40/final/pack220.json",
+  "why": "STEP 1-2: 220장 1:1 병합"
+ }
+}

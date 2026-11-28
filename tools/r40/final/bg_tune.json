@@ -1,0 +1,288 @@
+{
+ "balhae": {
+  "dim": 0.08,
+  "rim": 0.34,
+  "mobRim": 0.0,
+  "rawL": 71.6,
+  "L": 66.6,
+  "hero_dL": 24.7,
+  "hero_weak": 0.209,
+  "hero_weak_rim": 0.091,
+  "hero_edge_dL_rim": 39.6,
+  "mob_dL_min": 27.7,
+  "mob_weak_max": 0.192,
+  "mob_weak_max_rim": 0.192,
+  "slash_dL": [
+   0,
+   0,
+   0
+  ],
+  "base14": {
+   "L": 62.9,
+   "hero_dL": 19.7,
+   "hero_weak": 0.223,
+   "mob_dL_min": 23.1,
+   "mob_weak_max": 0.208
+  }
+ },
+ "gongsan": {
+  "dim": 0.14,
+  "rim": 0.0,
+  "mobRim": 0.0,
+  "rawL": 116.8,
+  "L": 101.7,
+  "hero_dL": 43.7,
+  "hero_weak": 0.148,
+  "hero_weak_rim": 0.148,
+  "hero_edge_dL_rim": 43.7,
+  "mob_dL_min": 51.5,
+  "mob_weak_max": 0.126,
+  "mob_weak_max_rim": 0.126,
+  "slash_dL": [
+   63.1,
+   83.6,
+   83.2
+  ],
+  "base14": {
+   "L": 101.7,
+   "hero_dL": 43.7,
+   "hero_weak": 0.148,
+   "mob_dL_min": 51.5,
+   "mob_weak_max": 0.126
+  }
+ },
+ "ilicheon": {
+  "dim": 0.08,
+  "rim": 0.2,
+  "mobRim": 0.0,
+  "rawL": 80.4,
+  "L": 74.7,
+  "hero_dL": 30.4,
+  "hero_weak": 0.157,
+  "hero_weak_rim": 0.085,
+  "hero_edge_dL_rim": 39.1,
+  "mob_dL_min": 41.9,
+  "mob_weak_max": 0.114,
+  "mob_weak_max_rim": 0.114,
+  "slash_dL": [
+   59.4,
+   91.0,
+   85.7
+  ],
+  "base14": {
+   "L": 70.4,
+   "hero_dL": 25.6,
+   "hero_weak": 0.171,
+   "mob_dL_min": 37.0,
+   "mob_weak_max": 0.129
+  }
+ },
+ "dongnae": {
+  "dim": 0.22,
+  "rim": 0.0,
+  "mobRim": 0.0,
+  "rawL": 164.3,
+  "L": 130.2,
+  "hero_dL": 75.7,
+  "hero_weak": 0.104,
+  "hero_weak_rim": 0.104,
+  "hero_edge_dL_rim": 75.7,
+  "mob_dL_min": 74.3,
+  "mob_weak_max": 0.112,
+  "mob_weak_max_rim": 0.112,
+  "slash_dL": [
+   62.9,
+   69.0,
+   72.4
+  ],
+  "base14": {
+   "L": 142.6,
+   "hero_dL": 86.4,
+   "hero_weak": 0.094,
+   "mob_dL_min": 85.1,
+   "mob_weak_max": 0.099
+  }
+ },
+ "haengju": {
+  "dim": 0.18,
+  "rim": 0.0,
+  "mobRim": 0.0,
+  "rawL": 147.1,
+  "L": 122.3,
+  "hero_dL": 72.8,
+  "hero_weak": 0.08,
+  "hero_weak_rim": 0.08,
+  "hero_edge_dL_rim": 72.8,
+  "mob_dL_min": 27.7,
+  "mob_weak_max": 0.11,
+  "mob_weak_max_rim": 0.11,
+  "slash_dL": [
+   60.3,
+   72.2,
+   72.7
+  ],
+  "base14": {
+   "L": 127.8,
+   "hero_dL": 77.7,
+   "hero_weak": 0.076,
+   "mob_dL_min": 31.5,
+   "mob_weak_max": 0.101
+  }
+ },
+ "namhansanseong": {
+  "dim": 0.2,
+  "rim": 0.0,
+  "mobRim": 0.0,
+  "rawL": 193.7,
+  "L": 156.8,
+  "hero_dL": 94.6,
+  "hero_weak": 0.07,
+  "hero_weak_rim": 0.07,
+  "hero_edge_dL_rim": 94.6,
+  "mob_dL_min": 71.2,
+  "mob_weak_max": 0.078,
+  "mob_weak_max_rim": 0.078,
+  "slash_dL": [
+   74.0,
+   63.7,
+   77.9
+  ],
+  "base14": {
+   "L": 167.9,
+   "hero_dL": 103.8,
+   "hero_weak": 0.067,
+   "mob_dL_min": 80.5,
+   "mob_weak_max": 0.073
+  }
+ },
+ "hwangryongchon": {
+  "dim": 0.14,
+  "rim": 0.0,
+  "mobRim": 0.0,
+  "rawL": 102.4,
+  "L": 89.3,
+  "hero_dL": 62.4,
+  "hero_weak": 0.154,
+  "hero_weak_rim": 0.154,
+  "hero_edge_dL_rim": 62.4,
+  "mob_dL_min": 30.2,
+  "mob_weak_max": 0.197,
+  "mob_weak_max_rim": 0.197,
+  "slash_dL": [
+   50.0,
+   52.1,
+   53.7
+  ],
+  "base14": {
+   "L": 89.3,
+   "hero_dL": 62.4,
+   "hero_weak": 0.154,
+   "mob_dL_min": 30.2,
+   "mob_weak_max": 0.197
+  }
+ },
+ "ugeumchi": {
+  "dim": 0.14,
+  "rim": 0.0,
+  "mobRim": 0.0,
+  "rawL": 93.5,
+  "L": 81.7,
+  "hero_dL": 67.3,
+  "hero_weak": 0.166,
+  "hero_weak_rim": 0.166,
+  "hero_edge_dL_rim": 67.3,
+  "mob_dL_min": 38.8,
+  "mob_weak_max": 0.194,
+  "mob_weak_max_rim": 0.194,
+  "slash_dL": [
+   43.0,
+   52.1,
+   51.6
+  ],
+  "base14": {
+   "L": 81.7,
+   "hero_dL": 67.3,
+   "hero_weak": 0.166,
+   "mob_dL_min": 38.8,
+   "mob_weak_max": 0.194
+  }
+ },
+ "bongodong": {
+  "dim": 0.12,
+  "rim": 0.46,
+  "mobRim": 0.26,
+  "rawL": 65.1,
+  "L": 58.4,
+  "hero_dL": 16.8,
+  "hero_weak": 0.297,
+  "hero_weak_rim": 0.072,
+  "hero_edge_dL_rim": 16.1,
+  "mob_dL_min": 16.3,
+  "mob_weak_max": 0.227,
+  "mob_weak_max_rim": 0.081,
+  "slash_dL": [
+   0,
+   0,
+   0
+  ],
+  "base14": {
+   "L": 57.3,
+   "hero_dL": 17.2,
+   "hero_weak": 0.303,
+   "mob_dL_min": 15.9,
+   "mob_weak_max": 0.232
+  }
+ },
+ "cheongsanri": {
+  "dim": 0.12,
+  "rim": 0.5,
+  "mobRim": 0.3,
+  "rawL": 70.6,
+  "L": 63.2,
+  "hero_dL": 15.2,
+  "hero_weak": 0.334,
+  "hero_weak_rim": 0.068,
+  "hero_edge_dL_rim": 6.9,
+  "mob_dL_min": 7.6,
+  "mob_weak_max": 0.244,
+  "mob_weak_max_rim": 0.065,
+  "slash_dL": [
+   0,
+   0,
+   0
+  ],
+  "base14": {
+   "L": 62.0,
+   "hero_dL": 16.3,
+   "hero_weak": 0.342,
+   "mob_dL_min": 8.0,
+   "mob_weak_max": 0.249
+  }
+ },
+ "gando": {
+  "dim": 0.08,
+  "rim": 0.42,
+  "mobRim": 0.22,
+  "rawL": 99.0,
+  "L": 91.8,
+  "hero_dL": 20.5,
+  "hero_weak": 0.228,
+  "hero_weak_rim": 0.067,
+  "hero_edge_dL_rim": 28.9,
+  "mob_dL_min": 21.1,
+  "mob_weak_max": 0.196,
+  "mob_weak_max_rim": 0.08,
+  "slash_dL": [
+   0,
+   0,
+   0
+  ],
+  "base14": {
+   "L": 86.4,
+   "hero_dL": 18.8,
+   "hero_weak": 0.241,
+   "mob_dL_min": 18.6,
+   "mob_weak_max": 0.209
+  }
+ }
+}
