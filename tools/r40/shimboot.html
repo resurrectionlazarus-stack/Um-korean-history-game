@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>shimboot — 창이 가려져도 게임 루프가 도는 테스트 부팅 페이지</title>
+<!--
+  built-in 브라우저 pane 이 숨겨진 채로 index.html 을 열면 rAF 가 한 번도 돌지 않아 게임이 멈춘다(tick 0).
+  이 페이지는 같은 출처의 index.html 을 fetch 해서 <head> 바로 뒤에 rAF 하이브리드 shim(rAF 가 120ms 안에 안 오면 타이머로 대체 ·
+  visibilitychange/blur/pagehide 캡처 차단 · __R39SYN 문법 점검)을 끼워 넣은 뒤 document.write 로 다시 연다.
+  사용: 저장소 루트를 http.server 로 띄우고  /tools/r40/shimboot.html#/shinsi-R40/index.html  을 연다(해시 = 열 빌드 경로).
+  테스트 전용 — 배포 빌드에는 들어가지 않는다.
+-->
+<script>
+(async () => {
+  const path = (location.hash || "").slice(1) || "/shinsi-R40/index.html";
+  const target = new URL(path, location.origin);
+  const html = await (await fetch(target.href, { cache: "no-store" })).text();
+  const SHIM = `(() => { let S = window.__r38shim; if (S) return; const raf0 = window.requestAnimationFrame.bind(window), caf0 = window.cancelAnimationFrame.bind(window); S = window.__r38shim = { real: 0, timer: 0, blocked: 0, last: performance.now(), Q: [], t: null, H: [], halt: false, boot: true }; const fire = () => { S.t = null; const cbs = S.Q.splice(0); S.last = performance.now(); S.timer++; for (const cb of cbs) { try { cb(S.last); } catch (e) { console.error(e); } } }; const hybrid = (cb) => { if (S.fast) { S.timer++; return setTimeout(() => cb(performance.now()), 16); } if (S.real === 0 && S.timer >= 3) S.fast = true; if (document.visibilityState === "visible") { let done = false; const id = raf0((t) => { if (done) return; done = true; clearTimeout(wd); S.real++; S.last = performance.now(); cb(t); }); const wd = setTimeout(() => { if (done) return; done = true; caf0(id); S.Q.push(cb); if (!S.t) S.t = setTimeout(fire, 0); }, 120); return id; } S.Q.push(cb); if (!S.t) S.t = setTimeout(fire, Math.max(0, S.last + 16.667 - performance.now())); return 0; }; window.requestAnimationFrame = (cb) => { if (S.halt) { S.H.push(cb); return 0; } return hybrid(cb); }; S.setHalt = (v) => { S.halt = !!v; if (!S.halt) { const cbs = S.H.splice(0); for (const cb of cbs) hybrid(cb); } return S.halt; }; const block = (e) => { if (e.type !== "visibilitychange" || document.visibilityState === "hidden") { S.blocked++; e.stopImmediatePropagation(); } }; for (const t of ["visibilitychange", "blur", "pagehide"]) { document.addEventListener(t, block, true); window.addEventListener(t, block, true); } })();
+window.__R39SYN = async (path) => { const html = await (await fetch(path, { cache: "no-store" })).text(); const re = /<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/g; let m, big = ""; while ((m = re.exec(html))) if (m[1].length > big.length) big = m[1]; try { new Function(big); return { ok: true, chars: big.length }; } catch (e) { return { ok: false, chars: big.length, error: String(e && e.message || e) }; } };`;
+  const base = target.pathname.replace(/[^/]*$/, "");
+  const inject = '<base href="' + base + '"><script id="shimboot">' + SHIM + "<\/script>";
+  const out = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + inject) : inject + html;
+  document.open();
+  document.write(out);
+  document.close();
+})();
+</script>

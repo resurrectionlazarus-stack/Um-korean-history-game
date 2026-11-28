@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""R40 빌드 점검 — ① check39(iOS 핫픽스 표식 19 + R39 Phase 1~3 표식) 회귀 ② R40 Phase 표식 ③ R39 핵심 상수 보존.
+
+사용: python -I tools/r40/check40.py shinsi-R40 [phase]   (phase = 1 · 2 · 3 · 4)
+끝에 PASS/FAIL. 하나라도 FAIL이면 종료 코드 1. 문법은 브라우저 V8(new Function)로 따로 확인한다(tools/r39/syntax_browser.js)."""
+import os
+import re
+import subprocess
+import sys
+
+root = sys.argv[1]
+phase = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+here = os.path.dirname(os.path.abspath(__file__))
+t = open(os.path.join(root, "index.html"), encoding="utf-8").read()
+fails = []
+
+
+def chk(label, ok, info=""):
+    if not ok:
+        fails.append(label)
+    print(f"{'PASS' if ok else 'FAIL'}  {label}{(' — ' + info) if info else ''}")
+
+
+print("== ① check39 회귀(iOS 핫픽스 · R39 Phase 1~3) ==")
+r = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(here, "..", "r39", "check39.py"), root, "3"], capture_output=True, text=True, encoding="utf-8")
+last = (r.stdout.strip().splitlines() or [""])[-1]
+chk("check39 phase 3", r.returncode == 0 and last.startswith("RESULT PASS"), last)
+
+print("== ② R40 Phase 표식 ==")
+need = {
+    1: [("영구 세이브 키", r'var R40_SAVE_KEY = "shinsi\.save\.v1";'), ("중단 저장 키", r'var R40_RUN_KEY = "shinsi\.run\.v1";'), ("파손 가드(normalize)", r"var r40Normalize = "),
+        ("성물 12종", r"var R40_RELICS = \["), ("선후 판별 쌍 ≥ 30", None), ("짝꿍 비교표 ≥ 15", None), ("타이틀 서고 버튼", r'"data-testid": "library-btn"'), ("타이틀 이어하기 버튼", r'"data-testid": "resume-btn"'),
+        ("서고 탭 4", r'"data-testid": "lib-tabs"'), ("내보내기/불러오기 칸", r'"data-testid": "save-io"'), ("선후 판별 상태", r'setStateNow\("RUSH_PAIR"\)'), ("보스러시 결과 상태", r'setStateNow\("R40_RESULT"\)'),
+        ("스테이지 클리어 기록", r"r40StageClear\(g, R39_CUR_STAGE\)"), ("중단 저장 호출", r"r40Checkpoint\(g, R39_CUR_STAGE\)"), ("예약 시작 적용", r"r40ApplyPending\(g\)"), ("오답 노트 훅 ≥ 4", None), ("연표 봉인 실패 균열", r"r40WrongTimeline\(T\.stage\)"),
+        ("서고 스크롤 CSS", r"#root \[data-r40-scroll\]"), ("DEV r40", r"r40rushState: \(\) =>")],
+    2: [("성물 효과 엔진", r"var r40Has = "), ("갈림길 데이터", r"var R40_BRANCHES = "), ("갈림길 상태", r'setStateNow\("BRANCH"\)'), ("HUD 성물 칩", r'"data-testid": "relic-chips"')],
+    3: [("시네마틱 엔진", r'setStateNow\("CINEMA"\)'), ("10초 저격 미니게임", r'setStateNow\("SNIPE"\)'), ("컷신 대본 5종", r"var R40_CINE = "), ("장태 기믹", r"r40jangtae"), ("수자기 컷신", r"sujagi"), ("개틀링 컷신", r"gatling"), ("삼전도 컷신", r"samjeondo")],
+    4: [("CHANGELOG 생성은 파일로", None)],
+}
+for ph in range(1, phase + 1):
+    for label, pat in need.get(ph, []):
+        if pat is None:
+            if label.startswith("선후 판별 쌍"):
+                m = re.search(r"var R40_PAIRS = \[(.*?)\n  \];", t, re.S)
+                c = len(re.findall(r"\n    \[\[", m.group(1))) + 1 if m else 0
+                chk(f"P{ph} {label}", c >= 30, f"{c}세트")
+            elif label.startswith("짝꿍 비교표"):
+                m = re.search(r"var R40_CONFUSE = \[(.*?)\n  \];", t, re.S)
+                c = len(re.findall(r"\n    \{ keys:", m.group(1))) if m else 0
+                chk(f"P{ph} {label}", c >= 15, f"{c}세트")
+            elif label.startswith("오답 노트 훅"):
+                c = len(re.findall(r"r40Wrong\(q, \"", t))
+                chk(f"P{ph} {label}", c >= 4, f"{c}곳")
+            continue
+        chk(f"P{ph} {label}", len(re.findall(pat, t)) >= 1)
+
+print("== ③ R39 핵심 보존(회귀 금지) ==")
+for label, pat, mn in [
+    ("10스테이지 데이터", r"var R39_STAGES = ", 1), ("무쌍/정사 2트랙", r"var R39_MODES = ", 1), ("5초 봉인 타임어택", r"SEAL_TRIAL", 3), ("부활 25% 차감", r"var R39_REVIVE_PENALTY = 0\.25;", 1), ("아이템 칩 분리", r'"data-testid": "buff-chips"', 1),
+    ("콤보 브레이크", r"const r39ComboBreak = ", 1), ("가드 브레이크 병종", r"var r39GuardUnit = ", 1), ("소프트 캡", r"r39SoftCap\(g\.stats, g\.era\)", 1), ("연표 두문자 바", r'"data-testid": "timeline-bar"', 1),
+]:
+    c = len(re.findall(pat, t))
+    chk(label, c >= mn, f"{c}개")
+
+print("== ④ 크기 ==")
+lines = t.count("\n")
+n40 = len(re.findall(r"\[R40( P\d)?\]", t))
+mb = len(t.encode("utf-8")) / 1e6
+print(f"INFO  index.html {lines}줄 · {mb:.2f}MB · [R40] 표식 {n40}")
+print()
+print("RESULT", "PASS" if not fails else "FAIL — " + " / ".join(fails))
+sys.exit(1 if fails else 0)
