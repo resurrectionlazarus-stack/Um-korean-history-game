@@ -114,7 +114,7 @@
 </style>
 <style id="ios-fix-v2">
   /* [R39] iOS 핫픽스(커밋 d9247a9)는 tools/r39/ios_hotfix_r38-2b.diff 로 보존 · 빌드마다 tools/r39/check39.py 가 표식을 검사한다. 제스처 차단은 아래 ios-zoom-v2 한 곳 */
-  @keyframes r39seal { from { width: 100%; } to { width: 0%; } } /* [R39 P3] 시공 순서 봉인 5초 바 */
+  @keyframes r39seal { 0% { width: 100%; background-color: #fbbf24; } 74.9% { background-color: #fbbf24; } 75% { background-color: #ef4444; } 100% { width: 0%; background-color: #ef4444; } } /* [R39 P3 → R40 P7] 시공 순서 봉인 20초 바 — 마지막 5초(75%부터)는 붉게 */
   #root [data-r40-scroll], #root [data-r40-scroll] * { touch-action: pan-x pan-y !important; } /* [R40 P1] 시공 서고는 손가락 스크롤 허용(iOS 핫픽스 예외) */
   #root textarea { -webkit-user-select: text !important; user-select: text !important; } /* [R40 P1] 기록 내보내기 칸은 글자 선택 허용 */
   /* [R40] 보충 유틸리티 CSS — 이 빌드에는 Tailwind JIT가 없어(미리 컴파일된 CSS 한 줄) 옛 빌드에 없던 클래스는 직접 적어야 한다.
@@ -2729,18 +2729,27 @@
   // 적 투사체 피해: 녹두장군 장태(정면에서 오는 것 −80%) · 갈림길(한산도 −50%)
   var r40ShotK = (g, s, p) => (r40Has("jangtae") && (s.vx > 0 ? -1 : 1) === p.facing ? 0.2 : 1) * (R40_BR && R40_BR.shotK ? R40_BR.shotK : 1);
   var R39_MODES = {
-    musou: { key: "musou", name: "무쌍 모드", sub: "스토리 · 초등", tag: "무쌍", hp: 1, dmg: 1, guardDR: 0.5, comboBreak: 40, parryUlt: 25, drop: 1, color: "#f59e0b" },
-    jeongsa: { key: "jeongsa", name: "정사 모드", sub: "D&D2 · 한능검", tag: "정사", hp: 1.2, dmg: 1.25, guardDR: 0.75, comboBreak: 25, parryUlt: 40, drop: 0.6, color: "#a78bfa" }
+    // [R40 P7] 스토리(정사) 모드가 1순위 · 기본 선택, 무쌍 모드가 2순위(표의 순서 = 타이틀 버튼 순서)
+    jeongsa: { key: "jeongsa", name: "스토리(정사) 모드", sub: "한능검 · 정통 난이도", tag: "정사", hp: 1.2, dmg: 1.25, guardDR: 0.75, comboBreak: 25, parryUlt: 40, drop: 0.6, color: "#a78bfa" },
+    musou: { key: "musou", name: "무쌍 모드", sub: "쾌속 액션 · 초등", tag: "무쌍", hp: 1, dmg: 1, guardDR: 0.5, comboBreak: 40, parryUlt: 25, drop: 1, color: "#f59e0b" }
   };
+  var R39_MODE_DEFAULT = "jeongsa";
   var R39_MODE = (() => {
     try {
-      const m = window.localStorage.getItem("shinsi.mode");
-      return R39_MODES[m] ? m : "musou";
+      const LS = window.localStorage;
+      // 기본값이 바뀐 것을 한 번은 보여 준다: 예전 기본값(무쌍)이 저장돼 있어도 첫 실행 한 번은 스토리(정사)로 — 그 뒤 고른 값은 그대로 기억한다
+      if (LS.getItem("shinsi.mode.def") !== R39_MODE_DEFAULT) {
+        LS.setItem("shinsi.mode.def", R39_MODE_DEFAULT);
+        LS.setItem("shinsi.mode", R39_MODE_DEFAULT);
+        return R39_MODE_DEFAULT;
+      }
+      const m = LS.getItem("shinsi.mode");
+      return R39_MODES[m] ? m : R39_MODE_DEFAULT;
     } catch (e) {
-      return "musou";
+      return R39_MODE_DEFAULT;
     }
   })();
-  var r39Mode = () => R39_MODES[R39_MODE] || R39_MODES.musou;
+  var r39Mode = () => R39_MODES[R39_MODE] || R39_MODES[R39_MODE_DEFAULT];
   var r39SetMode = (m) => {
     if (!R39_MODES[m]) return R39_MODE;
     R39_MODE = m;
@@ -2903,8 +2912,9 @@
     if (!S.midQuiz) return base;
     return base.map((q, i) => S.midQuiz[i] ? Object.assign({}, q, S.midQuiz[i], { id: q.id + "_s" + S.id, badge: "🔨 유물 각성 퀴즈 (STAGE " + S.id + " · " + (i + 1) + "차 돌파)" }) : q);
   };
-  // 시공 순서 봉인 상수 — 5초 · 카드 4 · 성공: 공격 +25% 1800틱 · 그로기 180틱 / 실패: 공격 ×1.3 · 속도 ×1.15
-  var R39_SEAL = { sec: 5, cards: 4, atk: 1.25, buffTicks: 1800, groggy: 180, enrageDmg: 1.3, enrageSpd: 1.15 };
+  // 시공 순서 봉인 상수 — [R40 P7] 제한 시간 5초 → 20초(4배) · 경고 구간 = 마지막 5초 · 속결 보너스 = 5초 안(+3,000 · 칭호)
+  //  카드 4 · 성공: 공격 +25% 1800틱 · 그로기 180틱 / 실패: 공격 ×1.3 · 속도 ×1.15
+  var R39_SEAL = { sec: 20, warn: 5, fast: 5, fastScore: 3000, cards: 4, atk: 1.25, buffTicks: 1800, groggy: 180, enrageDmg: 1.3, enrageSpd: 1.15 };
   // [R39 P3] 10스테이지 구성에 맞춘 문항 보강(남북국 · 후삼국 통일 · 동학 순서 · 무장 독립전쟁 순서) — 기본 시대 뱅크에 덧붙이고 크기를 다시 센다(QUIZ_BANK_SIZE 는 위에서 먼저 계산됨)
   Object.keys(R39_QUIZ_EXTRA).forEach((e) => (QUIZ_BANK[e] = QUIZ_BANK[e] || []).push(...R39_QUIZ_EXTRA[e]));
   Object.keys(R39_HARD_EXTRA).forEach((e) => (HARD_QUIZ_BANK[e] = HARD_QUIZ_BANK[e] || []).push(...R39_HARD_EXTRA[e]));
@@ -5151,6 +5161,27 @@
     return Object.keys(set).sort();
   };
   Object.assign(BUILTIN.files, Object.fromEntries(r40AllArtFiles().map((f) => [f, {}])));
+
+  // ═══════════ [R40 P7] 플레이테스트 확정 개선(STEP 3) — 모듈 범위 ═══════════
+  // ④ 서사 · 전투 밀도: 임진왜란(ST.7 1 · 2막)과 우금치(ST.8 최종막)는 물량을 크게 올리고, 남은 적이 2명 이하면 다음 웨이브가 곧바로 합류한다
+  //    (5시대 기본: 1막 5 · 6 / 2막 6 · 7 — 임진왜란 1막 20명 · 2막 23명 + 의병 봉기 웨이브 8명 / 우금치 32명 + 개틀링 진지 2)
+  var R40_WAVES = { 7: { 0: [6, 7, 7], 1: [7, 8, 8] } };
+  R40_Z4_WAVES[8] = [7, 8, 9, 8];
+  var r40Relentless = (g) => R39_CUR_STAGE === 7 && g.zoneIdx <= 1 || R39_CUR_STAGE === 8 && g.zoneIdx === 3;
+  // 임진왜란 웨이브에 정예(철포병 · 선봉 사무라이)가 섞인다
+  R40_ROSTER[7][0] = ["JP_GUNNER", "SAMURAI", "RONIN", "YARI", "SAMURAI_DEMON"];
+  R40_ROSTER[7][1] = ["YARI", "JP_GUNNER", "RONIN", "SAMURAI", "JP_GUNNER_DEMON", "YARI", "SAMURAI_DEMON"];
+  // ⑤ 무기 등급(1~3)별 이펙트 — 검기: 크기 · 겹 수(잔상) · 가산 심지 · 휘두르는 각도 · 빛 번짐 / 타격 섬광: 크기 · 길이 · 흔들림 / 화기 · 폭발: 총구 불꽃 · 폭발 크기
+  R40_SLASH_TIER[1] = { sc: 0.56, n: 1, add: 0, glow: null, sweep: 1 };
+  R40_SLASH_TIER[2] = { sc: 0.7, n: 2, add: 0.5, glow: "stage", sweep: 1.12 };
+  R40_SLASH_TIER[3] = { sc: 0.86, n: 3, add: 0.8, glow: "#fde68a", sweep: 1.25 };
+  var R40_SLASH_GLOW = { 5: "#93c5fd", 7: "#fb923c", 8: "#f87171" };
+  var R40_TIER_FX = {
+    1: { spark: 0.4, sparkTo: 0.72, life: 9, shake: 0, muzzle: 0.55, boom: 0.9 },
+    2: { spark: 0.52, sparkTo: 0.95, life: 11, shake: 0.03, muzzle: 0.72, boom: 1.05 },
+    3: { spark: 0.68, sparkTo: 1.3, life: 13, shake: 0.07, muzzle: 0.92, boom: 1.25 }
+  };
+  var r40Tier = (g) => Math.max(1, Math.min(3, g.stats.weaponTier || 1));
 
   // src/painters.js
   var _lightenCache = /* @__PURE__ */ new Map();
@@ -10593,7 +10624,7 @@
     //  소리마다 동시 발음 상한(클리핑 방지) · 타격음은 피치 ±5% 흔들기 · file://이거나 받기/디코딩 실패면 기존 합성음. ?sfx=synth = 합성음만(비교용)
     // [R31] 미술팀 WAV 6종 추가(22050Hz · 16bit · 모노): 일반 1~3타 slice_crisp_1/2 번갈아(피치 ±6%) · 양단 slice_flesh_sever ·
     //  연참 · 일섬 slice_flurry_multi · 미션 성공 mission_clear_gong · 의열단 폭탄 bomb_uiyeol_blast
-    const SMP = { slashLight: "slash_light", breath: "breath_finisher", parryCounter: "parry_counter", relicAwaken: "relic_awaken", killcam: "killcam_slowmo", missionGong: "mission_clear_gong", bombBlast: "bomb_uiyeol_blast", buddhaBell: "buddha_temple_bell", buddhaChime: "buddha_mystic_chime", cutLight1: "cut_light_1", cutLight2: "cut_light_2", cutLight3: "cut_light_3", cutHeavy: "cut_heavy", cutSever: "cut_sever", cutArmor: "cut_armor", cutFlurry: "cut_flurry", thudHit1: "thud_hit_1", thudHit2: "thud_hit_2", thudHeavy: "thud_heavy", thudCrush: "thud_crush", stab1: "stab_1", stab2: "stab_2", whooshBlade: "whoosh_blade", whooshHeavy: "whoosh_heavy", dragonRoar: "dragon_roar_slash", gunPistol: "gun_pistol_crisp", gunRifle: "gun_rifle_heavy", thunder1: "thunder_crack_1", thunder2: "thunder_roll_2", warHorn: "war_horn_call", wolfHowl: "wolf_howl", wolfSnarl: "wolf_snarl", wolfYelp: "wolf_yelp", hyenaCackle: "hyena_cackle", bearRoar: "bear_roar", bearGrowl: "bear_growl", rhinoSnort: "rhino_snort", beastGroan: "beast_groan", tigerRoar: "tiger_roar", tigerSnarl: "tiger_snarl", warCry: "war_cry" };
+    const SMP = { slashLight: "slash_light", breath: "breath_finisher", parryCounter: "parry_counter", relicAwaken: "relic_awaken", killcam: "killcam_slowmo", missionGong: "mission_clear_gong", bombBlast: "bomb_uiyeol_blast", buddhaBell: "buddha_temple_bell", buddhaChime: "buddha_mystic_chime", cutLight1: "cut_light_1", cutLight2: "cut_light_2", cutLight3: "cut_light_3", cutHeavy: "cut_heavy", cutSever: "cut_sever", cutFlurry: "cut_flurry", thudHit1: "thud_hit_1", thudHit2: "thud_hit_2", thudHeavy: "thud_heavy", thudCrush: "thud_crush", stab1: "stab_1", stab2: "stab_2", whooshBlade: "whoosh_blade", whooshHeavy: "whoosh_heavy", dragonRoar: "dragon_roar_slash", gunPistol: "gun_pistol_crisp", gunRifle: "gun_rifle_heavy", thunder1: "thunder_crack_1", thunder2: "thunder_roll_2", warHorn: "war_horn_call", wolfHowl: "wolf_howl", wolfSnarl: "wolf_snarl", wolfYelp: "wolf_yelp", hyenaCackle: "hyena_cackle", bearRoar: "bear_roar", bearGrowl: "bear_growl", rhinoSnort: "rhino_snort", beastGroan: "beast_groan", tigerRoar: "tiger_roar", tigerSnarl: "tiger_snarl", warCry: "war_cry" };
     const SMP_VOL = { slashLight: 0.7, hitHeavy: 0.75, breath: 0.75, parryCounter: 0.8, relicAwaken: 0.8, killcam: 0.8, sliceCrisp1: 0.7, sliceCrisp2: 0.7, sliceSever: 0.8, sliceFlurry: 0.75, missionGong: 0.85, bombBlast: 0.85, buddhaBell: 0.9, buddhaChime: 0.8, bladeSlash1: 0.7, bladeSlash2: 0.7, bladeArmor: 0.85, dragonRoar: 0.85, gunPistol: 0.7, gunRifle: 0.85, thunder1: 0.8, thunder2: 0.75, warHorn: 0.62, cutLight1: 0.74, cutLight2: 0.74, cutLight3: 0.74, cutHeavy: 0.92, cutSever: 0.88, cutArmor: 0.82, cutFlurry: 0.9, thudHit1: 0.95, thudHit2: 0.95, thudHeavy: 1.05, thudCrush: 1.05, stab1: 0.78, stab2: 0.78, whooshBlade: 0.3, whooshHeavy: 0.36, wolfHowl: 0.5, wolfSnarl: 0.62, wolfYelp: 0.5, hyenaCackle: 0.55, bearRoar: 0.85, bearGrowl: 0.75, rhinoSnort: 0.75, beastGroan: 0.7, tigerRoar: 1, tigerSnarl: 0.85, warCry: 0.5 };
     const SMP_MAXV = { slashLight: 3, hitHeavy: 3, breath: 2, parryCounter: 2, relicAwaken: 1, killcam: 1, sliceCrisp1: 3, sliceCrisp2: 3, sliceSever: 2, sliceFlurry: 1, missionGong: 1, bombBlast: 2, buddhaBell: 1, buddhaChime: 1, bladeSlash1: 3, bladeSlash2: 3, bladeArmor: 2, dragonRoar: 1, gunPistol: 3, gunRifle: 1, thunder1: 1, thunder2: 1, warHorn: 1, cutLight1: 2, cutLight2: 2, cutLight3: 2, cutHeavy: 2, cutSever: 2, cutArmor: 2, cutFlurry: 1, thudHit1: 2, thudHit2: 2, thudHeavy: 2, thudCrush: 1, stab1: 2, stab2: 2, whooshBlade: 2, whooshHeavy: 2, wolfHowl: 1, wolfSnarl: 2, wolfYelp: 2, hyenaCackle: 1, bearRoar: 1, bearGrowl: 2, rhinoSnort: 2, beastGroan: 2, tigerRoar: 1, tigerSnarl: 1, warCry: 1 };
     const SMP_JIT = { slashLight: 0.05, hitHeavy: 0.05, breath: 0.03, parryCounter: 0.02, sliceCrisp1: 0.06, sliceCrisp2: 0.06, sliceSever: 0.04, bombBlast: 0.04, bladeSlash1: 0.06, bladeSlash2: 0.06, bladeArmor: 0.03, gunPistol: 0.05, cutLight1: 0.06, cutLight2: 0.06, cutLight3: 0.06, cutHeavy: 0.03, cutSever: 0.04, cutArmor: 0.04, thudHit1: 0.07, thudHit2: 0.07, thudHeavy: 0.04, thudCrush: 0.02, stab1: 0.06, stab2: 0.06, whooshBlade: 0.09, whooshHeavy: 0.08, wolfHowl: 0.04, wolfSnarl: 0.1, wolfYelp: 0.12, hyenaCackle: 0.08, bearRoar: 0.05, bearGrowl: 0.08, rhinoSnort: 0.08, beastGroan: 0.08, tigerRoar: 0.03, tigerSnarl: 0.06, warCry: 0.05 };
@@ -13493,8 +13524,8 @@
       if (lv === "gun") name = n % 2 ? "stab1" : "stab2";
       // [R36] 둔기 = 둔탁한 '퍽'(thud_*) — R35의 돌 소리(rock_*)는 울리는 음 때문에 파이프 · 플라스틱처럼 들렸다
       else if (cls === "AXE") name = lv === "light" ? n % 2 ? "thudHit1" : "thudHit2" : lv === "crush" || lv === "sever" ? "thudCrush" : "thudHeavy";
-      else if (cls === "SPEAR") name = lv === "light" ? n % 2 ? "stab1" : "stab2" : lv === "armor" ? "cutArmor" : lv === "sever" ? "cutSever" : lv === "flurry" ? "cutFlurry" : "cutHeavy";
-      else name = lv === "light" ? "cutLight" + (n % 3 + 1) : lv === "sever" ? "cutSever" : lv === "armor" ? "cutArmor" : lv === "flurry" ? "cutFlurry" : "cutHeavy";
+      else if (cls === "SPEAR") name = lv === "light" ? n % 2 ? "stab1" : "stab2" : lv === "sever" ? "cutSever" : lv === "flurry" ? "cutFlurry" : "cutHeavy";
+      else name = lv === "light" ? "cutLight" + (n % 3 + 1) : lv === "sever" ? "cutSever" : lv === "flurry" ? "cutFlurry" : "cutHeavy"; // [R40 P7] 갑옷 타격(armor) 폴백도 쇠 울림 대신 강타음
       const L = g.r35snd || (g.r35snd = {});
       L[name] = (L[name] || 0) + 1;
       sfx(name, lv === "gun" ? { v: 0.8, r: 1.18 } : o);
@@ -15094,7 +15125,7 @@
       const x = p.x + p.facing * 104;
       pushArtFx("fx_armor_break", x, p.z - p.y - 58, { k: "burst", dur: 460, dir: p.facing });
       r31Hfx(4, x, p.z - 4, 300, { c: "#93c5fd", s: 1.25 });
-      sfx("cutArmor", { v: 1.1 });
+      r40HeavyHit(x, 1); // [R40 P7] 쇠 울림(cutArmor) 대신 묵직한 검격 + 둔탁한 타격
       addTrauma(0.18);
       g.r33cleaves = (g.r33cleaves || 0) + 1;
     };
@@ -15261,7 +15292,7 @@
           g.r39breaks = (g.r39breaks || 0) + 1;
           addDamagePopup(target.x, target.z, target.y + 24, "BREAK!", true, !frontal ? "등 뒤" : null, 0, "#fb7185");
           r38Hfx(23, target.x, target.z, 360, dir, 0, 1.3, "#fb7185", 0);
-          sfx("cutArmor", { v: 0.9 });
+          r40HeavyHit(target.x, 0.9); // [R40 P7] 가드 BREAK — 쇠 울림 대신 묵직한 검격
         } else {
           ratio *= 1 - M9.guardDR;
           g.r39guarded = (g.r39guarded || 0) + 1;
@@ -15312,6 +15343,7 @@
       r40TickP2(g); // [R40 P2] 화약 지뢰 · 유도 불화살
       r40TickP3(g); // [R40 P3] 전술 기믹
       r40TickP6(g); // [R40 P6] 조연 · 보스 2페이즈 · 이펙트
+      r40TickP7(g); // [R40 P7] 주인공 총구 불꽃
       if (g.boss && g.boss.r39enraged && !g.boss.dying && g.tick % 24 === 0) r38Hfx(23, g.boss.x, g.boss.z, 700, 1, 0, 2, "#f43f5e", 0); // [R39 P3] 광폭화 오라
       for (let i = 0; i < g.enemies.length; i++) {
         const e = g.enemies[i];
@@ -16604,7 +16636,7 @@
       if (th.kind === "bomb") {
         g.bombBlasts = (g.bombBlasts || 0) + 1;
         explode(th.x, th.z, th.y, 2.2, "#fb923c");
-        r40Fx("r40_bomb_explosion", th.x, th.z, 40, 0.8, 22, 0, 1, 0, 1.2); // [R40 P6] 폭발 원화
+        { const F7 = R40_TIER_FX[r40Tier(g)]; r40Fx("r40_bomb_explosion", th.x, th.z, 40, 0.72 * F7.boom, 20 + r40Tier(g) * 2, 0, 1, 0, 1.1 * F7.boom); } // [R40 P6 → P7] 폭발 원화 — 무기 등급만큼 커진다
         addGroundCraterDecal(th.x, th.z, 92);
         addShock(th.x, th.z, "#fde047", 190, 22);
         addTrauma(0.42);
@@ -16936,6 +16968,7 @@
       g.ultTrueCount = (g.ultTrueCount || 0) + (trueUlt ? 1 : 0);
       g.ultBasicCount = (g.ultBasicCount || 0) + (trueUlt ? 0 : 1);
       g.stats.ult = 0;
+      r40OnUlt(g); // [R40 P7] ST.7 이순신 함대 지원 포격
       addTrauma(0.95);
       g.ultFreeze = 21;
       g.cutin = { t: 46, max: 46, freeze: 21, era: eObj.era, weapon: eObj.weaponName, ult: eObj.ultName, title: eObj.heroTitle, color: trueUlt ? "#fde047" : eObj.bladeGlow, trueUlt };
@@ -17288,6 +17321,7 @@
       const g = gameRef.current;
       const R = RELIC_ARTS[id];
       if (!R) return;
+      if (opt && opt.tier >= 3) r40OnWeaponAwaken(g, opt.tier); // [R40 P7] 무기 3단계 각성 → 지원 포격
       const p = g.player;
       g.relicFx = { id, t: 0, max: 100 };
       g.relicAwakens = (g.relicAwakens || 0) + 1;
@@ -17335,6 +17369,7 @@
       r40OnEngage(g, zi); // [R40 P2] 갈림길(봉오동 매복)
       r40OnEngageP3(g, zi); // [R40 P3] 막 토스트 · 의병 봉기 준비
       r40OnEngageP6(g, zi); // [R40 P6] 동래성 의병 · 우금치 돌격 · 김좌진
+      r40OnEngageP7(g, zi); // [R40 P7] 스테이지 웨이브(밀도)
       r38Burst(g, g.player.x, g.player.z, 1.6, eraObjOf().accentColor); // [R38] 구역 돌입 충격파
       g.waveSpawnCd = 34;
       g.hazardCd = 110;
@@ -18734,7 +18769,7 @@
       return e;
     };
     // 강타 · 피니시 · 치명타의 타격 섬광(원화) — 무기 등급이 오를수록 크고 오래 남는다
-    const r40HitFx = (x, z, y) => { const t = Math.max(1, Math.min(3, gameRef.current.stats.weaponTier || 1)); r40Fx("r40_hit_spark", x, z, y, 0.3 + 0.1 * t, 8 + t, Math.random() * 1.2 - 0.6, 1, 1, 0.55 + 0.17 * t); };
+    const r40HitFx = (x, z, y) => { const g = gameRef.current; const F = R40_TIER_FX[r40Tier(g)]; r40Fx("r40_hit_spark", x, z, y, F.spark, F.life, Math.random() * 1.2 - 0.6, 1, 1, F.sparkTo); if (F.shake) addTrauma(F.shake); }; // [R40 P7] 등급별 크기 · 길이 · 흔들림
     // ── 조연 · 아군 · 오브젝트
     const r40Ent = (g, art, x, z, o) => {
       const e = Object.assign({ art, pose: null, x, z, y: 0, face: 1, a: 1, t: 0, role: "", cd: 0, atk: 0, hp: 3, mv: 0, flash: 0, lift: 0, gone: false, name: null }, o || {});
@@ -19080,6 +19115,104 @@
       if (R && hitRes && k >= 1) R.unmasked = (R.unmasked || 0) + 1;
       return true;
     };
+    // ═══════════ [R40 P7] 플레이테스트 확정 개선(STEP 3) — App 범위 ═══════════
+    // ① '냄비 치는 소리' 대신: 묵직한 검격(새 녹음 절단 타격을 낮게) + 둔탁한 타격(R36 묵직한 퍽). 새 녹음을 못 쓰면 퍽만 — 쇠 울림(cutArmor)은 어디서도 틀지 않는다
+    const r40HeavyHit = (x, v) => {
+      const E = r37();
+      const ok = !!(E && E.play("sfx_sword_cut_hit", { pan: r37Pan(x), v: v || 1, r: 0.84 }));
+      sfx("thudHeavy", { v: (ok ? 0.55 : 0.95) * (v || 1) });
+      const g = gameRef.current;
+      g.r40heavyHit = (g.r40heavyHit || 0) + 1;
+      return ok;
+    };
+    // ② 연표 봉인(20초): 남은 시간 숫자 · 경고 구간(마지막 5초 — 붉은 글씨 + 초마다 알림음) · 속결 보너스(옛 제한 시간 5초 안에 풀면 점수 + 칭호)
+    const r40SealIvRef = useRef(null);
+    const r40SealTickStop = () => { clearInterval(r40SealIvRef.current); r40SealIvRef.current = null; };
+    const r40SealTickStart = (T) => {
+      r40SealTickStop();
+      let last = -1;
+      const paint = () => {
+        const el = document.querySelector('[data-testid="seal-sec"]');
+        if (!el || T.phase !== "ask") return;
+        const left = Math.max(0, Math.ceil((T.ms - (performance.now() - T.t0)) / 1000));
+        const warn = left <= R39_SEAL.warn;
+        el.textContent = warn ? "⚠ 남은 시간 " + left + "초 — 서둘러요!" : "남은 시간 " + left + "초";
+        el.style.color = warn ? "#fca5a5" : "";
+        el.setAttribute("data-warn", warn ? "1" : "0");
+        el.setAttribute("data-left", String(left));
+        if (warn && left !== last && left > 0) sfx("ui");
+        last = left;
+      };
+      r40SealIvRef.current = setInterval(paint, 200);
+      setTimeout(paint, 40);
+    };
+    const r40SealDone = (g, T, pass) => {
+      r40SealTickStop();
+      const sec = (performance.now() - T.t0) / 1000;
+      g.r40sealSec = sec;
+      if (pass && sec <= R39_SEAL.fast) {
+        g.stats.score += R39_SEAL.fastScore;
+        g.r40sealFast = (g.r40sealFast || 0) + 1;
+        r40Save((sv) => { if (!sv.titles.includes("번개 봉인자")) sv.titles.push("번개 봉인자"); });
+        addTimer(100, () => { const p = gameRef.current.player; addDamagePopup(p.x, p.z, p.y + 170, "⚡ 번개 봉인!", true, sec.toFixed(1) + "초 · +" + R39_SEAL.fastScore.toLocaleString() + " · 칭호 「번개 봉인자」", 0, "#fde047"); });
+      }
+    };
+    // ④ 이순신 함대 지원 포격 — ST.7 임진왜란 구역(1 · 2막)에서 권율이 각성(U)하거나 무기가 3단계로 각성하면 바다에서 화포가 날아온다(15초에 한 번)
+    const r40NavalSupport = (g, why) => {
+      const X = g.r40x;
+      if (R39_CUR_STAGE !== 7 || !X || g.zoneIdx > 1 || g.bossActive || g.tick < (X.navyCd || 0) || syncRef.current.gameState !== "PLAYING") return false;
+      X.navyCd = g.tick + 900;
+      X.navy = (X.navy || 0) + 1;
+      const p = g.player;
+      addDamagePopup(p.x, p.z, p.y + 176, "이순신 함대 지원 포격!", true, why === "weapon" ? "무기 3단계 각성 — 바다에서 날아온 화포" : "각성 — 바다에서 날아온 화포", 0, "#7dd3fc");
+      sfx("warHorn", { v: 0.8, r: 1.2 });
+      if (X.navy === 1) addTimer(120, () => setCompanionBubble("📜 이순신 장군의 조선 수군은 판옥선의 화포(천자 · 지자총통)로 왜군의 배를 부수고 바닷길을 끊었어요. 뭍에서 싸우는 조선군에게도 큰 힘이 되었지요!", 260));
+      const picks = [];
+      for (let i = 0; i < g.enemies.length && picks.length < 4; i++) { const en = g.enemies[i]; if (en.state !== "DYING" && en.state !== "SPAWN" && Math.abs(en.x - p.x) < VIEW_W) picks.push(en); }
+      for (let i = 0; i < 4; i++) addTimer(16 + i * 9, () => {
+        const gg = gameRef.current;
+        const en = picks[i] && picks[i].hp > 0 && picks[i].state !== "DYING" ? picks[i] : null;
+        const x = en ? en.x : gg.player.x + gg.player.facing * (150 + i * 80), z = en ? en.z : clamp(gg.player.z + (i % 2 ? 30 : -30), 356, 480);
+        r40Fx("r40_singijeon_rocket", x - 153, z, 189, 1, 9, 0.89, 1, 0, 1, 17, -21); // 비스듬히 떨어지는 포탄(신기전 원화)
+        addTimer(9, () => {
+          const g2 = gameRef.current;
+          explode(x, z, 22, 1.5, "#fb923c");
+          r40Fx("r40_bomb_explosion", x, z, 34, 0.55, 20, 0, 1, 0, 0.95);
+          sfx("bombBlast", { v: 0.65 });
+          addTrauma(0.14);
+          for (let k = 0; k < g2.enemies.length; k++) {
+            const e2 = g2.enemies[k];
+            if (e2.state === "DYING" || e2.state === "SPAWN" || Math.abs(e2.x - x) > 112 || Math.abs(e2.z - z) > 60) continue;
+            applyDamageToEnemy(e2, 0.9, 7, 6, 1, false, e2.x >= x ? 1 : -1);
+            e2.hitStun = Math.max(e2.hitStun || 0, 40);
+            X.navyHits = (X.navyHits || 0) + 1;
+          }
+        });
+      });
+      return true;
+    };
+    const r40OnUlt = (g) => { r40NavalSupport(g, "ult"); };
+    const r40OnWeaponAwaken = (g, tier) => { if (tier >= 3) addTimer(150, () => r40NavalSupport(gameRef.current, "weapon")); };
+    // ④ 구역 돌입 — 스테이지 웨이브 덮어쓰기(engageZone 이 g.waves 를 채운 다음 틱에)
+    const r40OnEngageP7 = (g, zi) => {
+      const W = !g.r40rush && R40_WAVES[R39_CUR_STAGE] && R40_WAVES[R39_CUR_STAGE][zi];
+      if (W) addTimer(1, () => { const gg = gameRef.current; if (gg.zoneIdx === zi && gg.zoneState === "LOCKED") { gg.waves = W.slice(); gg.r40waveLog = (gg.r40waveLog || []).concat([{ stage: R39_CUR_STAGE, zone: zi, waves: W.slice() }]); } });
+      if (R39_CUR_STAGE === 7 && zi === 0) addTimer(70, () => setPlayerBubble("⚠️ 왜군이 끝없이 몰려온다 — 숨 돌릴 틈이 없다!", 150));
+      if (R39_CUR_STAGE === 8 && zi === 3) addTimer(150, () => setCompanionBubble("📜 우금치 — 농민군은 수십 차례 고개를 향해 달려 올랐어요. 신식 총과 기관포 앞에서도 물러서지 않았지요.", 250));
+    };
+    // ⑤ 매 틱 — 주인공 총탄(홍범도 · 김원봉)의 총구 불꽃: 무기 등급이 오를수록 크고 길다
+    const r40TickP7 = (g) => {
+      if (g.era !== 6) return;
+      const PR = g.projectiles;
+      for (let i = 0; i < PR.length; i++) {
+        const q = PR[i];
+        if (q._r40) continue;
+        q._r40 = 1;
+        if (q.cross || q.r40ref || q.eraNum !== 6) continue;
+        const F = R40_TIER_FX[r40Tier(g)];
+        r40Fx("r40_muzzle_tracer", q.x + (q.vx >= 0 ? 30 : -30), q.z, (q.y || 54) + 4, F.muzzle, 6 + r40Tier(g), 0, q.vx >= 0 ? 1 : -1, 1, F.muzzle * 1.15);
+      }
+    };
     const advanceToNextEraImmediate = () => {
       const g = gameRef.current;
       if (g.r40rush) { r40RushNext(g); return; } // [R40 P1] 보스러시: 다음 보스로
@@ -19118,7 +19251,7 @@
         gameRef.current.targetZoom = 1;
       });
     };
-    // [R39 P3] 시공 순서 봉인 — 보스 조우 직전 5초 타임어택: 이 스테이지의 사건 카드를 일어난 순서대로 터치(키보드 1~4). 그동안 세계는 멈춘다(stepUpdate 는 PLAYING 아닐 때 return)
+    // [R39 P3] 시공 순서 봉인 — 보스 조우 직전 20초 타임어택([R40 P7] 5초 → 20초): 이 스테이지의 사건 카드를 일어난 순서대로 터치(키보드 1~4). 그동안 세계는 멈춘다(stepUpdate 는 PLAYING 아닐 때 return)
     const sealTimerRef = useRef(null);
     const r39SealCards = () => {
       const S = r39Stage();
@@ -19137,6 +19270,7 @@
       setStateNow("SEAL_TRIAL");
       clearTimeout(sealTimerRef.current);
       sealTimerRef.current = setTimeout(() => finishSealTrial(false, "time"), trial.ms);
+      r40SealTickStart(trial); // [R40 P7] 남은 시간 숫자 · 경고 구간
       g.r39sealOpened = (g.r39sealOpened || 0) + 1;
       sfx("alarm");
       return true;
@@ -19146,6 +19280,7 @@
       const T = g.r39seal;
       if (!T || T.phase !== "ask") return;
       clearTimeout(sealTimerRef.current);
+      r40SealDone(g, T, pass); // [R40 P7] 속결 보너스
       T.phase = pass ? "pass" : "fail";
       T.why = why;
       T.pass = pass;
@@ -21353,7 +21488,8 @@
         const dir = p.facing;
         const sc = TT.sc * (R.fin ? 1.28 : 1);
         const cx = p.x + dir * (84 + 40 * R.sw), cy = p.z - p.y - 60 + (up ? -12 : 8) * R.sw; // 몸을 가리지 않게 몸 앞쪽에
-        const rot = (up ? 0.55 - 1.05 * R.sw : -0.5 + 0.95 * R.sw) * dir;
+        const sweep = TT.sweep || 1; // [R40 P7] 등급이 오를수록 더 크게 휘두른다
+        const rot = (up ? 0.55 - 1.05 * R.sw : -0.5 + 0.95 * R.sw) * sweep * dir;
         for (let pass = 0; pass < TT.n; pass++) {
           const lag = pass * 0.16;
           const al = fade * (pass === 0 ? 1 : 0.42 / pass);
@@ -21368,7 +21504,8 @@
           if (TT.add > 0) { S.globalCompositeOperation = "lighter"; S.globalAlpha = al * TT.add; S.drawImage(FX.img, -FX.w / 2, -FX.h / 2, FX.w, FX.h); }
           S.restore();
         }
-        if (TT.glow && R.sw > 0.5) { S.save(); S.globalCompositeOperation = "lighter"; S.globalAlpha = fade * 0.5; S.drawImage(getGlowSprite(TT.glow), cx - 70 * sc, cy - 52 * sc, 140 * sc, 104 * sc); S.restore(); }
+        const gcol = TT.glow === "stage" ? R40_SLASH_GLOW[R39_CUR_STAGE] : TT.glow; // [R40 P7] 2단계 = 그 주인공의 색 · 3단계 = 금빛
+        if (gcol && R.sw > 0.4) { S.save(); S.globalCompositeOperation = "lighter"; S.globalAlpha = fade * (tier >= 3 ? 0.6 : 0.42); S.drawImage(getGlowSprite(gcol), cx - 80 * sc, cy - 58 * sc, 160 * sc, 116 * sc); S.restore(); }
         g.r40slashDrawn = (g.r40slashDrawn || 0) + 1;
         (g._assetSeen || (g._assetSeen = {}))[name + ":t" + tier] = g.tick;
       };
@@ -23337,6 +23474,11 @@
           r40upper: () => triggerEraUpperSkill(),
           r40finisher: () => { const g = gameRef.current; r40OnFinisher(g, g.player); return true; },
           r40airwave: () => { const g = gameRef.current; if (r40Has("bipa")) r40AirWave(g, g.player); return g.projectiles.length; },
+          // [R40 P7] 플레이테스트 개선 검증
+          r40p7: () => { const g = gameRef.current; const X = g.r40x || {}; return { seal: Object.assign({}, R39_SEAL), mode: R39_MODE, modes: Object.keys(R39_MODES), modeDefault: R39_MODE_DEFAULT, waves: (g.waves || []).slice(), waveLog: g.r40waveLog || [], relentless: r40Relentless(g), navy: X.navy || 0, navyHits: X.navyHits || 0, heavyHit: g.r40heavyHit || 0, r35: Object.assign({}, g.r35snd || {}), tier: r40Tier(g), tierFx: R40_TIER_FX[r40Tier(g)], slashTier: R40_SLASH_TIER[r40Tier(g)], sealSec: g.r40sealSec || null, sealFast: g.r40sealFast || 0, titles: R40_SV.titles.slice() }; },
+          r40naval: (why) => r40NavalSupport(gameRef.current, why || "ult"),
+          r40tier: (t) => { gameRef.current.stats.weaponTier = t; return r40Tier(gameRef.current); },
+          r40cleave: () => { r33Cleave(); return gameRef.current.r40heavyHit || 0; },
           // [R40 P6] 최종 아트팩 검증
           r40art: () => { const g = gameRef.current; const d = r40Dpr(); const SA = stageArtReady(R39_CUR_STAGE, d); const E6 = assetDebug.stages[R39_CUR_STAGE + "@" + d]; const st6 = g.r33bg; return { stage: R39_CUR_STAGE, era: g.era, status: stageArtStatus(R39_CUR_STAGE, d), fails: E6 && E6.fails || null, names: SA ? SA.names.slice() : null, hero: frameAssets.hero ? frameAssets.hero.name : null, kinds: SA ? Object.keys(SA.kinds).map((k) => k + "=" + SA.kinds[k].name) : null, mobs: SA ? Object.keys(SA.mobByUnit).map((k) => k + "=" + SA.mobByUnit[k].name) : null, props: SA ? Object.keys(SA.props) : null, fx: SA ? Object.keys(SA.fx) : null, plates: SA ? Object.keys(SA.fronts) : null, plate: st6 && g.r40plateOn ? st6.cur : null, tune: r40PlateTune(g), rim: g.r40rimDrawn || 0, roster: rosterFor(g.era, g.zoneIdx), zone: g.zoneIdx, zoneState: g.zoneState, loaded: Object.keys(assetDebug.stages) }; },
           r40artFiles: () => r40AllArtFiles(),
@@ -25050,7 +25192,7 @@
               const n = g.waves.shift();
               spawnWave(n, g.zoneIdx === 2 && g.waves.length === 0);
             }
-          } else if ((g.era === 2 || g.era === 4) && g.waves.length && alive <= 2 && !qn && !g.bossActive) {
+          } else if ((g.era === 2 || g.era === 4 || r40Relentless(g)) && g.waves.length && alive <= 2 && !qn && !g.bossActive) { // [R40 P7] 임진왜란 · 우금치도 쉴 틈 없는 증원
             // [R29] 2시대 증원 — 남은 적이 2명 이하면 다음 웨이브가 곧바로 합류(쉴 틈 없는 대군)
             g.waveSpawnCd = 30;
           } else if (alive === 0 && !qn && !g.bossActive) {
@@ -28022,7 +28164,7 @@
         })), lt.phase === "feedback" && /* @__PURE__ */ React.createElement("div", { className: "text-[11px] font-bold text-slate-300 leading-snug" }, q.exp))));
       })(), gameState === "TITLE" && r40Lib ? r40LibView() : null, gameState === "RUSH_PAIR" && r40Pair ? r40PairView() : null, gameState === "R40_RESULT" && r40Result ? r40ResultView() : null, gameState === "PLAYING" ? r40RushHud() : null, /* [R40 P1] */ gameState === "BRANCH" && r40Branch ? r40BranchView() : null, /* [R40 P2] */ (gameState === "CINEMA" || gameState === "SNIPE") && r40Cine ? r40CineView() : null, /* [R40 P3] */
       gameState === "SEAL_TRIAL" && sealTrial && (() => {
-        // [R39 P3] 시공 순서 봉인 오버레이 — 5초 바 · 사건 카드(터치 · 1~4) · 결과
+        // [R39 P3] 시공 순서 봉인 오버레이 — 20초 바 · 남은 시간 · 사건 카드(터치 · 1~4) · 결과
         const T = sealTrial;
         const NUM = ["①", "②", "③", "④"];
         const fb = T.phase !== "ask";
@@ -28031,6 +28173,7 @@
           { className: "w-full max-w-sm bg-slate-900 border-2 border-amber-400/70 rounded-2xl p-4 text-center" },
           /* @__PURE__ */ React.createElement("div", { className: "text-[11px] font-black text-amber-300 tracking-widest" }, "⏳ 시공 순서 봉인 · " + R39_SEAL.sec + "초"),
           /* @__PURE__ */ React.createElement("div", { className: "mt-1 text-sm font-black text-white" }, "방금 지난 사건을 일어난 순서대로 터치!"),
+          /* @__PURE__ */ React.createElement("div", { className: "mt-1 text-[11px] font-black text-amber-300", "data-testid": "seal-sec", "data-warn": "0" }, fb ? "" : "남은 시간 " + R39_SEAL.sec + "초"),
           /* @__PURE__ */ React.createElement("div", { className: "mt-2 h-1.5 bg-slate-800 rounded-full overflow-hidden" }, /* @__PURE__ */ React.createElement("div", { className: "h-full bg-amber-400", style: { animation: fb ? "none" : `r39seal ${T.ms}ms linear forwards` } })),
           /* @__PURE__ */ React.createElement("div", { className: "mt-3 grid grid-cols-2 gap-2" }, T.cards.map((c, i) => {
             const picked = T.picked.indexOf(i) >= 0;

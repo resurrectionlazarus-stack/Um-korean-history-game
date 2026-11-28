@@ -38,6 +38,7 @@ need = {
     4: [("CHANGELOG 생성은 파일로", None)],
     5: [],
     6: [],
+    7: [],
 }
 for ph in range(1, phase + 1):
     for label, pat in need.get(ph, []):
@@ -130,9 +131,25 @@ if phase >= 6:
     line6 = [ln for ln in r6.stdout.splitlines() if "220" in ln and ln.startswith(("PASS", "FAIL"))]
     chk("P6 연결 감사(asset_audit: 미참조 0 · 고아 0 · 404 0 · png 0)", r6.returncode == 0, " / ".join(ln[6:60] for ln in line6[:3]))
 
+if phase >= 7:
+    print("== ②-7 최종 마스터 아트팩 STEP 3(플레이테스트 개선 5종) ==")
+    m7 = re.search(r"var R39_SEAL = \{ sec: (\d+), warn: (\d+), fast: (\d+), fastScore: (\d+), cards: 4,", t)
+    chk("P7 연표 봉인 제한 시간 20초(5초의 4배)", bool(m7) and m7.group(1) == "20" and "var R39_SEAL = { sec: 5," not in t, m7.group(0)[:60] if m7 else "")
+    k7 = re.search(r"@keyframes r39seal \{ 0% \{ width: 100%; background-color: #fbbf24; \} 74\.9% \{[^}]*\} (\d+)% \{ background-color: #ef4444; \}", t)
+    chk("P7 경고 구간 = 마지막 5초(바 75%부터 붉게 · 남은 시간 숫자 · 초마다 알림음)", bool(m7 and k7) and int(k7.group(1)) == round((1 - int(m7.group(2)) / int(m7.group(1))) * 100) and '"data-testid": "seal-sec"' in t and "const r40SealTickStart = " in t)
+    chk("P7 속결 보너스(5초 안 · +3,000 · 칭호 「번개 봉인자」)", bool(m7) and m7.group(3) == "5" and m7.group(4) == "3000" and "const r40SealDone = " in t and "번개 봉인자" in t)
+    chk("P7 봉인 타이머가 상수를 따른다(ms = R39_SEAL.sec * 1000 · 표시 = R39_SEAL.sec)", "ms: R39_SEAL.sec * 1000" in t and '"⏳ 시공 순서 봉인 · " + R39_SEAL.sec + "초"' in t)
+    chk("P7 냄비 소리 원인 키 cutArmor 재생 0곳 · 파일 매핑 0", len(re.findall(r'sfx\("cutArmor"', t)) == 0 and 'cutArmor: "cut_armor"' not in t and len(re.findall(r'\? "cutArmor"', t)) == 0, f"sfx(\"cutArmor\") {len(re.findall(chr(115) + 'fx' + chr(92) + '(' + chr(34) + 'cutArmor', t))}곳")
+    chk("P7 대체음 r40HeavyHit(절단 타격 + 묵직한 퍽) — r33Cleave · r39PreHit", "const r40HeavyHit = " in t and len(re.findall(r"r40HeavyHit\((?:x|target\.x), ", t)) == 2)
+    mm = re.search(r"var R39_MODES = \{\s*(?://[^\n]*\n\s*)*([a-z]+): \{", t)
+    chk("P7 모드 순서: 스토리(정사) 1순위 · 기본 선택", bool(mm) and mm.group(1) == "jeongsa" and 'var R39_MODE_DEFAULT = "jeongsa";' in t and 'return R39_MODES[m] ? m : "musou"' not in t, mm.group(1) if mm else "")
+    chk("P7 임진왜란 · 우금치 웨이브 상향 + 쉴 틈 없는 증원", "var R40_WAVES = { 7: { 0: [6, 7, 7], 1: [7, 8, 8] } };" in t and "R40_Z4_WAVES[8] = [7, 8, 9, 8];" in t and "|| r40Relentless(g)) && g.waves.length && alive <= 2" in t)
+    chk("P7 이순신 함대 지원 포격(각성 · 무기 3단계)", "const r40NavalSupport = " in t and "r40OnUlt(g);" in t and "r40OnWeaponAwaken(g, opt.tier)" in t)
+    chk("P7 무기 등급별 이펙트(검기 · 타격 섬광 · 총구 불꽃 · 폭발)", "var R40_TIER_FX = {" in t and "R40_SLASH_TIER[3] = { sc: 0.86, n: 3" in t and "const r40TickP7 = " in t)
+
 print("== ③ R39 핵심 보존(회귀 금지) ==")
 for label, pat, mn in [
-    ("10스테이지 데이터", r"var R39_STAGES = ", 1), ("무쌍/정사 2트랙", r"var R39_MODES = ", 1), ("5초 봉인 타임어택", r"SEAL_TRIAL", 3), ("부활 25% 차감", r"var R39_REVIVE_PENALTY = 0\.25;", 1), ("아이템 칩 분리", r'"data-testid": "buff-chips"', 1),
+    ("10스테이지 데이터", r"var R39_STAGES = ", 1), ("무쌍/정사 2트랙", r"var R39_MODES = ", 1), ("봉인 타임어택(R39 5초 → R40 최종 아트팩 STEP 3 에서 20초)" if phase >= 7 else "5초 봉인 타임어택", r"SEAL_TRIAL", 3), ("부활 25% 차감", r"var R39_REVIVE_PENALTY = 0\.25;", 1), ("아이템 칩 분리", r'"data-testid": "buff-chips"', 1),
     ("콤보 브레이크", r"const r39ComboBreak = ", 1), ("가드 브레이크 병종", r"var r39GuardUnit = ", 1), ("소프트 캡", r"r39SoftCap\(g\.stats, g\.era\)", 1), ("연표 두문자 바", r'"data-testid": "timeline-bar"', 1),
 ]:
     c = len(re.findall(pat, t))
