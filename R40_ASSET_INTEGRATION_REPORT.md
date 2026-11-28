@@ -74,9 +74,10 @@ STEP 1~4 완료 · 단계마다 검증 뒤 로컬 커밋. **푸시와 master 머
 | STEP 1 — 220장 반영 · MANIFEST 병합 · 권율 새 달리기 | `c10d744` |
 | STEP 2 — 220장 전량 코드 연결 | `0f8082c` |
 | STEP 3 — 플레이테스트 개선 5종 | `510186d` |
-| STEP 4 — 통합 QA · 증빙 · 보고서 · 파비콘 · 실행 서버 | 이 보고서가 들어 있는 커밋(`git log -1 --oneline`) |
+| STEP 4 — 통합 QA · 증빙 · 보고서 · 파비콘 · 실행 서버 | `1bf1631`(이 해시와 실행 명령을 적어 넣은 문서 보완 커밋이 바로 뒤에 하나 더 있다 — 빌드 · 증빙은 `1bf1631` 그대로) |
 
 실행 주소: **`http://127.0.0.1:8047/`**(`shinsi-R40` 폴더). 이 세션이 띄운 서버라 세션이 끝나면 꺼진다 — 다시 띄우려면 저장소 폴더에서 `python tools/r40/final/play_server.py shinsi-R40 8047`. `python -m http.server` 로 띄워도 게임은 돌지만, 요청이 몰릴 때 연결이 거부될 수 있다.
+오너 PC 처럼 `python` 이 Microsoft Store 빈 껍데기인 곳에서는 Anaconda 의 것을 쓴다(PowerShell · 저장소 폴더에서): `& "$env:USERPROFILE\anaconda3\python.exe" tools/r40/final/play_server.py shinsi-R40 8047`
 
 재현 명령(저장소 루트)
 
