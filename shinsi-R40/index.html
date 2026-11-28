@@ -160,6 +160,10 @@
   .text-violet-200{color:#ddd6fe}
   .text-violet-300{color:#c4b5fd}
   .w-\[132px\]{width:132px}
+  .border-t{border-top-width:1px}
+  .top-2{top:.5rem}
+  .r40-cap{position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,680px)}
+  @media (orientation:portrait){.r40-cap{position:static;transform:none;width:92vw;margin-top:10px}}
   html, body {
     width: 100% !important;
     max-width: 100vw !important;
@@ -2595,7 +2599,7 @@
   ];
   var r40ConfuseFor = (text) => R40_CONFUSE.filter((C) => C.keys.some((k) => String(text || "").includes(k)));
   // ── 세이브 스키마
-  var r40BlankStage = (id) => ({ id, unlocked: id === 1, clear: { musou: false, jeongsa: false }, clears: 0, best: 0, grade: null, seal: { ok: 0, try: 0 }, branch: null, branches: [] });
+  var r40BlankStage = (id) => ({ id, unlocked: id === 1, clear: { musou: false, jeongsa: false }, clears: 0, best: 0, grade: null, seal: { ok: 0, try: 0 }, branch: null, branches: [], snipe: null });
   var r40BlankSave = () => {
     const stages = {};
     for (let i = 1; i <= 10; i++) stages[i] = r40BlankStage(i);
@@ -2618,6 +2622,7 @@
       d.seal = { ok: Math.max(0, (s.seal || {}).ok | 0), try: Math.max(0, (s.seal || {}).try | 0) };
       d.branch = typeof s.branch === "string" ? s.branch : null;
       d.branches = r40Arr(s.branches, (x) => typeof x === "string");
+      d.snipe = s.snipe === "perfect" || s.snipe === "hit" || s.snipe === "dodge" ? s.snipe : null;
     }
     const ids = R40_RELICS.map((R) => R.id);
     b.unlockedRelics = r40Arr(raw.unlockedRelics, (x) => ids.includes(x));
@@ -2716,7 +2721,7 @@
   };
   var r40LowHp = (st) => st.hp <= st.maxHp * 0.35;
   // 피해식에 곱하는 배율(매 타격 · 할당 없음): 칠지도(15 HIT+) · 태극기(체력 35% 이하) · 갈림길
-  var r40AtkK = (g, st) => (r40Has("chilji") && st.combo >= 15 ? 1.15 : 1) * (r40Has("taegukgi") && r40LowHp(st) ? 1.35 : 1) * (R40_BR && R40_BR.atkK ? R40_BR.atkK : 1);
+  var r40AtkK = (g, st) => (r40Has("chilji") && st.combo >= 15 ? 1.15 : 1) * (r40Has("taegukgi") && r40LowHp(st) ? 1.35 : 1) * (R40_BR && R40_BR.atkK ? R40_BR.atkK : 1) * (g.r40atkBuff || 1);
   var r40CritAdd = (g, st) => (r40Has("chilji") && st.combo >= 15 ? 0.12 : 0) + (R40_BR && R40_BR.critAdd ? R40_BR.critAdd : 0);
   var r40UltK = (g, st) => r40Has("taegukgi") && r40LowHp(st) ? 1.5 : 1;
   // 받는 피해: 팔만대장경 호부(보스 · 중간보스 강타 −40%) · 갈림길
@@ -2903,6 +2908,329 @@
   Object.keys(R39_HARD_EXTRA).forEach((e) => (HARD_QUIZ_BANK[e] = HARD_QUIZ_BANK[e] || []).push(...R39_HARD_EXTRA[e]));
   QUIZ_BANK_SIZE = Object.values(QUIZ_BANK).reduce((n, list) => n + list.length, 0);
   HARD_QUIZ_SIZE = Object.values(HARD_QUIZ_BANK).reduce((n, list) => n + list.length, 0);
+  // ═══════════ [R40 P3] 스테이지 재배치 · 시네마틱 대본 · 캔버스 연출 도구(모듈 범위) ═══════════
+  //  에셋 없이 전부 코드로 그린다(먹 실루엣 + 색 번짐). 원화가 들어오면 R40_CINE[*].shots[*].art 에 이미지 키를 달아 덮어쓴다(R40_ASSET_ORDER.md).
+  var C40_W = 960, C40_H = 540;
+  // ── 스테이지 층 보정: 주인공 · 구역 이름 · 중간보스 · 해설을 엔진의 실제 흐름(병종 · 중간보스 · 막)에 맞춘다
+  (() => {
+    const S = R39_STAGES;
+    Object.assign(S[5].over, { heroTitle: "고려 태조 왕건 (임시 원화: 척준경)", subTitle: "후삼국 통일 [공-고-훤-신-일] — 918 고려 건국에서 936 통일까지" });
+    S[5].mids = Object.assign({}, S[5].mids, { 2: { name: "신검의 반란군 장수", title: "935년 아버지 견훤을 금산사에 가두고 왕위를 빼앗은 신검의 군대(게임 설정)" } });
+    // 7: 임진왜란(Z1 · Z2 · 왜장) → 병자호란(Z3 · 2막 설원) → 삼전도(Z4 용골대)
+    S[7].zones = [{ b: "옥·한", name: "옥포 · 한산도", year: "1592" }, { b: "진·행", name: "진주 · 행주(의병 봉기)", year: "1592 · 1593" }, { b: "병", name: "병자호란 · 남한산성", year: "1636" }, { b: "삼", name: "삼전도", year: "1637" }];
+    Object.assign(S[7].over, { fieldName: "STAGE 07 · 조선 양란 — 임진왜란과 병자호란", subTitle: "[옥-한-진-행] 그리고 병자호란 · 삼전도" });
+    S[7].mids = { 1: { name: "왜장 우키타 히데이에", title: "1593년 행주산성으로 3만 대군을 몰고 온 왜군 총대장 — 권율과 백성들에게 패했다" } };
+    S[7].story = { 1: ["📜 1592년 임진왜란 — 이순신 장군은 옥포에서 첫 승리를, 한산도에서 학익진으로 대승을 거뒀어요. [옥·한]", "📜 1592년 진주성에서 김시민 장군이 왜군을 막아 냈어요(진주 대첩). 곳곳에서 곽재우 같은 의병이 일어났지요."],
+      2: ["📜 1593년 행주산성 — 권율 장군과 백성들이 화차와 신기전으로 왜군을 물리쳤어요. [옥포 → 한산도 → 진주 → 행주]!", "📜 전쟁 뒤 북쪽에서 후금(청)이 일어났어요. 1627년 정묘호란 — 조선은 후금과 형제 관계를 맺었지요."],
+      3: ["📜 1636년 겨울, 청의 대군이 얼어붙은 압록강을 건넜어요(병자호란). 인조는 남한산성으로 피했지요.", "📜 남한산성에서 40여 일 — 추위와 굶주림 속에서 싸울지(주전) 화친할지(주화) 맞섰어요.", "📜 청 장수 용골대의 기마대예요(게임 설정). 도원수 권율, 마지막 싸움이에요!"] };
+    // 8: 고부 · 백산 → 황토현 · 황룡촌(장태 · 경군 선봉) → 전주성 · 집강소 → 우금치
+    S[8].zones = [{ b: "고·백", name: "고부 봉기 · 백산 집결", year: "1894. 1 · 3" }, { b: "황·황", name: "황토현 · 황룡촌(장태)", year: "1894. 4" }, { b: "전·집", name: "전주성 · 전주화약 · 집강소", year: "1894. 4 · 5" }, { b: "우", name: "우금치 전투", year: "1894. 11" }];
+    S[8].mids = { 1: { name: "경군 선봉장(황룡촌)", title: "1894년 4월 황룡촌 — 홍계훈이 이끈 경군의 선봉. 장태를 굴리는 농민군에게 패했다(게임 설정)" } };
+    S[8].story = { 1: ["📜 1894년 4월 황토현 — 농민군은 전라 감영군을 한밤에 기습해 크게 이겼어요. [황]토현!", "📜 황룡촌에서는 장태(대나무를 엮은 통)를 굴려 총알을 막으며 경군을 물리쳤어요. [황]룡촌! 장태를 밀어 보세요."],
+      2: ["📜 1894년 4월 27일 농민군은 전주성에 들어갔어요. 놀란 정부는 청에 군대를 청했고, 일본군도 들어왔지요. [전]주성!", "📜 5월 전주화약 — 농민군은 물러나 전라도 고을마다 집강소를 세우고 폐정 개혁 12조를 실천했어요. [집]강소!"],
+      3: ["📜 일본군이 경복궁을 점령하고 청일전쟁을 일으키자, 농민군은 가을에 다시 일어났어요(2차 봉기 · 삼례).", "📜 남접과 북접이 논산에서 만나 공주로 향했어요. 목표는 서울, 길목은 우금치 고개.", "📜 1894년 11월 우금치 — 신식 무기로 무장한 일본군과 관군이 고개 위에 있어요. 마지막 결전이에요. [우]금치!"] };
+    // 9: 병인양요(프랑스) → 신미양요(미국 · 수자기) → 봉오동(매복 신호) → 청산리 · 간도 참변(피란민 호위)
+    S[9].zones = [{ b: "병", name: "병인양요", year: "1866" }, { b: "신", name: "신미양요 · 수자기", year: "1871" }, { b: "봉", name: "봉오동 전투", year: "1920. 6" }, { b: "청·간·자·삼·미", name: "청산리 · 간도 참변 · 자유시 · 3부 · 미쓰야", year: "1920. 10 ~ 1925" }];
+    Object.assign(S[9].over, { name: "개항기 외침에서 무장 독립전쟁으로", shortName: "9.독립전쟁", subTitle: "병인 · 신미양요 → [봉-청-간-자-삼-미]", fieldName: "STAGE 09 · 강화도의 포성에서 봉오동 · 청산리까지" });
+    delete S[9].mids; // 프랑스 · 미군 지휘관은 원래 이름표 그대로
+    delete S[9].units;
+    S[9].story = { 1: ["📜 1866년 병인양요 — 프랑스군이 강화도를 침입했지만 양헌수 부대가 정족산성에서 물리쳤어요. 프랑스군은 외규장각 의궤를 빼앗아 갔지요.", "📜 1871년, 이번에는 미국 함대가 강화도로 왔어요(신미양요). 어재연 장군이 광성보를 지켰지요."],
+      2: ["📜 1876년 강화도 조약으로 나라의 문이 열렸고, 1905년 을사늑약으로 외교권을, 1910년에는 나라를 빼앗겼어요.", "📜 1909년 안중근 의거, 1919년 3·1 운동과 대한민국 임시정부 — 만주에서는 독립군이 일어섰어요. 봉오동으로!"],
+      3: ["📜 1920년 6월 봉오동 — 홍범도 부대가 일본군을 골짜기로 유인해 크게 이겼어요. 10월에는 청산리에서 김좌진 · 홍범도 부대가 대승! [봉 · 청]", "📜 패한 일본군은 간도의 우리 마을을 공격했어요(간도 참변, 1920). 피란민을 지켜야 해요! [간]", "📜 1921년 자유시 참변으로 독립군은 큰 피해를 입었고, 이후 3부(참의부 · 정의부 · 신민부)로 다시 모였어요. 1925년 미쓰야 협정이 그들을 옥죄었지요. [자 · 삼 · 미]"] };
+    // 10: 병종은 일본군만(프랑스 · 미군은 1866 · 1871) · 중간보스는 임시 원화 표기
+    S[10].mids = { 1: { name: "일본군 헌병대장(임시 원화: 프랑스 지휘관)", title: "의열단과 한인애국단을 쫓던 일제 헌병대(게임 설정)" }, 2: { name: "관동군 연대장(임시 원화: 미군 지휘관)", title: "한중 연합군과 맞선 일본 관동군(게임 설정)" } };
+    R40_BRANCHES[9].z = 2; // ST.9 갈림길은 수자기 컷신 뒤(Z2 클리어 직후) — 1920년의 선택이 1866 · 1871 장면 앞에 나오지 않게
+  })();
+  // 스테이지 구역 → 엔진 구역(병종 명단 · 중간보스) · 구역 돌입 막 토스트
+  var R40_ROSTER_MAP = { 8: [0, 1, 1, 1], 9: [1, 2, 3, 3], 10: [3, 3, 3, 3] };
+  var R40_MID_MAP = { 9: { 0: 1, 1: 2 } };
+  var r40Zr = (zone) => { const M = R40_ROSTER_MAP[R39_CUR_STAGE]; return M && M[zone] != null ? M[zone] : zone; };
+  var r40Zm = (zone) => { const M = R40_MID_MAP[R39_CUR_STAGE]; return M ? M[zone] != null ? M[zone] : -1 : zone; };
+  var R40_ACTS = {
+    4: { 0: ["1막 · 698 천문령", "당나라 추격군을 뿌리치고 동모산으로 — 대조영의 길"], 1: ["2막 · 해동성국 발해", "고구려를 이은 나라, 바다 동쪽의 융성한 나라"], 2: ["3막 · 828 청해진", "완도 앞바다 — 해적선의 포격! 막기(E) 저스트 패링으로 포탄을 되돌려라"], 3: ["최종막 · 후삼국의 개막", "900 후백제 · 901 후고구려 — 다시 갈라지는 나라"] },
+    5: { 0: ["1막 · 927 공산 전투", "팔공산 — 견훤의 대군에 포위된 왕건. 신숭겸이 왕의 갑옷을 입고 대신 싸운다"], 1: ["2막 · 930 고창 전투", "고창(안동) — 고려가 전세를 뒤집는다"], 2: ["3막 · 935 견훤 귀부 · 신라 항복", "아들 신검에게 쫓겨난 견훤이 고려로 — 경순왕도 나라를 바친다"], 3: ["최종막 · 936 일리천 전투", "일리천(구미) — 신검의 후백제군과 마지막 결전"] },
+    6: { 0: ["1막 · 1170 무신정변", "차별받던 무신들이 칼을 들었다"], 1: ["2막 · 1232 처인성", "승려 김윤후와 백성들 — 몽골 장수 살리타이를 쓰러뜨리다"], 2: ["3막 · 1356 공민왕의 반원 개혁", "쌍성총관부를 되찾고 원의 간섭에서 벗어난다"], 3: ["최종막 · 1361 홍건적 · 개경 수복", "빼앗긴 개경을 되찾아라"] },
+    8: { 0: ["1막 · 1894 고부 봉기 · 백산 집결", "군수 조병갑의 횡포에 맞서 — 보국안민의 깃발 아래로"], 1: ["2막 · 황토현 · 황룡촌", "장태(대나무 통)를 굴려 총알을 막아라 — 달려가 밀거나 돌진(K)"], 2: ["3막 · 전주성 · 집강소", "전주성 점령 → 전주화약 → 집강소의 개혁"], 3: ["최종막 · 1894. 11 우금치", "공주로 가는 고개 — 일본군의 신식 화력과 맞선다"] },
+    9: { 0: ["1막 · 1866 병인양요", "강화도 — 프랑스 원정군의 소총 일제사격"], 1: ["2막 · 1871 신미양요", "광성보 — 미군 상륙대와 함포 사격. 어재연 장군의 수자기를 지켜라"], 2: ["3막 · 1920. 6 봉오동", "골짜기 깊숙이 끌어들여라 — 신호 깃발에 닿으면 매복 사격"], 3: ["최종막 · 청산리 · 간도", "피란민을 지키며 간도 토벌대와 맞선다"] },
+    10: { 0: ["1막 · 의열단과 한인애국단", "1919 의열단 · 1932 윤봉길 훙커우 의거"], 1: ["2막 · 한중 연합 작전", "1933 — 중국군과 손잡고 일본군에 맞선다"], 2: ["3막 · 1940 한국광복군", "충칭 — 임시정부의 정식 군대"], 3: ["최종막 · 1945 경성", "마지막 결전 — 광복의 새벽을 향해"] }
+  };
+  var r40Act = (zi, def) => R40_ACTS[R39_CUR_STAGE] ? null : def; // 막 토스트를 따로 띄우는 스테이지는 엔진 기본 막(배경 전환 포함)을 끈다
+  // 10.00초 이성계 저격 · 스테이지 끝/시작 컷신 배치
+  var R40_SNIPE = { target: 10, perfect: 0.35, hit: 0.8, timeout: 13, hideAt: 6, ready: 900 };
+  var R40_OPENING = { 5: "gungye" };
+  var R40_SNIPE_RANK = { perfect: 3, hit: 2, dodge: 1 };
+  // ── 캔버스 연출 도구(사람은 발 위치 (x, y) 기준 · 높이 약 100 × s)
+  var c40ax = 0, c40ay = 0; // 마지막으로 그린 팔 끝(손)
+  var c40Rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+  var c40E = (u) => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u); // 부드러운 0~1
+  var c40U = (t, a, b) => c40E((t - a) / (b - a));
+  var c40Sky = (S, top, bot) => { const gr = S.createLinearGradient(0, 0, 0, C40_H); gr.addColorStop(0, top); gr.addColorStop(1, bot); S.fillStyle = gr; S.fillRect(0, 0, C40_W, C40_H); };
+  var c40Hill = (S, y, amp, col, seed) => { S.fillStyle = col; S.beginPath(); S.moveTo(0, C40_H); for (let x = 0; x <= C40_W; x += 32) S.lineTo(x, y + Math.sin(x * 0.011 + seed) * amp + Math.sin(x * 0.027 + seed * 2.3) * amp * 0.4); S.lineTo(C40_W, C40_H); S.closePath(); S.fill(); };
+  var c40Disc = (S, x, y, r, col, a) => { S.save(); S.globalAlpha = a == null ? 1 : Math.max(0, Math.min(1, a)); S.fillStyle = col; S.beginPath(); S.arc(x, y, Math.max(0.1, r), 0, TAU); S.fill(); S.restore(); };
+  var c40Fade = (S, a, col) => { if (!(a > 0)) return; S.save(); S.globalAlpha = Math.min(1, a); S.fillStyle = col || "#000"; S.fillRect(0, 0, C40_W, C40_H); S.restore(); };
+  var c40Title = (S, txt, y, size, col, a, x) => { if (!(a > 0)) return; S.save(); S.globalAlpha = Math.min(1, a); S.font = "900 " + size + "px 'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif"; S.textAlign = "center"; S.textBaseline = "middle"; S.lineJoin = "round"; S.lineWidth = size * 0.16; S.strokeStyle = "rgba(2,6,23,0.9)"; S.strokeText(txt, x == null ? C40_W / 2 : x, y); S.fillStyle = col; S.fillText(txt, x == null ? C40_W / 2 : x, y); S.restore(); };
+  var c40Arm = (S, top, a, len) => { c40ax = Math.cos(a) * len; c40ay = top + 9 + Math.sin(a) * len; S.beginPath(); S.moveTo(0, top + 9); S.lineTo(c40ax, c40ay); S.stroke(); };
+  var c40Fig = (S, x, y, s, o) => {
+    o = o || {};
+    const pose = o.pose || "stand", col = o.col || "#0b0f1a";
+    const low = pose === "kneel" || pose === "bow";
+    S.save();
+    S.translate(x, y);
+    S.scale((o.flip ? -1 : 1) * s, s);
+    if (pose === "fall") { S.translate(0, -7); S.rotate(-1.42); } else if (pose === "bow") S.rotate(0.5 + (o.k || 0) * 0.82); else if (pose === "run") S.rotate(0.2); else if (o.lean) S.rotate(o.lean);
+    const hem = low ? -20 : 0, top = low ? -62 : -74, hy = top - 11;
+    S.fillStyle = col; S.strokeStyle = col; S.lineCap = "round"; S.lineJoin = "round";
+    S.beginPath(); S.moveTo(-10, top); S.lineTo(10, top); S.lineTo(low ? 22 : 15, hem); S.lineTo(low ? -16 : -15, hem); S.closePath(); S.fill();
+    if (low) { S.beginPath(); S.ellipse(4, -10, 24, 11, 0, 0, TAU); S.fill(); }
+    if (o.cloth) { S.fillStyle = o.cloth; S.beginPath(); S.moveTo(-7, top + 4); S.lineTo(7, top + 4); S.lineTo(low ? 16 : 11, hem - 4); S.lineTo(-11, hem - 4); S.closePath(); S.fill(); S.fillStyle = col; }
+    S.beginPath(); S.arc(0, hy, 10, 0, TAU); S.fill();
+    const hat = o.hat;
+    if (hat === "gat") { S.beginPath(); S.ellipse(0, hy - 6, 18, 3.6, 0, 0, TAU); S.fill(); S.fillRect(-6, hy - 22, 12, 16); }
+    else if (hat === "helmet" || hat === "horn") { S.beginPath(); S.arc(0, hy - 2, 11.5, Math.PI, 0); S.fill(); S.fillRect(-1.5, hy - 24, 3, 12); if (hat === "horn") { S.lineWidth = 3; S.beginPath(); S.moveTo(-9, hy - 8); S.lineTo(-17, hy - 24); S.moveTo(9, hy - 8); S.lineTo(17, hy - 24); S.stroke(); } }
+    else if (hat === "crown") { S.fillRect(-9, hy - 20, 18, 11); S.fillRect(-15, hy - 22, 30, 3.5); }
+    else if (hat === "kepi") { S.fillRect(-9.5, hy - 16, 19, 8); S.fillRect(2, hy - 9, 12, 2.5); }
+    else if (hat === "topknot") { S.beginPath(); S.arc(0, hy - 12, 4, 0, TAU); S.fill(); }
+    if (hat === "band" || o.band) { S.strokeStyle = o.band || "#f8fafc"; S.lineWidth = 2.4; S.beginPath(); S.moveTo(-9.5, hy - 3); S.lineTo(9.5, hy - 3); S.stroke(); S.strokeStyle = col; }
+    if (o.mask) { S.fillStyle = o.mask; S.beginPath(); S.arc(2.5, hy + 1, 7.2, 0, TAU); S.fill(); S.fillStyle = col; S.fillRect(0, hy - 1, 2, 2); S.fillRect(5, hy - 1, 2, 2); }
+    if (o.patch) { S.strokeStyle = "#f8fafc"; S.lineWidth = 1.6; S.beginPath(); S.moveTo(-9, hy - 6); S.lineTo(9, hy + 2); S.stroke(); S.strokeStyle = col; }
+    S.lineWidth = 6;
+    if (pose === "spear") { c40Arm(S, top, -0.45, 22); S.lineWidth = 3; S.beginPath(); S.moveTo(c40ax - 8, c40ay + 50); S.lineTo(c40ax + 8, c40ay - 66); S.stroke(); S.beginPath(); S.moveTo(c40ax + 8, c40ay - 66); S.lineTo(c40ax + 4, c40ay - 54); S.lineTo(c40ax + 13, c40ay - 56); S.closePath(); S.fill(); }
+    else if (pose === "sword") { c40Arm(S, top, -1.05, 25); S.lineWidth = 3; S.beginPath(); S.moveTo(c40ax, c40ay); S.lineTo(c40ax + 20, c40ay - 40); S.stroke(); }
+    else if (pose === "aim") { c40Arm(S, top, -0.02, 27); const bx = c40ax, by = c40ay; S.lineWidth = 2.6; S.beginPath(); S.arc(bx - 20, by, 30, -0.95, 0.95); S.stroke(); const pull = o.pull == null ? 1 : o.pull; S.lineWidth = 1.2; S.beginPath(); S.moveTo(bx - 20 + Math.cos(-0.95) * 30, by + Math.sin(-0.95) * 30); S.lineTo(bx - 8 - pull * 22, by); S.lineTo(bx - 20 + Math.cos(0.95) * 30, by + Math.sin(0.95) * 30); S.stroke(); if (o.arrow !== false) { S.lineWidth = 2; S.beginPath(); S.moveTo(bx - 8 - pull * 22, by); S.lineTo(bx + 30 - pull * 14, by); S.stroke(); } S.lineWidth = 6; S.beginPath(); S.moveTo(0, top + 9); S.lineTo(-12, top + 12); S.lineTo(bx - 10 - pull * 22, by); S.stroke(); }
+    else if (pose === "arms") { c40Arm(S, top, -1.95, 25); c40Arm(S, top, -1.2, 25); }
+    else if (pose === "gun") { c40Arm(S, top, 0.08, 24); S.lineWidth = 3.2; S.beginPath(); S.moveTo(c40ax - 14, c40ay + 2); S.lineTo(c40ax + 30, c40ay - 3); S.stroke(); }
+    else if (pose === "carry") { c40Arm(S, top, -0.25, 20); S.lineWidth = 3; S.beginPath(); S.moveTo(c40ax, c40ay + 46); S.lineTo(c40ax, c40ay - 96); S.stroke(); }
+    else if (pose === "run") { c40Arm(S, top, -0.7, 22); c40Arm(S, top, 2.3, 20); if (o.weapon) { S.lineWidth = 3; S.beginPath(); S.moveTo(-6, top + 30); S.lineTo(34, top - 44); S.stroke(); } }
+    else if (pose === "bow") { c40Arm(S, top, 0.9, 26); }
+    else if (pose === "fall") { c40Arm(S, top, -0.4, 24); }
+    else if (pose === "point") { c40Arm(S, top, -0.3, 28); }
+    else c40Arm(S, top, 1.3, 24);
+    S.restore();
+  };
+  var c40Crowd = (S, x0, x1, y, n, s, o, seed) => { for (let i = 0; i < n; i++) { const fx = x0 + (x1 - x0) * (n > 1 ? i / (n - 1) : 0.5) + (c40Rnd(i, seed) - 0.5) * 18; c40Fig(S, fx, y + (c40Rnd(i, seed + 3) - 0.5) * 14, s * (0.9 + c40Rnd(i, seed + 7) * 0.22), o); } };
+  var c40Flag = (S, x, y, w, h, col, txt, t, txtCol, poleH) => { // (x, y)=깃대 아래 끝
+    const ph = poleH || h + 70;
+    S.save(); S.strokeStyle = "#1f2937"; S.lineWidth = 4; S.lineCap = "round"; S.beginPath(); S.moveTo(x, y); S.lineTo(x, y - ph); S.stroke();
+    S.fillStyle = col; S.beginPath(); const ty = y - ph + 4; S.moveTo(x, ty);
+    for (let i = 0; i <= 6; i++) S.lineTo(x + w * i / 6, ty + Math.sin(t * 3 + i * 0.9) * 5 * (i / 6));
+    for (let i = 6; i >= 0; i--) S.lineTo(x + w * i / 6, ty + h + Math.sin(t * 3 + i * 0.9 + 0.6) * 5 * (i / 6));
+    S.closePath(); S.fill();
+    if (txt) { S.fillStyle = txtCol || "#0b0f1a"; S.font = "900 " + Math.round(h * (txt.length > 1 ? 0.42 : 0.7)) + "px 'Pretendard','Apple SD Gothic Neo','Noto Sans KR',serif"; S.textAlign = "center"; S.textBaseline = "middle"; S.fillText(txt, x + w / 2, ty + h / 2 + Math.sin(t * 3 + 2.7) * 2.5); }
+    S.restore();
+  };
+  var c40Arrow = (S, x, y, ang, len, col) => { S.save(); S.translate(x, y); S.rotate(ang); S.strokeStyle = col || "#f8fafc"; S.fillStyle = col || "#f8fafc"; S.lineWidth = 3; S.lineCap = "round"; S.beginPath(); S.moveTo(-len, 0); S.lineTo(0, 0); S.stroke(); S.beginPath(); S.moveTo(8, 0); S.lineTo(-6, -5); S.lineTo(-6, 5); S.closePath(); S.fill(); S.lineWidth = 2; S.beginPath(); S.moveTo(-len, 0); S.lineTo(-len - 10, -6); S.moveTo(-len, 0); S.lineTo(-len - 10, 6); S.stroke(); S.restore(); };
+  var c40Weather = (S, t, n, kind, col) => { // snow · rain · petal — 결정적 낙하
+    S.save(); S.fillStyle = col || "#f8fafc"; S.strokeStyle = col || "#cbd5e1";
+    for (let i = 0; i < n; i++) {
+      const sp = kind === "rain" ? 900 + c40Rnd(i, 1) * 500 : 40 + c40Rnd(i, 1) * 60;
+      const px = (c40Rnd(i, 2) * C40_W + Math.sin(t * 0.8 + i) * (kind === "rain" ? 0 : 24) + (kind === "rain" ? -t * 120 : 0)) % C40_W;
+      const py = (c40Rnd(i, 3) * C40_H + t * sp) % C40_H;
+      const x = px < 0 ? px + C40_W : px;
+      if (kind === "rain") { S.globalAlpha = 0.35; S.lineWidth = 1.2; S.beginPath(); S.moveTo(x, py); S.lineTo(x - 5, py + 20); S.stroke(); }
+      else { S.globalAlpha = 0.55 + c40Rnd(i, 4) * 0.4; S.beginPath(); S.arc(x, py, kind === "petal" ? 2.6 : 1.5 + c40Rnd(i, 5) * 1.8, 0, TAU); S.fill(); }
+    }
+    S.restore();
+  };
+  var c40Fort = (S, x, y, w, h, col) => { S.fillStyle = col; S.fillRect(x, y - h, w, h); for (let i = 0; i < w / 24; i++) if (i % 2 === 0) S.fillRect(x + i * 24, y - h - 12, 24, 12); };
+  var c40Palace = (S, x, y, w, col) => { S.fillStyle = col; S.fillRect(x - w * 0.42, y - w * 0.16, w * 0.84, w * 0.16); for (let k = 0; k < 2; k++) { const ww = w * (1 - k * 0.3), yy = y - w * 0.16 - k * w * 0.13; S.beginPath(); S.moveTo(x - ww / 2 - 14, yy + 6); S.quadraticCurveTo(x, yy - w * 0.16, x + ww / 2 + 14, yy + 6); S.lineTo(x + ww / 2, yy + 10); S.lineTo(x - ww / 2, yy + 10); S.closePath(); S.fill(); if (k === 0) S.fillRect(x - ww * 0.33, yy - w * 0.1, ww * 0.66, w * 0.1); } };
+  var c40Ship = (S, x, y, s, col, tilt) => { S.save(); S.translate(x, y); S.scale(s, s); if (tilt) S.rotate(tilt); S.fillStyle = col; S.strokeStyle = col; S.beginPath(); S.moveTo(-70, -6); S.lineTo(70, -6); S.lineTo(54, 16); S.lineTo(-58, 16); S.closePath(); S.fill(); S.lineWidth = 3; for (let i = -1; i <= 1; i++) { S.beginPath(); S.moveTo(i * 34, -6); S.lineTo(i * 34, -74 + Math.abs(i) * 14); S.stroke(); S.fillRect(i * 34 - 20, -62 + Math.abs(i) * 14, 40, 22); } S.fillRect(-10, -22, 26, 16); S.restore(); };
+  var c40Gatling = (S, x, y, s, flash) => { S.save(); S.translate(x, y); S.scale(-s, s); S.strokeStyle = "#0b0f1a"; S.fillStyle = "#0b0f1a"; S.lineCap = "round"; S.lineWidth = 5; S.beginPath(); S.arc(-8, -18, 20, 0, TAU); S.stroke(); for (let i = 0; i < 6; i++) { S.lineWidth = 2; S.beginPath(); S.moveTo(-8, -18); S.lineTo(-8 + Math.cos(i * 1.047) * 20, -18 + Math.sin(i * 1.047) * 20); S.stroke(); } S.fillRect(-6, -44, 22, 14); for (let i = 0; i < 4; i++) S.fillRect(14, -43 + i * 3.4, 46, 2.2); S.lineWidth = 4; S.beginPath(); S.moveTo(-8, -18); S.lineTo(-44, 0); S.stroke(); if (flash) { S.globalCompositeOperation = "lighter"; S.fillStyle = "#fde68a"; S.beginPath(); for (let i = 0; i < 8; i++) { const a = i * 0.785, r = i % 2 ? 9 : 24; S.lineTo(66 + Math.cos(a) * r, -38 + Math.sin(a) * r); } S.closePath(); S.fill(); } S.restore(); };
+  var c40Ground = (S, y, col) => { S.fillStyle = col; S.fillRect(0, y, C40_W, C40_H - y); };
+  // ── 컷신 대본: shots[{ d(ms), cap(자막), draw(S, t초, u 0~1), sfx[[초, 이름, 옵션]], shake(t, u) }]
+  var R40_CINE = {
+    // STAGE 5 오프닝 — 궁예의 폭정 → 왕건 추대(918 고려 건국) → 후백제 견훤
+    gungye: { shots: [
+      { d: 5200, cap: "918년 철원 — 스스로 미륵이라 칭한 궁예의 폭정이 이어졌다. 사람들은 숨을 죽였다.", sfx: [[0.1, "bossRoar", { v: 0.6, r: 0.8 }]], draw: (S, t, u) => {
+        c40Sky(S, "#1a0508", "#4c0519"); c40Palace(S, 480, 400, 520, "#0b0306"); c40Ground(S, 400, "#12060a");
+        for (let i = 0; i < 4; i++) c40Disc(S, 220 + i * 175, 300 + Math.sin(t * 9 + i) * 3, 16 + Math.sin(t * 13 + i * 2) * 4, "#f97316", 0.55);
+        c40Fig(S, 480, 330, 1.9, { col: "#020617", hat: "crown", patch: true, cloth: "#7f1d1d", pose: "point" });
+        c40Crowd(S, 150, 810, 470, 9, 1.05, { col: "#020617", pose: "bow", k: 0.7 }, 5);
+        c40Crowd(S, 90, 870, 520, 8, 1.3, { col: "#000", pose: "bow", k: 0.8 }, 9);
+        c40Title(S, "태봉 · 철원", 60, 30, "#fecaca", c40U(t, 0.3, 1.2) * 0.9);
+      } },
+      { d: 5600, cap: "장수 홍유 · 배현경 · 신숭겸 · 복지겸이 왕건을 왕으로 추대했다. 궁예는 쫓겨나고, 새 나라 '고려'가 섰다(918).", sfx: [[0.2, "missionGong", { v: 0.8 }], [1.4, "levelup", { v: 0.6 }]], draw: (S, t, u) => {
+        c40Sky(S, "#1e1b4b", "#f59e0b"); c40Disc(S, 480, 420 - u * 90, 150, "#fde68a", 0.5); c40Hill(S, 380, 26, "#1c1917", 1.2); c40Ground(S, 430, "#0c0a09");
+        c40Fig(S, 860 + u * 120, 424, 0.8, { col: "#0c0a09", hat: "crown", pose: "run" });
+        c40Fig(S, 480, 430 - c40U(t, 0.4, 1.6) * 26, 2.1, { col: "#0b0f1a", hat: "helmet", cloth: "#1d4ed8", pose: "sword" });
+        for (let i = 0; i < 4; i++) c40Fig(S, 300 + i * 120 + (i > 1 ? 60 : -60), 440, 1.45, { col: "#0b0f1a", hat: "helmet", pose: "arms", flip: i > 1 });
+        c40Flag(S, 660, 440, 120, 70, "#fbbf24", "고려", t, "#7c2d12", 210);
+        c40Title(S, "918 · 고려 건국", 70, 38, "#fde68a", c40U(t, 0.8, 1.8));
+      } },
+      { d: 5600, cap: "그러나 남쪽에는 후백제의 견훤이 버티고 있었다. 후삼국 통일의 길 — 공산 · 고창 · 그리고 일리천으로!", sfx: [[0.3, "warHorn", { v: 0.9, r: 0.9 }]], draw: (S, t, u) => {
+        c40Sky(S, "#0f172a", "#7c2d12"); c40Hill(S, 330, 34, "#1c1917", 3.1); c40Ground(S, 420, "#0c0a09");
+        c40Crowd(S, 560, 940, 400, 12, 0.7, { col: "#0c0a09", pose: "spear", flip: true }, 2);
+        c40Flag(S, 620, 410, 96, 56, "#b91c1c", "후백제", t, "#fef2f2", 170);
+        c40Fig(S, 740 - u * 40, 470, 2.5, { col: "#020617", hat: "horn", cloth: "#450a0a", pose: "spear", flip: true });
+        c40Fig(S, 200, 470, 1.9, { col: "#0b0f1a", hat: "helmet", cloth: "#1d4ed8", pose: "sword" });
+        c40Title(S, "공 → 고 → 훤 · 신 → 일", 64, 40, "#fde68a", c40U(t, 1.2, 2.4));
+        c40Title(S, "927      930      935      936", 104, 22, "#fef3c7", c40U(t, 1.8, 3) * 0.9);
+      } }
+    ] },
+    // STAGE 5 엔딩 — 936 일리천 → 고려 건국! 후삼국 통일!
+    goryeo: { shots: [
+      { d: 4800, cap: "936년 일리천 — 신검의 후백제군이 무너졌다. 고려로 귀부한 견훤이 그 싸움을 지켜보았다.", sfx: [[0.2, "ko", { v: 0.6 }]], draw: (S, t, u) => {
+        c40Sky(S, "#312e81", "#b45309"); c40Hill(S, 350, 22, "#1c1917", 0.4); c40Ground(S, 430, "#0c0a09");
+        for (let i = 0; i < 5; i++) c40Flag(S, 90 + i * 70, 440, 50, 34, "#fbbf24", null, t + i, null, 120 + (i % 2) * 20);
+        c40Fig(S, 380, 468, 2.0, { col: "#0b0f1a", hat: "helmet", cloth: "#1d4ed8", pose: "stand" });
+        c40Fig(S, 610, 470, 1.8, { col: "#020617", hat: "horn", cloth: "#450a0a", pose: "kneel", flip: true });
+        c40Crowd(S, 700, 930, 470, 6, 1.0, { col: "#020617", pose: "kneel", flip: true }, 4);
+      } },
+      { d: 6400, cap: "고려 건국! 후삼국 통일! — 918년 왕건이 세운 고려가 936년 마침내 세 나라를 하나로 모았다. [공-고-훤-신-일]", sfx: [[0.1, "missionGong", { v: 1 }], [0.9, "levelup", { v: 0.8 }], [1.6, "warHorn", { v: 0.7, r: 1.2 }]], draw: (S, t, u) => {
+        c40Sky(S, "#1e3a8a", "#fbbf24"); const sy = 430 - c40U(t, 0, 3.2) * 190;
+        S.save(); S.globalAlpha = 0.25; S.strokeStyle = "#fef3c7"; S.lineWidth = 10; for (let i = 0; i < 14; i++) { const a = i * 0.449 + t * 0.12; S.beginPath(); S.moveTo(480 + Math.cos(a) * 130, sy + Math.sin(a) * 130); S.lineTo(480 + Math.cos(a) * 700, sy + Math.sin(a) * 700); S.stroke(); } S.restore();
+        c40Disc(S, 480, sy, 120, "#fef3c7", 0.95); c40Palace(S, 480, 440, 420, "#0c0a09"); c40Ground(S, 438, "#0c0a09");
+        c40Crowd(S, 80, 880, 500, 11, 1.25, { col: "#020617", pose: "arms" }, 6);
+        for (let i = 0; i < 26; i++) c40Disc(S, c40Rnd(i, 1) * C40_W, (c40Rnd(i, 2) * 300 + t * 40 * (0.5 + c40Rnd(i, 3))) % 320, 2.4, "#fde68a", 0.8);
+        c40Title(S, "고려 건국! 후삼국 통일!", 150, 62, "#fde047", c40U(t, 0.6, 1.5));
+        c40Title(S, "918 → 936", 220, 34, "#fffbeb", c40U(t, 1.5, 2.4));
+      } }
+    ] },
+    // STAGE 6 엔딩 1 — 아지발도의 기습(1380 황산)
+    ajibaldo: { shots: [
+      { d: 4600, cap: "개경을 되찾은 바로 그 순간 — 등 뒤에서 붉은 가면의 왜장 아지발도가 덮쳐 왔다!", sfx: [[1.9, "alarm", { v: 0.9 }], [2.1, "bossRoar", { v: 0.9, r: 1.1 }]], shake: (t) => t > 2 && t < 2.9 ? 16 : 0, draw: (S, t, u) => {
+        c40Sky(S, "#0b1020", "#7f1d1d"); for (let i = 0; i < 7; i++) c40Disc(S, 80 + i * 140, 400 + Math.sin(t * 5 + i) * 6, 60, "#ea580c", 0.16); c40Ground(S, 430, "#0a0a0a");
+        c40Fig(S, 760, 470, 1.7, { col: "#020617", hat: "horn", pose: "fall" });
+        c40Fig(S, 520, 470, 1.9, { col: "#0b0f1a", hat: "helmet", cloth: "#334155", pose: t < 2 ? "sword" : "stand" });
+        const a = c40U(t, 2, 2.5); if (a > 0) { c40Fig(S, -120 + a * 400, 474, 2.5, { col: "#000", hat: "horn", mask: "#dc2626", cloth: "#450a0a", pose: "spear" }); c40Fade(S, (1 - c40U(t, 2, 2.6)) * 0.7, "#dc2626"); }
+      } },
+      { d: 5200, cap: "1380년 황산 — 절체절명의 순간, 멀리 언덕 위에서 이성계가 활시위를 당긴다…", sfx: [[0.4, "breath", { v: 0.8 }], [2.6, "guardUp", { v: 0.6 }]], draw: (S, t, u) => {
+        c40Sky(S, "#020617", "#1e293b"); c40Disc(S, 760, 110, 54, "#e2e8f0", 0.9); c40Hill(S, 250, 30, "#0b1220", 5.2); c40Ground(S, 440, "#050505");
+        c40Fig(S, 800, 226, 0.75, { col: "#000", hat: "helmet", pose: "aim", flip: true, pull: c40U(t, 1, 3.6) });
+        c40Fig(S, 430, 476, 1.9, { col: "#0b0f1a", hat: "helmet", cloth: "#334155", pose: "kneel" });
+        c40Fig(S, 250, 478, 2.6, { col: "#000", hat: "horn", mask: "#dc2626", cloth: "#450a0a", pose: "spear", lean: 0.12 });
+        S.save(); S.globalAlpha = 0.35 + Math.sin(t * 6) * 0.2; S.strokeStyle = "#fca5a5"; S.setLineDash([10, 12]); S.lineWidth = 2; S.beginPath(); S.moveTo(770, 150); S.lineTo(262, 268); S.stroke(); S.restore();
+      } }
+    ] },
+    snipe_hit: { shots: [
+      { d: 2800, cap: "쐐애액 —", sfx: [[0.05, "shot", { v: 1 }], [0.3, "killcam", { v: 0.9 }]], draw: (S, t, u) => {
+        c40Sky(S, "#020617", "#0f172a"); const ax = 120 + Math.pow(u, 0.85) * 640;
+        S.save(); S.strokeStyle = "#e2e8f0"; for (let i = 0; i < 26; i++) { S.globalAlpha = 0.12 + c40Rnd(i, 4) * 0.25; S.lineWidth = 1 + c40Rnd(i, 5) * 2; const y = c40Rnd(i, 1) * C40_H, x = (c40Rnd(i, 2) * C40_W - t * 900 * (0.5 + c40Rnd(i, 3))) % C40_W; S.beginPath(); S.moveTo(x < 0 ? x + C40_W : x, y); S.lineTo((x < 0 ? x + C40_W : x) + 90, y); S.stroke(); } S.restore();
+        c40Disc(S, 850, 270, 74 - u * 6, "#0b0f1a", 1); c40Disc(S, 858, 276, 52, "#dc2626", 1); S.fillStyle = "#0b0f1a"; S.fillRect(836, 262, 12, 6); S.fillRect(868, 262, 12, 6);
+        c40Arrow(S, ax, 270 + Math.sin(u * 3.1) * -14, 0, 120, "#f8fafc");
+        c40Fade(S, c40U(t, 2.45, 2.75) * 0.95, "#fff");
+      } },
+      { d: 5600, cap: "이성계의 화살이 투구를 벗기자, 이지란의 화살이 아지발도를 꿰뚫었다 — 황산대첩(1380)! 왜구는 무너졌다.", sfx: [[0.05, "crit", { v: 1 }], [0.15, "megaCrash", { v: 0.7 }], [1.2, "ko", { v: 0.8 }]], shake: (t) => t < 0.5 ? 14 : 0, draw: (S, t, u) => {
+        c40Sky(S, "#0b1020", "#7c2d12"); c40Disc(S, 760, 110, 54, "#e2e8f0", 0.9); c40Ground(S, 440, "#050505");
+        const f = c40U(t, 0.2, 1.4);
+        c40Fig(S, 300, 478, 2.5, { col: "#000", hat: f > 0.3 ? null : "horn", cloth: "#450a0a", pose: f > 0.6 ? "fall" : "stand", lean: -f * 0.5 });
+        for (let i = 0; i < 5; i++) { const a = -1.2 + i * 0.5, r = f * (120 + i * 26); S.save(); S.translate(310 + Math.cos(a) * r, 250 + Math.sin(a) * r + f * f * 150); S.rotate(t * 5 + i); S.fillStyle = i % 2 ? "#dc2626" : "#7f1d1d"; S.beginPath(); S.moveTo(0, -12); S.lineTo(11, 8); S.lineTo(-10, 9); S.closePath(); S.fill(); S.restore(); }
+        c40Arrow(S, 330, 262, Math.PI, 90, "#f8fafc");
+        c40Fig(S, 520, 476, 1.9, { col: "#0b0f1a", hat: "helmet", cloth: "#334155", pose: f > 0.5 ? "sword" : "kneel" });
+        c40Fade(S, (1 - c40U(t, 0, 0.5)) * 0.9, "#fff");
+        c40Title(S, "황산대첩 · 1380", 70, 40, "#fde68a", c40U(t, 1.6, 2.6));
+      } }
+    ] },
+    snipe_dodge: { shots: [
+      { d: 6000, cap: "화살은 빗나갔다! 그러나 몸을 날려 창끝을 피한 순간, 이성계의 다음 화살이 투구를 벗기고 이지란의 화살이 아지발도를 쓰러뜨렸다 — 황산대첩(1380).", sfx: [[0.1, "swing", { v: 0.9 }], [1.6, "shot", { v: 1 }], [1.9, "crit", { v: 0.9 }], [2.6, "ko", { v: 0.7 }]], shake: (t) => t > 1.9 && t < 2.3 ? 10 : 0, draw: (S, t, u) => {
+        c40Sky(S, "#0b1020", "#7c2d12"); c40Disc(S, 760, 110, 54, "#e2e8f0", 0.9); c40Ground(S, 440, "#050505");
+        const f = c40U(t, 1.9, 3);
+        c40Arrow(S, 60 + c40U(t, 0, 0.5) * 1000, 190, 0.05, 90, "#94a3b8");
+        c40Fig(S, 300, 478, 2.5, { col: "#000", hat: f > 0.2 ? null : "horn", mask: f > 0.2 ? null : "#dc2626", cloth: "#450a0a", pose: f > 0.6 ? "fall" : "spear" });
+        c40Fig(S, 470 + c40U(t, 0.1, 0.8) * 150, 476, 1.9, { col: "#0b0f1a", hat: "helmet", cloth: "#334155", pose: t < 1 ? "run" : "kneel" });
+        if (t > 1.6 && t < 2.05) c40Arrow(S, 900 - c40U(t, 1.6, 1.95) * 580, 250, Math.PI, 90, "#f8fafc");
+        c40Title(S, "아슬아슬 회피!", 70, 40, "#fca5a5", c40U(t, 0.2, 0.8) * (1 - c40U(t, 1.5, 1.9)));
+        c40Title(S, "황산대첩 · 1380", 70, 40, "#fde68a", c40U(t, 3, 3.8));
+      } }
+    ] },
+    // STAGE 6 → 7 — 위화도 회군(1388) → 조선 건국(1392)
+    wihwado: { shots: [
+      { d: 6000, cap: "1388년 — 요동 정벌에 나선 이성계는 압록강 위화도에서 군대를 돌렸다(위화도 회군). '작은 나라가 큰 나라를 칠 수 없다' — 4불가론.", sfx: [[0.2, "warHorn", { v: 0.7, r: 0.8 }]], draw: (S, t, u) => {
+        c40Sky(S, "#0f172a", "#334155"); c40Hill(S, 300, 20, "#111827", 2.2); S.fillStyle = "#1e3a5f"; S.fillRect(0, 330, C40_W, 70); c40Hill(S, 395, 8, "#0b0f14", 0.9); c40Ground(S, 430, "#0a0a0a");
+        const turn = t > 2.6;
+        c40Crowd(S, 120, 640, 470, 9, 1.05, { col: "#020617", hat: "helmet", pose: "spear", flip: turn }, 3);
+        c40Fig(S, 760, 474, 2.2, { col: "#000", hat: "helmet", cloth: "#1e293b", pose: "point", flip: turn });
+        c40Flag(S, 700, 470, 70, 44, "#e2e8f0", null, t, null, 170);
+        c40Weather(S, t, 90, "rain", "#cbd5e1");
+        c40Title(S, "위화도 회군 · 1388", 70, 40, "#e2e8f0", c40U(t, 2.6, 3.6));
+      } },
+      { d: 6200, cap: "1392년 이성계는 새 나라 조선을 세웠다. 1394년 한양 천도 — 이제 STAGE 7, 조선의 시대로!", sfx: [[0.2, "missionGong", { v: 0.9 }], [1.2, "levelup", { v: 0.7 }]], draw: (S, t, u) => {
+        c40Sky(S, "#1e3a8a", "#fb923c"); c40Disc(S, 480, 400 - c40U(t, 0, 3) * 150, 100, "#fef3c7", 0.95); c40Hill(S, 300, 60, "#111827", 4.4); c40Palace(S, 480, 440, 460, "#0b0f1a"); c40Ground(S, 438, "#0b0f1a");
+        c40Crowd(S, 120, 840, 500, 9, 1.2, { col: "#020617", hat: "gat", pose: "stand" }, 8);
+        c40Title(S, "조선 건국 · 1392", 120, 60, "#fde047", c40U(t, 0.8, 1.8));
+        c40Title(S, "1394 한양 천도", 180, 30, "#fffbeb", c40U(t, 1.8, 2.8));
+      } }
+    ] },
+    // STAGE 7 엔딩 — 병자호란 · 삼전도(1637)
+    samjeondo: { shots: [
+      { d: 5400, cap: "용골대를 꺾었지만 — 남한산성은 40여 일째 청의 대군에 겹겹이 에워싸여 있었다(1636 병자호란).", sfx: [[0.2, "warHorn", { v: 0.6, r: 0.7 }]], draw: (S, t, u) => {
+        c40Sky(S, "#1e293b", "#94a3b8"); c40Hill(S, 290, 46, "#334155", 1.7); c40Fort(S, 340, 300, 280, 44, "#0f172a"); c40Hill(S, 400, 16, "#e2e8f0", 0.6); c40Ground(S, 440, "#cbd5e1");
+        for (let i = 0; i < 12; i++) c40Flag(S, 50 + i * 78, 452 + (i % 3) * 16, 34, 24, i % 2 ? "#1d4ed8" : "#b91c1c", null, t + i * 0.7, null, 90);
+        c40Crowd(S, 40, 920, 500, 14, 0.9, { col: "#0f172a", hat: "helmet", pose: "spear" }, 11);
+        c40Weather(S, t, 120, "snow", "#f8fafc");
+      } },
+      { d: 7600, cap: "1637년 1월 삼전도 — 인조는 청 태종 앞에서 세 번 절하고 아홉 번 머리를 조아렸다(삼배구고두례).", sfx: [[1.55, "thudHit2", { v: 1 }], [1.6, "stomp", { v: 0.9 }], [3.35, "thudHit2", { v: 1 }], [3.4, "stomp", { v: 0.9 }], [5.15, "megaCrash", { v: 0.9 }], [5.2, "stomp", { v: 1 }]], shake: (t) => { let a = 0; for (let k = 0; k < 3; k++) { const d = t - (1.6 + k * 1.8); if (d > 0 && d < 0.35) a = 18 * (1 - d / 0.35); } return a; }, draw: (S, t, u) => {
+        c40Sky(S, "#334155", "#cbd5e1"); c40Ground(S, 420, "#e5e7eb");
+        S.fillStyle = "#1f2937"; for (let k = 0; k < 4; k++) S.fillRect(600 + k * 26, 420 - (k + 1) * 34, 330 - k * 26, 34);
+        S.fillStyle = "#b45309"; S.fillRect(690, 180, 190, 14); S.fillRect(700, 194, 6, 92); S.fillRect(864, 194, 6, 92);
+        c40Fig(S, 786, 284, 1.8, { col: "#020617", hat: "crown", cloth: "#a16207", pose: "stand", flip: true });
+        c40Crowd(S, 620, 930, 300, 5, 0.95, { col: "#0f172a", hat: "helmet", pose: "spear", flip: true }, 13);
+        let k = 0, n = 0; for (let i = 0; i < 3; i++) { const d = t - (0.8 + i * 1.8); if (d > 0) { k = Math.max(k, d < 0.8 ? c40E(d / 0.8) : d < 1.5 ? 1 - c40E((d - 0.8) / 0.7) : 0); if (d > 0.8) n = i + 1; } }
+        c40Fig(S, 330, 476, 2.2, { col: "#0b0f1a", hat: "crown", cloth: "#1d4ed8", pose: "bow", k });
+        c40Crowd(S, 60, 250, 500, 4, 1.2, { col: "#111827", hat: "gat", pose: "bow", k: 0.6 }, 15);
+        for (let i = 0; i < n * 9; i++) c40Disc(S, 448 + (c40Rnd(i, 1) - 0.5) * 90, 470 + c40Rnd(i, 2) * 26, 2 + c40Rnd(i, 3) * 5, "#b91c1c", 0.75);
+        for (let i = 0; i < 3; i++) { const d = t - (1.6 + i * 1.8); if (d > 0 && d < 0.7) c40Title(S, "쿵!", 380 - d * 60, 64, "#b91c1c", 1 - d / 0.7, 470 + (c40Rnd(i, 9) - 0.5) * 60); }
+        c40Weather(S, t, 70, "snow", "#f8fafc");
+      } },
+      { d: 5600, cap: "조선은 청과 군신 관계를 맺었고, 수많은 백성이 끌려갔다. 이 아픔을 새기고 — 다음 시대로.", sfx: [[0.3, "buddhaBell", { v: 0.6, r: 0.7 }]], draw: (S, t, u) => {
+        c40Sky(S, "#020617", "#1e293b"); c40Ground(S, 440, "#0b1220");
+        c40Crowd(S, 100, 860, 480, 10, 1.0, { col: "#000", pose: "stand", flip: true, lean: 0.12 }, 21);
+        c40Weather(S, t, 80, "snow", "#94a3b8");
+        c40Title(S, "삼전도의 굴욕 · 1637", 200, 54, "#e2e8f0", c40U(t, 0.6, 1.8));
+        c40Fade(S, c40U(t, 4.6, 5.6), "#000");
+      } }
+    ] },
+    // STAGE 8 엔딩 — 우금치(1894. 11) 기관총
+    gatling: { shots: [
+      { d: 5200, cap: "1894년 11월 공주 우금치 — 농민군은 죽창을 들고 고개를 향해 몇 번이고 돌격했다.", sfx: [[0.2, "warHorn", { v: 0.8 }]], draw: (S, t, u) => {
+        c40Sky(S, "#3f3f46", "#a8a29e"); S.fillStyle = "#292524"; S.beginPath(); S.moveTo(0, C40_H); S.lineTo(0, 470); S.lineTo(C40_W, 210); S.lineTo(C40_W, C40_H); S.closePath(); S.fill();
+        for (let i = 0; i < 12; i++) { const fx = ((i * 83 + t * 70) % 760) + 40; c40Fig(S, fx, 470 - fx * 0.27 + 6, 1.05, { col: "#1c1917", cloth: "#f5f5f4", band: "#f8fafc", pose: "run", weapon: true }); }
+        c40Flag(S, 300 + t * 30, 470 - (300 + t * 30) * 0.27, 110, 54, "#f5f5f4", "보국안민", t, "#1c1917", 170);
+        for (let i = 0; i < 5; i++) c40Disc(S, 820 + i * 30, 190 - i * 8 - t * 6, 30 + i * 6, "#57534e", 0.35);
+      } },
+      { d: 7200, cap: "고개 위 일본군의 기관총이 불을 뿜었다. 신식 무기 앞에 농민군은 수없이 쓰러졌다.", sfx: [[0.3, "gunRifle", { v: 0.9 }], [0.5, "gunRifle", { v: 0.9 }], [0.7, "gunRifle", { v: 0.9 }], [0.9, "gunRifle", { v: 0.9 }], [1.1, "gunRifle", { v: 0.9 }], [1.3, "gunRifle", { v: 0.9 }], [1.5, "gunRifle", { v: 0.9 }], [1.7, "gunRifle", { v: 0.9 }], [1.9, "gunRifle", { v: 0.9 }], [2.1, "gunRifle", { v: 0.9 }], [2.35, "gunRifle", { v: 0.9 }], [2.6, "gunRifle", { v: 0.9 }], [2.85, "gunRifle", { v: 0.9 }], [3.1, "gunRifle", { v: 0.9 }], [3.4, "gunRifle", { v: 0.9 }], [3.7, "gunRifle", { v: 0.9 }], [4.0, "gunRifle", { v: 0.9 }], [4.4, "gunRifle", { v: 0.8 }], [4.9, "gunRifle", { v: 0.7 }], [5.5, "gunRifle", { v: 0.6 }]], shake: (t) => t > 0.3 && t < 5.6 ? 5 : 0, draw: (S, t, u) => {
+        c40Sky(S, "#27272a", "#78716c"); S.fillStyle = "#1c1917"; S.beginPath(); S.moveTo(0, C40_H); S.lineTo(0, 480); S.lineTo(C40_W, 230); S.lineTo(C40_W, C40_H); S.closePath(); S.fill();
+        const firing = t > 0.3 && t < 5.6, flash = firing && Math.floor(t * 12) % 2 === 0;
+        c40Gatling(S, 850, 262, 1.5, flash); c40Fig(S, 900, 268, 1.1, { col: "#0b0f1a", hat: "kepi", pose: "gun", flip: true }); c40Fig(S, 930, 262, 1.1, { col: "#0b0f1a", hat: "kepi", pose: "stand", flip: true });
+        if (firing) { S.save(); S.strokeStyle = "#fde68a"; S.lineWidth = 2; for (let i = 0; i < 5; i++) { const a = 2.78 + Math.sin(t * 2.2 + i * 0.7) * 0.22 + i * 0.03; S.globalAlpha = 0.35 + c40Rnd(Math.floor(t * 20) + i, 1) * 0.5; S.beginPath(); S.moveTo(760, 204); S.lineTo(760 + Math.cos(a) * 760, 204 + Math.sin(a) * 760); S.stroke(); } S.restore(); c40Fade(S, flash ? 0.07 : 0, "#fde68a"); }
+        for (let i = 0; i < 14; i++) { const fx = 70 + i * 48 + (i % 2) * 10, fy = 480 - fx * 0.26 + 4, down = t > 0.6 + c40Rnd(i, 3) * 4.6; c40Fig(S, fx + (down ? 0 : Math.sin(t * 6 + i) * 4), fy, 1.05, { col: "#1c1917", cloth: "#f5f5f4", band: "#f8fafc", pose: down ? "fall" : "run", weapon: !down }); }
+      } },
+      { d: 7600, cap: "전봉준은 끝까지 싸웠지만 농민군은 흩어졌다. 그는 그해 12월 순창에서 붙잡혀 이듬해(1895) 처형되었다. 사람들은 그를 '녹두장군'이라 부르며 오래도록 기억했다.", sfx: [[0.4, "buddhaBell", { v: 0.6, r: 0.8 }]], draw: (S, t, u) => {
+        c40Sky(S, "#1c1917", "#57534e"); c40Hill(S, 400, 18, "#0c0a09", 2.8); c40Ground(S, 450, "#0c0a09");
+        for (let i = 0; i < 11; i++) c40Fig(S, 60 + i * 86 + (i % 2) * 20, 478 + (i % 3) * 14, 1.0, { col: "#000", cloth: "#d6d3d1", pose: "fall", flip: i % 2 === 0 });
+        const kn = t > 3.6;
+        c40Fig(S, 480, 470, 2.2, { col: "#0b0f1a", cloth: "#f5f5f4", band: "#f8fafc", pose: kn ? "kneel" : "carry" });
+        if (!kn) c40Flag(S, 480 + 2.2 * 19.4, 470 - 2.2 * 20, 120, 60, "#f5f5f4", "보국안민", t, "#1c1917", 2.2 * 96 + 60);
+        c40Weather(S, t, 60, "petal", "#f5f5f4");
+        c40Title(S, "우금치 · 1894", 90, 44, "#e7e5e4", c40U(t, 1, 2.2));
+        c40Fade(S, c40U(t, 6.4, 7.6), "#000");
+      } }
+    ] },
+    // STAGE 9 중간 — 신미양요(1871) 수자기 피탈
+    sujagi: { shots: [
+      { d: 5600, cap: "1871년 신미양요 — 강화도 광성보. 어재연 장군과 조선군은 끝까지 물러서지 않았다.", sfx: [[0.6, "bombBlast", { v: 0.7 }], [2.2, "bombBlast", { v: 0.6, r: 0.9 }], [3.8, "bombBlast", { v: 0.7 }]], shake: (t) => (t > 0.6 && t < 0.9) || (t > 2.2 && t < 2.5) || (t > 3.8 && t < 4.1) ? 9 : 0, draw: (S, t, u) => {
+        c40Sky(S, "#0f172a", "#b45309"); S.fillStyle = "#1e3a5f"; S.fillRect(0, 360, C40_W, 180); c40Ship(S, 760, 372, 1.25, "#020617"); c40Ship(S, 900, 350, 0.8, "#0b1220");
+        S.fillStyle = "#0c0a09"; S.beginPath(); S.moveTo(0, C40_H); S.lineTo(0, 330); S.lineTo(360, 330); S.lineTo(430, C40_H); S.closePath(); S.fill(); c40Fort(S, 40, 330, 300, 46, "#0c0a09");
+        c40Flag(S, 190, 286, 150, 120, "#fde68a", "帥", t, "#0b0f1a", 250);
+        c40Fig(S, 110, 286, 1.3, { col: "#000", hat: "helmet", pose: "sword" }); c40Crowd(S, 230, 330, 286, 3, 0.9, { col: "#000", hat: "gat", pose: "spear" }, 4);
+        for (let i = 0; i < 3; i++) { const d = t - (0.3 + i * 1.6); if (d > 0 && d < 0.9) { const k = d / 0.9; c40Disc(S, 700 - k * 440, 330 - Math.sin(k * Math.PI) * 150, 6, "#0b0f1a", 1); } if (d > 0.3 && d < 0.8) c40Disc(S, 250 + i * 20, 300, 50 * (d - 0.3) / 0.5 + 10, "#f97316", 0.7 - (d - 0.3)); }
+      } },
+      { d: 6400, cap: "광성보는 함락되고, 장군의 깃발 '수자기(帥字旗)'는 미군에게 빼앗겨 바다를 건너갔다.", sfx: [[1.0, "megaCrash", { v: 0.7 }], [1.3, "ko", { v: 0.7 }]], draw: (S, t, u) => {
+        c40Sky(S, "#1c1917", "#7c2d12"); S.fillStyle = "#1e3a5f"; S.fillRect(0, 360, C40_W, 180); c40Ship(S, 800, 372, 1.25, "#020617");
+        S.fillStyle = "#0c0a09"; S.beginPath(); S.moveTo(0, C40_H); S.lineTo(0, 330); S.lineTo(360, 330); S.lineTo(430, C40_H); S.closePath(); S.fill(); c40Fort(S, 40, 330, 300, 46, "#0c0a09");
+        c40Fig(S, 120, 288, 1.3, { col: "#000", hat: "helmet", pose: "fall" });
+        const fall = c40U(t, 0.4, 1.3), carry = c40U(t, 2, 5.6);
+        if (carry <= 0) { S.save(); S.translate(190, 286); S.rotate(fall * 1.35); c40Flag(S, 0, 0, 150, 120, "#fde68a", "帥", t * (1 - fall), "#0b0f1a", 250); S.restore(); }
+        else { const cx = 330 + carry * 420, cy = 330 + carry * 30; c40Fig(S, cx - 46, cy + 40, 1.2, { col: "#020617", hat: "kepi", pose: "run", flip: false }); c40Fig(S, cx + 46, cy + 40, 1.2, { col: "#020617", hat: "kepi", pose: "run" }); S.fillStyle = "#fde68a"; S.fillRect(cx - 50, cy - 46, 100, 62); c40Title(S, "帥", cy - 14, 46, "#0b0f1a", 1, cx); }
+        c40Crowd(S, 250, 340, 286, 3, 0.95, { col: "#020617", hat: "kepi", pose: "gun", flip: true }, 6);
+      } },
+      { d: 7200, cap: "나라의 문은 억지로 열렸고(1876 강화도 조약), 끝내 주권마저 빼앗겼다(1910). 수자기는 136년 뒤인 2007년에야 장기 대여로 돌아왔다. — 그러나 독립군이 일어선다. 봉오동으로!", sfx: [[0.3, "buddhaBell", { v: 0.6, r: 0.7 }], [4.6, "warHorn", { v: 0.8, r: 1.1 }]], draw: (S, t, u) => {
+        c40Sky(S, "#020617", "#0f172a"); S.fillStyle = "#0b1b2e"; S.fillRect(0, 380, C40_W, 160);
+        c40Ship(S, 520 + t * 22, 384 - t * 3, Math.max(0.3, 0.9 - t * 0.08), "#000");
+        const L = ["1876 강화도 조약", "1905 을사늑약", "1910 국권 피탈"]; for (let i = 0; i < 3; i++) c40Title(S, L[i], 110 + i * 54, 34, i === 2 ? "#fca5a5" : "#cbd5e1", c40U(t, 0.6 + i * 0.9, 1.4 + i * 0.9) * (1 - c40U(t, 4.2, 5)));
+        const r = c40U(t, 4.4, 6); if (r > 0) { c40Disc(S, 160, 400, 260 * r, "#fde68a", 0.18 * r); c40Crowd(S, 60, 420, 520 - r * 26, 6, 1.2, { col: "#000", band: "#f8fafc", pose: "gun" }, 17); c40Title(S, "1920 · 봉오동으로!", 200, 50, "#fde047", c40U(t, 5, 6)); }
+      } }
+    ] }
+  };
   var r39GuardUnit = (en) => {
     if (!en || en.isMidBoss) return false;
     const S = en.unit ? UNIT_SPECS[en.unit] : null;
@@ -4343,7 +4671,7 @@
   };
   // [R31] 4시대 Z2(여진 기병 · 몽골 기마대)도 기병 돌격 간격을 엇갈리게
   var MOUNTED_CAP = { 4: { 1: 4, 2: 4 }, 5: { 2: 3 } };
-  var rosterFor = (era, zone) => ZONE_ROSTER[era] && ZONE_ROSTER[era][zone] || ERA_ROSTER[era] || [];
+  var rosterFor = (era, zone) => { zone = r40Zr(zone); return ZONE_ROSTER[era] && ZONE_ROSTER[era][zone] || ERA_ROSTER[era] || []; }; // [R40 P3] 스테이지별 병종 구역
   // [R29] 명단 밖에서 따로 나오는 병종(코드 스프라이트 · 크기 기준도 굽는다)
   var ERA_EXTRA_UNITS = { 2: ["HAN_ELITE"], 4: ["KHITAN_INF", "JURCHEN_INF", "JURCHEN_CAV", "MONGOL_RIDER", "WAKOU_SWORD", "REDTURBAN_INF", "REDTURBAN_ELITE"], 6: ["JP_OFFICER"] };
   var eraUnitIds = (era) => [.../* @__PURE__ */ new Set([...ERA_ROSTER[era] || [], ...Object.values(ZONE_ROSTER[era] || {}).flat(), ...ERA_EXTRA_UNITS[era] || []])];
@@ -4391,7 +4719,7 @@
         fairy: "📜 1232년 처인성에서 승장 김윤후가 쏜 화살에 몽골 원수 살리타이가 쓰러졌어요! 몽골군은 곧 물러갔어요." }
     ]
   };
-  var midbossFor = (era, zone) => [MIDBOSS_SPECS[era], MIDBOSS_EXTRA[era], ...MIDBOSS_R33[era] || []].find((M) => M && !M.ref && (M.zone != null ? M.zone : 2) === zone) || null;
+  var midbossFor = (era, zone) => [MIDBOSS_SPECS[era], MIDBOSS_EXTRA[era], ...MIDBOSS_R33[era] || []].find((M) => M && !M.ref && (M.zone != null ? M.zone : 2) === r40Zm(zone)) || null; // [R40 P3] 스테이지별 중간보스 구역
   var eraMidbosses = (era) => [MIDBOSS_SPECS[era], MIDBOSS_EXTRA[era], ...MIDBOSS_R33[era] || []].filter((M) => M && !M.ref);
 
   // src/painters.js
@@ -12543,6 +12871,7 @@
     const [r40Pair, setR40Pair] = useState(null); // [R40 P1] 보스러시 선후 판별 카드
     const [r40Result, setR40Result] = useState(null); // [R40 P1] 보스러시 결과
     const [r40Branch, setR40Branch] = useState(null); // [R40 P2] 역사의 갈림길 { stage, B }
+    const [r40Cine, setR40Cine] = useState(null); // [R40 P3] 컷신 · 저격 미니게임 { key, i, n, cap, mode }
     const [essenceToast, setEssenceToast] = useState(null);
     const [autoPassQuiz, setAutoPassQuiz] = useState(false);
     const [diffLite, setDiffLiteState] = useState(() => setDiffLite(diffLiteFromQuery()));
@@ -14551,6 +14880,7 @@
     const r39TickAll = (g) => {
       r40Tick(g); // [R40 P1] 보스러시 타이머 · 스테이지 최대 콤보
       r40TickP2(g); // [R40 P2] 화약 지뢰 · 유도 불화살
+      r40TickP3(g); // [R40 P3] 전술 기믹
       if (g.boss && g.boss.r39enraged && !g.boss.dying && g.tick % 24 === 0) r38Hfx(23, g.boss.x, g.boss.z, 700, 1, 0, 2, "#f43f5e", 0); // [R39 P3] 광폭화 오라
       for (let i = 0; i < g.enemies.length; i++) {
         const e = g.enemies[i];
@@ -16571,6 +16901,7 @@
       const era = g.era;
       g.zoneState = "LOCKED";
       r40OnEngage(g, zi); // [R40 P2] 갈림길(봉오동 매복)
+      r40OnEngageP3(g, zi); // [R40 P3] 막 토스트 · 의병 봉기 준비
       r38Burst(g, g.player.x, g.player.z, 1.6, eraObjOf().accentColor); // [R38] 구역 돌입 충격파
       g.waveSpawnCd = 34;
       g.hazardCd = 110;
@@ -16590,7 +16921,7 @@
         5: { 2: ["2\uB9C9 \xB7 1636 \uBCD1\uC790\uD638\uB780", "\uB208\uC548\uAC1C \uB080 \uACA8\uC6B8 \uC232 \u2014 \uBCC0\uBC1C\uC758 \uCCAD \uAE30\uB9C8\uB300\uAC00 \uD30C\uB3C4\uCC98\uB7FC \uBAB0\uB824\uC628\uB2E4", "WINTER_SNOW"] },
         6: { 0: ["1\uB9C9 \xB7 1866 \uBCD1\uC778\uC591\uC694", "\uAC15\uD654\uB3C4 \u2014 \uD504\uB791\uC2A4 \uC6D0\uC815\uAD70\uC758 \uC18C\uCD1D \uC77C\uC81C\uC0AC\uACA9", null], 2: ["2\uB9C9 \xB7 1871 \uC2E0\uBBF8\uC591\uC694", "\uAD11\uC131\uBCF4 \u2014 \uBBF8\uAD70 \uC0C1\uB959\uB300\uC640 \uD568\uD3EC \uC0AC\uACA9, \uCC22\uAE34 \uC218\uC790\uAE30", null], 3: ["3\uB9C9 \xB7 1945 \uACBD\uC131", "\uB9C8\uC9C0\uB9C9 \uACB0\uC804 \u2014 \uAD11\uBCF5\uC758 \uC0C8\uBCBD\uC744 \uD5A5\uD574", null] }
       };
-      const act = ACTS[era] && ACTS[era][zi];
+      const act = r40Act(zi, ACTS[era] && ACTS[era][zi]); // [R40 P3] 막 토스트를 따로 띄우는 스테이지는 기본 막을 끈다
       if (act) {
         g.eraAct = (g.eraAct || 1) + (zi === 0 ? 0 : 1);
         if (era === 5) g.eraAct = 2;
@@ -16812,6 +17143,7 @@
       g._r39stageLock = false;
       setR39StageUi(st);
       (g.r39stageLog || (g.r39stageLog = [])).push({ stage: st, era: S.era, tick: g.tick });
+      r40StageSetup(g, st); // [R40 P3] 전술 기믹 준비
       return st;
     };
     // ═══════════ [R40 P1] 영구 세이브 · 이어하기 · 출격 · 보스러시 · 시공 서고(App 범위) ═══════════
@@ -16901,11 +17233,13 @@
         g.stats.hp = g.stats.maxHp;
         g.stats.powerAtEraStart = g.stats.atk + g.stats.level * 38;
         g.r40resumed = P.run;
+        r40StageOpening(g, P.run.stage); // [R40 P3]
         addTimer(30, () => setCompanionBubble("▶ 이어하기 — STAGE " + P.run.stage + "부터 다시 출발해요!", 150));
       } else if (P.kind === "deploy") {
         r39SetStage(P.stage);
         r40StageBaseline(g, P.stage);
         g.r40deployed = P.stage;
+        r40StageOpening(g, P.stage); // [R40 P3]
       } else if (P.kind === "rush") {
         g.r40rush = { startTick: 0, limitTicks: 180 * 60, idx: 0, bosses: P.picks.slice(), wins: 0, log: [], pairs: r40ShufflePairs(), ended: false };
         addTimer(2, () => r40RushArena(gameRef.current, P.picks[0]));
@@ -17139,7 +17473,7 @@
             H40("div", { className: "text-[9px] font-black " + (done ? "text-amber-300" : "text-slate-400") }, "STAGE " + String(S.id).padStart(2, "0"), done && st.grade ? H40("span", { className: "ml-1 px-1 rounded bg-amber-400 text-slate-950" }, st.grade) : null),
             H40("div", { className: "text-[11px] font-black text-slate-100 truncate" }, E.name),
             H40("div", { className: "text-[10px] font-black text-amber-200 tracking-wider truncate" }, S.zones.map((z) => z.b).join("-")),
-            H40("div", { className: "text-[9px] text-slate-400 leading-tight" }, done ? "최고 " + r40Fmt(st.best) + " · ⏳ " + st.seal.ok + "/" + st.seal.try + (st.branch ? " · 분기 " + st.branch : "") : open ? "미클리어" : "🔒 STAGE " + (S.id - 1) + " 클리어 후"),
+            H40("div", { className: "text-[9px] text-slate-400 leading-tight" }, done ? "최고 " + r40Fmt(st.best) + " · ⏳ " + st.seal.ok + "/" + st.seal.try + (st.branch ? " · 분기 " + st.branch : "") + (st.snipe ? " · 🏹 " + (st.snipe === "perfect" ? "완벽" : st.snipe === "hit" ? "명중" : "회피") : "") : open ? "미클리어" : "🔒 STAGE " + (S.id - 1) + " 클리어 후"),
             H40("div", { className: "flex gap-1 text-[9px] font-black" }, H40("span", { className: st.clear.musou ? "text-amber-300" : "text-slate-600" }, "무쌍" + (st.clear.musou ? "✓" : "")), H40("span", { className: st.clear.jeongsa ? "text-violet-300" : "text-slate-600" }, "정사" + (st.clear.jeongsa ? "✓" : ""))),
             open ? H40("button", { onClick: () => r40Deploy(S.id), "data-deploy": S.id, className: "mt-auto py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-[10px] active:scale-95" }, "출격 ▶") : null);
         })));
@@ -17270,6 +17604,7 @@
       const k = r40Has("balhae") ? 2 : 1;
       g.projectiles.push({ x: p.x + dir * 44, z: p.z, y: s.y || 54, vx: dir * 24, facing: dir, eraNum: g.era, color1: "#fde047", color2: "#f59e0b", size: s.cannon ? 58 : 40, wz: 1.8, dmgRatio: (s.cannon ? 2.4 : 1.6) * k, hitCount: 1, life: 46, r40ref: k });
       r40Cnt(g, "reflect");
+      if (s.cannon) r40ShipHit(g); // [R40 P3] 청해진 — 되돌린 포탄이 해적선에
       if (k > 1) {
         g.stats.ult = Math.min(100, g.stats.ult + 15);
         r40Cnt(g, "balhae");
@@ -17470,9 +17805,446 @@
         eq.map((id) => { const R = r40RelicById(id); return R ? H40("span", { key: id, title: R.name + " — " + R.eff, "data-relic-chip": id, className: "text-[11px] leading-none" }, R.icon) : null; }),
         hud.r40br ? H40("span", { className: "text-[8px] px-1 rounded-full border border-amber-400/60 text-amber-200 whitespace-nowrap", "data-testid": "branch-chip" }, "⑂" + hud.r40br) : null);
     };
+    // ═══════════ [R40 P3] 시네마틱 엔진 · 10.00초 저격 미니게임 · 전술 기믹(App 범위) ═══════════
+    //  컷신은 게임 캔버스와 별개의 전용 캔버스(오버레이)에 코드로 그린다 — 에셋 0, HUD · 패드를 완전히 덮는다.
+    const r40CineCanvasRef = useRef(null);
+    const r40CineRef = useRef(null); // { steps, si, done, key, shots, i, t0, fired, snipe }
+    const r40CineOk = (g) => !g.r40rush && !g.r40noCine && !syncRef.current.autoPassQuiz;
+    const r40CineCap = (R) => ({ key: R.key, i: R.i, n: R.shots.length, cap: R.shots[R.i].cap, mode: "cine", si: R.si, steps: R.steps.length });
+    const r40SeqEnd = () => {
+      const R = r40CineRef.current;
+      r40CineRef.current = null;
+      setR40Cine(null);
+      setStateNow("PLAYING");
+      if (R && R.done) R.done();
+    };
+    const r40SeqNext = () => {
+      const R = r40CineRef.current;
+      if (!R) return;
+      R.si++;
+      R.snipe = null;
+      const st = R.steps[R.si];
+      if (!st) return r40SeqEnd();
+      if (st.snipe) return r40SnipeStart();
+      const key = st.cine || st.cineBy && st.cineBy();
+      const C = R40_CINE[key];
+      if (!C) return r40SeqNext();
+      R.key = key;
+      R.shots = C.shots;
+      R.i = 0;
+      R.t0 = performance.now();
+      R.fired = 0;
+      (gameRef.current.r40cineLog || (gameRef.current.r40cineLog = [])).push(key);
+      setR40Cine(r40CineCap(R));
+      setStateNow("CINEMA");
+    };
+    const r40RunSeq = (steps, done) => {
+      const g = gameRef.current;
+      g.keys.left = g.keys.right = g.keys.up = g.keys.down = false;
+      r40CineRef.current = { steps, si: -1, done, key: null, shots: null, i: 0, t0: 0, fired: 0, snipe: null };
+      r40SeqNext();
+      return true;
+    };
+    const r40PlayCine = (key, done) => R40_CINE[key] ? r40RunSeq([{ cine: key }], done) : (done && done(), false);
+    const r40ShotNext = () => { // 탭 · Enter — 다음 샷(마지막이면 다음 단계)
+      const R = r40CineRef.current;
+      if (!R || !R.shots || R.snipe) return;
+      if (performance.now() - R.t0 < 350) return; // 연타로 장면을 통째로 넘기지 않게
+      if (R.i + 1 >= R.shots.length) return r40SeqNext();
+      R.i++;
+      R.t0 = performance.now();
+      R.fired = 0;
+      setR40Cine(r40CineCap(R));
+    };
+    const r40SeqSkip = () => { // 건너뛰기 — 남은 컷신 전부. 저격을 건너뛰면 '아슬아슬 회피' 결말로 기록
+      const R = r40CineRef.current;
+      if (!R) return;
+      if (R.snipe || R.steps.slice(R.si + 1).some((s) => s.snipe)) r40SnipeRecord("dodge", null, null, true);
+      sfx("ui");
+      r40SeqEnd();
+    };
+    // ── 10.00초 이성계 저격: 타이머가 0.00부터 올라간다 → 10.00초에 맞춰 터치 · 스페이스
+    const r40SnipeCap = (cap, N) => setR40Cine({ key: "snipe", i: 0, n: 1, cap, mode: "snipe", phase: N.phase, res: N.res, tries: N.tries });
+    const r40SnipeStart = () => {
+      const R = r40CineRef.current;
+      const N = R.snipe = { t0: performance.now() + R40_SNIPE.ready, tries: 0, phase: "ready", res: null, err: null, at: null, tr: 0 };
+      R.key = "snipe";
+      R.shots = null;
+      r40SnipeCap("🏹 이성계의 화살 — 타이머가 정확히 10.00초일 때 터치! (스페이스 · Enter)" + (R39_MODE === "jeongsa" ? " · 정사 모드: 6초부터 숫자가 가려져요" : ""), N);
+      setStateNow("SNIPE");
+      sfx("alarm");
+    };
+    const r40SnipeRecord = (res, err, at, skipped) => {
+      const g = gameRef.current;
+      g.r40snipe = { res, err, at, skipped: !!skipped };
+      (g.r40snipeLog || (g.r40snipeLog = [])).push(g.r40snipe);
+      const bonus = res === "perfect" ? 10000 : res === "hit" ? 5000 : 0;
+      g.stats.score += bonus;
+      r40Save((sv) => { const st = sv.stages[6]; if (!st.snipe || R40_SNIPE_RANK[res] > R40_SNIPE_RANK[st.snipe]) st.snipe = res; });
+      return bonus;
+    };
+    const r40SnipeJudge = (t) => {
+      const R = r40CineRef.current;
+      const N = R && R.snipe;
+      if (!N || N.phase !== "run") return null;
+      N.at = t;
+      N.err = Math.abs(t - R40_SNIPE.target);
+      N.res = N.err <= R40_SNIPE.perfect ? "perfect" : N.err <= R40_SNIPE.hit ? "hit" : "miss";
+      N.phase = "result";
+      N.tr = performance.now();
+      sfx(N.res === "miss" ? "bad" : "shot");
+      const ts = t.toFixed(2) + "초";
+      r40SnipeCap(N.res === "perfect" ? "완벽한 명중! " + ts + " (오차 " + N.err.toFixed(2) + "초)" : N.res === "hit" ? "명중! " + ts + " (오차 " + N.err.toFixed(2) + "초)" : N.tries < 1 ? "빗나갔다! " + ts + " — 한 번 더! (10.00초에)" : "빗나갔다! " + ts + " — 창끝이 다가온다…", N);
+      return N.res;
+    };
+    const r40SnipePress = (forceT) => {
+      const R = r40CineRef.current;
+      const N = R && R.snipe;
+      if (!N || N.phase !== "run") return null;
+      return r40SnipeJudge(forceT != null ? forceT : (performance.now() - N.t0) / 1000);
+    };
+    const r40SnipeDraw = (S, N, now) => {
+      const t = N.phase === "ready" ? 0 : N.phase === "result" ? N.at : (now - N.t0) / 1000;
+      const hide = R39_MODE === "jeongsa" && N.phase === "run" && t > R40_SNIPE.hideAt;
+      c40Sky(S, "#020617", "#1e293b");
+      c40Disc(S, 800, 100, 50, "#e2e8f0", 0.9);
+      c40Hill(S, 330, 26, "#0b1220", 5.2);
+      c40Ground(S, 450, "#050505");
+      const pull = N.phase === "result" ? 0 : Math.min(1, 0.3 + t / 10 * 0.7);
+      c40Fig(S, 170, 480, 2.9, { col: "#000", hat: "helmet", pose: "aim", pull, arrow: N.phase !== "result" });
+      c40Fig(S, 640, 478, 1.5, { col: "#0b0f1a", hat: "helmet", cloth: "#334155", pose: "kneel" });
+      const sway = Math.sin(now / 240) * 4;
+      c40Fig(S, 760 + sway, 480, 2.6, { col: "#000", hat: "horn", mask: "#dc2626", cloth: "#450a0a", pose: "spear", flip: true, lean: -0.06 - Math.min(0.2, t / 60) });
+      // 조준 고리 — 10.00초에 과녁 고리와 겹친다(정사 모드는 6초부터 가려짐)
+      const mx = 760 + sway - 2.6 * 2.5, my = 480 - 2.6 * 84;
+      S.save();
+      S.strokeStyle = "#fca5a5"; S.lineWidth = 3; S.beginPath(); S.arc(mx, my, 30, 0, TAU); S.stroke();
+      if (N.phase === "run" && !hide) { const rr = 30 + Math.max(0, R40_SNIPE.target - t) * 13; S.globalAlpha = 0.85; S.strokeStyle = t > 9 ? "#fde047" : "#f8fafc"; S.lineWidth = 2.5; S.beginPath(); S.arc(mx, my, rr, 0, TAU); S.stroke(); }
+      S.restore();
+      const txt = N.phase === "ready" ? "0.00" : hide ? "?.??" : t.toFixed(2);
+      c40Title(S, txt, 92, 96, N.phase === "result" ? N.res === "miss" ? "#fca5a5" : "#fde047" : t > 9 && !hide ? "#fde047" : "#f8fafc", 1);
+      c40Title(S, N.phase === "ready" ? "준비…" : "목표 10.00초", 168, 26, "#cbd5e1", 0.9);
+      if (N.phase === "result") {
+        const k = Math.min(1, (now - N.tr) / 500);
+        if (N.res === "miss") c40Arrow(S, 300 + k * 700, 150 - k * 40, -0.06, 90, "#94a3b8");
+        else { c40Arrow(S, 300 + k * (mx - 300), 330 + k * (my - 330), Math.atan2(my - 330, mx - 300), 90, "#f8fafc"); if (k >= 1) c40Disc(S, mx, my, 44, "#fff", 0.5); }
+        c40Title(S, N.res === "perfect" ? "완벽한 명중!" : N.res === "hit" ? "명중!" : "빗나감!", 250, 54, N.res === "miss" ? "#fca5a5" : "#fde047", 1);
+      }
+    };
+    const r40SnipeFrame = (S, now) => {
+      const R = r40CineRef.current;
+      const N = R.snipe;
+      if (N.phase === "ready" && now >= N.t0) { N.phase = "run"; r40SnipeCap("⏱ 지금! 10.00초에 맞춰 터치! (스페이스 · Enter)", N); }
+      else if (N.phase === "run" && (now - N.t0) / 1000 >= R40_SNIPE.timeout) r40SnipeJudge((now - N.t0) / 1000);
+      else if (N.phase === "result" && now - N.tr > 1400) {
+        if (N.res === "miss" && N.tries < 1) { N.tries++; N.phase = "ready"; N.res = null; N.t0 = now + R40_SNIPE.ready; r40SnipeCap("🏹 재도전 — 타이머가 10.00초일 때 터치!", N); sfx("alarm"); }
+        else { r40SnipeRecord(N.res === "miss" ? "dodge" : N.res, N.err, N.at, false); return r40SeqNext(); }
+      }
+      r40SnipeDraw(S, N, now);
+    };
+    // ── 컷신 프레임(전용 캔버스 · 자체 rAF)
+    const r40CineFrame = () => {
+      const R = r40CineRef.current;
+      const cv = r40CineCanvasRef.current;
+      if (!R || !cv) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (cv.width !== Math.round(C40_W * dpr)) { cv.width = Math.round(C40_W * dpr); cv.height = Math.round(C40_H * dpr); }
+      const S = cv.getContext("2d");
+      const now = performance.now();
+      S.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (R.snipe) return r40SnipeFrame(S, now);
+      if (!R.shots) return;
+      const sh = R.shots[R.i];
+      const t = (now - R.t0) / 1000;
+      if (sh.sfx) while (R.fired < sh.sfx.length && t >= sh.sfx[R.fired][0]) { const q = sh.sfx[R.fired++]; sfx(q[1], q[2]); }
+      const amp = sh.shake ? sh.shake(t) : 0;
+      S.save();
+      if (amp > 0) S.translate((Math.random() - 0.5) * amp, (Math.random() - 0.5) * amp);
+      sh.draw(S, t, Math.min(1, t * 1000 / sh.d));
+      S.restore();
+      c40Fade(S, 1 - t / 0.4, "#000");
+      c40Fade(S, (t * 1000 - (sh.d - 350)) / 350, "#000");
+      R.frames = (R.frames || 0) + 1;
+      if (t * 1000 >= sh.d) { R.t0 = now - 400; r40ShotNext(); }
+    };
+    useEffect(() => {
+      if (!r40Cine) return;
+      let alive = true;
+      let raf = 0;
+      const loop = () => {
+        if (!alive) return;
+        try { r40CineFrame(); } catch (e) { console.error(e); alive = false; r40SeqEnd(); return; }
+        raf = requestAnimationFrame(loop);
+      };
+      raf = requestAnimationFrame(loop);
+      return () => { alive = false; cancelAnimationFrame(raf); };
+    }, [!!r40Cine]);
+    const r40CineView = () => {
+      const V = r40Cine;
+      const sn = V.mode === "snipe";
+      return H40("div", { className: "fixed inset-0 z-50 bg-black flex flex-col items-center justify-center", style: { pointerEvents: "auto" }, "data-testid": "cinema", "data-cine": V.key, "data-shot": V.i, onPointerDown: (e) => { e.preventDefault(); if (sn) r40SnipePress(); else r40ShotNext(); } },
+        H40("canvas", { ref: r40CineCanvasRef, width: 960, height: 540, "data-testid": "cinema-canvas", style: { width: "min(100vw, 177.78dvh)", maxHeight: "100dvh", aspectRatio: "16 / 9", display: "block" } }),
+        H40("div", { className: "r40-cap bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-2 text-[13px] font-bold leading-snug text-slate-100 text-center", "data-testid": "cinema-cap" }, V.cap,
+          H40("div", { className: "text-[9px] font-bold text-slate-400 mt-1" }, sn ? "화면 어디든 터치 · 스페이스 · Enter" : "터치 · Enter = 다음" + (V.n > 1 ? " (" + (V.i + 1) + "/" + V.n + ")" : ""))),
+        H40("button", { onPointerDown: (e) => { e.stopPropagation(); e.preventDefault(); r40SeqSkip(); }, "data-testid": "cinema-skip", className: "absolute top-2 right-2 px-2 py-1 rounded-lg bg-slate-900/70 border border-slate-600 text-slate-300 text-[10px] font-black" }, "건너뛰기 ▶▶"));
+    };
+    // ── 스테이지 끝 · 시작 컷신 배치
+    const r40EndingSteps = (stage) => stage === 5 ? [{ cine: "goryeo" }] : stage === 6 ? [{ cine: "ajibaldo" }, { snipe: true }, { cineBy: () => { const r = gameRef.current.r40snipe; return r && r.res !== "dodge" ? "snipe_hit" : "snipe_dodge"; } }, { cine: "wihwado" }] : stage === 7 ? [{ cine: "samjeondo" }] : stage === 8 ? [{ cine: "gatling" }] : null;
+    const r40StageEnding = (g) => {
+      const steps = r40EndingSteps(R39_CUR_STAGE);
+      if (!steps || !r40CineOk(g)) return false;
+      return r40RunSeq(steps, () => advanceToNextEraImmediate());
+    };
+    const r40StageOpening = (g, stage) => {
+      const key = R40_OPENING[stage];
+      if (key && r40CineOk(g)) addTimer(6, () => { if (syncRef.current.gameState === "PLAYING") r40PlayCine(key); });
+    };
+    // ── 전술 기믹: 스테이지가 바뀔 때 준비
+    const r40StageSetup = (g, st) => {
+      g.r40sea = st === 4 ? { cd: 170, warn: 0, z: 420, ship: 3, sunk: false, fired: 0, hits: 0 } : null; // 청해진 포격
+      g.r40up = st === 7 ? { phase: 0, t: 0, k0: 0, allies: [], dmg: 0 } : null; // 의병 봉기
+      g.r40jt = st === 8 ? { x: ZONE_CAM[1] + 430, z: 426, vx: 0, rot: 0, hits: 0, blocks: 0, hint: false } : null; // 장태
+      g.r40sig = st === 9 ? { x: ZONE_CAM[2] + 720, z: 398, used: false, ready: false, volley: 0, hint: false, hits: 0 } : null; // 봉오동 매복 신호
+      g.r40ref = null; // 간도 참변 피란민(Z3 클리어 때 등장)
+      g.r40atkBuff = 1;
+      g.r40p3 = st === 4 || st === 7 || st === 8 || st === 9;
+    };
+    const r40Toast = (g, act) => {
+      setStageToast({ era: g.era, fieldName: act[0], name: eraObjOf().name, detail: act[1] });
+      setTimeout(() => setStageToast((t) => t && t.fieldName === act[0] ? null : t), 3000);
+    };
+    const r40OnEngageP3 = (g, zi) => {
+      const A = R40_ACTS[R39_CUR_STAGE];
+      if (A && A[zi]) r40Toast(g, A[zi]);
+      const up = g.r40up;
+      if (up && zi === 1 && up.phase === 0) { // 임진왜란 — 끝없이 몰려오는 왜군
+        up.phase = 1;
+        up.t = 0;
+        up.k0 = g.stats.kills;
+        addTimer(2, () => { const gg = gameRef.current; if (gg.waves) gg.waves.push(4, 4); }); // engageZone 이 g.waves 를 채운 뒤에
+        addTimer(40, () => setPlayerBubble("⚠️ 왜군의 대공세! 버텨라 — 백성들이 일어설 때까지!", 150));
+      }
+    };
+    const r40SeaFire = (g, sea) => {
+      (g.mobShots || (g.mobShots = [])).push({ x: g.cameraX + VIEW_W + 20, z: sea.z, y: 58, vx: -11, vz: 0, life: 110, dmg: 90, kind: "ball", label: "해적선 포격!", src: "MID", cannon: true });
+      sea.fired++;
+      sfx("bombBlast", { v: 0.5, r: 0.8 });
+    };
+    const r40ShipHit = (g) => {
+      const sea = g.r40sea;
+      if (!sea || sea.sunk) return;
+      addTimer(22, () => {
+        const gg = gameRef.current;
+        const s2 = gg.r40sea;
+        if (!s2 || s2.sunk) return;
+        s2.ship--;
+        s2.hits++;
+        explode(gg.cameraX + VIEW_W - 150, 356, 40, 1.8, "#fb923c");
+        addTrauma(0.3);
+        sfx("bombBlast", { v: 0.8 });
+        addDamagePopup(gg.player.x, gg.player.z, gg.player.y + 130, "해적선 명중! " + (3 - s2.ship) + "/3", true, "포탄 반사", 0, "#fde047");
+        if (s2.ship <= 0) {
+          s2.sunk = true;
+          gg.stats.score += 6000;
+          for (let i = 0; i < gg.enemies.length; i++) if (gg.enemies[i].state !== "DYING") gg.enemies[i].hitStun = Math.max(gg.enemies[i].hitStun || 0, 120);
+          addDamagePopup(gg.player.x, gg.player.z, gg.player.y + 160, "해적선 격침!", true, "+6,000 · 적 전체 경직", 0, "#38bdf8");
+          sfx("megaCrash", { v: 0.8 });
+          addTimer(30, () => setCompanionBubble("📜 828년 장보고는 완도에 청해진을 세워 해적을 소탕하고 당 · 신라 · 일본을 잇는 바닷길을 지켰어요.", 250));
+        }
+      });
+    };
+    const r40UprisingRise = (g, up) => {
+      up.phase = 2;
+      for (let i = 0; i < 5; i++) up.allies.push({ i, role: i === 0 ? "gwak" : "people", x: g.cameraX - 40 - i * 46, z: 370 + i * 26, cd: 16 + i * 9, atk: 0, dir: 1, mv: 0 });
+      for (let i = 0; i < g.enemies.length; i++) if (g.enemies[i].state !== "DYING") g.enemies[i].hitStun = Math.max(g.enemies[i].hitStun || 0, 50);
+      g.r40atkBuff = 1.15;
+      const p = g.player;
+      addDamagePopup(p.x, p.z, p.y + 150, "의병 봉기!", true, "홍의장군 곽재우와 백성들 합류 · 공격력 +15%", 0, "#fca5a5");
+      sfx("warHorn", { v: 1, r: 1.15 });
+      g.flashAlpha = Math.max(g.flashAlpha, 0.3);
+      g.flashColor = "#fecaca";
+      addTimer(40, () => setCompanionBubble("📜 임진왜란 때 곽재우 · 조헌 · 고경명 같은 의병장과 백성들이 스스로 일어나 싸웠어요. 붉은 옷의 곽재우는 '홍의장군'이라 불렸지요.", 260));
+      (g.r40upLog || (g.r40upLog = [])).push({ tick: g.tick, t: up.t, kills: g.stats.kills - up.k0 });
+    };
+    const r40AlliesStep = (g, up) => {
+      const p = g.player;
+      for (let k = 0; k < up.allies.length; k++) {
+        const a = up.allies[k];
+        let best = null, bd = 1e9;
+        for (let i = 0; i < g.enemies.length; i++) {
+          const en = g.enemies[i];
+          if (en.state === "DYING" || en.state === "SPAWN") continue;
+          const d = Math.abs(en.x - a.x) + Math.abs(en.z - a.z) * 1.5;
+          if (d < bd) { bd = d; best = en; }
+        }
+        let tx, tz;
+        if (best && bd < 760) { tx = best.x + (a.x < best.x ? -46 : 46); tz = best.z + (k % 2 ? 8 : -8); a.dir = best.x >= a.x ? 1 : -1; }
+        else { tx = p.x - 80 - k * 36; tz = p.z + (k % 2 ? 24 : -24); a.dir = tx >= a.x ? 1 : -1; }
+        const dx = clamp(tx - a.x, -3.2, 3.2), dz = clamp(tz - a.z, -1.8, 1.8);
+        a.x = clamp(a.x + dx, 40, WORLD_WIDTH - 40);
+        a.z = clamp(a.z + dz, 352, 484);
+        a.mv = Math.abs(dx) > 0.5 ? a.mv + 1 : 0;
+        if (a.atk > 0) a.atk--;
+        if (a.cd > 0) a.cd--;
+        if (best && a.cd <= 0 && Math.abs(best.x - a.x) < 64 && Math.abs(best.z - a.z) < 30) {
+          const dmg = Math.round(Math.max(240, best.maxHp * (best.isMidBoss ? 0.012 : 0.07)));
+          best.hp -= dmg;
+          best.hitStun = Math.max(best.hitStun || 0, 12);
+          best.flashTimer = 6;
+          spawnHitSpark(best.x, best.z, 60, false);
+          a.cd = 44 + k * 3;
+          a.atk = 10;
+          up.dmg += dmg;
+        }
+      }
+    };
+    const r40SignalFire = (g, sg) => {
+      sg.used = true;
+      sg.volley = 50;
+      const p = g.player;
+      addDamagePopup(p.x, p.z, p.y + 150, "봉오동 매복 사격!", true, "고지의 독립군 일제 사격", 0, "#a7f3d0");
+      for (let k = 0; k < 3; k++) addTimer(k * 10, () => {
+        const gg = gameRef.current;
+        sfx("gunRifle", { v: 0.85 });
+        for (let i = 0; i < gg.enemies.length; i++) {
+          const en = gg.enemies[i];
+          if (en.state === "DYING" || en.state === "SPAWN" || Math.abs(en.x - gg.player.x) > VIEW_W) continue;
+          applyDamageToEnemy(en, 0.9, 5, 4, 1, true, en.x >= gg.player.x ? 1 : -1);
+          en.hitStun = Math.max(en.hitStun || 0, 70);
+          if (gg.r40sig) gg.r40sig.hits++;
+        }
+      });
+      addTimer(50, () => setCompanionBubble("📜 1920년 6월 봉오동 — 독립군은 고지에 숨어 있다가 골짜기 깊숙이 들어온 일본군을 사방에서 공격했어요.", 250));
+    };
+    const r40RefugeeStart = (g) => {
+      const p = g.player;
+      g.r40ref = { n: 3, x: p.x - 150, z: 440, danger: 0, done: false, saved: null, walk: 0 };
+      g.r40p3 = true;
+      addTimer(30, () => setPlayerBubble("⚠️ 간도 참변 — 피란민 3명이 뒤따라와요. 적이 그들에게 붙지 않게 지켜라!", 190));
+    };
+    const r40RefugeeEnd = (g, rf) => {
+      rf.done = true;
+      rf.saved = rf.n;
+      const st = g.stats, p = g.player;
+      if (rf.n > 0) {
+        st.score += 4000 * rf.n;
+        st.hp = Math.min(st.maxHp, st.hp + Math.round(st.maxHp * 0.08 * rf.n));
+        addDamagePopup(p.x, p.z, p.y + 150, "피란민 " + rf.n + "명을 지켜 냈다!", true, "+" + (4000 * rf.n).toLocaleString() + " · 체력 +" + rf.n * 8 + "%", 0, "#a7f3d0");
+        sfx("levelup", { v: 0.7 });
+      }
+    };
+    const r40OnZoneClear = (g) => { // 구역 클리어 직후(g.zoneIdx 는 방금 올라간 번호)
+      const st = R39_CUR_STAGE, zi = g.zoneIdx;
+      const B = R40_BRANCHES[st];
+      const offer = () => { if (B && zi === (B.z || 1)) addTimer(45, () => r40BranchOffer(gameRef.current)); };
+      if (st === 7 && zi === 2 && g.r40up && g.r40up.phase === 2) { // 왜장 격파 — 의병은 만세를 부르고 물러난다
+        g.r40up.phase = 3;
+        g.r40up.t = 110;
+        addDamagePopup(g.player.x, g.player.z, g.player.y + 150, "의병과 함께 왜장을 물리쳤다!", true, null, 0, "#fde047");
+      }
+      if (st === 9 && zi === 3) r40RefugeeStart(g);
+      if (st === 9 && zi === 2 && r40CineOk(g)) { addTimer(40, () => r40PlayCine("sujagi", offer)); return; }
+      offer();
+    };
+    // 매 PLAYING 틱 — 기믹(그 스테이지에서만 · 배열을 그 자리에서 돈다)
+    const r40TickP3 = (g) => {
+      if (!g.r40p3) return;
+      const p = g.player, st = g.stats;
+      const sea = g.r40sea;
+      if (sea && !sea.sunk && g.zoneIdx === 2 && g.zoneState === "LOCKED" && !g.bossActive) {
+        if (sea.warn > 0) { if (--sea.warn === 0) r40SeaFire(g, sea); }
+        else if (--sea.cd <= 0) {
+          sea.cd = 240;
+          sea.warn = 46;
+          sea.z = p.z;
+          addDamagePopup(p.x, p.z, p.y + 130, "포격 경보!", true, "막기(E) 저스트 패링 → 반사", 0, "#f87171");
+          sfx("alarm");
+        }
+      }
+      const up = g.r40up;
+      if (up) {
+        if (up.phase === 1 && g.zoneIdx === 1) {
+          up.t++;
+          if (up.t > 520 || st.kills - up.k0 >= 7 || st.hp < st.maxHp * 0.45) r40UprisingRise(g, up);
+        } else if (up.phase === 2) r40AlliesStep(g, up);
+        else if (up.phase === 3 && --up.t <= 0) { up.allies.length = 0; up.phase = 4; g.r40atkBuff = 1; }
+      }
+      const jt = g.r40jt;
+      if (jt && g.zoneIdx === 1) {
+        const dx = jt.x - p.x;
+        if (!jt.hint && Math.abs(dx) < 560) { jt.hint = true; setCompanionBubble("📜 장태는 대나무를 엮어 만든 통이에요. 굴리면 총알을 막아 줘요 — 달려가 밀거나 돌진(K)으로 굴려 보세요!", 240); }
+        if (Math.abs(dx) < 52 && Math.abs(p.z - jt.z) < 46 && Math.abs(p.vx) > 1.5 && dx > 0 === p.vx > 0) jt.vx = (p.vx > 0 ? 1 : -1) * Math.max(Math.abs(jt.vx), Math.min(22, Math.abs(p.vx) * 1.15 + 3));
+        if (jt.vx !== 0) {
+          jt.x += jt.vx;
+          jt.rot += jt.vx * 0.035;
+          jt.vx *= 0.955;
+          const L = ZONE_CAM[1] + 70, Rr = ZONE_CAM[1] + r38ZoneSpan(1) - 70;
+          if (jt.x < L) { jt.x = L; jt.vx = Math.abs(jt.vx) * 0.3; } else if (jt.x > Rr) { jt.x = Rr; jt.vx = -Math.abs(jt.vx) * 0.3; }
+          if (Math.abs(jt.vx) < 0.3) jt.vx = 0;
+          if (Math.abs(jt.vx) > 3) {
+            const dir = jt.vx > 0 ? 1 : -1;
+            const kk = 1.3 * (R40_BR && R40_BR.jangtaeK ? R40_BR.jangtaeK : 1) * Math.min(1.6, Math.abs(jt.vx) / 12 + 0.4);
+            for (let i = 0; i < g.enemies.length; i++) {
+              const en = g.enemies[i];
+              if (en.state === "DYING" || en.state === "SPAWN" || g.tick - (en._jtT || -99) < 30) continue;
+              if (Math.abs(en.x - jt.x) < 56 && Math.abs(en.z - jt.z) < 48) {
+                en._jtT = g.tick;
+                applyDamageToEnemy(en, kk, 12, 7, 1, false, dir);
+                jt.hits++;
+                if (jt.hits === 1 || jt.hits % 5 === 0) addDamagePopup(jt.x, jt.z, 90, "장태!", true, "밀어서 깔아뭉개기", 0, "#bef264");
+              }
+            }
+          }
+        }
+        const SH = g.mobShots;
+        if (SH && SH.length) for (let i = SH.length - 1; i >= 0; i--) {
+          const s = SH[i];
+          if (Math.abs(s.x - jt.x) < 38 && Math.abs(s.z - jt.z) < 46) {
+            SH.splice(i, 1);
+            jt.blocks++;
+            spawnSparks(jt.x, jt.z, 50, 4, s.vx > 0 ? -1 : 1);
+            if (jt.blocks === 1) addDamagePopup(jt.x, jt.z, 100, "탁!", false, "장태가 총알을 막았다", 0, "#bef264");
+          }
+        }
+      }
+      const sg = g.r40sig;
+      if (sg) {
+        if (sg.volley > 0) sg.volley--;
+        if (!sg.used && g.zoneIdx === 2) {
+          let n = 0;
+          for (let i = 0; i < g.enemies.length; i++) { const en = g.enemies[i]; if (en.state !== "DYING" && en.state !== "SPAWN" && Math.abs(en.x - p.x) < VIEW_W) n++; }
+          sg.ready = g.zoneState === "LOCKED" && n >= 3;
+          if (!sg.hint && Math.abs(p.x - sg.x) < 560) { sg.hint = true; setCompanionBubble("📜 봉오동은 깊은 골짜기예요. 적을 셋 넘게 끌어들인 뒤 신호 깃발에 닿으면 매복한 독립군이 일제 사격!", 250); }
+          if (sg.ready && Math.abs(p.x - sg.x) < 64 && Math.abs(p.z - sg.z) < 80) r40SignalFire(g, sg);
+        }
+      }
+      const rf = g.r40ref;
+      if (rf && !rf.done) {
+        const tx = clamp(p.x - 130, 60, WORLD_WIDTH - 60);
+        const mv = clamp(tx - rf.x, -2.6, 2.6);
+        rf.x += mv;
+        rf.z += clamp((p.z > 420 ? p.z - 46 : p.z + 46) - rf.z, -1.2, 1.2);
+        if (Math.abs(mv) > 0.4) rf.walk++;
+        let near = 0;
+        for (let i = 0; i < g.enemies.length; i++) { const en = g.enemies[i]; if (en.state !== "DYING" && en.state !== "SPAWN" && Math.abs(en.x - rf.x - 26) < 84 && Math.abs(en.z - rf.z) < 60) near++; }
+        if (near) {
+          rf.danger += near;
+          if (rf.danger >= 130) {
+            rf.danger = 0;
+            rf.n--;
+            addDamagePopup(rf.x, rf.z, 110, "피란민이 쓰러졌다…", true, "남은 " + rf.n + "명", 0, "#fca5a5");
+            sfx("hurt", { v: 0.8 });
+            if (rf.n <= 0) { rf.done = true; rf.saved = 0; addTimer(20, () => setCompanionBubble("📜 1920년 간도 참변 — 일본군은 독립군을 돕는다는 이유로 간도의 우리 마을을 불태우고 수많은 사람을 해쳤어요. 잊지 말아야 해요.", 260)); }
+          }
+        } else if (rf.danger > 0) rf.danger--;
+        if (!rf.done && g.bossActive) r40RefugeeEnd(g, rf);
+      }
+    };
     const advanceToNextEraImmediate = () => {
       const g = gameRef.current;
       if (g.r40rush) { r40RushNext(g); return; } // [R40 P1] 보스러시: 다음 보스로
+      if (!g._r40endDone && r40StageEnding(g)) { g._r40endDone = true; return; } // [R40 P3] 스테이지 끝 컷신 — 끝나면 다시 들어온다
+      g._r40endDone = false;
       r40StageClear(g, R39_CUR_STAGE); // [R40 P1] 영구 기록(클리어 · 등급 · 봉인 · 분기 · 성물 해금 · 다음 스테이지 해금)
       if (R39_CUR_STAGE < 10) { // [R39 P3] 10스테이지 — 마지막은 광복 엔딩
         r39SetStage(R39_CUR_STAGE + 1);
@@ -17480,6 +18252,7 @@
         r39SoftCap(g.stats, g.era); // [R39 P2] 시대별 공격력 소프트 캡
         g.stats.hp = g.stats.maxHp;
         r40Checkpoint(g, R39_CUR_STAGE); // [R40 P1] 중단 저장 → 타이틀 [이어하기]
+        r40StageOpening(g, R39_CUR_STAGE); // [R40 P3] 스테이지 오프닝 컷신
       } else {
         r40ClearRun(); // [R40 P1] 광복 엔딩 — 중단 저장은 지운다
         g.liberated = true;
@@ -17972,6 +18745,9 @@
       g.hitStop = 0;
       g.liberated = false;
       g.r40rush = null; // [R40 P1]
+      g._r40endDone = false; // [R40 P3]
+      g.r40cineLog = [];
+      g.r40snipe = null;
       R40_BR = null; // [R40 P2]
       g.r40branch = {};
       g.r40brName = g.r40brShort = null;
@@ -17995,6 +18771,18 @@
         const k = r38KeyNorm(e); // [R38-2A] e.code 우선(한/영 전환에도 글자 키가 산다)
         if (e.key === "`") {
           setDevMode((v) => !v);
+          return;
+        }
+        if (syncRef.current.gameState === "CINEMA" || syncRef.current.gameState === "SNIPE") { // [R40 P3] 컷신: Enter · Space = 다음 / 저격: 발사 / Esc = 건너뛰기
+          if (e.repeat) return;
+          if (e.key === "Escape") {
+            e.preventDefault();
+            r40SeqSkip();
+          } else if (e.key === " " || e.key === "Enter" || k === "j") {
+            e.preventDefault();
+            if (syncRef.current.gameState === "SNIPE") r40SnipePress();
+            else r40ShotNext();
+          }
           return;
         }
         if (syncRef.current.gameState === "BRANCH") { // [R40 P2] 역사의 갈림길 — 키보드 1 · 2
@@ -19492,6 +20280,142 @@
           S.drawImage(getGlowSprite("#fb923c"), a.x - 16, a.z - a.y - 16, 32, 32);
           S.drawImage(getGlowSprite("#ffffff"), a.x - 5, a.z - a.y - 5, 10, 10);
           S.restore();
+        }
+      };
+      // [R40 P3] 전술 기믹: 청해진 해적선 · 포탄 / 의병 / 장태 / 봉오동 신호 · 일제 사격 / 피란민 — 사람은 c40Fig(먹 실루엣) · 옵션 객체는 하나를 돌려 쓴다
+      const fig40 = { col: null, cloth: null, hat: null, band: null, pose: null, weapon: false, flip: false };
+      const figO = (col, cloth, hat, band, pose, weapon, flip) => { fig40.col = col; fig40.cloth = cloth; fig40.hat = hat; fig40.band = band; fig40.pose = pose; fig40.weapon = weapon; fig40.flip = flip; return fig40; };
+      const drawR40P3 = (g, S) => {
+        const sea = g.r40sea;
+        if (sea && g.zoneIdx === 2 && !g.bossActive) {
+          const sx = g.cameraX + VIEW_W - 150, sy = HORIZON + 22;
+          if (!sea.sunk) {
+            c40Ship(S, sx, sy + Math.sin(g.rtick * 0.05) * 2, 1.05, "#0b1220", Math.sin(g.rtick * 0.04) * 0.03);
+            for (let i = 0; i < 3; i++) c40Disc(S, sx - 20 + i * 20, sy - 96, 6, i < sea.ship ? "#ef4444" : "#334155", 0.95);
+            if (sea.warn > 0) {
+              S.save();
+              S.globalAlpha = 0.18 + 0.2 * Math.abs(Math.sin(sea.warn * 0.4));
+              S.fillStyle = "#ef4444";
+              S.fillRect(g.cameraX, sea.z - 16, VIEW_W, 32);
+              S.restore();
+            }
+          } else c40Ship(S, sx, sy + 26, 1.05, "#0b1220", 0.5);
+          const SH = g.mobShots;
+          if (SH) for (let i = 0; i < SH.length; i++) {
+            const s = SH[i];
+            if (!s.cannon) continue;
+            S.save();
+            S.fillStyle = "#020617";
+            S.beginPath();
+            S.arc(s.x, s.z - s.y, 12, 0, TAU);
+            S.fill();
+            S.globalCompositeOperation = "lighter";
+            S.drawImage(getGlowSprite("#f97316"), s.x - 4, s.z - s.y - 16, 36, 32);
+            S.restore();
+          }
+        }
+        const up = g.r40up;
+        if (up && up.allies.length) for (let i = 0; i < up.allies.length; i++) {
+          const a = up.allies[i];
+          const gw = a.role === "gwak";
+          S.fillStyle = "rgba(0,0,0,0.3)";
+          S.beginPath();
+          S.ellipse(a.x, a.z + 2, 20, 6, 0, 0, TAU);
+          S.fill();
+          c40Fig(S, a.x, a.z + (a.mv ? Math.sin(a.mv * 0.5) * 2 : 0), gw ? 1.45 : 1.28, figO("#111827", gw ? "#b91c1c" : "#e5e7eb", gw ? "gat" : null, gw ? null : "#f8fafc", up.phase === 3 ? "arms" : a.atk > 0 ? "spear" : a.mv ? "run" : "stand", true, a.dir < 0));
+          if (gw) {
+            S.font = "900 13px 'Pretendard','Noto Sans KR',sans-serif";
+            S.textAlign = "center";
+            S.fillStyle = "#fecaca";
+            S.fillText("홍의장군 곽재우", a.x, a.z - 154);
+          }
+        }
+        const jt = g.r40jt;
+        if (jt && Math.abs(jt.x - g.cameraX - VIEW_W / 2) < VIEW_W) {
+          S.save();
+          S.fillStyle = "rgba(0,0,0,0.32)";
+          S.beginPath();
+          S.ellipse(jt.x, jt.z + 3, 44, 9, 0, 0, TAU);
+          S.fill();
+          S.translate(jt.x, jt.z - 30);
+          S.fillStyle = "#8a9a5b";
+          S.beginPath();
+          S.roundRect(-40, -30, 80, 60, 26);
+          S.fill();
+          S.save();
+          S.clip();
+          S.strokeStyle = "#4d5a2c";
+          S.lineWidth = 3;
+          for (let i = 0; i < 7; i++) {
+            const ox = ((i * 13 + jt.rot * 22) % 91 + 91) % 91 - 45;
+            S.beginPath();
+            S.moveTo(ox, -30);
+            S.lineTo(ox, 30);
+            S.stroke();
+          }
+          S.restore();
+          S.strokeStyle = "#3f2a14";
+          S.lineWidth = 4;
+          S.beginPath();
+          S.moveTo(-36, -12);
+          S.lineTo(36, -12);
+          S.moveTo(-36, 12);
+          S.lineTo(36, 12);
+          S.stroke();
+          S.strokeStyle = "#1f2937";
+          S.lineWidth = 2.5;
+          S.beginPath();
+          S.roundRect(-40, -30, 80, 60, 26);
+          S.stroke();
+          S.restore();
+        }
+        const sg = g.r40sig;
+        if (sg && g.zoneIdx === 2) {
+          if (!sg.used) {
+            c40Flag(S, sg.x, sg.z, 54, 34, sg.ready ? "#ef4444" : "#7f1d1d", "신호", g.rtick * 0.05, "#fef2f2", 130);
+            if (sg.ready) {
+              S.save();
+              S.globalAlpha = 0.5 + 0.4 * Math.sin(g.rtick * 0.2);
+              S.strokeStyle = "#fde047";
+              S.lineWidth = 3;
+              S.beginPath();
+              S.ellipse(sg.x, sg.z, 60, 18, 0, 0, TAU);
+              S.stroke();
+              S.restore();
+            }
+          }
+          if (sg.volley > 0) {
+            S.save();
+            S.strokeStyle = "#fde68a";
+            S.lineWidth = 2;
+            for (let i = 0; i < 10; i++) {
+              S.globalAlpha = sg.volley / 50 * (0.3 + c40Rnd(i + (sg.volley >> 2), 3) * 0.6);
+              const x0 = g.cameraX + (i % 2 === 0 ? 20 + i * 14 : VIEW_W - 20 - i * 14);
+              const x1 = g.cameraX + 160 + c40Rnd(i, 5 + (sg.volley >> 3)) * (VIEW_W - 320);
+              S.beginPath();
+              S.moveTo(x0, HORIZON - 80);
+              S.lineTo(x1, 380 + c40Rnd(i, 7) * 90);
+              S.stroke();
+            }
+            S.restore();
+          }
+        }
+        const rf = g.r40ref;
+        if (rf && rf.n > 0) {
+          for (let i = 0; i < rf.n; i++) {
+            const fx = rf.x + i * 28;
+            S.fillStyle = "rgba(0,0,0,0.3)";
+            S.beginPath();
+            S.ellipse(fx, rf.z + 2, 15, 5, 0, 0, TAU);
+            S.fill();
+            c40Fig(S, fx, rf.z + Math.sin((rf.walk + i * 5) * 0.4) * 2, i === 1 ? 0.8 : 1.1, figO("#1f2937", i === 2 ? "#d6d3d1" : "#f5f5f4", i === 2 ? "gat" : null, null, "stand", false, false));
+          }
+          if (!rf.done && rf.danger > 0) {
+            S.fillStyle = "#020617";
+            S.fillRect(rf.x - 4, rf.z - 132, 64, 7);
+            S.fillStyle = "#ef4444";
+            S.fillRect(rf.x - 3, rf.z - 131, 62 * Math.min(1, rf.danger / 130), 5);
+          }
         }
       };
       const drawR31Pick = (g, S) => {
@@ -21324,6 +22248,17 @@
           r40upper: () => triggerEraUpperSkill(),
           r40finisher: () => { const g = gameRef.current; r40OnFinisher(g, g.player); return true; },
           r40airwave: () => { const g = gameRef.current; if (r40Has("bipa")) r40AirWave(g, g.player); return g.projectiles.length; },
+          // [R40 P3] 컷신 · 저격 · 기믹 검증
+          r40cines: () => Object.keys(R40_CINE).map((k) => k + ":" + R40_CINE[k].shots.length),
+          r40cine: (key) => key === "ending" ? r40StageEnding(gameRef.current) : r40PlayCine(key),
+          r40cineState: () => { const R = r40CineRef.current; const cv = r40CineCanvasRef.current; return { state: syncRef.current.gameState, key: R ? R.key : null, i: R ? R.i : null, n: R && R.shots ? R.shots.length : null, si: R ? R.si : null, steps: R ? R.steps.length : null, frames: R ? R.frames || 0 : null, snipe: R && R.snipe ? { phase: R.snipe.phase, res: R.snipe.res, tries: R.snipe.tries, t: +((performance.now() - R.snipe.t0) / 1000).toFixed(2), err: R.snipe.err } : null, log: (gameRef.current.r40cineLog || []).slice(), last: gameRef.current.r40snipe || null, canvas: cv ? [cv.width, cv.height] : null }; },
+          r40cineNext: () => { const R = r40CineRef.current; if (R) R.t0 -= 400; r40ShotNext(); return r40CineRef.current ? r40CineRef.current.i : null; },
+          r40cineSkip: () => r40SeqSkip(),
+          r40snipePress: (t) => r40SnipePress(t),
+          r40noCine: (v) => { gameRef.current.r40noCine = !!v; return gameRef.current.r40noCine; },
+          r40p3: () => { const g = gameRef.current; const c = (o) => o ? JSON.parse(JSON.stringify(o)) : null; return { stage: R39_CUR_STAGE, sea: c(g.r40sea), up: g.r40up ? { phase: g.r40up.phase, t: g.r40up.t, allies: g.r40up.allies.length, dmg: g.r40up.dmg } : null, jt: c(g.r40jt), sig: c(g.r40sig), ref: c(g.r40ref), atkBuff: g.r40atkBuff, waves: (g.waves || []).slice(), zone: g.zoneIdx, zoneState: g.zoneState, roster: rosterFor(g.era, g.zoneIdx), mid: (midbossFor(g.era, g.zoneIdx) || {}).key || null, cannon: (g.mobShots || []).filter((s) => s.cannon).length }; },
+          r40seaFire: () => { const g = gameRef.current; if (g.r40sea) { g.r40sea.z = g.player.z; r40SeaFire(g, g.r40sea); } return (g.mobShots || []).length; },
+          r40refugee: () => { r40RefugeeStart(gameRef.current); return true; },
           r39revive: () => {
             revivePlayer(true);
             return gameRef.current.stats.score;
@@ -23034,7 +23969,7 @@
               (g.r33bossLog || (g.r33bossLog = [])).push({ key: "paduban", ev: "spawn", tick: g.tick });
               // [R34] 최종 보스 파두반 = 더 낮고 크게 우는 뿔나팔
               addTimer(24, () => sfx("warHorn", { r: 0.84, v: 1.15 }));
-              addTimer(110, () => setCompanionBubble("📜 파두반은 1361년 개경을 빼앗은 홍건적의 장수예요. 이듬해(1362) 고려군이 개경을 되찾았어요 — 그 싸움을 우리가 끝내요!", 230));
+              addTimer(110, () => setCompanionBubble(R39_CUR_STAGE === 5 ? "📜 신검은 935년 아버지 견훤을 몰아내고 후백제의 왕이 되었어요. 936년 일리천에서 고려에 졌지요 — 마지막 결전이에요!" : "📜 파두반은 1361년 개경을 빼앗은 홍건적의 장수예요. 이듬해(1362) 고려군이 개경을 되찾았어요 — 그 싸움을 우리가 끝내요!", 230));
             } else {
               // [R31] 4시대: 구역이 정리되면 진행 중인 전선 미션 판정(몽골 · 홍건적)
               if (g.era === 4 && g.front4) r31FrontEnd(g, g.front4);
@@ -23042,7 +23977,7 @@
               g.zoneState = "GO";
               g.goT = 0;
               g.zoneIdx++;
-              if (g.zoneIdx === 1 && R40_BRANCHES[R39_CUR_STAGE]) addTimer(45, () => r40BranchOffer(gameRef.current)); // [R40 P2] 역사의 갈림길
+              r40OnZoneClear(g); // [R40 P2 → P3] 역사의 갈림길 · 수자기 컷신 · 의병 해산 · 피란민 등장
               if (g.era === 1 && g.zoneIdx === 2) {
                 g.weatherMotes = makeMotes({ ...eObj, weatherType: "SEA_MIST" });
                 setCompanionBubble("\u{1F30A} \uBE59\uD558\uAE30\uAC00 \uC800\uBB3C\uC5B4 \uAC00\uC694! \uB2E4\uC74C\uC740 \uAE08\uAC15 \uAC15\uBCC0\uC758 1-2 \uC2E0\uC11D\uAE30 \uC815\uCC29 \uD130\uC608\uC694!", 140);
@@ -25118,6 +26053,7 @@
         overlay.push((o) => drawR38Hfx(g, o)); // [R38] 과밀 이펙트 고정 풀(잉크 스플래시 · 참격호 · 충격 링 · 임팩트 라인)
         if (g.r31pick) overlay.push((o) => drawR31Pick(g, o));
         if (g.r40mines && g.r40mines.length || g.r40arrows && g.r40arrows.length) overlay.push((o) => drawR40World(g, o)); // [R40 P2]
+        if (g.r40p3) overlay.push((o) => drawR40P3(g, o)); // [R40 P3]
         if (g.mission || g.r31buff) screenOverlay.push((c) => drawR31Mission(g, c));
         PSM();
         drawMobShots(g);
@@ -25970,7 +26906,7 @@
             /* @__PURE__ */ React.createElement("span", null, o)
           );
         })), lt.phase === "feedback" && /* @__PURE__ */ React.createElement("div", { className: "text-[11px] font-bold text-slate-300 leading-snug" }, q.exp))));
-      })(), gameState === "TITLE" && r40Lib ? r40LibView() : null, gameState === "RUSH_PAIR" && r40Pair ? r40PairView() : null, gameState === "R40_RESULT" && r40Result ? r40ResultView() : null, gameState === "PLAYING" ? r40RushHud() : null, /* [R40 P1] */ gameState === "BRANCH" && r40Branch ? r40BranchView() : null, /* [R40 P2] */
+      })(), gameState === "TITLE" && r40Lib ? r40LibView() : null, gameState === "RUSH_PAIR" && r40Pair ? r40PairView() : null, gameState === "R40_RESULT" && r40Result ? r40ResultView() : null, gameState === "PLAYING" ? r40RushHud() : null, /* [R40 P1] */ gameState === "BRANCH" && r40Branch ? r40BranchView() : null, /* [R40 P2] */ (gameState === "CINEMA" || gameState === "SNIPE") && r40Cine ? r40CineView() : null, /* [R40 P3] */
       gameState === "SEAL_TRIAL" && sealTrial && (() => {
         // [R39 P3] 시공 순서 봉인 오버레이 — 5초 바 · 사건 카드(터치 · 1~4) · 결과
         const T = sealTrial;

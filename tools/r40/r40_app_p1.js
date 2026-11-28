@@ -323,7 +323,7 @@
             H40("div", { className: "text-[9px] font-black " + (done ? "text-amber-300" : "text-slate-400") }, "STAGE " + String(S.id).padStart(2, "0"), done && st.grade ? H40("span", { className: "ml-1 px-1 rounded bg-amber-400 text-slate-950" }, st.grade) : null),
             H40("div", { className: "text-[11px] font-black text-slate-100 truncate" }, E.name),
             H40("div", { className: "text-[10px] font-black text-amber-200 tracking-wider truncate" }, S.zones.map((z) => z.b).join("-")),
-            H40("div", { className: "text-[9px] text-slate-400 leading-tight" }, done ? "최고 " + r40Fmt(st.best) + " · ⏳ " + st.seal.ok + "/" + st.seal.try + (st.branch ? " · 분기 " + st.branch : "") : open ? "미클리어" : "🔒 STAGE " + (S.id - 1) + " 클리어 후"),
+            H40("div", { className: "text-[9px] text-slate-400 leading-tight" }, done ? "최고 " + r40Fmt(st.best) + " · ⏳ " + st.seal.ok + "/" + st.seal.try + (st.branch ? " · 분기 " + st.branch : "") + (st.snipe ? " · 🏹 " + (st.snipe === "perfect" ? "완벽" : st.snipe === "hit" ? "명중" : "회피") : "") : open ? "미클리어" : "🔒 STAGE " + (S.id - 1) + " 클리어 후"),
             H40("div", { className: "flex gap-1 text-[9px] font-black" }, H40("span", { className: st.clear.musou ? "text-amber-300" : "text-slate-600" }, "무쌍" + (st.clear.musou ? "✓" : "")), H40("span", { className: st.clear.jeongsa ? "text-violet-300" : "text-slate-600" }, "정사" + (st.clear.jeongsa ? "✓" : ""))),
             open ? H40("button", { onClick: () => r40Deploy(S.id), "data-deploy": S.id, className: "mt-auto py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-[10px] active:scale-95" }, "출격 ▶") : null);
         })));

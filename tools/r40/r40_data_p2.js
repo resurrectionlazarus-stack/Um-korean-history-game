@@ -19,7 +19,7 @@
   };
   var r40LowHp = (st) => st.hp <= st.maxHp * 0.35;
   // 피해식에 곱하는 배율(매 타격 · 할당 없음): 칠지도(15 HIT+) · 태극기(체력 35% 이하) · 갈림길
-  var r40AtkK = (g, st) => (r40Has("chilji") && st.combo >= 15 ? 1.15 : 1) * (r40Has("taegukgi") && r40LowHp(st) ? 1.35 : 1) * (R40_BR && R40_BR.atkK ? R40_BR.atkK : 1);
+  var r40AtkK = (g, st) => (r40Has("chilji") && st.combo >= 15 ? 1.15 : 1) * (r40Has("taegukgi") && r40LowHp(st) ? 1.35 : 1) * (R40_BR && R40_BR.atkK ? R40_BR.atkK : 1) * (g.r40atkBuff || 1);
   var r40CritAdd = (g, st) => (r40Has("chilji") && st.combo >= 15 ? 0.12 : 0) + (R40_BR && R40_BR.critAdd ? R40_BR.critAdd : 0);
   var r40UltK = (g, st) => r40Has("taegukgi") && r40LowHp(st) ? 1.5 : 1;
   // 받는 피해: 팔만대장경 호부(보스 · 중간보스 강타 −40%) · 갈림길

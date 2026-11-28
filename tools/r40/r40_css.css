@@ -41,3 +41,7 @@
   .text-violet-200{color:#ddd6fe}
   .text-violet-300{color:#c4b5fd}
   .w-\[132px\]{width:132px}
+  .border-t{border-top-width:1px}
+  .top-2{top:.5rem}
+  .r40-cap{position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,680px)}
+  @media (orientation:portrait){.r40-cap{position:static;transform:none;width:92vw;margin-top:10px}}

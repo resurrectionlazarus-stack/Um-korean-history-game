@@ -83,7 +83,7 @@
   ];
   var r40ConfuseFor = (text) => R40_CONFUSE.filter((C) => C.keys.some((k) => String(text || "").includes(k)));
   // ── 세이브 스키마
-  var r40BlankStage = (id) => ({ id, unlocked: id === 1, clear: { musou: false, jeongsa: false }, clears: 0, best: 0, grade: null, seal: { ok: 0, try: 0 }, branch: null, branches: [] });
+  var r40BlankStage = (id) => ({ id, unlocked: id === 1, clear: { musou: false, jeongsa: false }, clears: 0, best: 0, grade: null, seal: { ok: 0, try: 0 }, branch: null, branches: [], snipe: null });
   var r40BlankSave = () => {
     const stages = {};
     for (let i = 1; i <= 10; i++) stages[i] = r40BlankStage(i);
@@ -106,6 +106,7 @@
       d.seal = { ok: Math.max(0, (s.seal || {}).ok | 0), try: Math.max(0, (s.seal || {}).try | 0) };
       d.branch = typeof s.branch === "string" ? s.branch : null;
       d.branches = r40Arr(s.branches, (x) => typeof x === "string");
+      d.snipe = s.snipe === "perfect" || s.snipe === "hit" || s.snipe === "dodge" ? s.snipe : null;
     }
     const ids = R40_RELICS.map((R) => R.id);
     b.unlockedRelics = r40Arr(raw.unlockedRelics, (x) => ids.includes(x));

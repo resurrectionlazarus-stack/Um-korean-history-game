@@ -21,7 +21,7 @@ def esc(tok):
 
 
 def looks_like_class(tok):
-    if not tok or tok.startswith(SKIP_PREFIX):
+    if not tok or tok.startswith(SKIP_PREFIX) or not re.search(r"[a-z]", tok):
         return False
     if not re.match(r"^[a-z!-][a-z0-9:\-\[\]/\.%#\(\),]*$", tok):
         return False
@@ -44,7 +44,8 @@ for path in sys.argv[2:]:
                 if not looks_like_class(tok) or tok in checked:
                     continue
                 checked.add(tok)
-                if "." + esc(tok) not in css:
+                # 정확히 그 선택자여야 한다(.top-2 가 .top-20 에 걸려 통과하면 안 된다): 뒤에 클래스 이름 글자가 이어지지 않을 것
+                if not re.search(re.escape("." + esc(tok)) + r"(?![A-Za-z0-9_" + chr(92) * 2 + r"-])", css):
                     missing.setdefault(tok, path.split("/")[-1].split("\\")[-1])
 
 print(f"INFO  검사한 클래스 {len(checked)}개")

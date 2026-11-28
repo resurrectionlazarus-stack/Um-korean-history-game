@@ -34,7 +34,7 @@ need = {
         ("스테이지 클리어 기록", r"r40StageClear\(g, R39_CUR_STAGE\)"), ("중단 저장 호출", r"r40Checkpoint\(g, R39_CUR_STAGE\)"), ("예약 시작 적용", r"r40ApplyPending\(g\)"), ("오답 노트 훅 ≥ 4", None), ("연표 봉인 실패 균열", r"r40WrongTimeline\(T\.stage\)"),
         ("서고 스크롤 CSS", r"#root \[data-r40-scroll\]"), ("DEV r40", r"r40rushState: \(\) =>")],
     2: [("성물 효과 엔진", r"var r40Has = "), ("갈림길 데이터", r"var R40_BRANCHES = "), ("갈림길 상태", r'setStateNow\("BRANCH"\)'), ("HUD 성물 칩", r'"data-testid": "relic-chips"')],
-    3: [("시네마틱 엔진", r'setStateNow\("CINEMA"\)'), ("10초 저격 미니게임", r'setStateNow\("SNIPE"\)'), ("컷신 대본 5종", r"var R40_CINE = "), ("장태 기믹", r"r40jangtae"), ("수자기 컷신", r"sujagi"), ("개틀링 컷신", r"gatling"), ("삼전도 컷신", r"samjeondo")],
+    3: [("시네마틱 엔진", r'setStateNow\("CINEMA"\)'), ("10초 저격 미니게임", r'setStateNow\("SNIPE"\)'), ("컷신 대본 5종", r"var R40_CINE = "), ("장태 기믹", r"g\.r40jt = "), ("수자기 컷신", r"sujagi: \{ shots"), ("개틀링 컷신", r"gatling: \{ shots"), ("삼전도 컷신", r"samjeondo: \{ shots"), ("궁예 · 고려 건국 컷신", r"goryeo: \{ shots"), ("아지발도 · 위화도 컷신", r"wihwado: \{ shots"), ("청해진 포격 반사", r"r40ShipHit\(g\)"), ("의병 봉기", r"r40UprisingRise"), ("봉오동 매복 신호", r"r40SignalFire"), ("간도 피란민 호위", r"r40RefugeeStart"), ("스테이지 구역 매핑", r"var R40_ROSTER_MAP = ")],
     4: [("CHANGELOG 생성은 파일로", None)],
 }
 for ph in range(1, phase + 1):
