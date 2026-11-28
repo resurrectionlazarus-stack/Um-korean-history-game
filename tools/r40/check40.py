@@ -62,7 +62,13 @@ for label, pat, mn in [
     c = len(re.findall(pat, t))
     chk(label, c >= mn, f"{c}개")
 
-print("== ④ 크기 ==")
+print("== ④ 정적 CSS 클래스 점검(Tailwind JIT 없음 — 빠진 클래스는 tools/r40/r40_css.css 에) ==")
+srcs = sorted(os.path.join(here, f) for f in os.listdir(here) if (f.startswith("r40_app_") and f.endswith(".js")) or (f.startswith("r40_p") and f.endswith("_patch.py")))
+r2 = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(here, "css_audit.py"), os.path.join(root, "index.html")] + srcs, capture_output=True, text=True, encoding="utf-8")
+miss = [ln for ln in r2.stdout.splitlines() if ln.startswith("MISSING")]
+chk("css_audit(R40 UI 클래스가 모두 정적 CSS에 있음)", r2.returncode == 0, (r2.stdout.strip().splitlines() or [""])[0] + ("" if not miss else " · " + " / ".join(m.split()[1] for m in miss[:8])))
+
+print("== ⑤ 크기 ==")
 lines = t.count("\n")
 n40 = len(re.findall(r"\[R40( P\d)?\]", t))
 mb = len(t.encode("utf-8")) / 1e6

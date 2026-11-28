@@ -117,6 +117,49 @@
   @keyframes r39seal { from { width: 100%; } to { width: 0%; } } /* [R39 P3] 시공 순서 봉인 5초 바 */
   #root [data-r40-scroll], #root [data-r40-scroll] * { touch-action: pan-x pan-y !important; } /* [R40 P1] 시공 서고는 손가락 스크롤 허용(iOS 핫픽스 예외) */
   #root textarea { -webkit-user-select: text !important; user-select: text !important; } /* [R40 P1] 기록 내보내기 칸은 글자 선택 허용 */
+  /* [R40] 보충 유틸리티 CSS — 이 빌드에는 Tailwind JIT가 없어(미리 컴파일된 CSS 한 줄) 옛 빌드에 없던 클래스는 직접 적어야 한다.
+     빠진 클래스 찾기: python -I tools/r40/css_audit.py shinsi-R40/index.html tools/r40/r40_app_p*.js tools/r40/r40_p*_patch.py */
+  .active\:bg-amber-400:active{background-color:#fbbf24}
+  .bg-amber-950\/60{background-color:rgba(69,26,3,.6)}
+  .bg-amber-950\/70{background-color:rgba(69,26,3,.7)}
+  .bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}
+  .bg-emerald-900{background-color:#064e3b}
+  .bg-emerald-900\/60{background-color:rgba(6,78,59,.6)}
+  .bg-rose-400{background-color:#fb7185}
+  .bg-rose-900{background-color:#881337}
+  .bg-rose-950\/30{background-color:rgba(76,5,25,.3)}
+  .bg-rose-950\/70{background-color:rgba(76,5,25,.7)}
+  .bg-rose-950\/90{background-color:rgba(76,5,25,.9)}
+  .bg-sky-900\/60{background-color:rgba(12,74,110,.6)}
+  .bg-sky-950\/70{background-color:rgba(8,47,73,.7)}
+  .bg-slate-900\/70{background-color:rgba(15,23,42,.7)}
+  .bg-slate-950\/85{background-color:rgba(2,6,23,.85)}
+  .bg-violet-950\/30{background-color:rgba(46,16,101,.3)}
+  .border-amber-400\/60{border-color:rgba(251,191,36,.6)}
+  .border-amber-400\/70{border-color:rgba(251,191,36,.7)}
+  .border-amber-900\/60{border-color:rgba(120,53,15,.6)}
+  .border-emerald-400\/70{border-color:rgba(52,211,153,.7)}
+  .border-emerald-500\/60{border-color:rgba(16,185,129,.6)}
+  .border-rose-400{border-color:#fb7185}
+  .border-rose-400\/70{border-color:rgba(251,113,133,.7)}
+  .border-rose-900\/70{border-color:rgba(136,19,55,.7)}
+  .border-sky-500\/60{border-color:rgba(14,165,233,.6)}
+  .border-violet-900\/70{border-color:rgba(76,29,149,.7)}
+  .flex-wrap{flex-wrap:wrap}
+  .font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+  .h-14{height:3.5rem}
+  .mb-1\.5{margin-bottom:.375rem}
+  .mt-auto{margin-top:auto}
+  .overflow-x-auto{overflow-x:auto}
+  .overflow-x-hidden{overflow-x:hidden}
+  .overflow-y-auto{overflow-y:auto}
+  .pb-2{padding-bottom:.5rem}
+  .pb-3{padding-bottom:.75rem}
+  .pt-2{padding-top:.5rem}
+  .text-sky-100{color:#e0f2fe}
+  .text-violet-200{color:#ddd6fe}
+  .text-violet-300{color:#c4b5fd}
+  .w-\[132px\]{width:132px}
   html, body {
     width: 100% !important;
     max-width: 100vw !important;
@@ -2652,6 +2695,34 @@
     return sv.titles;
   };
   var R40_PENDING = null; // 타이틀에서 예약한 시작 방식 — engineReset 끝에서 적용: { kind: "resume" | "deploy" | "rush", ... }
+  // ═══════════ [R40 P2] 성물 12종 전투 효과 · 역사의 갈림길(모듈 범위) ═══════════
+  var r40Has = (id) => R40_SV.equippedRelics.indexOf(id) >= 0; // 장착 성물(최대 3개 · 할당 없음)
+  var r40Cnt = (g, k, n) => { const c = g.r40fx || (g.r40fx = {}); c[k] = (c[k] || 0) + (n || 1); }; // 검증용 발동 횟수
+  var R40_BR = null; // 이번 스테이지에서 고른 갈림길 효과(fx) — 스테이지가 바뀌면 null
+  // 갈림길 4종 — Z1 클리어 직후 2택. fx: hpK(남은 구역 일반 적 체력) · atkK · takenK(받는 피해) · shotK(적 투사체 피해) · critAdd · heal(최대 체력 비율) · ult · ultOnKill · arrowFin(피니시 불화살) · ambush(구역 돌입 때 경직 틱) · jangtaeK(장태 밀기 피해)
+  var R40_BRANCHES = {
+    5: { title: "거란의 대군이 압록강을 넘었다 — 고려는 어떻게 맞설까?",
+      a: { key: "seohui", short: "서희", name: "서희의 외교 담판", sub: "993 · 강동 6주", desc: "싸우지 않고 거란 장수 소손녕을 말로 물리쳐 압록강 동쪽 땅을 얻는다.", eff: "남은 구역 적 체력 −20% · 체력 25% 회복", fx: { hpK: 0.8, heal: 0.25 }, story: "📜 993년 거란의 1차 침입 — 서희는 소손녕과 담판해 '고려는 고구려를 이은 나라'임을 밝히고, 싸우지 않고 강동 6주를 얻었어요." },
+      b: { key: "gwiju", short: "귀주", name: "강감찬의 귀주대첩", sub: "1019 · 거란 3차 침입", desc: "10만 거란군을 귀주 벌판에서 정면으로 꺾는다.", eff: "공격력 +20% · 각성 게이지 가득 · 받는 피해 +10%", fx: { atkK: 1.2, ult: 100, takenK: 1.1 }, story: "📜 1019년 거란의 3차 침입 — 강감찬 장군은 귀주에서 거란 10만 대군을 크게 무찔렀어요. 살아 돌아간 거란군은 수천 명뿐이었지요." } },
+    7: { title: "임진년, 왜군이 밀려온다 — 어느 싸움터로 달려갈까?",
+      a: { key: "hansan", short: "한산도", name: "이순신의 한산도 대첩", sub: "1592 · 학익진", desc: "바다에서 학이 날개를 펴듯 적선을 에워싸 조총을 무력하게 만든다.", eff: "적 투사체 피해 −50% · 체력 20% 회복", fx: { shotK: 0.5, heal: 0.2 }, story: "📜 1592년 한산도 대첩 — 이순신 장군은 학익진으로 왜 수군을 크게 무찔러 바닷길을 지켰어요. 임진왜란 3대첩 가운데 하나예요." },
+      b: { key: "haengju", short: "행주", name: "권율의 행주 대첩", sub: "1593 · 행주산성", desc: "산성 위에서 신기전과 화차로 몇 배의 왜군을 막아 낸다.", eff: "공격력 +15% · 4타 피니시마다 신기전 불화살 1발", fx: { atkK: 1.15, arrowFin: 1 }, story: "📜 1593년 행주 대첩 — 권율 장군과 백성들은 행주산성에서 화차와 신기전으로 왜군 3만 명을 물리쳤어요. 임진왜란 3대첩 가운데 하나예요." } },
+    8: { title: "전주성에 들어선 농민군 — 화약을 맺을까, 다시 일어설까?",
+      a: { key: "jeonju", short: "전주화약", name: "전주화약 · 집강소", sub: "1894. 5 · 개혁의 길", desc: "정부와 화약을 맺고 전라도 곳곳에 집강소를 세워 스스로 개혁한다.", eff: "체력 전부 회복 · 받는 피해 −15%", fx: { heal: 1, takenK: 0.85 }, story: "📜 1894년 5월 전주화약 — 농민군은 정부와 화약을 맺고 물러나 전라도 각 고을에 집강소를 세워 폐정 개혁을 실천했어요." },
+      b: { key: "ugeumchi", short: "우금치", name: "황룡촌 · 우금치 결전", sub: "1894 · 결전의 길", desc: "장태를 굴리며 관군을 뚫고, 일본군에 맞서 우금치로 진격한다.", eff: "공격력 +20% · 장태 밀기 피해 +50% · 남은 구역 적 체력 +10%", fx: { atkK: 1.2, jangtaeK: 1.5, hpK: 1.1 }, story: "📜 1894년 황룡촌 전투에서 농민군은 장태(대나무 통)를 굴려 총알을 막으며 관군을 이겼어요. 가을에는 일본군에 맞서 우금치로 향했지요." } },
+    9: { title: "간도의 독립군 — 어느 싸움을 이끌까?",
+      a: { key: "bongo", short: "봉오동", name: "홍범도의 봉오동 매복", sub: "1920. 6 · 골짜기 유인", desc: "일본군을 봉오동 골짜기 깊숙이 끌어들여 사방에서 친다.", eff: "구역 돌입 때 매복 — 화면의 적 전부 2.5초 경직 · 치명타 +10%", fx: { ambush: 150, critAdd: 0.1 }, story: "📜 1920년 6월 봉오동 전투 — 홍범도 장군의 대한독립군은 일본군을 골짜기로 유인해 매복 공격으로 크게 이겼어요." },
+      b: { key: "cheongsan", short: "청산리", name: "김좌진의 청산리 연전", sub: "1920. 10 · 엿새 동안 10여 차례", desc: "백운평 · 어랑촌으로 이어지는 연전에서 쉬지 않고 몰아친다.", eff: "공격력 +10% · 적을 쓰러뜨릴 때마다 각성 게이지 +3", fx: { atkK: 1.1, ultOnKill: 3 }, story: "📜 1920년 10월 청산리 대첩 — 김좌진의 북로군정서와 홍범도 부대가 엿새 동안 10여 차례 싸워 일본군에 대승을 거뒀어요." } }
+  };
+  var r40LowHp = (st) => st.hp <= st.maxHp * 0.35;
+  // 피해식에 곱하는 배율(매 타격 · 할당 없음): 칠지도(15 HIT+) · 태극기(체력 35% 이하) · 갈림길
+  var r40AtkK = (g, st) => (r40Has("chilji") && st.combo >= 15 ? 1.15 : 1) * (r40Has("taegukgi") && r40LowHp(st) ? 1.35 : 1) * (R40_BR && R40_BR.atkK ? R40_BR.atkK : 1);
+  var r40CritAdd = (g, st) => (r40Has("chilji") && st.combo >= 15 ? 0.12 : 0) + (R40_BR && R40_BR.critAdd ? R40_BR.critAdd : 0);
+  var r40UltK = (g, st) => r40Has("taegukgi") && r40LowHp(st) ? 1.5 : 1;
+  // 받는 피해: 팔만대장경 호부(보스 · 중간보스 강타 −40%) · 갈림길
+  var r40TakenK = (g, heavy) => (heavy && r40Has("tripitaka") ? 0.6 : 1) * (R40_BR && R40_BR.takenK ? R40_BR.takenK : 1);
+  // 적 투사체 피해: 녹두장군 장태(정면에서 오는 것 −80%) · 갈림길(한산도 −50%)
+  var r40ShotK = (g, s, p) => (r40Has("jangtae") && (s.vx > 0 ? -1 : 1) === p.facing ? 0.2 : 1) * (R40_BR && R40_BR.shotK ? R40_BR.shotK : 1);
   var R39_MODES = {
     musou: { key: "musou", name: "무쌍 모드", sub: "스토리 · 초등", tag: "무쌍", hp: 1, dmg: 1, guardDR: 0.5, comboBreak: 40, parryUlt: 25, drop: 1, color: "#f59e0b" },
     jeongsa: { key: "jeongsa", name: "정사 모드", sub: "D&D2 · 한능검", tag: "정사", hp: 1.2, dmg: 1.25, guardDR: 0.75, comboBreak: 25, parryUlt: 40, drop: 0.6, color: "#a78bfa" }
@@ -8779,7 +8850,7 @@
     {
       const M9 = r39Mode();
       const Z9 = isBoss || entity.isMidBoss ? null : R39_ZONE_K[Math.max(0, Math.min(3, zoneIdx || 0))];
-      hpK *= M9.hp * (Z9 ? Z9.hp : 1);
+      hpK *= M9.hp * (Z9 ? Z9.hp : 1) * (Z9 && R40_BR && R40_BR.hpK ? R40_BR.hpK : 1); // [R40 P2] 갈림길(일반 적만)
       dmgK *= M9.dmg * (Z9 ? Z9.dmg : 1);
       entity.r39k = { mode: M9.key, hp: +(M9.hp * (Z9 ? Z9.hp : 1)).toFixed(3), dmg: +(M9.dmg * (Z9 ? Z9.dmg : 1)).toFixed(3) };
     }
@@ -12471,6 +12542,7 @@
     const [r40Rev, setR40Rev] = useState(0); // [R40 P1] 세이브가 바뀌면 다시 그리기
     const [r40Pair, setR40Pair] = useState(null); // [R40 P1] 보스러시 선후 판별 카드
     const [r40Result, setR40Result] = useState(null); // [R40 P1] 보스러시 결과
+    const [r40Branch, setR40Branch] = useState(null); // [R40 P2] 역사의 갈림길 { stage, B }
     const [essenceToast, setEssenceToast] = useState(null);
     const [autoPassQuiz, setAutoPassQuiz] = useState(false);
     const [diffLite, setDiffLiteState] = useState(() => setDiffLite(diffLiteFromQuery()));
@@ -13220,6 +13292,7 @@
       st.ult = Math.min(100, st.ult + PARRY_ULT_GAIN);
       st.score += 500;
       g.parryCount = (g.parryCount || 0) + 1;
+      r40OnParry(g, p); // [R40 P2] 팔주령 번개 충격파
       // [R39 P2] 패링 보상 상향 — 반경 300 경직(기본의 2배) · 가드 브레이크 병종 자세 붕괴 · 각성 게이지 모드별 추가 · 90틱 확정 크리티컬 반격 창구
       {
         const M9 = r39Mode();
@@ -13261,7 +13334,7 @@
       const g = gameRef.current;
       const p = g.player;
       if (p.guardTimer > 0) {
-        if (GUARD_ACTIVE - p.guardTimer <= JUST_PARRY_WINDOW) {
+        if (GUARD_ACTIVE - p.guardTimer <= JUST_PARRY_WINDOW + (r40Has("jangtae") ? 2 : 0)) { // [R40 P2] 녹두장군 장태: 판정 +2틱
           justParry();
           return "parry";
         }
@@ -13276,7 +13349,8 @@
         g.guardCount = (g.guardCount || 0) + 1;
         return "guard";
       }
-      const dmg = Math.round(dmgBase * PLAYER_DMG_TAKEN);
+      if (r40ShieldBlock(g, p)) return "shield"; // [R40 P2] 팔만대장경 호부
+      const dmg = Math.round(dmgBase * PLAYER_DMG_TAKEN * r40TakenK(g, heavy)); // [R40 P2] 강타 경감 · 갈림길
       g.stats.hp = Math.max(0, g.stats.hp - dmg);
       // [R31] 홍건적 미션: 피격 수(3번째 피격에서 실패)
       const M31 = g.mission;
@@ -13439,9 +13513,9 @@
       const isCounter = target.windupTimer > 0;
       let dealtCrit = false;
       for (let h = 0; h < hitCount; h++) {
-        const isCrit = forceCrit || isCounter || Math.random() < (st.awakenedTier > 1 ? 0.68 : 0.45);
+        const isCrit = forceCrit || isCounter || Math.random() < (st.awakenedTier > 1 ? 0.68 : 0.45) + r40CritAdd(g, st); // [R40 P2] 칠지도 · 갈림길 치명타
         if (isCrit) dealtCrit = true;
-        const raw = (st.atk + st.level * 38) * dmgRatio * st.awakenedTier * (isCrit ? 1.95 : 1) * (isAerial ? 1.25 : 1) * (isCounter ? 1.35 : 1) * (g.charmTimer > 0 ? 1.3 : 1) * (g.relicBuff ? RELIC_ATK : 1) * (g.legend ? LEGEND_ATK : 1) * (g.r39sealBuff && g.tick < g.r39sealBuff.until ? g.r39sealBuff.atk : 1) * (g.r31buff && g.r31buff.seal > 0 ? R31_SEAL_ATK : 1) * (target === g.boss && target.fortress ? 1 - BUDDHA_DR : 1) * (0.92 + Math.random() * 0.16);
+        const raw = (st.atk + st.level * 38) * dmgRatio * st.awakenedTier * (isCrit ? 1.95 : 1) * (isAerial ? 1.25 : 1) * (isCounter ? 1.35 : 1) * (g.charmTimer > 0 ? 1.3 : 1) * (g.relicBuff ? RELIC_ATK : 1) * (g.legend ? LEGEND_ATK : 1) * (g.r39sealBuff && g.tick < g.r39sealBuff.until ? g.r39sealBuff.atk : 1) * r40AtkK(g, st) * (g.r31buff && g.r31buff.seal > 0 ? R31_SEAL_ATK : 1) * (target === g.boss && target.fortress ? 1 - BUDDHA_DR : 1) * (0.92 + Math.random() * 0.16);
         const finalDmg = Math.floor(raw);
         target.hp -= finalDmg;
         if (target === g.boss && target.fortress) target.hp = Math.max(target.hp, target.maxHp * BUDDHA_FLOOR);
@@ -13535,7 +13609,7 @@
       st.combo += hitCount;
       if (st.combo > st.maxCombo) st.maxCombo = st.combo;
       st.score += Math.floor(250 * hitCount * st.awakenedTier);
-      if (!g.ultSelfHit) st.ult = Math.min(100, st.ult + ULT_GAIN_PER_HIT * hitCount);
+      if (!g.ultSelfHit) st.ult = Math.min(100, st.ult + ULT_GAIN_PER_HIT * hitCount * r40UltK(g, st)); // [R40 P2] 태극기: 체력 35% 이하 각성 충전 ×1.5
     };
     // [R24] 유물 적중 효과(한 타격 묶음에 1회) — shard 관통 파편 · quake 대지 충격파 · ripple 공명 고리 · streak 질풍 줄기 · burst 화약 폭발
     const relicImpact = (R, x, z, dir, heavy) => {
@@ -14439,6 +14513,10 @@
           }
         }
       }
+      if (target.breakT > 0 && (p._atkSrc === "upper" || p._fin) && r40Has("axe")) { // [R40 P2] 석장리 주먹도끼
+        ratio *= 1.35;
+        r40Cnt(g, "axe");
+      }
       g.r39last = { unit: target.unit || target.mobRole || (target === g.boss ? "boss" : null), frontal: target.facing === -dir, src: p._atkSrc, ratio: +ratio.toFixed(3), crit, armor: target.superArmor || 0, brk: target.breakT || 0, cb: target._cbN || 0, tick: g.tick };
       return { ratio, crit };
     };
@@ -14472,6 +14550,7 @@
     // 틱마다: 슈퍼아머 · 자세 붕괴 타이머
     const r39TickAll = (g) => {
       r40Tick(g); // [R40 P1] 보스러시 타이머 · 스테이지 최대 콤보
+      r40TickP2(g); // [R40 P2] 화약 지뢰 · 유도 불화살
       if (g.boss && g.boss.r39enraged && !g.boss.dying && g.tick % 24 === 0) r38Hfx(23, g.boss.x, g.boss.z, 700, 1, 0, 2, "#f43f5e", 0); // [R39 P3] 광폭화 오라
       for (let i = 0; i < g.enemies.length; i++) {
         const e = g.enemies[i];
@@ -15268,6 +15347,7 @@
           const pp = g2.player;
           g2._cutAng = ah % 2 ? 0.55 : -0.42;
           checkMeleeHitbox(155, 62, 1.3 + ah * 0.08, 6, 7.5, 1, ah === 3);
+          if ((ah === 2 || ah === 3) && r40Has("bipa")) r40AirWave(g2, pp); // [R40 P2] 비파형 동검
           g2._cutAng = null;
           // [R30] 공중 입체 검기 · Lv.2+ 공중 2 · 3타 = X자 십자검기(비연 올려베기에서 이어지는 공중 연타)
           const C = R30C(g2);
@@ -15362,7 +15442,8 @@
       if (g.attackClassLog.length > 12) g.attackClassLog.shift();
       queueActiveFrame(T.hit, () => {
         const isFinisher = step === 4;
-        r38bFlair(g, p, isFinisher || step === 3 && g.stats.level < SKILL_LV.finisher); // [R38-2B] 마지막 타 플러리시(잔상 · 잔심 · 시대별 FX)
+        r38bFlair(g, p, isFinisher || step === 3 && g.stats.level < SKILL_LV.finisher);
+        if (isFinisher) r40OnFinisher(g, p); // [R40 P2] 신기전 · 갈림길(행주) // [R38-2B] 마지막 타 플러리시(잔상 · 잔심 · 시대별 FX)
         // [R24] 4타 피니시 첫 2회 안내(라틴 글자 — 전투 중 처음 보는 한글 글리프 래스터화로 생기는 프레임 튐 방지)
         if (isFinisher && (g.finisherShown = (g.finisherShown || 0) + 1) <= 2) addDamagePopup(p.x, p.z, p.y + 104, "4-HIT FINISH!", true, null, 0, "#38bdf8");
         const mx = p.x + p.facing * 72;
@@ -15511,7 +15592,8 @@
       if (p.cdDash > 0 || p.rush || p.plunge) return;
       const eObj = relicPal(g, eraObjOf());
       const evo = g.stats.level >= SKILL_LV.dashEvo;
-      p.cdDash = 150;
+      p.cdDash = r40Has("hwarang") ? 112 : 150; // [R40 P2] 화랑의 맹세 −25%
+      r40OnDash(g, p);
       p._dashTick = g.tick;
       p._spinAtk = p._r31slam = false;
       p.maxAttackTimer = 18;
@@ -15593,6 +15675,7 @@
       p.state = "ATTACK";
       p.atkAnim = "atk2";
       p._atkSrc = "upper";
+      r40OnUpper(g, p); // [R40 P2] 신기전
       p._spinAtk = p._r31slam = false;
       p._fin = false;
       p.vy = 12.2;
@@ -16487,6 +16570,7 @@
       const g = gameRef.current;
       const era = g.era;
       g.zoneState = "LOCKED";
+      r40OnEngage(g, zi); // [R40 P2] 갈림길(봉오동 매복)
       r38Burst(g, g.player.x, g.player.z, 1.6, eraObjOf().accentColor); // [R38] 구역 돌입 충격파
       g.waveSpawnCd = 34;
       g.hazardCd = 110;
@@ -16717,6 +16801,11 @@
       g.r39sealPending = null;
       g.r39sealBuff = null;
       g.r40stageRevives = 0; // [R40 P1] 등급(S/A/B/C) 계산용
+      R40_BR = null; // [R40 P2] 갈림길은 스테이지마다 새로
+      g.r40brName = g.r40brShort = null;
+      if (g.r40branch) delete g.r40branch[st];
+      g.r40mines = [];
+      g.r40arrows = [];
       g.r40stageMaxCombo = 0;
       g._r39stageLock = true;
       switchEraDirectly(S.era);
@@ -16946,7 +17035,7 @@
     // ── 시공의 균열: 오답 노트(문항 전체를 담아 두어 봉인전에서 다시 묻는다)
     const r40Wrong = (q, src, picked) => {
       if (!q) return null;
-      const rec = Array.isArray(q.opts) ? { id: String(q.id), src, q: q.q, opts: q.opts.slice(), a: q.a, exp: q.exp || "", p: picked, t: Date.now(), stage: R39_CUR_STAGE } : { id: String(q.id), src, q: q.question || q.title || "", opts: (q.options || []).map((o) => o.text), a: Math.max(0, (q.options || []).findIndex((o) => o.isCorrect)), exp: q.oneLineSummary || "", p: picked, t: Date.now(), stage: R39_CUR_STAGE };
+      const rec = Array.isArray(q.opts) ? { id: String(q.id), src, pass: q.src || "", q: q.q, opts: q.opts.slice(), a: q.a, exp: q.exp || "", p: picked, t: Date.now(), stage: R39_CUR_STAGE } : { id: String(q.id), src, q: q.question || q.title || "", opts: (q.options || []).map((o) => o.text), a: Math.max(0, (q.options || []).findIndex((o) => o.isCorrect)), exp: q.oneLineSummary || "", p: picked, t: Date.now(), stage: R39_CUR_STAGE };
       r40Save((sv) => {
         const C = sv.cracks;
         if (C.wrongQuizIds.includes(rec.id)) return;
@@ -17071,7 +17160,7 @@
       const C = sv.cracks;
       const n = C.wrongQuiz.length + C.wrongTimelineStages.length;
       const sets = [];
-      C.wrongQuiz.forEach((r) => r40ConfuseFor(r.q + " " + r.opts.join(" ")).forEach((S) => { if (!sets.includes(S)) sets.push(S); }));
+      C.wrongQuiz.forEach((r) => r40ConfuseFor((r.pass || "") + " " + r.q + " " + r.opts.join(" ")).forEach((S) => { if (!sets.includes(S)) sets.push(S); }));
       const showSets = L.all ? R40_CONFUSE : sets;
       const setView = (S, i) => H40("div", { key: "c" + i, className: "rounded-lg border border-amber-900/60 bg-slate-900 p-1.5 mb-1 grid grid-cols-2 gap-1 text-[9px]" },
         H40("div", null, H40("div", { className: "font-black text-amber-200" }, S.a[0] + " · " + S.a[1]), H40("div", { className: "text-slate-300" }, S.a[2])),
@@ -17081,7 +17170,7 @@
         H40("div", { className: "flex items-center justify-between gap-2 mb-1" },
           H40("div", { className: "text-[10px] text-slate-300 font-bold", "data-testid": "crack-stat" }, "오답 노트 " + C.wrongQuiz.length + " · 연표 봉인 실패 " + C.wrongTimelineStages.length + " · 봉인 누계 " + C.sealedCount),
           n ? H40("button", { onClick: r40CrackStart, "data-testid": "crack-start", className: "px-3 py-1.5 rounded-xl bg-rose-500 text-white font-black text-[11px] active:scale-95" }, "균열 봉인전 시작 (" + n + ")") : H40("span", { className: "text-[10px] text-emerald-300 font-black" }, "균열 없음 — 깨끗한 시공!")),
-        C.wrongQuiz.map((r, i) => H40("div", { key: r.id + "_" + i, className: "rounded-lg border border-rose-900/70 bg-rose-950/30 p-1.5 mb-1" }, H40("div", { className: "text-[10px] font-black text-rose-200" }, "✗ " + r.q), H40("div", { className: "text-[9px] text-slate-300" }, "정답: " + (r.opts[r.a] || "?") + (r.exp ? " — " + r.exp : "")))),
+        C.wrongQuiz.map((r, i) => H40("div", { key: r.id + "_" + i, className: "rounded-lg border border-rose-900/70 bg-rose-950/30 p-1.5 mb-1" }, r.pass ? H40("div", { className: "text-[9px] text-slate-400 leading-snug" }, r.pass) : null, H40("div", { className: "text-[10px] font-black text-rose-200" }, "✗ " + r.q), H40("div", { className: "text-[9px] text-slate-300" }, "정답: " + (r.opts[r.a] || "?") + (r.exp ? " — " + r.exp : "")))),
         C.wrongTimelineStages.map((st) => H40("div", { key: "t" + st, className: "rounded-lg border border-violet-900/70 bg-violet-950/30 p-1.5 mb-1 text-[10px] font-black text-violet-200" }, "⏳ STAGE " + st + " 연표 봉인 실패 — " + (R39_STAGES[st] || R39_STAGES[1]).zones.map((z) => z.b).join("-") + " 순서를 다시!")),
         H40("div", { className: "mt-2 flex items-center justify-between" }, H40("div", { className: "text-[10px] font-black text-amber-300" }, "🔍 헷갈리는 짝꿍 비교표 " + (L.all ? R40_CONFUSE.length + "세트 전체" : "자동 매칭 " + sets.length)), r40Btn(L.all ? "매칭만 보기" : "전체 " + R40_CONFUSE.length + "세트 보기", () => setR40Lib(Object.assign({}, L, { all: !L.all })), "bg-slate-900 border-amber-500/50 text-amber-200", { "data-testid": "confuse-toggle" })),
         showSets.length ? showSets.map(setView) : H40("div", { className: "text-[9px] text-slate-500" }, "오답에 맞는 짝꿍이 아직 없어요"));
@@ -17091,6 +17180,7 @@
       return H40("div", { "data-testid": "crack-trial" },
         H40("div", { className: "text-[10px] font-black text-rose-300 mb-1" }, "🜂 균열 봉인전 " + (T.idx + 1) + "/" + T.items.length + " · 봉인 " + T.sealed),
         it.kind === "quiz" ? H40("div", null,
+          it.r.pass ? H40("div", { className: "text-[10px] text-slate-300 leading-snug mb-1" }, it.r.pass) : null,
           H40("div", { className: "text-[12px] font-black text-slate-100 mb-1.5" }, it.r.q),
           H40("div", { className: "grid grid-cols-1 gap-1" }, it.r.opts.map((o, i) => H40("button", { key: i, "data-crack-opt": i, disabled: T.phase !== "ask", onClick: () => r40CrackAnswer(i), className: "text-left px-2 py-1.5 rounded-lg border font-bold text-[11px] " + (T.phase === "feedback" ? i === it.r.a ? "bg-emerald-900 border-emerald-400 text-emerald-100" : i === T.picked ? "bg-rose-900 border-rose-400 text-rose-100" : "bg-slate-900 border-slate-700 text-slate-500" : "bg-slate-900 border-slate-600 text-slate-200 active:bg-amber-400 active:text-slate-950") }, (i + 1) + ". " + o))),
           T.phase === "feedback" && it.r.exp ? H40("div", { className: "mt-1 text-[10px] text-amber-200" }, "💡 " + it.r.exp) : null)
@@ -17140,6 +17230,246 @@
         H40("button", { onClick: r40ResultOk, "data-testid": "rush-ok", className: "px-6 py-3 rounded-2xl bg-amber-400 text-slate-950 font-black" }, "확인 (타이틀로)"));
     };
     const r40RushHud = () => hud.r40rush ? H40("div", { className: "fixed top-1 left-1/2 -translate-x-1/2 z-40 pointer-events-none px-2 py-0.5 rounded-full bg-rose-950/90 border border-rose-400/70 text-rose-100 text-[10px] font-black tabular-nums", "data-testid": "rush-hud" }, "⏱ " + r40Mmss(hud.r40rush.left * 1000 / 60) + " · " + hud.r40rush.wins + "/3") : null;
+    // ═══════════ [R40 P2] 성물 12종 전투 효과 · 역사의 갈림길(App 범위) ═══════════
+    const r40EachNear = (g, x, z, rx, rz, fn) => { // 사건 때만 부른다(패링 · 폭발) — 매 틱 경로 아님
+      for (let i = 0; i < g.enemies.length; i++) {
+        const en = g.enemies[i];
+        if (en.state === "DYING" || en.state === "SPAWN") continue;
+        if (Math.abs(en.x - x) < rx && Math.abs(en.z - z) < rz) fn(en);
+      }
+      if (g.bossActive && g.boss && !g.boss.dying && Math.abs(g.boss.x - x) < rx + 40) fn(g.boss);
+    };
+    // (3) 팔주령 — 저스트 패링 때 주변 220px 번개 충격파
+    const r40OnParry = (g, p) => {
+      if (!r40Has("bell")) return;
+      r40Cnt(g, "bell");
+      r40EachNear(g, p.x, p.z, 220, 110, (en) => applyDamageToEnemy(en, 1.1, 6, 5, 1, true, en.x >= p.x ? 1 : -1));
+      addShock(p.x, p.z, "#7dd3fc", 220, 18);
+      r38Hfx(23, p.x, p.z, 420, 1, 0, 2.2, "#7dd3fc", 0);
+      addLight(p.x, p.z, p.y + 60, 220, "#7dd3fc", 0.9, 16);
+      addDamagePopup(p.x, p.z, p.y + 122, "팔주령 번개!", true, "주변 220px 충격파", 0, "#7dd3fc");
+      sfx("explosion", { v: 0.55 });
+    };
+    // (2) 빗살무늬 토기 — 15명 처치마다 체력 8% · 갈림길(청산리) 처치 각성
+    const r40OnKill = (g, en) => {
+      const st = g.stats;
+      g.r40kills = (g.r40kills || 0) + 1;
+      if (r40Has("pottery") && g.r40kills % 15 === 0 && st.hp > 0) {
+        const heal = Math.round(st.maxHp * 0.08);
+        st.hp = Math.min(st.maxHp, st.hp + heal);
+        r40Cnt(g, "pottery");
+        addDamagePopup(g.player.x, g.player.z, g.player.y + 104, "+" + heal, false, "빗살무늬 토기", 0, "#86efac");
+        sfx("heal");
+      }
+      if (R40_BR && R40_BR.ultOnKill) st.ult = Math.min(100, st.ult + R40_BR.ultOnKill);
+    };
+    // 투사체 저스트 패링 = 반사(기본 기믹) · (7) 해동성국의 인장 — 반사 피해 ×2.0 · 각성 +15
+    const r40Reflect = (g, s) => {
+      const p = g.player;
+      const dir = s.vx > 0 ? -1 : 1; // 쏜 쪽으로 되돌린다
+      const k = r40Has("balhae") ? 2 : 1;
+      g.projectiles.push({ x: p.x + dir * 44, z: p.z, y: s.y || 54, vx: dir * 24, facing: dir, eraNum: g.era, color1: "#fde047", color2: "#f59e0b", size: s.cannon ? 58 : 40, wz: 1.8, dmgRatio: (s.cannon ? 2.4 : 1.6) * k, hitCount: 1, life: 46, r40ref: k });
+      r40Cnt(g, "reflect");
+      if (k > 1) {
+        g.stats.ult = Math.min(100, g.stats.ult + 15);
+        r40Cnt(g, "balhae");
+      }
+      addDamagePopup(p.x, p.z, p.y + 76, "반사!", true, k > 1 ? "해동성국의 인장 ×2 · 각성 +15" : "투사체 패링", 0, "#fde047");
+    };
+    // (8) 팔만대장경 호부 — 구역당 1회 피격 무효
+    const r40ShieldBlock = (g, p) => {
+      if (!r40Has("tripitaka")) return false;
+      const key = R39_CUR_STAGE * 10 + g.zoneIdx;
+      if (g.r40shieldKey === key) return false;
+      g.r40shieldKey = key;
+      p.invincibleTimer = Math.max(p.invincibleTimer, 40);
+      r40Cnt(g, "tripitaka");
+      addDamagePopup(p.x, p.z, p.y + 60, "호부 보호막!", true, "구역당 1회 피격 무효", 0, "#fcd34d");
+      addShock(p.x, p.z, "#fcd34d", 120, 14);
+      sfx("guardUp");
+      return true;
+    };
+    // (9) 화통도감 화약통 — 돌진 경로에 지연 폭발 지뢰 2개 · (6) 화랑의 맹세 — 돌진 잔상 추가 타격
+    const r40OnDash = (g, p) => {
+      const x0 = p.x, z0 = p.z, f = p.facing;
+      if (r40Has("hwatong")) {
+        const M = g.r40mines || (g.r40mines = []);
+        M.push({ x: clamp(x0 + f * 90, 60, WORLD_WIDTH - 60), z: z0, t: 46 }, { x: clamp(x0 + f * 200, 60, WORLD_WIDTH - 60), z: z0, t: 58 });
+        r40Cnt(g, "mine", 2);
+      }
+      if (r40Has("hwarang")) addTimer(12, () => r40DashEcho(x0, z0, f));
+    };
+    const r40DashEcho = (x0, z0, f) => {
+      const g = gameRef.current;
+      const p = g.player;
+      let n = 0;
+      for (let i = 0; i < g.enemies.length; i++) {
+        const en = g.enemies[i];
+        if (en.state === "DYING" || en.state === "SPAWN") continue;
+        const dx = (en.x - x0) * f;
+        if (dx > -30 && dx < 320 && Math.abs(en.z - z0) < 72) {
+          applyDamageToEnemy(en, 0.7, 5, 3, 1, false, f);
+          n++;
+        }
+      }
+      if (g.bossActive && g.boss && !g.boss.dying) {
+        const dx = (g.boss.x - x0) * f;
+        if (dx > -40 && dx < 340) {
+          applyDamageToEnemy(g.boss, 0.7, 2, 2, 1, false, f);
+          n++;
+        }
+      }
+      for (let i = 0; i < 4; i++) p.ghosts.push({ x: x0 + f * i * 72, z: z0, y: 0, facing: f, anim: "run", fi: i % 6, name: "run", alpha: 0.62 - i * 0.1 });
+      pushSlashFx(x0 + f * 150, z0 - 56, 0.08, f, { len: 300, w: 4, dur: 220, sparks: 3 });
+      r40Cnt(g, "hwarang");
+      g.r40echoHits = (g.r40echoHits || 0) + n;
+    };
+    const r40MineBoom = (g, m) => {
+      explode(m.x, m.z, 24, 1.5, "#fb923c");
+      r40EachNear(g, m.x, m.z, 120, 74, (en) => applyDamageToEnemy(en, 1.5, 9, 8, 1, false, en.x >= m.x ? 1 : -1));
+      addTrauma(0.2);
+      sfx("bombBlast", { v: 0.6 });
+      r40Cnt(g, "mineBoom");
+    };
+    // (10) 행주 화차 신기전 — 4타 피니시 · 어퍼 때 유도 불화살 3발(갈림길 행주: 피니시 +1)
+    const r40FireArrows = (g, p, n) => {
+      if (n <= 0 || syncRef.current.gameState !== "PLAYING") return;
+      const A = g.r40arrows || (g.r40arrows = []);
+      const cand = [];
+      for (let i = 0; i < g.enemies.length; i++) {
+        const en = g.enemies[i];
+        if (en.state !== "DYING" && en.state !== "SPAWN" && Math.abs(en.x - p.x) < 640) cand.push(en);
+      }
+      if (g.bossActive && g.boss && !g.boss.dying) cand.push(g.boss);
+      cand.sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x));
+      for (let i = 0; i < n; i++) A.push({ x: p.x + p.facing * 20, z: p.z + (i - (n - 1) / 2) * 16, y: p.y + 70 + i * 8, dir: p.facing, target: cand.length ? cand[i % cand.length] : null, life: 64 });
+      r40Cnt(g, "arrows", n);
+      sfx("shot", { v: 0.7 });
+    };
+    const r40OnFinisher = (g, p) => {
+      const n = (r40Has("hwacha") ? 3 : 0) + (R40_BR && R40_BR.arrowFin ? R40_BR.arrowFin : 0);
+      if (n) addTimer(5, () => r40FireArrows(gameRef.current, gameRef.current.player, n));
+    };
+    const r40OnUpper = (g, p) => {
+      if (r40Has("hwacha")) addTimer(8, () => r40FireArrows(gameRef.current, gameRef.current.player, 3));
+    };
+    // (4) 비파형 동검 — 공중 공격 2 · 3타마다 관통 검기
+    const r40AirWave = (g, p) => {
+      const eObj = eraObjOf();
+      g.projectiles.push({ x: p.x + p.facing * 40, z: p.z, y: Math.max(24, p.y * 0.5), vx: p.facing * 20, facing: p.facing, eraNum: g.era, color1: eObj.trailMid, color2: eObj.trailOuter, size: 50, dmgRatio: 0.9, hitCount: 1, life: 34, hitIds: [], pierce: 5, r40wave: true });
+      r40Cnt(g, "bipa");
+    };
+    // 매 PLAYING 틱 — 지뢰 · 불화살(배열을 그 자리에서 돌린다 · 할당 없음)
+    const r40TickP2 = (g) => {
+      const M = g.r40mines;
+      if (M && M.length) for (let i = M.length - 1; i >= 0; i--) {
+        const m = M[i];
+        if (--m.t > 0) continue;
+        M.splice(i, 1);
+        r40MineBoom(g, m);
+      }
+      const A = g.r40arrows;
+      if (A && A.length) for (let i = A.length - 1; i >= 0; i--) {
+        const a = A[i];
+        const T = a.target;
+        if (T && T.hp > 0 && T.state !== "DYING" && (T !== g.boss || g.bossActive && g.boss === T)) {
+          a.x += (T.x - a.x) * 0.16;
+          a.z += (T.z - a.z) * 0.16;
+          a.y += ((T.y || 0) + 48 - a.y) * 0.16;
+          if (Math.abs(T.x - a.x) < 40 && Math.abs(T.z - a.z) < 36) {
+            applyDamageToEnemy(T, 0.85, 4, 3, 1, false, a.dir);
+            spawnHitSpark(a.x, a.z, a.y, false);
+            r40Cnt(g, "arrowHit");
+            A.splice(i, 1);
+            continue;
+          }
+        } else a.x += a.dir * 14;
+        if (--a.life <= 0) A.splice(i, 1);
+      }
+    };
+    // 갈림길(9A 봉오동) — 구역 돌입 뒤 매복: 화면의 적 전부 경직
+    const r40OnEngage = (g, zi) => {
+      if (!(R40_BR && R40_BR.ambush)) return;
+      const T = R40_BR.ambush;
+      addTimer(72, () => {
+        const gg = gameRef.current;
+        let n = 0;
+        for (let i = 0; i < gg.enemies.length; i++) {
+          const en = gg.enemies[i];
+          if (en.state === "DYING") continue;
+          en.hitStun = Math.max(en.hitStun || 0, T);
+          en.windupTimer = 0;
+          n++;
+        }
+        if (n) {
+          addDamagePopup(gg.player.x, gg.player.z, gg.player.y + 126, "매복 성공!", true, "적 " + n + "명 2.5초 경직", 0, "#a7f3d0");
+          sfx("warHorn", { r: 1.1, v: 0.8 });
+          gg.r40ambush = (gg.r40ambush || 0) + n;
+        }
+      });
+    };
+    // ── 역사의 갈림길
+    const r40BranchApply = (g, i, auto) => {
+      const B = R40_BRANCHES[R39_CUR_STAGE];
+      if (!B) return null;
+      const C = i === 1 ? B.b : B.a;
+      (g.r40branch || (g.r40branch = {}))[R39_CUR_STAGE] = C.key;
+      R40_BR = C.fx;
+      g.r40brName = C.name;
+      g.r40brShort = C.short;
+      const st = g.stats;
+      if (C.fx.heal) st.hp = Math.min(st.maxHp, st.hp + Math.round(st.maxHp * C.fx.heal));
+      if (C.fx.ult) st.ult = Math.max(st.ult, C.fx.ult);
+      (g.r40branchLog || (g.r40branchLog = [])).push({ stage: R39_CUR_STAGE, key: C.key, auto: !!auto, tick: g.tick });
+      setPlayerBubble("⑂ " + C.name + " — " + C.eff, 170);
+      addTimer(50, () => setCompanionBubble(C.story, 250));
+      return C;
+    };
+    const r40BranchOffer = (g) => {
+      const B = R40_BRANCHES[R39_CUR_STAGE];
+      if (!B || g.r40rush || syncRef.current.gameState !== "PLAYING" || g.r40branch && g.r40branch[R39_CUR_STAGE]) return false;
+      if (syncRef.current.autoPassQuiz) {
+        r40BranchApply(g, 0, true);
+        return true;
+      }
+      g.keys.left = g.keys.right = g.keys.up = g.keys.down = false;
+      setR40Branch({ stage: R39_CUR_STAGE, B });
+      setStateNow("BRANCH");
+      sfx("coin");
+      return true;
+    };
+    const r40BranchPick = (i) => {
+      const g = gameRef.current;
+      if (syncRef.current.gameState !== "BRANCH") return null;
+      sfx("levelup");
+      const C = r40BranchApply(g, i, false);
+      setR40Branch(null);
+      setStateNow("PLAYING");
+      return C && C.key;
+    };
+    const r40BranchPickRef = useRef(null);
+    r40BranchPickRef.current = r40BranchPick;
+    const r40BranchView = () => {
+      const V = r40Branch;
+      const B = V.B;
+      return H40("div", { className: "fixed inset-0 z-50 bg-slate-950/85 flex flex-col items-center justify-center gap-2 px-4", style: { pointerEvents: "auto" }, "data-testid": "branch" },
+        H40("div", { className: "text-amber-300 font-black text-sm text-center" }, "⑂ 역사의 갈림길 · STAGE " + V.stage),
+        H40("div", { className: "text-slate-200 font-bold text-[11px] text-center" }, B.title),
+        H40("div", { className: "grid grid-cols-2 gap-2 w-full max-w-md" }, [B.a, B.b].map((C, i) => H40("button", { key: C.key, "data-branch": i, onClick: () => r40BranchPick(i), className: "p-2.5 rounded-2xl border-2 text-left active:scale-95 " + (i === 0 ? "border-sky-400/70 bg-sky-950/70" : "border-rose-400/70 bg-rose-950/70") },
+          H40("div", { className: "text-[12px] font-black text-slate-100 leading-tight" }, (i + 1) + ". " + C.name),
+          H40("div", { className: "text-[9px] font-bold text-amber-200" }, C.sub),
+          H40("div", { className: "text-[10px] text-slate-300 mt-1 leading-snug" }, C.desc),
+          H40("div", { className: "text-[10px] font-black mt-1 leading-snug " + (i === 0 ? "text-sky-200" : "text-rose-200") }, "▶ " + C.eff)))),
+        H40("div", { className: "text-[9px] text-slate-400 text-center" }, "키보드 1 · 2 로도 고를 수 있어요 · 고른 길은 시공 서고의 연표 카드에 기록됩니다"));
+    };
+    // HUD 상단 — 장착 성물 미니 아이콘 + 고른 갈림길
+    const r40RelicChips = () => {
+      const eq = R40_SV.equippedRelics;
+      if (!eq.length && !hud.r40br) return null;
+      return H40("span", { className: "flex items-center gap-0.5 shrink-0", "data-testid": "relic-chips" },
+        eq.map((id) => { const R = r40RelicById(id); return R ? H40("span", { key: id, title: R.name + " — " + R.eff, "data-relic-chip": id, className: "text-[11px] leading-none" }, R.icon) : null; }),
+        hud.r40br ? H40("span", { className: "text-[8px] px-1 rounded-full border border-amber-400/60 text-amber-200 whitespace-nowrap", "data-testid": "branch-chip" }, "⑂" + hud.r40br) : null);
+    };
     const advanceToNextEraImmediate = () => {
       const g = gameRef.current;
       if (g.r40rush) { r40RushNext(g); return; } // [R40 P1] 보스러시: 다음 보스로
@@ -17642,6 +17972,14 @@
       g.hitStop = 0;
       g.liberated = false;
       g.r40rush = null; // [R40 P1]
+      R40_BR = null; // [R40 P2]
+      g.r40branch = {};
+      g.r40brName = g.r40brShort = null;
+      g.r40shieldKey = null;
+      g.r40kills = 0;
+      g.r40mines = [];
+      g.r40arrows = [];
+      g.r40fx = {};
       g.r40pair = null;
       g.r40stageRevives = 0;
       g.r40stageMaxCombo = 0;
@@ -17657,6 +17995,13 @@
         const k = r38KeyNorm(e); // [R38-2A] e.code 우선(한/영 전환에도 글자 키가 산다)
         if (e.key === "`") {
           setDevMode((v) => !v);
+          return;
+        }
+        if (syncRef.current.gameState === "BRANCH") { // [R40 P2] 역사의 갈림길 — 키보드 1 · 2
+          if ((k === "1" || k === "2") && k.length === 1) {
+            e.preventDefault();
+            if (r40BranchPickRef.current) r40BranchPickRef.current(Number(k) - 1);
+          }
           return;
         }
         if (syncRef.current.gameState === "RUSH_PAIR") { // [R40 P1] 선후 판별 — 키보드 1 · 2
@@ -19116,6 +19461,39 @@
         g.hfxDrawn = (g.hfxDrawn || 0) + live;
       };
       // 미션 보상 — 하늘에서 내려오는 빛기둥 속 아이템(1.4초)
+      // [R40 P2] 화약 지뢰(깜빡이는 심지) · 유도 불화살
+      const drawR40World = (g, S) => {
+        const M = g.r40mines;
+        if (M) for (let i = 0; i < M.length; i++) {
+          const m = M[i];
+          S.save();
+          S.fillStyle = "rgba(0,0,0,0.35)";
+          S.beginPath();
+          S.ellipse(m.x, m.z + 2, 15, 5, 0, 0, TAU);
+          S.fill();
+          S.fillStyle = "#3f2a14";
+          S.beginPath();
+          S.arc(m.x, m.z - 9, 10, 0, TAU);
+          S.fill();
+          S.strokeStyle = "#f59e0b";
+          S.lineWidth = 2;
+          S.stroke();
+          if ((m.t >> 2) % 2 === 0) {
+            S.globalCompositeOperation = "lighter";
+            S.drawImage(getGlowSprite("#f97316"), m.x - 14, m.z - 36, 28, 28);
+          }
+          S.restore();
+        }
+        const A = g.r40arrows;
+        if (A) for (let i = 0; i < A.length; i++) {
+          const a = A[i];
+          S.save();
+          S.globalCompositeOperation = "lighter";
+          S.drawImage(getGlowSprite("#fb923c"), a.x - 16, a.z - a.y - 16, 32, 32);
+          S.drawImage(getGlowSprite("#ffffff"), a.x - 5, a.z - a.y - 5, 10, 10);
+          S.restore();
+        }
+      };
       const drawR31Pick = (g, S) => {
         const K = g.r31pick;
         const t = (performance.now() - K.t0) / 1400;
@@ -20934,6 +21312,18 @@
           r40export: () => r40Export(),
           r40import: (t) => { const r = r40Import(t); r40Bump(); return r; },
           r40grade: () => r40GradeOf(gameRef.current),
+          // [R40 P2] 성물 · 갈림길 검증
+          r40give: (ids) => { r40Save((sv) => { (ids || []).forEach((id) => { if (r40RelicById(id) && !sv.unlockedRelics.includes(id)) sv.unlockedRelics.push(id); }); sv.equippedRelics = (ids || []).filter((id) => r40RelicById(id)).slice(0, 3); }); r40Bump(); return R40_SV.equippedRelics.slice(); },
+          r40fx: () => { const g = gameRef.current; return { fx: Object.assign({}, g.r40fx || {}), br: R40_BR, brName: g.r40brName || null, branch: Object.assign({}, g.r40branch || {}), mines: (g.r40mines || []).length, arrows: (g.r40arrows || []).length, shieldKey: g.r40shieldKey, kills: g.r40kills || 0, cdDash: g.player.cdDash, atkK: r40AtkK(g, g.stats), critAdd: r40CritAdd(g, g.stats), ultK: r40UltK(g, g.stats), state: syncRef.current.gameState, projectiles: g.projectiles.length, echoHits: g.r40echoHits || 0, ambush: g.r40ambush || 0 }; },
+          r40branch: () => r40BranchOffer(gameRef.current),
+          r40branchPick: (i) => r40BranchPick(i),
+          r40hurt: (dmg, heavy) => { const g = gameRef.current; g.player.invincibleTimer = 0; g.player.guardTimer = 0; const h0 = g.stats.hp; const res = hurtPlayer(dmg || 100, "DEV", "#ffffff", !!heavy); return { res, lost: h0 - g.stats.hp }; },
+          r40shot: (dmg, front, dist, guard) => { const g = gameRef.current; const p = g.player; const side = front === false ? -p.facing : p.facing; p.invincibleTimer = 0; p.guardTimer = guard === true ? GUARD_ACTIVE : guard ? guard : 0; (g.mobShots || (g.mobShots = [])).push({ x: p.x + side * (dist || 60), z: p.z, y: 54, vx: -side * 12, vz: 0, life: 40, dmg: dmg || 100, kind: "arrow", label: "DEV", src: "MID" }); return g.mobShots.length; },
+          r40kill: (k) => { const g = gameRef.current; for (let i = 0; i < (k || 1); i++) r40OnKill(g, null); return g.r40kills; },
+          r40dash: () => triggerEraDashSkill(),
+          r40upper: () => triggerEraUpperSkill(),
+          r40finisher: () => { const g = gameRef.current; r40OnFinisher(g, g.player); return true; },
+          r40airwave: () => { const g = gameRef.current; if (r40Has("bipa")) r40AirWave(g, g.player); return g.projectiles.length; },
           r39revive: () => {
             revivePlayer(true);
             return gameRef.current.stats.score;
@@ -22097,7 +22487,7 @@
             const k = clamp(((p.x - x0) * s.vx + (p.z - z0) * s.vz) / vv, 0, 1);
             if (Math.abs(p.x - (x0 + s.vx * k)) < 20 && Math.abs(p.z - (z0 + s.vz * k)) < 16) {
               logUnit(g, "hit", s.src);
-              hurtPlayer(Math.floor(s.dmg), s.label, "#fde047");
+              if (hurtPlayer(Math.floor(s.dmg * r40ShotK(g, s, p)), s.label, "#fde047") === "parry") r40Reflect(g, s); // [R40 P2] 투사체 패링 반사
               spawnSparks(p.x, p.z, s.y, 4, s.vx > 0 ? 1 : -1);
               SH.splice(i, 1);
               continue;
@@ -22652,6 +23042,7 @@
               g.zoneState = "GO";
               g.goT = 0;
               g.zoneIdx++;
+              if (g.zoneIdx === 1 && R40_BRANCHES[R39_CUR_STAGE]) addTimer(45, () => r40BranchOffer(gameRef.current)); // [R40 P2] 역사의 갈림길
               if (g.era === 1 && g.zoneIdx === 2) {
                 g.weatherMotes = makeMotes({ ...eObj, weatherType: "SEA_MIST" });
                 setCompanionBubble("\u{1F30A} \uBE59\uD558\uAE30\uAC00 \uC800\uBB3C\uC5B4 \uAC00\uC694! \uB2E4\uC74C\uC740 \uAE08\uAC15 \uAC15\uBCC0\uC758 1-2 \uC2E0\uC11D\uAE30 \uC815\uCC29 \uD130\uC608\uC694!", 140);
@@ -23153,6 +23544,7 @@
             if (!r37EnemyDown(en)) r36MobVoice(en, "die");
             // [R38] 처치 연출(잉크 폭발 · 충격 링 · 임팩트 라인 · 불꽃 · 불씨)
             r38Kill(g, en);
+            r40OnKill(g, en); // [R40 P2] 빗살무늬 토기 · 갈림길 처치 각성
             // [R29] 두 동강 처치는 조각이 미끄러져 떨어질 시간 26틱
             en.stateTimer = en._cut ? 26 : 20;
             en.hitStun = 99;
@@ -23321,6 +23713,7 @@
             score: st.score,
             continues: st.continues || 0, // [R39] 부활 횟수
             r40rush: g.r40rush && !g.r40rush.ended ? { left: Math.max(0, g.r40rushLeft || 0), wins: g.r40rush.wins } : null, // [R40 P1]
+            r40br: g.r40brShort || null, // [R40 P2]
             atk: st.atk,
             ult: st.ult,
             sub: st.sub,
@@ -24724,6 +25117,7 @@
         overlay.push((o) => drawR31Hfx(g, o));
         overlay.push((o) => drawR38Hfx(g, o)); // [R38] 과밀 이펙트 고정 풀(잉크 스플래시 · 참격호 · 충격 링 · 임팩트 라인)
         if (g.r31pick) overlay.push((o) => drawR31Pick(g, o));
+        if (g.r40mines && g.r40mines.length || g.r40arrows && g.r40arrows.length) overlay.push((o) => drawR40World(g, o)); // [R40 P2]
         if (g.mission || g.r31buff) screenOverlay.push((c) => drawR31Mission(g, c));
         PSM();
         drawMobShots(g);
@@ -25025,7 +25419,7 @@
           },
           "DEV"
         ))),
-        gameState !== "TITLE" && /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1 text-[10px] font-black tabular-nums" }, /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "SCORE ", /* @__PURE__ */ React.createElement("span", { className: "text-white" }, hud.score.toLocaleString()), hud.continues > 0 && /* @__PURE__ */ React.createElement("span", { className: "ml-1 text-rose-300" }, "부활 ", hud.continues)), /* @__PURE__ */ React.createElement("span", { className: "text-[9px] px-1.5 rounded-full border", style: { color: r39Mode().color, borderColor: r39Mode().color }, "data-testid": "mode-tag" }, r39Mode().tag), /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "HI ", /* @__PURE__ */ React.createElement("span", { className: "text-amber-300" }, Math.max(hiScore, hud.score).toLocaleString())), /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "\uACA9\uD30C ", /* @__PURE__ */ React.createElement("span", { className: "text-sky-300" }, Math.min(hud.kills, hud.killGoal || eraData.requiredKills), "/", hud.killGoal || eraData.requiredKills)), /* @__PURE__ */ React.createElement("span", { className: "text-rose-400 tracking-tighter", "aria-label": `\uBAA9\uC228 ${hud.lives}` }, "\u2665".repeat(Math.max(0, hud.lives)), /* @__PURE__ */ React.createElement("span", { className: "text-slate-700" }, "\u2665".repeat(Math.max(0, 3 - hud.lives))))),
+        gameState !== "TITLE" && /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1 text-[10px] font-black tabular-nums" }, /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "SCORE ", /* @__PURE__ */ React.createElement("span", { className: "text-white" }, hud.score.toLocaleString()), hud.continues > 0 && /* @__PURE__ */ React.createElement("span", { className: "ml-1 text-rose-300" }, "부활 ", hud.continues)), /* @__PURE__ */ React.createElement("span", { className: "text-[9px] px-1.5 rounded-full border", style: { color: r39Mode().color, borderColor: r39Mode().color }, "data-testid": "mode-tag" }, r39Mode().tag), r40RelicChips(), /* [R40 P2] */ /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "HI ", /* @__PURE__ */ React.createElement("span", { className: "text-amber-300" }, Math.max(hiScore, hud.score).toLocaleString())), /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "\uACA9\uD30C ", /* @__PURE__ */ React.createElement("span", { className: "text-sky-300" }, Math.min(hud.kills, hud.killGoal || eraData.requiredKills), "/", hud.killGoal || eraData.requiredKills)), /* @__PURE__ */ React.createElement("span", { className: "text-rose-400 tracking-tighter", "aria-label": `\uBAA9\uC228 ${hud.lives}` }, "\u2665".repeat(Math.max(0, hud.lives)), /* @__PURE__ */ React.createElement("span", { className: "text-slate-700" }, "\u2665".repeat(Math.max(0, 3 - hud.lives))))),
         devMode && /* @__PURE__ */ React.createElement("div", { className: "space-y-1 bg-fuchsia-950/40 border border-fuchsia-500/40 rounded-lg p-1.5" }, /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-6 gap-1" }, ERAS_DATA.map((eItem) => /* @__PURE__ */ React.createElement(
           "button",
           {
@@ -25576,7 +25970,7 @@
             /* @__PURE__ */ React.createElement("span", null, o)
           );
         })), lt.phase === "feedback" && /* @__PURE__ */ React.createElement("div", { className: "text-[11px] font-bold text-slate-300 leading-snug" }, q.exp))));
-      })(), gameState === "TITLE" && r40Lib ? r40LibView() : null, gameState === "RUSH_PAIR" && r40Pair ? r40PairView() : null, gameState === "R40_RESULT" && r40Result ? r40ResultView() : null, gameState === "PLAYING" ? r40RushHud() : null, /* [R40 P1] */
+      })(), gameState === "TITLE" && r40Lib ? r40LibView() : null, gameState === "RUSH_PAIR" && r40Pair ? r40PairView() : null, gameState === "R40_RESULT" && r40Result ? r40ResultView() : null, gameState === "PLAYING" ? r40RushHud() : null, /* [R40 P1] */ gameState === "BRANCH" && r40Branch ? r40BranchView() : null, /* [R40 P2] */
       gameState === "SEAL_TRIAL" && sealTrial && (() => {
         // [R39 P3] 시공 순서 봉인 오버레이 — 5초 바 · 사건 카드(터치 · 1~4) · 결과
         const T = sealTrial;

@@ -219,7 +219,7 @@
     // ── 시공의 균열: 오답 노트(문항 전체를 담아 두어 봉인전에서 다시 묻는다)
     const r40Wrong = (q, src, picked) => {
       if (!q) return null;
-      const rec = Array.isArray(q.opts) ? { id: String(q.id), src, q: q.q, opts: q.opts.slice(), a: q.a, exp: q.exp || "", p: picked, t: Date.now(), stage: R39_CUR_STAGE } : { id: String(q.id), src, q: q.question || q.title || "", opts: (q.options || []).map((o) => o.text), a: Math.max(0, (q.options || []).findIndex((o) => o.isCorrect)), exp: q.oneLineSummary || "", p: picked, t: Date.now(), stage: R39_CUR_STAGE };
+      const rec = Array.isArray(q.opts) ? { id: String(q.id), src, pass: q.src || "", q: q.q, opts: q.opts.slice(), a: q.a, exp: q.exp || "", p: picked, t: Date.now(), stage: R39_CUR_STAGE } : { id: String(q.id), src, q: q.question || q.title || "", opts: (q.options || []).map((o) => o.text), a: Math.max(0, (q.options || []).findIndex((o) => o.isCorrect)), exp: q.oneLineSummary || "", p: picked, t: Date.now(), stage: R39_CUR_STAGE };
       r40Save((sv) => {
         const C = sv.cracks;
         if (C.wrongQuizIds.includes(rec.id)) return;
@@ -344,7 +344,7 @@
       const C = sv.cracks;
       const n = C.wrongQuiz.length + C.wrongTimelineStages.length;
       const sets = [];
-      C.wrongQuiz.forEach((r) => r40ConfuseFor(r.q + " " + r.opts.join(" ")).forEach((S) => { if (!sets.includes(S)) sets.push(S); }));
+      C.wrongQuiz.forEach((r) => r40ConfuseFor((r.pass || "") + " " + r.q + " " + r.opts.join(" ")).forEach((S) => { if (!sets.includes(S)) sets.push(S); }));
       const showSets = L.all ? R40_CONFUSE : sets;
       const setView = (S, i) => H40("div", { key: "c" + i, className: "rounded-lg border border-amber-900/60 bg-slate-900 p-1.5 mb-1 grid grid-cols-2 gap-1 text-[9px]" },
         H40("div", null, H40("div", { className: "font-black text-amber-200" }, S.a[0] + " · " + S.a[1]), H40("div", { className: "text-slate-300" }, S.a[2])),
@@ -354,7 +354,7 @@
         H40("div", { className: "flex items-center justify-between gap-2 mb-1" },
           H40("div", { className: "text-[10px] text-slate-300 font-bold", "data-testid": "crack-stat" }, "오답 노트 " + C.wrongQuiz.length + " · 연표 봉인 실패 " + C.wrongTimelineStages.length + " · 봉인 누계 " + C.sealedCount),
           n ? H40("button", { onClick: r40CrackStart, "data-testid": "crack-start", className: "px-3 py-1.5 rounded-xl bg-rose-500 text-white font-black text-[11px] active:scale-95" }, "균열 봉인전 시작 (" + n + ")") : H40("span", { className: "text-[10px] text-emerald-300 font-black" }, "균열 없음 — 깨끗한 시공!")),
-        C.wrongQuiz.map((r, i) => H40("div", { key: r.id + "_" + i, className: "rounded-lg border border-rose-900/70 bg-rose-950/30 p-1.5 mb-1" }, H40("div", { className: "text-[10px] font-black text-rose-200" }, "✗ " + r.q), H40("div", { className: "text-[9px] text-slate-300" }, "정답: " + (r.opts[r.a] || "?") + (r.exp ? " — " + r.exp : "")))),
+        C.wrongQuiz.map((r, i) => H40("div", { key: r.id + "_" + i, className: "rounded-lg border border-rose-900/70 bg-rose-950/30 p-1.5 mb-1" }, r.pass ? H40("div", { className: "text-[9px] text-slate-400 leading-snug" }, r.pass) : null, H40("div", { className: "text-[10px] font-black text-rose-200" }, "✗ " + r.q), H40("div", { className: "text-[9px] text-slate-300" }, "정답: " + (r.opts[r.a] || "?") + (r.exp ? " — " + r.exp : "")))),
         C.wrongTimelineStages.map((st) => H40("div", { key: "t" + st, className: "rounded-lg border border-violet-900/70 bg-violet-950/30 p-1.5 mb-1 text-[10px] font-black text-violet-200" }, "⏳ STAGE " + st + " 연표 봉인 실패 — " + (R39_STAGES[st] || R39_STAGES[1]).zones.map((z) => z.b).join("-") + " 순서를 다시!")),
         H40("div", { className: "mt-2 flex items-center justify-between" }, H40("div", { className: "text-[10px] font-black text-amber-300" }, "🔍 헷갈리는 짝꿍 비교표 " + (L.all ? R40_CONFUSE.length + "세트 전체" : "자동 매칭 " + sets.length)), r40Btn(L.all ? "매칭만 보기" : "전체 " + R40_CONFUSE.length + "세트 보기", () => setR40Lib(Object.assign({}, L, { all: !L.all })), "bg-slate-900 border-amber-500/50 text-amber-200", { "data-testid": "confuse-toggle" })),
         showSets.length ? showSets.map(setView) : H40("div", { className: "text-[9px] text-slate-500" }, "오답에 맞는 짝꿍이 아직 없어요"));
@@ -364,6 +364,7 @@
       return H40("div", { "data-testid": "crack-trial" },
         H40("div", { className: "text-[10px] font-black text-rose-300 mb-1" }, "🜂 균열 봉인전 " + (T.idx + 1) + "/" + T.items.length + " · 봉인 " + T.sealed),
         it.kind === "quiz" ? H40("div", null,
+          it.r.pass ? H40("div", { className: "text-[10px] text-slate-300 leading-snug mb-1" }, it.r.pass) : null,
           H40("div", { className: "text-[12px] font-black text-slate-100 mb-1.5" }, it.r.q),
           H40("div", { className: "grid grid-cols-1 gap-1" }, it.r.opts.map((o, i) => H40("button", { key: i, "data-crack-opt": i, disabled: T.phase !== "ask", onClick: () => r40CrackAnswer(i), className: "text-left px-2 py-1.5 rounded-lg border font-bold text-[11px] " + (T.phase === "feedback" ? i === it.r.a ? "bg-emerald-900 border-emerald-400 text-emerald-100" : i === T.picked ? "bg-rose-900 border-rose-400 text-rose-100" : "bg-slate-900 border-slate-700 text-slate-500" : "bg-slate-900 border-slate-600 text-slate-200 active:bg-amber-400 active:text-slate-950") }, (i + 1) + ". " + o))),
           T.phase === "feedback" && it.r.exp ? H40("div", { className: "mt-1 text-[10px] text-amber-200" }, "💡 " + it.r.exp) : null)

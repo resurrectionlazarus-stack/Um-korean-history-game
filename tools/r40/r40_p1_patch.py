@@ -201,7 +201,8 @@ rep("""      })(), gameState === "SEAL_TRIAL" && sealTrial && (() => {""",
 rep("""  @keyframes r39seal { from { width: 100%; } to { width: 0%; } } /* [R39 P3] 시공 순서 봉인 5초 바 */""",
     """  @keyframes r39seal { from { width: 100%; } to { width: 0%; } } /* [R39 P3] 시공 순서 봉인 5초 바 */
   #root [data-r40-scroll], #root [data-r40-scroll] * { touch-action: pan-x pan-y !important; } /* [R40 P1] 시공 서고는 손가락 스크롤 허용(iOS 핫픽스 예외) */
-  #root textarea { -webkit-user-select: text !important; user-select: text !important; } /* [R40 P1] 기록 내보내기 칸은 글자 선택 허용 */""")
+  #root textarea { -webkit-user-select: text !important; user-select: text !important; } /* [R40 P1] 기록 내보내기 칸은 글자 선택 허용 */
+""" + readf("r40_css.css").rstrip("\n"))
 
 # ───────── 15. DEV 훅 ─────────
 rep("""          r39revive: () => {""",
