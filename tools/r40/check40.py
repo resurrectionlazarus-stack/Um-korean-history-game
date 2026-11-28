@@ -37,6 +37,7 @@ need = {
     3: [("시네마틱 엔진", r'setStateNow\("CINEMA"\)'), ("10초 저격 미니게임", r'setStateNow\("SNIPE"\)'), ("컷신 대본 5종", r"var R40_CINE = "), ("장태 기믹", r"g\.r40jt = "), ("수자기 컷신", r"sujagi: \{ shots"), ("개틀링 컷신", r"gatling: \{ shots"), ("삼전도 컷신", r"samjeondo: \{ shots"), ("궁예 · 고려 건국 컷신", r"goryeo: \{ shots"), ("아지발도 · 위화도 컷신", r"wihwado: \{ shots"), ("청해진 포격 반사", r"r40ShipHit\(g\)"), ("의병 봉기", r"r40UprisingRise"), ("봉오동 매복 신호", r"r40SignalFire"), ("간도 피란민 호위", r"r40RefugeeStart"), ("스테이지 구역 매핑", r"var R40_ROSTER_MAP = ")],
     4: [("CHANGELOG 생성은 파일로", None)],
     5: [],
+    6: [],
 }
 for ph in range(1, phase + 1):
     for label, pat in need.get(ph, []):
@@ -110,6 +111,24 @@ if phase >= 5:
     chk("P5 220장 규격 감사(audit_pack: 크기 · WebP · 알파 · 접지 · 잘림 · 흰 바탕)", r5.returncode == 0, (r5.stdout.strip().splitlines() or [""])[-1])
     tune = os.path.join(here, "final", "bg_tune.json")
     chk("P5 배경 11장 시인성 정책표(bg_tune.json)", os.path.exists(tune) and len(json.load(open(tune, encoding="utf-8"))) == 11)
+
+if phase >= 6:
+    print("== ②-6 최종 마스터 아트팩 STEP 2(220장 전량 코드 연결) ==")
+    for label, pat in [
+        ("스테이지 원화 표", r"var R40_STAGE_ART = \{"), ("스테이지 묶음 로더", r"function loadStageArt\("), ("시대 + 스테이지 한 벌", r"function r40ArtView\("), ("구역 배경 이름 · 기준점", r"var r40PlateAnch = "),
+        ("조연 · 오브젝트 깊이 순서", r"const r40PushEnts = "), ("도보 보스 · 5자세 중간보스 자세 함수", r"BOSS_POSE\.r40foot = r40FootBossPose"), ("2페이즈 원화 교체(ST.6 · ST.7)", r"var R40_BOSS_PHASE2 = \{"),
+        ("개틀링 진지(idle + fire1/fire2 화염)", r"const drawR40Gatling = "), ("신숭겸 구출", r"const r40SsgStart = "), ("새 병종 11종", r"GATLING: \{ era: 5"), ("4막 보스 전 웨이브", r"var R40_Z4_WAVES = "),
+        ("새 컷신 3편(발해 멸망 · 만부교 · 간도 참변)", r"C\.balhae = \{ shots.*\n.*\n.*C\.manbugyo = |C\.gando = \{ shots"), ("저격 화면 원화 + unmasked", r"const r40SnipeDrawArt = "), ("검기 3종 · 등급표", r"var R40_SLASH_TIER = "),
+        ("이펙트 풀(고정 40칸)", r"const r40FxRef = useRef\(null\)"), ("주인공 · 병종 빛 테두리", r"const r40HeroRim = "),
+    ]:
+        chk(f"P6 {label}", len(re.findall(pat, t)) >= 1)
+    cine = set(re.findall(r'c40Art\("([a-z0-9_]+)"\)', t)) | set(re.findall(r'art\("[a-z_]+", \d, "([a-z0-9_]+)"', t))
+    chk("P6 컷신 원화 28장 연결(27샷 + 저격 배경)", len(cine) == 28, f"{len(cine)}장")
+    ev = os.path.join(here, "final", "evidence", "r40artFiles.json")
+    cmd = [sys.executable, "-I", "-X", "utf8", os.path.join(here, "final", "asset_audit.py"), root] + (["--dynamic", ev] if os.path.exists(ev) else [])
+    r6 = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+    line6 = [ln for ln in r6.stdout.splitlines() if "220" in ln and ln.startswith(("PASS", "FAIL"))]
+    chk("P6 연결 감사(asset_audit: 미참조 0 · 고아 0 · 404 0 · png 0)", r6.returncode == 0, " / ".join(ln[6:60] for ln in line6[:3]))
 
 print("== ③ R39 핵심 보존(회귀 금지) ==")
 for label, pat, mn in [

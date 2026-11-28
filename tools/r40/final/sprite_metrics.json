@@ -1,0 +1,979 @@
+{
+ "st04_boss_khitan": {
+  "dir": "boss",
+  "poses": [
+   "hit",
+   "idle",
+   "slash",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 327,
+  "bodyTop": 58,
+  "top": 58,
+  "bot": 599,
+  "feet": [
+   [
+    162,
+    227
+   ],
+   [
+    413,
+    492
+   ]
+  ],
+  "x": [
+   14,
+   753
+  ],
+  "walkDX": {
+   "walk": 56
+  }
+ },
+ "st05_boss_gyeonhwon": {
+  "dir": "boss",
+  "poses": [
+   "hit",
+   "idle",
+   "slash",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 274,
+  "bodyTop": 35,
+  "top": 35,
+  "bot": 599,
+  "feet": [
+   [
+    112,
+    174
+   ],
+   [
+    339,
+    437
+   ]
+  ],
+  "x": [
+   54,
+   755
+  ],
+  "walkDX": {
+   "walk": 60
+  }
+ },
+ "st05_boss_singeom": {
+  "dir": "boss",
+  "poses": [
+   "hit",
+   "idle",
+   "slash",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 336,
+  "bodyTop": 96,
+  "top": 35,
+  "bot": 599,
+  "feet": [
+   [
+    130,
+    542
+   ]
+  ],
+  "x": [
+   17,
+   755
+  ],
+  "walkDX": {
+   "walk": 38
+  }
+ },
+ "st06_boss_ajibaldo": {
+  "dir": "boss",
+  "poses": [
+   "hit",
+   "idle",
+   "slash",
+   "unmasked",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 370,
+  "bodyTop": 16,
+  "top": 16,
+  "bot": 599,
+  "feet": [
+   [
+    222,
+    519
+   ]
+  ],
+  "x": [
+   22,
+   732
+  ],
+  "walkDX": {
+   "walk": 10
+  }
+ },
+ "st07_boss_ukita": {
+  "dir": "boss",
+  "poses": [
+   "cone",
+   "hit",
+   "idle",
+   "volley",
+   "walk1",
+   "walk2"
+  ],
+  "ref": "idle",
+  "anchorX": 296,
+  "bodyTop": 16,
+  "top": 16,
+  "bot": 599,
+  "feet": [
+   [
+    76,
+    517
+   ]
+  ],
+  "x": [
+   43,
+   753
+  ],
+  "walkDX": {
+   "walk1": 16,
+   "walk2": 60
+  }
+ },
+ "st07_boss_yonggoldae_foot": {
+  "dir": "boss",
+  "poses": [
+   "hit",
+   "idle",
+   "slash",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 373,
+  "bodyTop": 21,
+  "top": 16,
+  "bot": 599,
+  "feet": [
+   [
+    170,
+    576
+   ]
+  ],
+  "x": [
+   105,
+   753
+  ],
+  "walkDX": {
+   "walk": 26
+  }
+ },
+ "st08_boss_gyeonggun": {
+  "dir": "boss",
+  "poses": [
+   "cone",
+   "hit",
+   "idle",
+   "volley",
+   "walk1",
+   "walk2"
+  ],
+  "ref": "idle",
+  "anchorX": 390,
+  "bodyTop": 41,
+  "top": 41,
+  "bot": 599,
+  "feet": [
+   [
+    274,
+    321
+   ],
+   [
+    464,
+    507
+   ]
+  ],
+  "x": [
+   223,
+   616
+  ],
+  "walkDX": {
+   "walk1": 18,
+   "walk2": 12
+  }
+ },
+ "st08_boss_ugeumchi": {
+  "dir": "boss",
+  "poses": [
+   "hit",
+   "idle",
+   "slash",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 286,
+  "bodyTop": 35,
+  "top": 35,
+  "bot": 599,
+  "feet": [
+   [
+    191,
+    217
+   ],
+   [
+    288,
+    381
+   ]
+  ],
+  "x": [
+   80,
+   755
+  ],
+  "walkDX": {
+   "walk": 60
+  }
+ },
+ "st09_boss_gando": {
+  "dir": "boss",
+  "poses": [
+   "hit",
+   "idle",
+   "slash",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 389,
+  "bodyTop": 35,
+  "top": 35,
+  "bot": 599,
+  "feet": [
+   [
+    215,
+    269
+   ],
+   [
+    524,
+    563
+   ]
+  ],
+  "x": [
+   194,
+   612
+  ],
+  "walkDX": {
+   "walk": -2
+  }
+ },
+ "st10_mid_kenpei": {
+  "dir": "boss",
+  "poses": [
+   "hit",
+   "idle",
+   "slash",
+   "walk1",
+   "walk2"
+  ],
+  "ref": "idle",
+  "anchorX": 388,
+  "bodyTop": 16,
+  "top": 16,
+  "bot": 599,
+  "feet": [
+   [
+    297,
+    344
+   ],
+   [
+    466,
+    480
+   ]
+  ],
+  "x": [
+   247,
+   548
+  ],
+  "walkDX": {
+   "walk1": 46,
+   "walk2": -12
+  }
+ },
+ "st10_mid_kwantung": {
+  "dir": "boss",
+  "poses": [
+   "hit",
+   "idle",
+   "slash",
+   "walk1",
+   "walk2"
+  ],
+  "ref": "idle",
+  "anchorX": 390,
+  "bodyTop": 16,
+  "top": 16,
+  "bot": 599,
+  "feet": [
+   [
+    286,
+    338
+   ],
+   [
+    461,
+    494
+   ]
+  ],
+  "x": [
+   243,
+   555
+  ],
+  "walkDX": {
+   "walk1": 22,
+   "walk2": 24
+  }
+ },
+ "st08_flag": {
+  "dir": "fx",
+  "poses": [
+   "boguk"
+  ],
+  "ref": "boguk",
+  "anchorX": 242,
+  "bodyTop": 22,
+  "top": 22,
+  "bot": 469,
+  "feet": [
+   [
+    233,
+    250
+   ]
+  ],
+  "x": [
+   217,
+   500
+  ],
+  "walkDX": {}
+ },
+ "st08_gatling": {
+  "dir": "mob",
+  "poses": [
+   "fire1",
+   "fire2"
+  ],
+  "ref": "fire1",
+  "anchorX": 230,
+  "bodyTop": 209,
+  "top": 198,
+  "bot": 469,
+  "feet": [
+   [
+    131,
+    267
+   ],
+   [
+    298,
+    329
+   ]
+  ],
+  "x": [
+   43,
+   501
+  ],
+  "walkDX": {}
+ },
+ "st08_jangtae": {
+  "dir": "fx",
+  "poses": [
+   "roll_1",
+   "roll_2",
+   "roll_3",
+   "roll_4"
+  ],
+  "ref": "roll_1",
+  "anchorX": 248,
+  "bodyTop": 38,
+  "top": 38,
+  "bot": 469,
+  "feet": [
+   [
+    190,
+    203
+   ],
+   [
+    243,
+    255
+   ],
+   [
+    295,
+    307
+   ]
+  ],
+  "x": [
+   41,
+   471
+  ],
+  "walkDX": {}
+ },
+ "st09_sujagi": {
+  "dir": "fx",
+  "poses": [
+   "fallen",
+   "wave1",
+   "wave2"
+  ],
+  "ref": "fallen",
+  "anchorX": 234,
+  "bodyTop": 234,
+  "top": 221,
+  "bot": 469,
+  "feet": [
+   [
+    87,
+    106
+   ],
+   [
+    211,
+    381
+   ]
+  ],
+  "x": [
+   87,
+   381
+  ],
+  "walkDX": {}
+ },
+ "st05_shinsunggyeom": {
+  "dir": "hero",
+  "poses": [
+   "fight",
+   "hit",
+   "idle"
+  ],
+  "ref": "idle",
+  "anchorX": 249,
+  "bodyTop": 33,
+  "top": 33,
+  "bot": 469,
+  "feet": [
+   [
+    104,
+    148
+   ],
+   [
+    332,
+    394
+   ]
+  ],
+  "x": [
+   59,
+   459
+  ],
+  "walkDX": {}
+ },
+ "st07_gwakjaeu": {
+  "dir": "hero",
+  "poses": [
+   "atk",
+   "idle",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 173,
+  "bodyTop": 27,
+  "top": 27,
+  "bot": 469,
+  "feet": [
+   [
+    156,
+    190
+   ]
+  ],
+  "x": [
+   125,
+   352
+  ],
+  "walkDX": {
+   "walk": 10
+  }
+ },
+ "st09_eojaeyeon": {
+  "dir": "hero",
+  "poses": [
+   "fall",
+   "idle",
+   "slash"
+  ],
+  "ref": "idle",
+  "anchorX": 234,
+  "bodyTop": 33,
+  "top": 33,
+  "bot": 469,
+  "feet": [
+   [
+    171,
+    204
+   ],
+   [
+    273,
+    298
+   ]
+  ],
+  "x": [
+   128,
+   338
+  ],
+  "walkDX": {}
+ },
+ "st09_kimjwajin": {
+  "dir": "hero",
+  "poses": [
+   "atk1",
+   "idle",
+   "point"
+  ],
+  "ref": "idle",
+  "anchorX": 234,
+  "bodyTop": 32,
+  "top": 32,
+  "bot": 469,
+  "feet": [
+   [
+    156,
+    193
+   ],
+   [
+    292,
+    311
+   ]
+  ],
+  "x": [
+   134,
+   348
+  ],
+  "walkDX": {}
+ },
+ "era5_gunner_demon": {
+  "dir": "mob",
+  "poses": [
+   "atk",
+   "idle",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 260,
+  "bodyTop": 34,
+  "top": 34,
+  "bot": 469,
+  "feet": [
+   [
+    146,
+    184
+   ],
+   [
+    311,
+    374
+   ]
+  ],
+  "x": [
+   146,
+   493
+  ],
+  "walkDX": {
+   "walk": 8
+  }
+ },
+ "era5_samurai_demon": {
+  "dir": "mob",
+  "poses": [
+   "atk",
+   "idle",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 222,
+  "bodyTop": 16,
+  "top": 16,
+  "bot": 469,
+  "feet": [
+   [
+    62,
+    106
+   ],
+   [
+    317,
+    383
+   ]
+  ],
+  "x": [
+   53,
+   497
+  ],
+  "walkDX": {
+   "walk": 60
+  }
+ },
+ "st05_hubaekje_cav": {
+  "dir": "mob",
+  "poses": [
+   "atk",
+   "idle",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 266,
+  "bodyTop": 115,
+  "top": 16,
+  "bot": 469,
+  "feet": [
+   [
+    174,
+    227
+   ],
+   [
+    306,
+    357
+   ]
+  ],
+  "x": [
+   146,
+   426
+  ],
+  "walkDX": {
+   "walk": -20
+  }
+ },
+ "st05_hubaekje_inf": {
+  "dir": "mob",
+  "poses": [
+   "atk",
+   "idle",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 262,
+  "bodyTop": 35,
+  "top": 35,
+  "bot": 469,
+  "feet": [
+   [
+    144,
+    182
+   ],
+   [
+    315,
+    381
+   ]
+  ],
+  "x": [
+   71,
+   442
+  ],
+  "walkDX": {
+   "walk": -46
+  }
+ },
+ "st07_qing_archer": {
+  "dir": "mob",
+  "poses": [
+   "atk",
+   "idle",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 274,
+  "bodyTop": 33,
+  "top": 33,
+  "bot": 469,
+  "feet": [
+   [
+    183,
+    224
+   ],
+   [
+    303,
+    366
+   ]
+  ],
+  "x": [
+   140,
+   440
+  ],
+  "walkDX": {
+   "walk": 14
+  }
+ },
+ "st07_qing_axe": {
+  "dir": "mob",
+  "poses": [
+   "atk",
+   "idle",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 214,
+  "bodyTop": 16,
+  "top": 16,
+  "bot": 469,
+  "feet": [
+   [
+    69,
+    117
+   ],
+   [
+    288,
+    360
+   ]
+  ],
+  "x": [
+   42,
+   496
+  ],
+  "walkDX": {
+   "walk": 16
+  }
+ },
+ "st07_qing_saber": {
+  "dir": "mob",
+  "poses": [
+   "atk",
+   "idle",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 232,
+  "bodyTop": 16,
+  "top": 16,
+  "bot": 469,
+  "feet": [
+   [
+    96,
+    142
+   ],
+   [
+    286,
+    369
+   ]
+  ],
+  "x": [
+   59,
+   496
+  ],
+  "walkDX": {
+   "walk": 34
+  }
+ },
+ "st07_ronin": {
+  "dir": "mob",
+  "poses": [
+   "atk",
+   "idle",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 239,
+  "bodyTop": 16,
+  "top": 16,
+  "bot": 469,
+  "feet": [
+   [
+    85,
+    130
+   ],
+   [
+    315,
+    393
+   ]
+  ],
+  "x": [
+   69,
+   497
+  ],
+  "walkDX": {
+   "walk": 44
+  }
+ },
+ "st07_uibyeong_a": {
+  "dir": "mob",
+  "poses": [
+   "atk",
+   "fall",
+   "idle",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 256,
+  "bodyTop": 45,
+  "top": 45,
+  "bot": 469,
+  "feet": [
+   [
+    151,
+    192
+   ],
+   [
+    349,
+    360
+   ]
+  ],
+  "x": [
+   87,
+   393
+  ],
+  "walkDX": {
+   "walk": 18
+  }
+ },
+ "st07_yari": {
+  "dir": "mob",
+  "poses": [
+   "atk",
+   "idle",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 182,
+  "bodyTop": 59,
+  "top": 59,
+  "bot": 469,
+  "feet": [
+   [
+    32,
+    75
+   ],
+   [
+    261,
+    331
+   ]
+  ],
+  "x": [
+   14,
+   496
+  ],
+  "walkDX": {
+   "walk": -2
+  }
+ },
+ "st08_gwangun_gunner": {
+  "dir": "mob",
+  "poses": [
+   "atk",
+   "idle",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 264,
+  "bodyTop": 30,
+  "top": 30,
+  "bot": 469,
+  "feet": [
+   [
+    156,
+    193
+   ],
+   [
+    309,
+    373
+   ]
+  ],
+  "x": [
+   156,
+   454
+  ],
+  "walkDX": {
+   "walk": -4
+  }
+ },
+ "st08_jp_infantry": {
+  "dir": "mob",
+  "poses": [
+   "atk",
+   "idle",
+   "walk"
+  ],
+  "ref": "idle",
+  "anchorX": 238,
+  "bodyTop": 34,
+  "top": 34,
+  "bot": 469,
+  "feet": [
+   [
+    120,
+    160
+   ],
+   [
+    281,
+    356
+   ]
+  ],
+  "x": [
+   116,
+   501
+  ],
+  "walkDX": {
+   "walk": 28
+  }
+ },
+ "st08_nongmin_a": {
+  "dir": "mob",
+  "poses": [
+   "fall",
+   "idle",
+   "run"
+  ],
+  "ref": "idle",
+  "anchorX": 188,
+  "bodyTop": 16,
+  "top": 16,
+  "bot": 469,
+  "feet": [
+   [
+    87,
+    133
+   ],
+   [
+    277,
+    288
+   ]
+  ],
+  "x": [
+   38,
+   497
+  ],
+  "walkDX": {
+   "run": 6
+  }
+ },
+ "st08_nongmin_b": {
+  "dir": "mob",
+  "poses": [
+   "fall",
+   "idle",
+   "run"
+  ],
+  "ref": "idle",
+  "anchorX": 265,
+  "bodyTop": 16,
+  "top": 16,
+  "bot": 469,
+  "feet": [
+   [
+    139,
+    184
+   ],
+   [
+    319,
+    391
+   ]
+  ],
+  "x": [
+   139,
+   488
+  ],
+  "walkDX": {
+   "run": -60
+  }
+ }
+}
