@@ -54,6 +54,36 @@ for ph in range(1, phase + 1):
             continue
         chk(f"P{ph} {label}", len(re.findall(pat, t)) >= 1)
 
+if phase >= 4:
+    print("== ②-4 Phase 4 산출물(발주서 2종 · 변경 요약 · QA 스크립트) ==")
+    repo = os.path.join(here, "..", "..")
+
+    def doc(name):
+        fp = os.path.join(repo, name)
+        return open(fp, encoding="utf-8").read() if os.path.exists(fp) else None
+
+    A = doc("R40_ASSET_ORDER.md")
+    chk("P4 R40_ASSET_ORDER.md", A is not None)
+    if A:
+        ids = re.findall(r'\{ id: "([a-z]+)", n: \d+', t)
+        miss = [i for i in ids if ("| `" + i + "` |") not in A]
+        chk("P4 성물 아이콘 12종이 발주서에 있음", len(ids) == 12 and not miss, f"{len(ids)}종" + (" · 빠짐 " + ",".join(miss) if miss else ""))
+        cines = re.findall(r"(?m)^    ([a-z_]+): [{] shots: [\[]", t)
+        missc = [c for c in cines if ("r40_" + c + "_") not in A]
+        chk("P4 컷신 9편 원화가 발주서에 있음", len(cines) == 9 and not missc, f"{len(cines)}편" + (" · 빠짐 " + ",".join(missc) if missc else ""))
+        chk("P4 규격 표기(512x512 470 · 768x640 600 · 256x256 · 12% 저채도)", all(k in A for k in ["512×512", "groundY 470", "768×640", "groundY 600", "256×256", "low_sat_dark_12pct"]))
+        chk("P4 배치 1~4", all(("## 배치 %d" % i) in A for i in (1, 2, 3, 4)))
+    X = doc("R40_SFX_ORDER.md")
+    chk("P4 R40_SFX_ORDER.md", X is not None)
+    if X:
+        keys = re.findall(r"^\| [A-E]\d+ \| `(sfx_r40_[a-z0-9_]+)` \|", X, re.M)
+        chk("P4 효과음 키 ≥ 30 · 중복 없음", len(keys) >= 30 and len(keys) == len(set(keys)), f"{len(keys)}키")
+        chk("P4 효과음 필수 항목(저격 · 삼전도 · 개틀링 · 장태 · 봉오동 나팔 · 수자기 · 균열 봉인)", all(k in X for k in ["sfx_r40_snipe_arrow_release", "sfx_r40_samjeondo_kowtow_thud", "sfx_r40_gatling_burst", "sfx_r40_jangtae_roll_loop", "sfx_r40_bongo_ambush_bugle", "sfx_r40_sujagi_flag_fall", "sfx_r40_crack_seal"]))
+    C = doc("R40_CHANGELOG.md")
+    chk("P4 R40_CHANGELOG.md Phase 1~4", C is not None and all(("## Phase %d" % i) in C for i in (1, 2, 3, 4)))
+    chk("P4 통합 QA 스크립트", os.path.exists(os.path.join(here, "qa40_console.js")))
+    chk("P4 컷신 원화 요청 0(art 키를 단 샷 없음)", len(re.findall(r'art: "assets/cine/', t)) == 0)
+
 print("== ③ R39 핵심 보존(회귀 금지) ==")
 for label, pat, mn in [
     ("10스테이지 데이터", r"var R39_STAGES = ", 1), ("무쌍/정사 2트랙", r"var R39_MODES = ", 1), ("5초 봉인 타임어택", r"SEAL_TRIAL", 3), ("부활 25% 차감", r"var R39_REVIVE_PENALTY = 0\.25;", 1), ("아이템 칩 분리", r'"data-testid": "buff-chips"', 1),

@@ -135,6 +135,19 @@
       }
       r40SnipeDraw(S, N, now);
     };
+    // ── 컷신 원화 연결: shots[i].art(이미지 경로)가 있고 읽기에 성공하면 그 그림을 쓴다. 없거나 실패하면 코드 그림(지금은 art 를 단 샷이 없어 요청 0회)
+    const r40ArtRef = useRef({});
+    const r40CineArt = (path) => {
+      const C = r40ArtRef.current;
+      let e = C[path];
+      if (!e) {
+        e = C[path] = { img: new Image(), ok: false, bad: false };
+        e.img.onload = () => { e.ok = true; };
+        e.img.onerror = () => { e.bad = true; };
+        e.img.src = path;
+      }
+      return e.ok ? e.img : null;
+    };
     // ── 컷신 프레임(전용 캔버스 · 자체 rAF)
     const r40CineFrame = () => {
       const R = r40CineRef.current;
@@ -153,7 +166,14 @@
       const amp = sh.shake ? sh.shake(t) : 0;
       S.save();
       if (amp > 0) S.translate((Math.random() - 0.5) * amp, (Math.random() - 0.5) * amp);
-      sh.draw(S, t, Math.min(1, t * 1000 / sh.d));
+      const u = Math.min(1, t * 1000 / sh.d);
+      const art = sh.art ? r40CineArt(sh.art) : null;
+      if (art) { // 원화: 화면을 덮게 맞추고 4% 천천히 당긴다 · 그 위에 대본의 over(제목 · 효과)만 덧그림
+        const k = Math.max(C40_W / art.width, C40_H / art.height) * (1 + 0.04 * u);
+        S.drawImage(art, (C40_W - art.width * k) / 2, (C40_H - art.height * k) / 2, art.width * k, art.height * k);
+        if (sh.over) sh.over(S, t, u);
+        R.artFrames = (R.artFrames || 0) + 1;
+      } else sh.draw(S, t, u);
       S.restore();
       c40Fade(S, 1 - t / 0.4, "#000");
       c40Fade(S, (t * 1000 - (sh.d - 350)) / 350, "#000");
@@ -219,7 +239,7 @@
       }
     };
     const r40SeaFire = (g, sea) => {
-      (g.mobShots || (g.mobShots = [])).push({ x: g.cameraX + VIEW_W + 20, z: sea.z, y: 58, vx: -11, vz: 0, life: 110, dmg: 90, kind: "ball", label: "해적선 포격!", src: "MID", cannon: true });
+      (g.mobShots || (g.mobShots = [])).push({ x: g.cameraX + VIEW_W + 20, z: sea.z, y: 58, vx: -11, vz: 0, life: 110, dmg: 90, kind: "ball", label: "해적선 투석 포격!", src: "MID", cannon: true });
       sea.fired++;
       sfx("bombBlast", { v: 0.5, r: 0.8 });
     };
@@ -235,7 +255,7 @@
         explode(gg.cameraX + VIEW_W - 150, 356, 40, 1.8, "#fb923c");
         addTrauma(0.3);
         sfx("bombBlast", { v: 0.8 });
-        addDamagePopup(gg.player.x, gg.player.z, gg.player.y + 130, "해적선 명중! " + (3 - s2.ship) + "/3", true, "포탄 반사", 0, "#fde047");
+        addDamagePopup(gg.player.x, gg.player.z, gg.player.y + 130, "해적선 명중! " + (3 - s2.ship) + "/3", true, "불덩이 반사", 0, "#fde047");
         if (s2.ship <= 0) {
           s2.sunk = true;
           gg.stats.score += 6000;
@@ -294,6 +314,7 @@
     const r40SignalFire = (g, sg) => {
       sg.used = true;
       sg.volley = 50;
+      sfx("warHorn", { v: 0.75, r: 1.3 }); // 매복 신호 나팔(전용 음원: sfx_r40_bongo_ambush_bugle)
       const p = g.player;
       addDamagePopup(p.x, p.z, p.y + 150, "봉오동 매복 사격!", true, "고지의 독립군 일제 사격", 0, "#a7f3d0");
       for (let k = 0; k < 3; k++) addTimer(k * 10, () => {
@@ -366,7 +387,10 @@
       if (jt && g.zoneIdx === 1) {
         const dx = jt.x - p.x;
         if (!jt.hint && Math.abs(dx) < 560) { jt.hint = true; setCompanionBubble("📜 장태는 대나무를 엮어 만든 통이에요. 굴리면 총알을 막아 줘요 — 달려가 밀거나 돌진(K)으로 굴려 보세요!", 240); }
-        if (Math.abs(dx) < 52 && Math.abs(p.z - jt.z) < 46 && Math.abs(p.vx) > 1.5 && dx > 0 === p.vx > 0) jt.vx = (p.vx > 0 ? 1 : -1) * Math.max(Math.abs(jt.vx), Math.min(22, Math.abs(p.vx) * 1.15 + 3));
+        if (Math.abs(dx) < 52 && Math.abs(p.z - jt.z) < 46 && Math.abs(p.vx) > 1.5 && dx > 0 === p.vx > 0) {
+          if (Math.abs(jt.vx) < 2) sfx("stomp", { v: 0.55, r: 0.8 }); // 굴리기 시작(전용 음원: sfx_r40_jangtae_roll_loop)
+          jt.vx = (p.vx > 0 ? 1 : -1) * Math.max(Math.abs(jt.vx), Math.min(22, Math.abs(p.vx) * 1.15 + 3));
+        }
         if (jt.vx !== 0) {
           jt.x += jt.vx;
           jt.rot += jt.vx * 0.035;
@@ -395,6 +419,7 @@
           if (Math.abs(s.x - jt.x) < 38 && Math.abs(s.z - jt.z) < 46) {
             SH.splice(i, 1);
             jt.blocks++;
+            sfx("guard", { v: 0.6, r: 0.75 }); // 전용 음원: sfx_r40_jangtae_block
             spawnSparks(jt.x, jt.z, 50, 4, s.vx > 0 ? -1 : 1);
             if (jt.blocks === 1) addDamagePopup(jt.x, jt.z, 100, "탁!", false, "장태가 총알을 막았다", 0, "#bef264");
           }
