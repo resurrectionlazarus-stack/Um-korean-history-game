@@ -47,6 +47,9 @@ rep("""    const L = S.units && en && en.unit && S.units[en.unit];
     const L = S.units && en && en.unit && S.units[en.unit];
     return L || U.name;""")
 
+rep("""  var eraUnitIds = (era) => [.../* @__PURE__ */ new Set([...ERA_ROSTER[era] || [], ...Object.values(ZONE_ROSTER[era] || {}).flat(), ...ERA_EXTRA_UNITS[era] || []])];""",
+    """  var eraUnitIds = (era) => [.../* @__PURE__ */ new Set([...ERA_ROSTER[era] || [], ...Object.values(ZONE_ROSTER[era] || {}).flat(), ...ERA_EXTRA_UNITS[era] || [], ...(R40_STAGE_UNITS[R39_CUR_STAGE] && (R39_STAGES[R39_CUR_STAGE] || {}).era === era ? R40_STAGE_UNITS[R39_CUR_STAGE] : [])])]; // [R40 P6] 그 스테이지의 새 유닛""")
+
 # ───────── 3. 시대 묶음 → 스테이지 묶음을 덮은 한 벌 ─────────
 rep("""        const AS = eraAssetsAny(g.era, dpr);
         const dawnImg =""", """        const AS = r40ArtView(eraAssetsAny(g.era, dpr), dpr); // [R40 P6] 스테이지 전용 원화 층

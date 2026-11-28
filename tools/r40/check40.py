@@ -39,6 +39,7 @@ need = {
     5: [],
     6: [],
     7: [],
+    8: [],
 }
 for ph in range(1, phase + 1):
     for label, pat in need.get(ph, []):
@@ -146,6 +147,55 @@ if phase >= 7:
     chk("P7 임진왜란 · 우금치 웨이브 상향 + 쉴 틈 없는 증원", "var R40_WAVES = { 7: { 0: [6, 7, 7], 1: [7, 8, 8] } };" in t and "R40_Z4_WAVES[8] = [7, 8, 9, 8];" in t and "|| r40Relentless(g)) && g.waves.length && alive <= 2" in t)
     chk("P7 이순신 함대 지원 포격(각성 · 무기 3단계)", "const r40NavalSupport = " in t and "r40OnUlt(g);" in t and "r40OnWeaponAwaken(g, opt.tier)" in t)
     chk("P7 무기 등급별 이펙트(검기 · 타격 섬광 · 총구 불꽃 · 폭발)", "var R40_TIER_FX = {" in t and "R40_SLASH_TIER[3] = { sc: 0.86, n: 3" in t and "const r40TickP7 = " in t)
+
+if phase >= 8:
+    print("== ②-8 최종 마스터 아트팩 STEP 4(통합 QA · 증빙 · 보고서) ==")
+    ev_dir = os.path.join(here, "final", "evidence")
+
+    def evj(name):
+        fp = os.path.join(ev_dir, name)
+        return json.load(open(fp, encoding="utf-8")) if os.path.exists(fp) else None
+
+    E = evj("qa_evidence.json")
+    chk("P8 브라우저 실측 증빙(qa_evidence.json)", E is not None)
+    if E:
+        F = E.get("fetch") or {}
+        okf = sum(1 for v in F.values() if v.get("status") == 200 and v.get("w", 0) > 0)
+        chk("P8 220장 HTTP 200 + naturalWidth > 0(404 0건 · 0폭 0건)", len(F) == 220 and okf == 220, f"{okf}/220")
+        chk("P8 그린 원화 220/220 · 미렌더 0(보스 11종 · 병종 · 조연 풀포즈 · 배경 11 · 이펙트 8 · 컷신 28)", E.get("rendered") == 220 and not E.get("missing"), f"{E.get('rendered')}/220 · 상태를 직접 건 자세 {len(E.get('forced', []))}개")
+        chk("P8 콘솔 에러 0 · 4xx/5xx 0", not E.get("errors") and not E.get("bad"))
+        S = E.get("stages") or {}
+        bad_st = [k for k in range(4, 11) if not (str(k) in S and S[str(k)].get("ok") and not (S[str(k)].get("art") or {}).get("fails"))]
+        chk("P8 ST.4~10 진입 · 스테이지 묶음 읽기 실패 0", not bad_st, "실패 " + ",".join(map(str, bad_st)) if bad_st else "7개 스테이지")
+        run8 = [k for k in ["run"] + ["run%d" % i for i in range(2, 9)]]
+        imgs = E.get("images") or {}
+        cine_ok = sum(1 for k, v in imgs.items() if k.startswith("assets/cine/") and v.get("complete") and v.get("w", 0) > 0)
+        chk("P8 컷신 28장 complete && naturalWidth > 0", cine_ok == 28, f"{cine_ok}/28")
+        L = E.get("layout") or {}
+        vps = sorted(set(tuple(v.get("vp") or []) for v in L.values()))
+        chk("P8 모바일 세로 375x812 · 가로 844x390 — 가로 넘침 0 · 화면 밖 요소 0", len(L) >= 8 and vps == [(375, 812), (844, 390)] and all(not v.get("bad") and not v.get("overflowX") for v in L.values()), f"{len(L)}장면")
+    R8 = [evj("qa40_%s.json" % k) for k in "abcde"]
+    chk("P8 기존 통합 QA a~e 회귀(세이브 · 서고 · 이어하기 · 균열 봉인전 / 성물 12 · 갈림길 4 / 컷신 · 저격 / 전술 기믹 / 보스러시) 실패 0 · 에러 0",
+        all(r is not None and not r.get("fails") and not r.get("errors") for r in R8), " · ".join("%s %d항목" % (r["part"], r["items"]) for r in R8 if r) + (" · 없음 " + ",".join(k for k, r in zip("abcde", R8) if r is None) if any(r is None for r in R8) else ""))
+    if E:
+        PG = E.get("pages") or {}
+        chk("P8 실측 페이지마다 따로 남긴 기록(1280x720 풀포즈 · 375x812 · 844x390) — 콘솔 에러 0 · 4xx/5xx 0", len(PG) >= 3 and all(not v.get("errors") and not v.get("bad") for v in PG.values()), f"{len(PG)}페이지")
+    cmd8 = [sys.executable, "-I", "-X", "utf8", os.path.join(here, "final", "asset_audit.py"), root, "--dynamic", os.path.join(ev_dir, "r40artFiles.json"), "--loaded", os.path.join(ev_dir, "qa_evidence.json"),
+            "--serverlog", os.path.join(ev_dir, "server_log_qa.json"), "--serverlog", os.path.join(ev_dir, "server_log_play.json")]
+    for nm, strict in (("server_log_qa.json", False), ("server_log_play.json", True)):
+        SL = evj(nm)
+        okl = SL is not None and not SL.get("non2xxBuild") and (SL.get("pack") or {}).get("requested200") == 220 and (not strict or not SL.get("non2xx"))
+        chk("P8 서버 접근 로그 %s — 게임 폴더 요청 4xx/5xx 0 · 220장 200%s" % (nm, " · 그 밖의 404 도 0(파비콘 포함)" if strict else ""), okl,
+            ("요청 %d건 · 상태 %s" % (SL.get("requests", 0), json.dumps(SL.get("byStatus", {}), sort_keys=True)) + (" · 게임 폴더 밖 " + ", ".join("%s %s" % (e["path"], e["status"]) for e in SL.get("non2xx", [])) if SL.get("non2xx") else "")) if SL else "없음")
+    chk("P8 파비콘 — index.html 선언 + favicon.ico(브라우저의 /favicon.ico 자동 요청이 404 로 남지 않게)", 'rel="icon" href="favicon.ico"' in t and os.path.exists(os.path.join(root, "favicon.ico")))
+    r8 = subprocess.run(cmd8, capture_output=True, text=True, encoding="utf-8")
+    chk("P8 연결 감사 전체(asset_audit --dynamic --loaded: 고아 0 · 404 0 · png 0)", r8.returncode == 0, (r8.stdout.strip().splitlines() or [""])[-1])
+    base39 = os.path.join(os.path.dirname(os.path.abspath(root)), "shinsi-R39")
+    r9 = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(here, "..", "r38", "guard38.py"), base39, root, "--allow", os.path.join(here, "final", "guard_allow.json")], capture_output=True, text=True, encoding="utf-8")
+    chk("P8 guard38(오너 승인 목록 기준 — 그 밖의 보존 구간 · 에셋 · 상수 동일)", r9.returncode == 0, (r9.stdout.strip().splitlines() or [""])[-1])
+    rep = doc("R40_ASSET_INTEGRATION_REPORT.md")
+    chk("P8 통합 보고서 R40_ASSET_INTEGRATION_REPORT.md(① 검증표 ② 개선 내역 ③ R41 Gap ④ 커밋 · 주소)", rep is not None and all(k in rep for k in ["## ① ", "## ② ", "## ③ ", "## ④ "]))
+    chk("P8 QA · 감사 도구", all(os.path.exists(os.path.join(here, "final", f)) for f in ["qa_final.js", "qa_final_step4.js", "asset_audit.py", "audit_pack.py", "shot_server.py", "server_log.py", "make_favicon.py"]) and os.path.exists(os.path.join(here, "r40_p8_patch.py")))
 
 print("== ③ R39 핵심 보존(회귀 금지) ==")
 for label, pat, mn in [

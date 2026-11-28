@@ -83,11 +83,14 @@
   QA.c = async () => {
     const r = {}; r.started = await start(); const Dv = D(), g = G();
     Dv.r40noCine(false); Dv.r40cineSkip(); await sleep(150);
-    r.cines9 = Dv.r40cines().length === 9;
-    let minPix = 99; for (const k of ["gungye", "goryeo", "ajibaldo", "snipe_hit", "snipe_dodge", "wihwado", "samjeondo", "gatling", "sujagi"]) { Dv.r40cine(k); await waitFor(() => q('[data-testid="cinema-canvas"]') && Dv.r40cineState().frames > 20, 3000); minPix = Math.min(minPix, pix()); Dv.r40cineSkip(); await sleep(120); }
+    r.cines12 = Dv.r40cines().length === 12; // [R40 final art] 9 + balhae / manbugyo / gando
+    let minPix = 99; for (const k of ["gungye", "goryeo", "ajibaldo", "snipe_hit", "snipe_dodge", "wihwado", "samjeondo", "gatling", "sujagi", "balhae", "manbugyo", "gando"]) { Dv.r40cine(k); await waitFor(() => q('[data-testid="cinema-canvas"]') && Dv.r40cineState().frames > 20, 3000); minPix = Math.min(minPix, pix()); Dv.r40cineSkip(); await sleep(120); }
     r.allDrawn = minPix >= 4; r.minColors = minPix;
-    Dv.r39stage(4); await ready(); Dv.advance(); await sleep(300); await ready();
-    r.opening5 = (await waitFor(() => Dv.r40cineState().state === "CINEMA", 4000)) && Dv.r40cineState().key === "gungye"; await shots();
+    const n45 = (g.r40cineLog || []).length; Dv.r39stage(4); await ready(); Dv.advance(); await sleep(300);
+    r.ending4 = (await waitFor(() => Dv.r40cineState().state === "CINEMA", 4000)) && Dv.r40cineState().key === "balhae"; await shots(); // [R40 final art] ST.4 ending = Balhae 926
+    // The ST.5 opening is checked on the game's own cutscene log: on a cold load the era switch and the asset load take seconds,
+    // so by the time this test looks, shot 0 may already have advanced by itself (or the loop above may have run straight through it).
+    r.opening5 = await waitFor(() => (g.r40cineLog || []).slice(n45).join(",").startsWith("balhae,gungye"), 12000); await sleep(200); await shots(); await sleep(300); await ready();
     Dv.advance(); await sleep(200); r.ending5 = Dv.r40cineState().key === "goryeo"; await shots(); await sleep(300); await ready(); r.to6 = Dv.r39stage().stage === 6;
     const sc = g.stats.score; Dv.advance(); await sleep(200); r.ajibaldo = Dv.r40cineState().key === "ajibaldo"; await shots();
     r.snipeOpen = await waitFor(() => Dv.r40cineState().snipe && Dv.r40cineState().snipe.phase === "run", 4000);

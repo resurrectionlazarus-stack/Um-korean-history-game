@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """R40 최종 아트팩 연결 감사 — 220장이 '코드에서 실제로 읽히는가'를 세 겹으로 본다.
 
-사용: python -I tools/r40/final/asset_audit.py shinsi-R40 [--dynamic <r40artFiles.json>] [--loaded <loaded.json>]
+사용: python -I tools/r40/final/asset_audit.py shinsi-R40 [--dynamic <r40artFiles.json>] [--loaded <loaded.json>] [--serverlog <server_log.json> ...]
 
  ① 정적: 220개 경로마다 index.html 안의 연결 규칙을 찾는다.
     · 배우(주인공 · 보스 · 조연 · 오브젝트): ACTOR_SPEC 에 그 이름이 있고, 그 자세가 poses/extra 에 있으며, R40_STAGE_ART(또는 R40_PROP_FILES)가 그 이름을 가리킨다
@@ -13,6 +13,8 @@
  ② 동적(선택): 게임이 스스로 꼽은 목록(__RELIC_DEV.r40artFiles())이 220개 묶음 목록과 정확히 같은가 — 고아 0 · 목록 밖 0
  ③ 404: 코드가 꼽은 경로가 모두 디스크와 MANIFEST 에 있는가 / .png 로 남은 새 원화가 없는가
     --loaded: 브라우저에서 실제로 받은 URL 목록(performance resource timing · 상태 코드 포함)을 주면 220개 모두 200 으로 받았는지도 본다.
+ ⑤ 서버 접근 로그(선택 · --serverlog 를 여러 번): tools/r40/final/server_log.py 가 http.server 로그를 요약한 JSON.
+    게임 폴더 아래 요청의 4xx/5xx 0 · 220장 모두 200 으로 나갔는지 본다(브라우저 안에서 잰 값과 따로, 서버 쪽 기록).
 끝에 RESULT PASS/FAIL."""
 import json
 import os
@@ -23,6 +25,7 @@ args = sys.argv[1:]
 build = args[0]
 dyn = args[args.index("--dynamic") + 1] if "--dynamic" in args else None
 loaded = args[args.index("--loaded") + 1] if "--loaded" in args else None
+slogs = [args[i + 1] for i, a in enumerate(args) if a == "--serverlog"]
 here = os.path.dirname(os.path.abspath(__file__))
 t = open(os.path.join(build, "index.html"), encoding="utf-8").read()
 pack = sorted(json.load(open(os.path.join(here, "pack220.json"), encoding="utf-8"))["files"])
@@ -131,18 +134,43 @@ chk("index.html 안에 새 원화를 .png 로 가리키는 문자열 0", not png
 if loaded and os.path.exists(loaded):
     print("== ④ 브라우저 실측(받은 URL · 상태 코드) ==")
     L = json.load(open(loaded, encoding="utf-8"))
-    got = {}
-    for e in L.get("resources", []):
-        got[e["path"]] = e["status"]
-    miss = [f for f in pack if got.get(f) != 200]
-    bad = sorted(p for p, s in got.items() if s >= 400)
-    chk("220장 모두 HTTP 200 으로 받음", not miss, "%d/220" % (220 - len(miss)) + (" · 못 받음 " + ", ".join(miss[:6]) if miss else ""))
-    chk("받은 리소스 가운데 4xx/5xx 0", not bad, ", ".join(bad[:6]) or "전체 %d건" % len(got))
-    if "images" in L:
-        zero = [k for k, v in L["images"].items() if not (v.get("complete") and v.get("w", 0) > 0)]
-        chk("컷신 · 저격 화면 원화 %d장 complete && naturalWidth > 0" % len(L["images"]), not zero, ", ".join(zero[:6]))
-    if "errors" in L:
-        chk("콘솔 에러 0", not L["errors"], " / ".join(L["errors"][:3]))
+    F = L.get("fetch") or {}
+    miss = [f for f in pack if not (F.get(f, {}).get("status") == 200 and F.get(f, {}).get("w", 0) > 0)]
+    retried = [f for f in pack if F.get(f, {}).get("tries", 1) > 1]
+    chk("220장 모두 HTTP 200 + 디코드 성공(naturalWidth > 0) — 캐시 없이 다시 받아 확인", not miss, "%d/220 · 재시도 %d장" % (220 - len(miss), len(retried)) + (" · 실패 " + ", ".join(miss[:6]) if miss else ""))
+    wrong = [f for f in pack if f in F and "%dx%d" % (F[f].get("w", 0), F[f].get("h", 0)) != man.get(f, {}).get("size")]
+    chk("브라우저가 디코드한 크기 = MANIFEST 크기", not wrong, ", ".join(wrong[:4]))
+    bad = sorted(set(L.get("bad") or []) | set(e["path"] for e in L.get("resources", []) if e.get("status", 200) >= 400))
+    chk("게임 실행 중 받은 리소스 가운데 4xx/5xx 0", not bad, ", ".join(bad[:6]))
+    chk("그린 원화 = 220/220(자세 · 배경 · 이펙트 · 컷신 — 미렌더 0)", L.get("rendered") == 220 and not L.get("missing"), "%s/220" % L.get("rendered") + (" · 미렌더 " + ", ".join(L.get("missing", [])[:6]) if L.get("missing") else "") + " · 상태를 직접 건 자세 %d개" % len(L.get("forced", [])))
+    cine = L.get("images") or {}
+    zero = [k for k, v in cine.items() if not (v.get("complete") and v.get("w", 0) > 0)]
+    need = [f for f in pack if f.startswith("assets/cine/")] + ["assets/boss/st06_boss_ajibaldo_idle.webp", "assets/boss/st06_boss_ajibaldo_unmasked.webp"]
+    lack = [f for f in need if f not in cine]
+    chk("컷신 28장 + 저격 화면 아지발도 2장 complete && naturalWidth > 0", not zero and not lack, "%d장" % len(cine) + (" · 0폭 " + ", ".join(zero[:4]) if zero else "") + (" · 안 읽힘 " + ", ".join(lack[:4]) if lack else ""))
+    lay = L.get("layout") or {}
+    badl = ["%s: %s" % (k, ",".join(v.get("bad", [])) or "가로 넘침") for k, v in lay.items() if v.get("bad") or v.get("overflowX")]
+    chk("모바일 세로 375x812 · 가로 844x390 — 가로 넘침 0 · 화면 밖 요소 0(%d장면)" % len(lay), len(lay) >= 8 and not badl, " / ".join(badl[:4]) or " · ".join(sorted(lay)))
+    chk("콘솔 에러 0", not L.get("errors"), " / ".join((L.get("errors") or [])[:3]))
+    P = L.get("pages") or {}
+    badp = [k for k, v in P.items() if v.get("errors") or v.get("bad")]
+    chk("실측 페이지마다 따로 남긴 기록 — 콘솔 에러 0 · 4xx/5xx 0(%d페이지)" % len(P), len(P) >= 3 and not badp, " / ".join(badp[:3]) or " · ".join("%s[%s]" % (k.split(" (")[0], v.get("resources")) for k, v in sorted(P.items())))
+
+for sp in slogs:
+    if not os.path.exists(sp):
+        chk("서버 접근 로그 요약 파일", False, sp)
+        continue
+    if sp == slogs[0]:
+        print("== ⑤ 서버 접근 로그(서버 쪽 기록) ==")
+    S = json.load(open(sp, encoding="utf-8"))
+    nb = S.get("non2xxBuild") or []
+    pk = S.get("pack") or {}
+    lab = "%s · %s ~ %s" % (S.get("label"), S.get("first"), S.get("last"))
+    chk("서버 로그[%s] 게임 폴더 요청 4xx/5xx 0" % lab, not nb, "요청 %d건 · 상태 %s" % (S.get("requests", 0), json.dumps(S.get("byStatus", {}), sort_keys=True)) + (" · " + ", ".join("%s %s" % (e["path"], e["status"]) for e in nb[:4]) if nb else ""))
+    chk("서버 로그[%s] 220장 모두 200 으로 나감" % S.get("label"), pk.get("requested200") == 220 and not pk.get("otherStatus") and not pk.get("notRequested"), "%s/220" % pk.get("requested200") + (" · 요청 안 됨 " + ", ".join((pk.get("notRequested") or [])[:4]) if pk.get("notRequested") else ""))
+    out = [e for e in (S.get("non2xx") or []) if e not in nb]
+    if out:
+        print("      참고: 게임 폴더 밖 요청의 4xx — " + ", ".join("%s %s ×%d" % (e["path"], e["status"], e["n"]) for e in out))
 print()
 print("RESULT", "PASS" if not fails else "FAIL — " + " / ".join(fails))
 sys.exit(1 if fails else 0)

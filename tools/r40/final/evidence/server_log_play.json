@@ -1,0 +1,20 @@
+{
+ "label": "play 8047 (build folder, play_server.py)",
+ "since": null,
+ "first": "29/Nov/2026 07:01:55",
+ "last": "29/Nov/2026 07:03:55",
+ "prefix": "/",
+ "requests": 2418,
+ "byStatus": {
+  "200": 2367,
+  "304": 51
+ },
+ "non2xx": [],
+ "non2xxBuild": [],
+ "pack": {
+  "files": 220,
+  "requested200": 220,
+  "otherStatus": {},
+  "notRequested": []
+ }
+}

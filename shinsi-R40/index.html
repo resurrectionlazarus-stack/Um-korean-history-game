@@ -4,6 +4,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>신시(神市): 시공의 수호자들</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
 <style>
   /* 레이아웃: 중앙 1열 모바일 퍼스트 게임 셸 — 네온 아케이드 단일 다크 테마(의도적 커밋) */
   :root {
@@ -4687,7 +4688,7 @@
   var rosterFor = (era, zone) => { const R6 = R40_ROSTER[R39_CUR_STAGE]; if (R6 && (R6[zone] || zone > 3 && R6[3])) return R6[zone] || R6[3]; zone = r40Zr(zone); return ZONE_ROSTER[era] && ZONE_ROSTER[era][zone] || ERA_ROSTER[era] || []; }; // [R40 P3] 스테이지별 병종 구역
   // [R29] 명단 밖에서 따로 나오는 병종(코드 스프라이트 · 크기 기준도 굽는다)
   var ERA_EXTRA_UNITS = { 2: ["HAN_ELITE"], 4: ["KHITAN_INF", "JURCHEN_INF", "JURCHEN_CAV", "MONGOL_RIDER", "WAKOU_SWORD", "REDTURBAN_INF", "REDTURBAN_ELITE"], 6: ["JP_OFFICER"] };
-  var eraUnitIds = (era) => [.../* @__PURE__ */ new Set([...ERA_ROSTER[era] || [], ...Object.values(ZONE_ROSTER[era] || {}).flat(), ...ERA_EXTRA_UNITS[era] || []])];
+  var eraUnitIds = (era) => [.../* @__PURE__ */ new Set([...ERA_ROSTER[era] || [], ...Object.values(ZONE_ROSTER[era] || {}).flat(), ...ERA_EXTRA_UNITS[era] || [], ...(R40_STAGE_UNITS[R39_CUR_STAGE] && (R39_STAGES[R39_CUR_STAGE] || {}).era === era ? R40_STAGE_UNITS[R39_CUR_STAGE] : [])])]; // [R40 P6] 그 스테이지의 새 유닛
   var isRangedUnit = (id) => {
     const s = UNIT_SPECS[id];
     return !!s && (s.tactic === "ranged" || s.tactic === "cavalry" || s.tactic === "mg");
@@ -4797,7 +4798,8 @@
     // 우금치 고개 위 기관포 진지(6시대 기관총 진지와 같은 전술 틀 · 원화는 st08_gatling: idle + fire1/fire2 화염)
     GATLING: { era: 5, name: "일본군 개틀링 기관포 진지", tactic: "mg", hp: 2.6, speed: 0, aim: 44, dmg: 0.34, color: "#facc15" }
   });
-  ERA_EXTRA_UNITS[5] = ["JP_GUNNER_DEMON", "SAMURAI_DEMON", "RONIN", "YARI", "QING_ARCHER", "QING_AXE", "QING_SABER", "GWANGUN_GUNNER", "GWANGUN_RUSH", "JP_INFANTRY", "GATLING"];
+  // 코드 도형 폴백(원화를 못 읽을 때 · 크기 기준)은 그 스테이지에 나오는 새 유닛만 굽는다 — 스테이지 전환 때 굽는 양을 줄인다(eraUnitIds 가 본다)
+  var R40_STAGE_UNITS = { 7: ["JP_GUNNER_DEMON", "SAMURAI_DEMON", "RONIN", "YARI", "QING_ARCHER", "QING_AXE", "QING_SABER"], 8: ["GWANGUN_GUNNER", "GWANGUN_RUSH", "JP_INFANTRY", "GATLING"] };
   // 스테이지 구역별 병종 명단(없으면 시대 기본 명단) — ST.7 Z1·Z2 임진왜란 → Z3·Z4 병자호란 / ST.8 Z1~Z3 관군 → Z4 일본군 + 관군
   var R40_ROSTER = {
     7: { 0: ["JP_GUNNER", "SAMURAI", "RONIN", "YARI"], 1: ["YARI", "JP_GUNNER", "RONIN", "SAMURAI", "YARI"], 2: ["QING_SABER", "QING_ARCHER", "QING_AXE", "QING_RIDER"], 3: ["QING_SABER", "QING_ARCHER", "QING_AXE"] },

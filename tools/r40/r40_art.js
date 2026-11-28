@@ -60,7 +60,8 @@
     // 우금치 고개 위 기관포 진지(6시대 기관총 진지와 같은 전술 틀 · 원화는 st08_gatling: idle + fire1/fire2 화염)
     GATLING: { era: 5, name: "일본군 개틀링 기관포 진지", tactic: "mg", hp: 2.6, speed: 0, aim: 44, dmg: 0.34, color: "#facc15" }
   });
-  ERA_EXTRA_UNITS[5] = ["JP_GUNNER_DEMON", "SAMURAI_DEMON", "RONIN", "YARI", "QING_ARCHER", "QING_AXE", "QING_SABER", "GWANGUN_GUNNER", "GWANGUN_RUSH", "JP_INFANTRY", "GATLING"];
+  // 코드 도형 폴백(원화를 못 읽을 때 · 크기 기준)은 그 스테이지에 나오는 새 유닛만 굽는다 — 스테이지 전환 때 굽는 양을 줄인다(eraUnitIds 가 본다)
+  var R40_STAGE_UNITS = { 7: ["JP_GUNNER_DEMON", "SAMURAI_DEMON", "RONIN", "YARI", "QING_ARCHER", "QING_AXE", "QING_SABER"], 8: ["GWANGUN_GUNNER", "GWANGUN_RUSH", "JP_INFANTRY", "GATLING"] };
   // 스테이지 구역별 병종 명단(없으면 시대 기본 명단) — ST.7 Z1·Z2 임진왜란 → Z3·Z4 병자호란 / ST.8 Z1~Z3 관군 → Z4 일본군 + 관군
   var R40_ROSTER = {
     7: { 0: ["JP_GUNNER", "SAMURAI", "RONIN", "YARI"], 1: ["YARI", "JP_GUNNER", "RONIN", "SAMURAI", "YARI"], 2: ["QING_SABER", "QING_ARCHER", "QING_AXE", "QING_RIDER"], 3: ["QING_SABER", "QING_ARCHER", "QING_AXE"] },

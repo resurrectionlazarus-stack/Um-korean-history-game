@@ -445,10 +445,27 @@ cd tools/r33 && node r33func.js /tmp/r33out 8033 && node load33.js 8033
 - **DEV 훅(R40)**: P1 `r40()` · `r40reset()` · `r40clear(st)` · `r40resume()` · `r40deploy(st)` · `r40lib(tab)` · `r40equip(id)` · `r40wrong()` · `r40wrongTime(st)` · `r40crackStart()` · `r40rush()` · `r40pair(i)` · `r40rushState()` · `r40export()` · `r40import(t)` / P2 `r40give(ids)` · `r40fx()` · `r40branch()` · `r40branchPick(i)` · `r40hurt()` · `r40shot()` · `r40kill()` · `r40dash()` · `r40upper()` · `r40finisher()` · `r40airwave()` / P3 `r40cines()` · `r40cine(key | "ending")` · `r40cineState()` · `r40cineNext()` · `r40cineSkip()` · `r40cineArt(key, i, path)` · `r40snipePress(t)` · `r40noCine(v)` · `r40p3()` · `r40seaFire()` · `r40refugee()`.
 - **다음 라운드 후보**: 발주 원화 · 효과음 연결(발주서 §5 · §3) · 실기기 fps 확인(이번에는 측정 못 함) · 성물 아이콘 그림 · ST.5/6 R33 전선 문구의 스테이지별 교체.
 
+## 19. R40 최종 마스터 아트팩 통합에서 달라진 점(18절에 덧붙임 · 브랜치 `r40-spine` · 2026-11-29)
+
+- **빌드 계보**: 18절 빌드 + `tools/r40/r40_p5_patch.py`(권율 달리기 1곳) → `r40_p6_patch.py`(220장 연결 53곳 · 조각 `r40_art.js` · `r40_app_p6.js` · `r40_draw_p6.js`) → `r40_p7_patch.py`(플레이테스트 개선 26곳 · 조각 `r40_step3.js` · `r40_app_p7.js`) → `r40_p8_patch.py`(파비콘 선언 1곳 · 파일은 `tools/r40/final/make_favicon.py` 가 `thumb.jpg` 에서 만든다). 다시 만들기: `git show c10d744:shinsi-R40/index.html > shinsi-R40/index.html` 뒤 p6 → p7 → p8. 에셋은 `tools/r40/final/apply_pack.py`(ZIP → assets · MANIFEST 732).
+- **스테이지 원화 층(가장 중요)**: 로더는 여전히 시대(era) 기준이고, 그 위에 스테이지 묶음을 덮는다. 새 원화를 물릴 때는 `R40_STAGE_ART[스테이지]` 에 한 줄 — `hero`(배우 이름) · `kinds`(엔진 kind → 새 배우) · `mobs`(유닛 id → 병종 원화) · `plates`(구역 0~3 · 아레나 4) · `props` · `fx` — 과 `ACTOR_SPEC` 사양(anchorX = idle 두 발 가운데 · poseDX)을 더하면 된다. 그리는 쪽은 `frameAssets` 만 본다.
+- **검증 도구**: `python -I tools/r40/check40.py shinsi-R40 8` · `python -I tools/r38/guard38.py shinsi-R39 shinsi-R40 --allow tools/r40/final/guard_allow.json` · `python -I tools/r40/final/asset_audit.py shinsi-R40 --dynamic tools/r40/final/evidence/r40artFiles.json --loaded tools/r40/final/evidence/qa_evidence.json --serverlog tools/r40/final/evidence/server_log_qa.json --serverlog tools/r40/final/evidence/server_log_play.json` · 브라우저 `tools/r40/final/qa_final.js` → `qa_final_step4.js`(`T.qa.chain([...])` 으로 `s4` … `s10` · `fx` · `cine1`~`cine4` · `snipe` 를 떼어 돌리고 → `keepImages()` · `fetchAll()` · `layout(tag)` · `pageDone(tag)` · `save()`) · 서버 로그 요약 `tools/r40/final/server_log.py`.
+- **로컬 실행 서버**: `python tools/r40/final/play_server.py shinsi-R40 8047`(연결 대기열 128 · keep-alive · `no-cache`). **[함정]** `python -m http.server` 는 대기열이 5라 요청이 몰리면 Windows 에서 연결을 거부한다(콘솔 `ERR_CONNECTION_REFUSED` · 서버 로그에는 안 남음 · 게임의 이미지 로더는 재시도가 없어 그 원화만 코드 도형으로 바뀔 수 있다). 테스트 부팅 페이지(`shimboot`)용 저장소 루트 서버는 기본 서버 그대로라 QA 스크립트가 6개씩 나눠 받는다.
+- **[함정] 콘솔 · 에러 기록은 페이지 단위**: 새로고침하면 `window.__errs` 가 사라지므로 뷰포트를 바꾸기 전에 `T.qa.pageDone(tag)` 로 남긴다. 앱 브라우저의 콘솔 기록(read_console_messages)은 탭 + 출처별로 쌓이고 지울 수 없으니 최종 확인은 새 탭에서 한다.
+- **[함정] Git Bash 인자**: `--prefix /shinsi-R40/` 처럼 `/` 로 시작하는 인자는 Windows 경로로 바뀐다 → 그 명령 앞에 `MSYS_NO_PATHCONV=1`.
+- **[함정] 앱 브라우저의 `/favicon.ico`**: 페이지의 아이콘 선언과 상관없이 주소 루트의 `/favicon.ico` 를 요청한다. 게임 폴더를 루트로 띄우면 200, 저장소 루트로 띄운 QA 서버에서는 404(게임 요청 아님 — 서버 로그 요약에서 '게임 폴더 밖'으로 따로 센다).
+- **[함정] 그림 판정**: 내장 브라우저 pane 은 폭 385px 라 스크린샷으로 원화를 판정할 수 없다 → `python -I tools/r40/final/shot_server.py <폴더> 8049` 를 띄우고 `T.shot("이름.jpg")` 로 게임 캔버스를 떠서 본다.
+- **[함정] 호출당 45초**: 통합 QA 는 `window.__qrun(k)` 처럼 떼어 놓고 다음 호출에서 결과를 본다 · 퀴즈가 뜨면 틱이 멈추므로 `D.r31autoQuiz(true)`(컷신 검사는 끈다).
+- **[함정] 새 유닛을 더할 때**: `UNIT_SPECS` 에 넣고, 코드 도형 폴백을 굽게 하려면 `R40_STAGE_UNITS[스테이지]` 에도 적는다(시대 전체 목록 `ERA_EXTRA_UNITS` 에 넣으면 그 시대의 모든 스테이지 전환이 느려진다).
+- **[함정] guard38**: 권율 사양 · 달리기 원화 · MANIFEST 는 `--allow` 목록으로만 통과한다. 보존 구간을 더 바꾸면 목록에 해시와 사유를 적어야 한다.
+- **상수가 바뀐 것**: 연표 봉인 `R39_SEAL.sec` 20(경고 5 · 속결 5) · 기본 모드 `R39_MODE_DEFAULT = "jeongsa"` · `cutArmor` 키는 재생하지 않는다(`r40HeavyHit`).
+- **다음 라운드(R41) 후보**: 성물 아이콘 12 · ST.10 김원봉 액션 · 1945 최종 빌런 · ST.6 고려 후기 전선 개편(거란 · 여진 · 몽골 · 진포 화통도감) · 배경이 없는 구역(ST.4 1~4막 · ST.5 고창/금산사 · ST.8 전주성 · ST.9 강화도) · 실기기 fps.
+
 ## 9. 라운드 연혁(무엇이 어디서 바뀌었나)
 
 | 라운드 | 커밋 | 요지 |
 |---|---|---|
+| R40 최종 아트팩 | 로컬 `c10d744` · `0f8082c` · `510186d` + STEP 4(`git log -1` · r40-spine · 푸시 전) | 최종 마스터 아트팩 220장 통합: MANIFEST 732 · 스테이지 원화 층(주인공 4 · 보스 11 · 병종 11 · 배경 11 · 조연/오브젝트 · 이펙트 8) · 컷신 12편 원화 · 2페이즈 보스 · 냄비 소리(cutArmor) 제거 · 연표 봉인 20초 · 정사 기본 · 임진왜란/우금치 밀도 · 무기 등급별 이펙트 · 연결 감사(고아 0 · 404 0) |
 | R23 | b201891 | 공격 3단 모션 · HD 참격 아크 · 히트스톱 · 배경 딤 · 일반 몹 원화 로더(MOB_SPEC) |
 | R24 | d0e76ff | 유물 각성 · 레벨 기술 해금 · 척준경 리디자인 |
 | R25 | 386a9a7 | 검 주인공 해모수 · 척준경 · 손에 든 무기 교체 · 한 무제 · 선녀 단비 · 난이도(TTK) · 한능검 기본 |

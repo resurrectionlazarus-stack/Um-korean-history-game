@@ -1,0 +1,27 @@
+{
+ "label": "QA 8048 (repo root, shimboot)",
+ "since": "29/Nov/2026 06:37:03",
+ "first": "29/Nov/2026 06:37:03",
+ "last": "29/Nov/2026 07:03:53",
+ "prefix": "/shinsi-R40/",
+ "requests": 5871,
+ "byStatus": {
+  "200": 5863,
+  "404": 7,
+  "304": 1
+ },
+ "non2xx": [
+  {
+   "path": "/favicon.ico",
+   "status": 404,
+   "n": 7
+  }
+ ],
+ "non2xxBuild": [],
+ "pack": {
+  "files": 220,
+  "requested200": 220,
+  "otherStatus": {},
+  "notRequested": []
+ }
+}
