@@ -1,0 +1,528 @@
+{
+ "script": "qa_p1.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "checks": [
+   {
+    "name": "ST.7 cap 25~30",
+    "ok": true,
+    "info": 28
+   },
+   {
+    "name": "max attackers 6~7",
+    "ok": true,
+    "info": 7
+   },
+   {
+    "name": "queue release 4~5 ticks",
+    "ok": true,
+    "info": 4
+   },
+   {
+    "name": "hit-stop light 40ms / heavy 90ms / fin 90~110ms / kill 90~110ms",
+    "ok": true,
+    "info": {
+     "light": 2.4,
+     "heavy": 5.4,
+     "fin": 6.5,
+     "kill": 5.4
+    }
+   },
+   {
+    "name": "shake peak 12px · ribbon 280ms",
+    "ok": true,
+    "info": null
+   },
+   {
+    "name": "ST.7 simultaneous enemies >= 20",
+    "ok": true,
+    "info": 28
+   },
+   {
+    "name": "ST.7 average alive in zone battles >= 10 (R40: 3.94)",
+    "ok": true,
+    "info": 11.45
+   },
+   {
+    "name": "K.O. counter increases with kills",
+    "ok": true,
+    "info": 183
+   },
+   {
+    "name": "K.O. HUD drawn",
+    "ok": true,
+    "info": 1952
+   },
+   {
+    "name": "ink ribbons drawn",
+    "ok": true,
+    "info": {
+     "ink": 78,
+     "drawn": 2027
+    }
+   },
+   {
+    "name": "mob HP does not follow hero growth",
+    "ok": true,
+    "info": {
+     "compared": 9,
+     "changed": 0
+    }
+   },
+   {
+    "name": "mobs die in 1~2 hits after growth",
+    "ok": true,
+    "info": 1.32
+   },
+   {
+    "name": "mobs take 2~3 basic hits at stage entry",
+    "ok": true,
+    "info": 1.43
+   },
+   {
+    "name": "mob damage multiplier is 35% of before (machine-gun nests keep 100%)",
+    "ok": true,
+    "info": [
+     [
+      "JP_GUNNER",
+      2.438,
+      0.853
+     ],
+     [
+      "RONIN",
+      1.414,
+      0.495
+     ],
+     [
+      "SAMURAI",
+      3.9,
+      1.365
+     ]
+    ]
+   },
+   {
+    "name": "no roaming ambush spawns between zones",
+    "ok": true,
+    "info": {
+     "maxRoam": 0,
+     "points": 4
+    }
+   },
+   {
+    "name": "rest point drops a heal item",
+    "ok": true,
+    "info": 1
+   },
+   {
+    "name": "HUD boss name matches the stage boss on all stages",
+    "ok": true,
+    "info": "8 stages"
+   },
+   {
+    "name": "ST.5 (Wang Geon): Buddha barrier never triggers",
+    "ok": true,
+    "info": {
+     "boss": true,
+     "fortress": false,
+     "log": 0,
+     "on": false
+    }
+   },
+   {
+    "name": "ST.6 (Goryeo wars): Buddha barrier still triggers",
+    "ok": true,
+    "info": {
+     "boss": true,
+     "fortress": true,
+     "log": 2,
+     "on": true
+    }
+   },
+   {
+    "name": "ST.1 arena: roaming leftovers removed on entry",
+    "ok": true,
+    "info": {
+     "planted": 3,
+     "swept": 3,
+     "left": 0,
+     "boss": true
+    }
+   },
+   {
+    "name": "loader recovers after 2 failures (250 + 500 ms back-off)",
+    "ok": true,
+    "info": {
+     "ok": true,
+     "ms": 772,
+     "tried": 2,
+     "recovered": 1,
+     "giveUp": false,
+     "failed": 1,
+     "tried2": 3
+    }
+   },
+   {
+    "name": "loader gives up after 3 retries",
+    "ok": true,
+    "info": null
+   },
+   {
+    "name": "weapon tier 2 opens the 4th hit, tier 3 opens the 5th",
+    "ok": true,
+    "info": {
+     "lv1": 1,
+     "lv2": 3,
+     "lv3": 4
+    }
+   },
+   {
+    "name": "5th press runs the rush and fires the stage signature",
+    "ok": true,
+    "info": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      2
+     ],
+     "rushes": 8,
+     "sig": {
+      "kind": "hwangryong",
+      "tick": 5759,
+      "stage": 3
+     },
+     "sigLog": [
+      "hwacha",
+      "hwacha",
+      "hwacha",
+      "hwacha",
+      "hwacha",
+      "hwacha",
+      "hwacha",
+      "hwangryong"
+     ],
+     "punch": {
+      "lvl": 3,
+      "tick": 5759
+     },
+     "poolDrawn": 516
+    }
+   },
+   {
+    "name": "ult takes over the screen (overlay + ribbons)",
+    "ok": true,
+    "info": {
+     "count": 1,
+     "drawn": 48
+    }
+   },
+   {
+    "name": "K.O. milestones 50 / 100 / 200 / 300",
+    "ok": true,
+    "info": {
+     "ko": 300,
+     "mile": [
+      50,
+      100,
+      200,
+      300
+     ],
+     "mileDrawn": 164
+    }
+   }
+  ],
+  "feel": {
+   "cap": 28,
+   "maxAtk": 7,
+   "reinforceAt": 16,
+   "queueCd": 4,
+   "hitstop": {
+    "light": 2.4,
+    "heavy": 5.4,
+    "fin": 6.5,
+    "kill": 5.4
+   },
+   "shakePx": 12,
+   "ribbonMs": 280,
+   "mobDmgK": 0.35,
+   "wave0": [
+    24,
+    28,
+    28
+   ]
+  },
+  "hero7": {
+   "atk": 650,
+   "level": 13,
+   "p0": 1144
+  },
+  "st7": {
+   "ko": 183,
+   "waves": [],
+   "hits": 0,
+   "ticks": 1500,
+   "samples": 1500,
+   "maxAlive": 28,
+   "avgAlive": 8.06,
+   "maxAttackers": 7,
+   "avgAttackers": 0.49,
+   "emptyPct": 34.1,
+   "battleTicks": 1056,
+   "battleAvgAlive": 11.45,
+   "battleAvgAttackers": 0.69
+  },
+  "scaling": {
+   "before": {
+    "JP_GUNNER": 12058,
+    "RONIN": 14469,
+    "SAMURAI": 23311,
+    "JP_GUNNER_DEMON": 16881,
+    "YARI": 16881,
+    "SAMURAI_DEMON": 31350
+   },
+   "afterSample": [
+    {
+     "unit": "JP_GUNNER",
+     "hp": 12058,
+     "maxHp": 12058,
+     "dmg": 0.853,
+     "dmg0": 2.438,
+     "tactic": "ranged",
+     "elite": false,
+     "mid": false,
+     "r41": 1,
+     "powerF": 1
+    },
+    {
+     "unit": "RONIN",
+     "hp": 14469,
+     "maxHp": 14469,
+     "dmg": 0.495,
+     "dmg0": 1.414,
+     "tactic": "rusher",
+     "elite": false,
+     "mid": false,
+     "r41": 1,
+     "powerF": 1
+    },
+    {
+     "unit": "SAMURAI",
+     "hp": 23311,
+     "maxHp": 23311,
+     "dmg": 1.365,
+     "dmg0": 3.9,
+     "tactic": "heavy",
+     "elite": false,
+     "mid": false,
+     "r41": 1,
+     "powerF": 1
+    },
+    {
+     "unit": "JP_GUNNER_DEMON",
+     "hp": 16881,
+     "maxHp": 16881,
+     "dmg": 0.896,
+     "dmg0": 2.559,
+     "tactic": "ranged",
+     "elite": false,
+     "mid": false,
+     "r41": 1,
+     "powerF": 1
+    }
+   ],
+   "heroHitBefore": 5884,
+   "heroHitAfter": 6367,
+   "hitsToKillBefore": 1.43,
+   "hitsToKillAfter": 1.32,
+   "powerF": [
+    1,
+    1,
+    1
+   ]
+  },
+  "roam": {
+   "maxRoam": 0,
+   "log": [
+    {
+     "era": 5,
+     "zone": 1,
+     "k": 0,
+     "x": 2330,
+     "n": 0,
+     "tick": 750,
+     "r41": "rest"
+    },
+    {
+     "era": 5,
+     "zone": 1,
+     "k": 1,
+     "x": 2739,
+     "n": 0,
+     "tick": 806,
+     "r41": "rest"
+    },
+    {
+     "era": 3,
+     "zone": 1,
+     "k": 0,
+     "x": 2330,
+     "n": 0,
+     "tick": 2002,
+     "r41": "rest"
+    },
+    {
+     "era": 3,
+     "zone": 1,
+     "k": 1,
+     "x": 2739,
+     "n": 0,
+     "tick": 2010,
+     "r41": "rest"
+    }
+   ],
+   "restDrops": 1,
+   "story": {
+    "era": 3,
+    "zone": 1,
+    "k": 1,
+    "warn": null,
+    "text": "📜 화랑 관창은 어린 나이에도 용감히 싸워 신라군의 사기를 높였어요. 황산벌이 가까워요!",
+    "tick": 2010,
+    "r41": "rest"
+   }
+  },
+  "bossNames": {
+   "3": {
+    "hud": "ERA BOSS 당나라 대총관 소정방",
+    "name": "당나라 대총관 소정방",
+    "ok": true
+   },
+   "4": {
+    "hud": "ERA BOSS 거란군 선봉 대장",
+    "name": "거란군 선봉 대장",
+    "ok": true
+   },
+   "5": {
+    "hud": "ERA BOSS 후백제 왕 신검",
+    "name": "후백제 왕 신검",
+    "ok": true
+   },
+   "6": {
+    "hud": "ERA BOSS 홍건적 대장 파두반",
+    "name": "홍건적 대장 파두반",
+    "ok": true
+   },
+   "7": {
+    "hud": "ERA BOSS 청 팔기군 대장 용골대",
+    "name": "청 팔기군 대장 용골대",
+    "ok": true
+   },
+   "8": {
+    "hud": "ERA BOSS 우금치의 일본군 지휘관",
+    "name": "우금치의 일본군 지휘관",
+    "ok": true
+   },
+   "9": {
+    "hud": "ERA BOSS 일본군 간도 토벌대장",
+    "name": "일본군 간도 토벌대장",
+    "ok": true
+   },
+   "10": {
+    "hud": "ERA BOSS 일본제국 최후의 전사 · 기갑 대장군 PHASE 1/3",
+    "name": "일본제국 최후의 전사 · 기갑 대장군",
+    "ok": true
+   }
+  },
+  "buddha": {
+   "wanggeon": {
+    "boss": true,
+    "fortress": false,
+    "log": 0,
+    "on": false
+   },
+   "goryeoWar": {
+    "boss": true,
+    "fortress": true,
+    "log": 2,
+    "on": true
+   }
+  },
+  "arena": {
+   "planted": 3,
+   "swept": 3,
+   "left": 0,
+   "boss": true
+  },
+  "retry": {
+   "ok": true,
+   "ms": 772,
+   "tried": 2,
+   "recovered": 1,
+   "giveUp": false,
+   "failed": 1,
+   "tried2": 3
+  },
+  "tiers": {
+   "lv1": 1,
+   "lv2": 3,
+   "lv3": 4
+  },
+  "signature": {
+   "steps": [
+    1,
+    2,
+    3,
+    4,
+    2
+   ],
+   "rushes": 8,
+   "sig": {
+    "kind": "hwangryong",
+    "tick": 5759,
+    "stage": 3
+   },
+   "sigLog": [
+    "hwacha",
+    "hwacha",
+    "hwacha",
+    "hwacha",
+    "hwacha",
+    "hwacha",
+    "hwacha",
+    "hwangryong"
+   ],
+   "punch": {
+    "lvl": 3,
+    "tick": 5759
+   },
+   "poolDrawn": 516
+  },
+  "ult": {
+   "count": 1,
+   "drawn": 48
+  },
+  "ko": {
+   "ko": 300,
+   "mile": [
+    50,
+    100,
+    200,
+    300
+   ],
+   "mileDrawn": 164
+  },
+  "pass": true,
+  "failed": []
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 1029,
+ "sec": 213.6
+}

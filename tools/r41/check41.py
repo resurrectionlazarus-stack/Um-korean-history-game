@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""R41 빌드 점검 — ① R40 회귀(check40 phase 8 전 항목 · R41 이 일부러 바꾼 것은 대체 항목으로 확인) ② R41 PHASE 표식
+③ 정적 CSS(css_audit) ④ 보존 구간(guard38 · 승인 목록 tools/r41/guard_allow41.json) ⑤ 크기.
+
+사용: python -I tools/r41/check41.py shinsi-R41 [phase]     (phase = 1~5 · 기본 5)
+끝에 RESULT PASS/FAIL. 하나라도 FAIL 이면 종료 코드 1. 문법 · 실행은 헤드리스 Chrome(tools/r41/qa/h41.py)으로 따로 확인한다."""
+import json
+import os
+import re
+import subprocess
+import sys
+
+root = sys.argv[1] if len(sys.argv) > 1 else "shinsi-R41"
+phase = int(sys.argv[2]) if len(sys.argv) > 2 else 5
+here = os.path.dirname(os.path.abspath(__file__))
+repo = os.path.abspath(os.path.join(here, "..", ".."))
+t = open(os.path.join(root, "index.html"), encoding="utf-8").read()
+fails = []
+
+
+def chk(label, ok, info=""):
+    if not ok:
+        fails.append(label)
+    print(f"{'PASS' if ok else 'FAIL'}  {label}{(' — ' + str(info)) if info != '' else ''}")
+
+
+def run(args):
+    return subprocess.run([sys.executable, "-I", "-X", "utf8"] + args, capture_output=True, text=True, encoding="utf-8")
+
+
+def has(pat, n=1):
+    # 목록이면 모두 있어야 한다(파일 안의 순서와 무관)
+    if isinstance(pat, (list, tuple)):
+        return all(len(re.findall(p, t)) >= n for p in pat)
+    return len(re.findall(pat, t)) >= n
+
+
+# ── ① R40 회귀: check40 을 그대로 돌리고, FAIL 로 나온 항목은 'R41 이 일부러 바꾼 것'이어야 하며 대체 조건이 참이어야 한다
+print("== ① R40 회귀(check40 phase 8) ==")
+SUPERSEDED = {
+    # check40 항목 머리말: (R41 에서 달라진 까닭, 대체 조건)
+    "P7 임진왜란 · 우금치 웨이브 상향 + 쉴 틈 없는 증원": ("R41 P1 — 전 스테이지 무쌍 웨이브(머릿수 3~4배 · 남은 적 8명 이하 증원)로 대체",
+                                        lambda: "R40_Z4_WAVES[8] = [7, 8, 9, 8];" in t and "alive <= r41ReinforceAt(g) && !qn && !g.bossActive" in t and "gg.waves = r41ScaleWaves(gg, W.slice());" in t),
+}
+if phase >= 3:
+    SUPERSEDED.update({
+        "10스테이지 데이터": ("R41 P3 — 11스테이지", lambda: has(r"var R39_STAGES = ") and has(r"\n    11: \{ id: 11, era: 6")),
+    })
+r40 = run([os.path.join(here, "..", "r40", "check40.py"), root, "8"])
+lines40 = [ln for ln in r40.stdout.splitlines() if ln.startswith(("PASS", "FAIL"))]
+f40 = [ln[6:] for ln in lines40 if ln.startswith("FAIL")]
+bad40 = []
+for ln in f40:
+    key = next((k for k in SUPERSEDED if ln.startswith(k)), None)
+    if key is None:
+        bad40.append(ln[:70])
+        continue
+    why, cond = SUPERSEDED[key]
+    chk(f"R40 항목 대체 확인 — {key}", cond(), why)
+chk("check40 phase 8 회귀(대체 항목 외 FAIL 0)", not bad40 and len(lines40) >= 100, f"{len(lines40)}항목 · PASS {len(lines40) - len(f40)} · 대체 {len(f40) - len(bad40)}" + (" · 회귀 " + " / ".join(bad40[:4]) if bad40 else ""))
+
+# ── ② R41 PHASE 표식
+print("== ② R41 PHASE 표식 ==")
+NEED = {
+    1: [
+        ("게임필 기준 수치(R41_FEEL: 히트스톱 40/90/108/90ms · 셰이크 12px · 리본 280ms)", r"var R41_FEEL = \{\s*hitstopLight: 2\.4, hitstopHeavy: 5\.4, hitstopFin: 6\.5, hitstopKill: 5\.4,[^\n]*\n\s*shakePx: 12,[^\n]*\n\s*ribbonMs: 280,"),
+        ("히트스톱 상수가 R41_FEEL 을 따른다", r"var HITSTOP_HEAVY = R41_FEEL\.hitstopHeavy;[^\n]*\n  var HITSTOP_LIGHT = R41_FEEL\.hitstopLight;[^\n]*\n  var HITSTOP_FIN = R41_FEEL\.hitstopFin;[^\n]*\n  var HITSTOP_KILL = R41_FEEL\.hitstopKill;"),
+        ("셰이크 진폭 = R41_FEEL.shakePx(12px)", r"let shX = nx \* R41_FEEL\.shakePx \* tr;"),
+        ("타격감 r41Punch(셰이크 + 방향 킥 + 줌펀치)", r"const r41Punch = \(g, dir, lvl\) => \{"),
+        ("테마 팔레트 — ST.3 황룡 · ST.4 주작 · ST.5 맹호 · 전봉준(지정 색 그대로)", r'hwangryong: \{ inkOuter: "#09080c", primary: "#f5b82e", secondary: "#ffdf73", core: "#fffdf0", pool: \["245,190,60", 0\.34\] \}[\s\S]{0,200}jujak: \{ inkOuter: "#140606", primary: "#ff4d1a", secondary: "#ff9e2c", core: "#fff5d6", pool: \["255,110,40", 0\.32\] \}[\s\S]{0,200}maengho: \{ inkOuter: "#0d0507", primary: "#e11d48", secondary: "#f59e0b", core: "#fff1f2", pool: \["225,29,72", 0\.3\] \}[\s\S]{0,700}nokdu: \{ inkOuter: "#071012", primary: "#14b8a6", secondary: "#f43f5e", core: "#f0fdfa", pool: \["20,184,166", 0\.28\] \}'),
+        ("HUD 보스명 = 스테이지 덮어쓰기 객체(eraObjOf) · 옛 ERAS_DATA 직접 참조 0", None),
+        ("이미지 로더 지수 백오프 최대 3회(loadImage · 컷신 원화)", [r"var R41_RETRY = \{ max: 3, base: 250,", r"setTimeout\(\(\) => go\(n \+ 1\), R41_RETRY\.base \* Math\.pow\(2, n\)\)", r"im\.onerror = again; e\.img = im; im\.src = path; \}, R41_RETRY\.base \* Math\.pow\(2, k\)\)"]),
+        ("부처님 가호 ST.6 전용(r41BuddhaOn)", r"if \(g\.era === 4 && r41BuddhaOn\(g\) && !b\.quizTriggered\) stepBuddhaBarrier\(g, b\);"),
+        ("보스 아레나 잔존 로밍 몹 청소(r41OnEngage)", r"r41OnEngage\(g, zi\); // \[R41 P1\]"),
+        ("1시대 몹 4종 외곽선(R41_MOB_RIM)", r"var R41_MOB_RIM = \{ 1: 0\.\d+ \};"),
+        ("K.O. 카운터(누적 · 중단 저장) + 50/100/200/300 연출", [r"var R41_KO_MILE = \[50, 100, 200, 300\];", r"const r41Ko = \(g, en\) => \{", r'"scoreLostByRevive", "ko"\]', r"r41Ko\(g, en\); // \[R41 P1\]", r"const r41KoMilestone = \(g, n\) => \{"]),
+        ("K.O. HUD · 달성 연출 · 필살기 화면 장악(drawR41Hud)", r"screenOverlay\.push\(\(c\) => drawR41Hud\(g, c\)\);"),
+        ("동시 활성 상한: 일반 14~16 · 고창 18 · 임진왜란/우금치 25~30(r41Cap)", None),
+        ("동시 공격 6~7 · 대기열 4~5틱 · 증원 8명 이하", [r"var R25_MAX_ATTACKERS = 6;", r"queueCd: 4, reinforceAt: 8,", r"g\.spawnQcd = R41_FEEL\.queueCd;", r"const maxAtk = r41MaxAtk\(g\);", r"alive <= r41ReinforceAt\(g\) && !qn && !g\.bossActive"]),
+        ("잡몹 오토 스케일링 해제 + 평타 35%(r41TuneMob) · 보스/중간보스 완만한 스케일링", [r"mobDmgK: 0\.35,", r"r41TuneMob\(g, g\.enemies\[g\.enemies\.length - 1\]\);", r"Math\.pow\(grow, R41_FEEL\.bossGrowthExp\)", r"g\.enemies\.push\(r41TuneMob\(g, applyHardcoreStageScaling\(buildPaleolithicEnemy\("]),
+        ("이동 구간 로밍 매복 제거 → 회복 아이템 + 서사(r41RoamRest)", r"if \(R41_FEEL\.roamOff\) return r41RoamRest\(g, p\);"),
+        ("4층 수묵 테이퍼드 리본(inkOuter → primary → secondary → core) · 먹물 비산 · 바닥 빛", r"const drawR41Ink = \(g, S\) => \{[\s\S]*P\.inkOuter;[\s\S]*P\.primary;[\s\S]*P\.secondary;[\s\S]*P\.core;"),
+        ("옛 검기 폐기: 원화 1장 확대 · 회전(drawR40Slash) · 단일 호(drawHeroSwingArc) · 입체 타원(pushRibbon → 수묵)", [r"const drawR40Slash = \(g, S\) => \{\s*if \(R41_INK_ON\) return;", r"const drawHeroSwingArc = \(A, P, p, g, eObj\) => \{\s*if \(R41_INK_ON\) return;", r"if \(R41_INK_ON\) \{ r41RibbonInk\(g, p, o\); return; \}"]),
+        ("콤보 단계: 4타 = Lv.3 / 무기 2단계 · 5타 = Lv.4 / 무기 3단계(r41Lv)", r"var r41Lv = \(g\) => \{ const t = g\.stats\.weaponTier \|\| 1; return Math\.max\(g\.stats\.level, t >= 3 \? SKILL_LV\.rush : t >= 2 \? SKILL_LV\.finisher : 0\); \};"),
+        ("5콤보 시그니처(황룡 · 주작 · 맹호 · 화차 · 녹두 · 광륜)", r'const r41Signature = \(g, p\) => \{[\s\S]*sig === "hwangryong"[\s\S]*sig === "jujak"[\s\S]*sig === "maengho"[\s\S]*sig === "hwacha"[\s\S]*sig === "nokdu"[\s\S]*sig === "sun"'),
+        ("필살기(U) 화면 전체 장악(r41UltFx)", r"r41UltFx\(g, trueUlt\); // \[R41 P1\]"),
+        ("대규모 웨이브 렌더 최적화(발밑 층 한 번에 · 합성 1회 · 군중 정리)", [r"r41UnderPass\(g, entities, eObj, qt\); // \[R41 P1\]", r"const pre41 = en\._r41pre === g\.rtick;", r"if \(!pre41\) flushLoPart\(\);", r"r41TagOn\(en, g\)\) \{", r"const crowd41 = typeof value === \"number\" && g\.enemies\.length > 10;"]),
+        ("고정 풀(수묵 리본 28 · 먹물 72 · 벼락 8)", r"var R41_INK_N = 28, R41_INK_SEG = 22;[\s\S]*var R41_SPL_N = 72;[\s\S]*for \(let i = 0; i < 8; i\+\+\) R41_BOLT\.push"),
+        ("대조영 달리기 보폭 위상 동기화(R41_SYNC st04_hero)", r"var R41_SYNC = \{ st04_hero: \{ cycle: 32, half: 16, stance: 5, amp: 6,"),
+        ("DEV 훅 r41", r"r41: \(\) => \{ const g = gameRef\.current; return \{ stage: R39_CUR_STAGE,"),
+    ],
+}
+for ph in range(1, phase + 1):
+    for label, pat in NEED.get(ph, []):
+        if pat is None:
+            if label.startswith("HUD 보스명"):
+                chk(f"P{ph} {label}", len(re.findall(r"const eObj = ERAS_DATA\[g\.era - 1\] \|\| ERAS_DATA\[0\];", t)) == 0 and len(re.findall(r"const eObj = eraObjOf\(\); // \[R41 P1\]", t)) == 2)
+            elif label.startswith("동시 활성 상한"):
+                m = re.search(r"var R41_STAGE = \{([\s\S]*?)\n  \};", t)
+                caps = [int(c) for c in re.findall(r"cap: (\d+)", m.group(1))] if m else []
+                nz = [c for c in caps if c]
+                ok = bool(nz) and all(14 <= c <= 30 for c in nz) and 18 in nz and any(25 <= c <= 30 for c in nz) and "const CAP = r41Cap(g);" in t and "alive < (r41Cap(g) || 99)" in t
+                chk(f"P{ph} {label}", ok, "상한 " + ",".join(map(str, sorted(set(nz)))))
+            continue
+        chk(f"P{ph} {label}", has(pat))
+
+# ── ③ 정적 CSS(Tailwind JIT 없음 — 새 클래스는 tools/r40/r40_css.css · tools/r41/r41_css.css 에 직접)
+print("== ③ 정적 CSS 클래스 점검 ==")
+srcs = sorted(os.path.join(here, f) for f in os.listdir(here) if re.match(r"r41_(app|mod|draw)_p\d+\.js$|r41_p\d+\.py$", f))
+r2 = run([os.path.join(here, "..", "r40", "css_audit.py"), os.path.join(root, "index.html")] + srcs)
+miss = [ln for ln in r2.stdout.splitlines() if ln.startswith("MISSING")]
+chk("css_audit(R41 UI 클래스가 모두 정적 CSS 에 있음)", r2.returncode == 0, (r2.stdout.strip().splitlines() or [""])[0] + ("" if not miss else " · " + " / ".join(m.split()[1] for m in miss[:8])))
+
+# ── ④ 보존 구간(권율 걸음 · 주인공 그리기 · R37 효과음 엔진 · 고정 상수) — R40 기준 빌드와 비교
+print("== ④ guard38(shinsi-R40 ↔ " + os.path.basename(os.path.normpath(root)) + ") ==")
+allow = os.path.join(here, "guard_allow41.json")
+cmd = [os.path.join(here, "..", "r38", "guard38.py"), os.path.join(repo, "shinsi-R40"), root] + (["--allow", allow] if os.path.exists(allow) else [])
+r3 = run(cmd)
+chk("guard38(승인 목록 외 보존 구간 · 에셋 · 상수 동일)", r3.returncode == 0, (r3.stdout.strip().splitlines() or [""])[-1])
+
+# ── ⑤ MANIFEST = 디스크
+print("== ⑤ 에셋 목록 ==")
+man = json.load(open(os.path.join(root, "assets", "MANIFEST.json"), encoding="utf-8"))["files"]
+disk = []
+for d, _, fs in os.walk(os.path.join(root, "assets")):
+    for f in fs:
+        rel = os.path.relpath(os.path.join(d, f), root).replace("\\", "/")
+        if rel != "assets/MANIFEST.json":
+            disk.append(rel)
+dead = sorted(k for k in man if k not in set(disk))
+loose = sorted(k for k in disk if k not in man)
+chk("MANIFEST = 디스크(죽은 경로 0 · 목록 밖 파일 0)", not dead and not loose, f"MANIFEST {len(man)} · 디스크 {len(disk)}" + (" · 죽은 경로 " + ", ".join(dead[:3]) if dead else "") + (" · 목록 밖 " + ", ".join(loose[:3]) if loose else ""))
+
+print("== ⑥ 크기 ==")
+n41 = len(re.findall(r"\[R41( P\d)?\]", t))
+print("INFO  index.html %d줄 · %.2fMB · [R41] 표식 %d" % (t.count("\n"), len(t.encode("utf-8")) / 1e6, n41))
+print()
+print("RESULT", "PASS" if not fails else "FAIL — " + " / ".join(fails))
+sys.exit(1 if fails else 0)
