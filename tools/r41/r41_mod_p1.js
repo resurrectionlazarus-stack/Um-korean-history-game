@@ -42,6 +42,7 @@
   var r41St = (st) => R41_STAGE[st || R39_CUR_STAGE] || R41_STAGE[3];
   var r41Zs = (g) => { const S = r41St(); const Z = S.z && g && S.z[g.zoneIdx]; return Z ? Object.assign({}, S, Z) : S; };
   var r41Pal = () => R41_PAL[r41St().theme] || R41_PAL.hwangryong;
+  var r41Gun = () => null; // 총기 전용 주인공 여부(PHASE 2 가 채운다 — "posu" 포수 · "ssang" 쌍권총)
   var R41_CAP_OFF = (() => { try { return /(?:^|[?&])r41cap=0(?:&|$)/.test(location.search); } catch (e) { return false; } })(); // ?r41cap=0 = R40 물량(비교용)
   // 동시 활성 적 상한 — 보스전(증원) 중에는 절반으로(보스 패턴이 읽히게)
   var r41Cap = (g) => {

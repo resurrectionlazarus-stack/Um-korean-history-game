@@ -102,6 +102,7 @@
     // ── 4층 수묵 리본: 기존 입체 타원 검기(pushRibbon)의 궤적을 그대로 받아 수묵 붓 획으로 긋는다
     const r41Ink = (o) => r41InkPush(o, performance.now());
     const r41RibbonInk = (g, p, o) => {
+      if (r41Gun()) { R41_GSTAT.slash++; return null; } // [R41 P2] 총기 주인공에게는 검기가 없다(검증: 0이어야 한다)
       const now = performance.now();
       const tier = Math.max(1, Math.min(3, g.stats.weaponTier || 1));
       const fin = !!p._fin || (o.w || 14) >= 16 && o.follow !== false;
@@ -241,7 +242,8 @@
       const n = trueUlt ? 7 : 5;
       g.r41ult = { t0: now, ms: trueUlt ? 1150 : 950, pal: P, trueUlt: !!trueUlt };
       g.r41ultCount = (g.r41ultCount || 0) + 1;
-      for (let i = 0; i < n; i++) {
+      if (r41Gun()) r41GunUlt(g, trueUlt); // [R41 P2] 총기 주인공: 검기 대신 일제사격 탄막
+      else for (let i = 0; i < n; i++) {
         const x = g.cameraX + VIEW_W * (0.1 + 0.8 * (i / (n - 1)));
         r41InkPush({ follow: false, x, y: 268 + (i % 2) * 46, rx: 190 + (i % 3) * 40, ry: 130, rot: (i % 2 ? -1 : 1) * (0.48 + 0.1 * (i % 3)), a0: Math.PI * 1.14, a1: -Math.PI * 0.16, w: 48, dir: i % 2 ? -1 : 1, delay: 330 + i * 64, ms: 440, pool: 1.5, lvl: 3, pal: P }, now);
       }

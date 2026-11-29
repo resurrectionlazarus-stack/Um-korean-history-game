@@ -89,6 +89,17 @@ NEED = {
         ("대조영 달리기 보폭 위상 동기화(R41_SYNC st04_hero)", r"var R41_SYNC = \{ st04_hero: \{ cycle: 32, half: 16, stance: 5, amp: 6,"),
         ("DEV 훅 r41", r"r41: \(\) => \{ const g = gameRef\.current; return \{ stage: R39_CUR_STAGE,"),
     ],
+    2: [
+        ("총기 아키타입 표(포수 · 쌍권총) · r41Gun", [r"var R41_GUN_STAGE = \{", r"r41Gun = \(\) => R41_GUN_ON \? ", r'var R41_PAD = \{ posu: \["사격", "구르기", "폭약"\], ssang: \["사격", "스텝", "수류탄"\] \};']),
+        ("2.5D Z축 소프트 오토에임(전방 ±48px 안의 가장 가까운 적)", [r"var R41_GUN = \{ z: 48,", r"const r41Aim = \(g, x, z, dir, range, zTol\) => \{", r"r41Aim\(g, p\.x, p\.z, dir, o\.range \|\| R41_GUN\.range, R41_GUN\.z\)"]),
+        ("입력 갈래: J · K · L 이 총기 동작으로(칼질 · 검기 경로에 닿지 않는다)", [r"if \(r41Gun\(\)\) \{ r41GunAttack\(g, p\); return; \}", r"if \(r41Gun\(\)\) \{ r41GunDash\(g, p\); return; \}", r"if \(r41Gun\(\)\) \{ r41GunSpecial\(g, p\); return; \}"]),
+        ("포수: 관통탄 → 산탄 → 대구경 관통 저격 · 슬라이딩 + 근접 산탄 · 도약 하향 사격 · 화약통", [r"const r41PosuStep = \(g, p, step\) => \{", r"const r41Shotgun = \(g, p, o\) => \{", r"const r41Snipe = \(g, p\) => \{", r"const r41AirShot = \(g, p\) => \{", r'kind: "keg", dist: d,']),
+        ("쌍권총: 교대 연사 → 회전 양방향 난사 → 시한폭탄 공중 기폭 · 롱코트 스텝 · 레인스톰 · 연쇄 수류탄", [r"const r41SsangStep = \(g, p, step\) => \{", r'kind: "time", dist,', r"const r41AirRain = \(g, p\) => \{", r'kind: "nade", dist: d0 \+ i \* 105,', r"shadow: true, name: \[\"run\", \"run3\", \"run5\", \"run7\"\]\[i % 4\] \}\);\s*\[3, 7, 11, 15\]"]),
+        ("근접 판정 · 검기 호출 계수(검증: 0) · 필살기 검기 제거", [r"if \(r41Gun\(\)\) R41_GSTAT\.melee\+\+; // \[R41 P2\]", r"if \(r41Gun\(\)\) \{ R41_GSTAT\.slash\+\+; return null; \}", r"r41Gun\(\) \|\| g\.ribbonSlashes\.push\(\{ // \[R41 P2\]", r"if \(r41Gun\(\)\) r41GunUlt\(g, trueUlt\);"]),
+        ("고정 풀(탄환 56 · 빔 10 · 총구 화염 10 · 연기 24 · 투척물 10)", [r"for \(let i = 0; i < 56; i\+\+\) R41_BUL\.push", r"for \(let i = 0; i < 10; i\+\+\) R41_BEAM\.push", r"for \(let i = 0; i < 24; i\+\+\) R41_SMK\.push", r"for \(let i = 0; i < 10; i\+\+\) R41_NADE\.push"]),
+        ("예약 원화 슬롯(st08_yangheonsu · st09_eojaeyeon · st10_hongbeomdo · st11_kimwonbong)", [r"st08_yangheonsu: \{ role: \"hero\"", r"st09_eojaeyeon_h: \{ role: \"hero\"", r"st10_hongbeomdo: \{ role: \"hero\"", r"st11_kimwonbong: \{ role: \"hero\"", r'var R41_HERO_PREFIX = \{ st09_eojaeyeon_h: "st09_eojaeyeon_" \};']),
+        ("조작 패드 글자(사격 / 구르기 · 스텝 / 폭약 · 수류탄)", [r'"data-testid": "pad-atk" \}, r41Gun\(\) \? R41_PAD\[r41Gun\(\)\]\[0\]', r'"data-testid": "pad-dash"', r'"data-testid": "pad-upper"']),
+    ],
 }
 for ph in range(1, phase + 1):
     for label, pat in NEED.get(ph, []):
