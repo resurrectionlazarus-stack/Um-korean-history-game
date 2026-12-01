@@ -1,0 +1,431 @@
+{
+ "script": "qa_p4.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "pass": 15,
+  "total": 15,
+  "fails": [],
+  "checks": [
+   {
+    "name": "곡 표: 시대 6곡 + 스테이지 전용 2곡(15 = 개국의 북소리 · 18 = 파랑새)",
+    "ok": true,
+    "detail": {
+     "table": [
+      "1:era1_stone_fire",
+      "2:era2_asadal",
+      "3:era3_hwarang",
+      "4:era4_frontline",
+      "5:era5_haengju",
+      "6:era6_march",
+      "15:st05_wanggeon",
+      "18:st09_bluebird"
+     ],
+     "map": {
+      "5": 15,
+      "8": 18
+     }
+    }
+   },
+   {
+    "name": "오디오 컨텍스트 running(헤드리스 · 자동 재생 허용)",
+    "ok": true,
+    "detail": "running"
+   },
+   {
+    "name": "ST.5 필드: st05_wanggeon 읽기 · 디코딩 · 재생(A 구간)",
+    "ok": true,
+    "detail": {
+     "key": 15,
+     "track": "field4",
+     "file": {
+      "era": 15,
+      "sec": "a",
+      "playing": true,
+      "loaded": 4,
+      "failed": 0,
+      "starts": 2,
+      "loops": 0,
+      "marks": {
+       "1": 0.02,
+       "2": 0.02,
+       "4": 0.02,
+       "5": 0.02,
+       "6": 0.02,
+       "15": 0.0545,
+       "18": 0.0545
+      },
+      "cached": [
+       "4:ready",
+       "15:ready"
+      ],
+      "log": [
+       "1a",
+       "15a"
+      ],
+      "pos": 6.75
+     }
+    }
+   },
+   {
+    "name": "ST.5 표지음(디코더 지연 보정) 위치가 0.02초 근처",
+    "ok": true,
+    "detail": {
+     "1": 0.02,
+     "2": 0.02,
+     "4": 0.02,
+     "5": 0.02,
+     "6": 0.02,
+     "15": 0.0545,
+     "18": 0.0545
+    }
+   },
+   {
+    "name": "ST.5 곡이 실제로 흐른다(재생 위치 전진)",
+    "ok": true,
+    "detail": {
+     "p0": 6.75,
+     "p1": 7.48,
+     "ok": true
+    }
+   },
+   {
+    "name": "ST.5 다음 스테이지(6번)의 곡을 미리 받는다(시대 4)",
+    "ok": true,
+    "detail": [
+     "4:ready",
+     "15:ready"
+    ]
+   },
+   {
+    "name": "ST.5 보스전: 같은 곡의 B 구간(몰아치는 판)",
+    "ok": true,
+    "detail": {
+     "era": 15,
+     "sec": "b",
+     "playing": true,
+     "loaded": 4,
+     "failed": 0,
+     "starts": 3,
+     "loops": 0,
+     "marks": {
+      "1": 0.02,
+      "2": 0.02,
+      "4": 0.02,
+      "5": 0.02,
+      "6": 0.02,
+      "15": 0.0545,
+      "18": 0.0545
+     },
+     "cached": [
+      "4:ready",
+      "15:ready"
+     ],
+     "log": [
+      "1a",
+      "15a",
+      "15b"
+     ],
+     "pos": 0.13
+    }
+   },
+   {
+    "name": "ST.5 궁예 오프닝 컷신 동안에도 왕건의 곡이 이어진다",
+    "ok": true,
+    "detail": {
+     "state": "CINEMA",
+     "cine": "gungye",
+     "pos": [
+      1.39,
+      2.16
+     ],
+     "file": {
+      "era": 15,
+      "sec": "a",
+      "playing": true,
+      "loaded": 4,
+      "failed": 0,
+      "starts": 4,
+      "loops": 0,
+      "marks": {
+       "1": 0.02,
+       "2": 0.02,
+       "4": 0.02,
+       "5": 0.02,
+       "6": 0.02,
+       "15": 0.0545,
+       "18": 0.0545
+      },
+      "cached": [
+       "4:ready",
+       "15:ready"
+      ],
+      "log": [
+       "1a",
+       "15a",
+       "15b",
+       "15a"
+      ],
+      "pos": 2.16
+     }
+    }
+   },
+   {
+    "name": "전용 곡이 없는 스테이지(6번)는 컷신 동안 곡을 멈춘다(R40 동작 유지)",
+    "ok": true,
+    "detail": {
+     "state": "CINEMA",
+     "file": {
+      "era": 4,
+      "sec": null,
+      "playing": false,
+      "loaded": 5,
+      "failed": 0,
+      "starts": 5,
+      "loops": 0,
+      "marks": {
+       "1": 0.02,
+       "2": 0.02,
+       "4": 0.02,
+       "5": 0.02,
+       "6": 0.02,
+       "15": 0.0545,
+       "18": 0.0545
+      },
+      "cached": [
+       "4:ready",
+       "5:ready"
+      ],
+      "log": [
+       "1a",
+       "15a",
+       "15b",
+       "15a",
+       "4a"
+      ],
+      "pos": null
+     }
+    }
+   },
+   {
+    "name": "ST.6(같은 시대): 시대 곡 era4_frontline 으로 바뀐다(돌려쓰기 해소)",
+    "ok": true,
+    "detail": {
+     "key": 4,
+     "file": {
+      "era": 4,
+      "sec": "a",
+      "playing": true,
+      "loaded": 5,
+      "failed": 0,
+      "starts": 6,
+      "loops": 0,
+      "marks": {
+       "1": 0.02,
+       "2": 0.02,
+       "4": 0.02,
+       "5": 0.02,
+       "6": 0.02,
+       "15": 0.0545,
+       "18": 0.0545
+      },
+      "cached": [
+       "4:ready",
+       "5:ready"
+      ],
+      "log": [
+       "1a",
+       "15a",
+       "15b",
+       "15a",
+       "4a",
+       "4a"
+      ],
+      "pos": 4.38
+     }
+    }
+   },
+   {
+    "name": "ST.9 동학 필드: st09_bluebird 읽기 · 디코딩 · 재생(A 구간)",
+    "ok": true,
+    "detail": {
+     "key": 18,
+     "track": "field5",
+     "file": {
+      "era": 18,
+      "sec": "a",
+      "playing": true,
+      "loaded": 7,
+      "failed": 0,
+      "starts": 7,
+      "loops": 0,
+      "marks": {
+       "1": 0.02,
+       "2": 0.02,
+       "4": 0.02,
+       "5": 0.02,
+       "6": 0.02,
+       "15": 0.0545,
+       "18": 0.0545
+      },
+      "cached": [
+       "6:ready",
+       "18:ready"
+      ],
+      "log": [
+       "1a",
+       "15a",
+       "15b",
+       "15a",
+       "4a",
+       "4a",
+       "18a"
+      ],
+      "pos": 4.28
+     }
+    }
+   },
+   {
+    "name": "ST.9 곡이 실제로 흐른다(재생 위치 전진)",
+    "ok": true,
+    "detail": {
+     "p0": 4.28,
+     "p1": 5.01,
+     "ok": true
+    }
+   },
+   {
+    "name": "ST.9 우금치 보스전: 파랑새 B 구간(행진 북 · 태평소)",
+    "ok": true,
+    "detail": {
+     "era": 18,
+     "sec": "b",
+     "playing": true,
+     "loaded": 7,
+     "failed": 0,
+     "starts": 8,
+     "loops": 0,
+     "marks": {
+      "1": 0.02,
+      "2": 0.02,
+      "4": 0.02,
+      "5": 0.02,
+      "6": 0.02,
+      "15": 0.0545,
+      "18": 0.0545
+     },
+     "cached": [
+      "6:ready",
+      "18:ready"
+     ],
+     "log": [
+      "1a",
+      "15a",
+      "15b",
+      "15a",
+      "4a",
+      "4a",
+      "18a",
+      "18b"
+     ],
+     "pos": 0.12
+    }
+   },
+   {
+    "name": "ST.7 임진왜란(같은 시대): 시대 곡 era5_haengju",
+    "ok": true,
+    "detail": {
+     "key": 5,
+     "file": {
+      "era": 5,
+      "sec": "a",
+      "playing": true,
+      "loaded": 8,
+      "failed": 0,
+      "starts": 9,
+      "loops": 0,
+      "marks": {
+       "1": 0.02,
+       "2": 0.02,
+       "4": 0.02,
+       "5": 0.02,
+       "6": 0.02,
+       "15": 0.0545,
+       "18": 0.0545
+      },
+      "cached": [
+       "5:ready",
+       "6:ready"
+      ],
+      "log": [
+       "15a",
+       "15b",
+       "15a",
+       "4a",
+       "4a",
+       "18a",
+       "18b",
+       "5a"
+      ],
+      "pos": 1.73
+     }
+    }
+   },
+   {
+    "name": "mp3 요청: st05_wanggeon · st09_bluebird 모두 받음(실패 0)",
+    "ok": true,
+    "detail": [
+     {
+      "f": "era1_stone_fire.mp3",
+      "status": 200,
+      "bytes": 300
+     },
+     {
+      "f": "era2_asadal.mp3",
+      "status": 200,
+      "bytes": 300
+     },
+     {
+      "f": "st05_wanggeon.mp3",
+      "status": 200,
+      "bytes": 535404
+     },
+     {
+      "f": "era4_frontline.mp3",
+      "status": 200,
+      "bytes": 300
+     },
+     {
+      "f": "era5_haengju.mp3",
+      "status": 200,
+      "bytes": 300
+     },
+     {
+      "f": "st09_bluebird.mp3",
+      "status": 200,
+      "bytes": 514380
+     },
+     {
+      "f": "era6_march.mp3",
+      "status": 200,
+      "bytes": 300
+     },
+     {
+      "f": "era5_haengju.mp3",
+      "status": 200,
+      "bytes": 300
+     }
+    ]
+   }
+  ]
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 455,
+ "sec": 69.0
+}

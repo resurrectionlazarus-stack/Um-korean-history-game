@@ -26,6 +26,10 @@ $jobs += @{ n = "qa_p1"; a = @("--js", "tools/r41/qa/qa_p1.js") }
 $jobs += @{ n = "qa_p2"; a = @("--js", "tools/r41/qa/qa_p2.js") }
 if (Test-Path (Join-Path $repo "shinsi-R41\assets\bgm\st05_wanggeon.mp3")) {
   $jobs += @{ n = "qa_p4"; a = @("--js", "tools/r41/qa/qa_p4.js"); env = "--autoplay-policy=no-user-gesture-required" }
+}
+# the P5 jobs run only on a build that carries the P5 patch (tools/r41/r41_p5.py) and when the P5 script is there
+$p5 = (Test-Path (Join-Path $repo "tools\r41\qa\qa_p5.js")) -and [bool](Select-String -Path (Join-Path $repo "shinsi-R41\index.html") -Pattern "R41_HERO_ALIAS" -SimpleMatch -Quiet)
+if ($p5) {
   $jobs += @{ n = "qa_p5"; a = @("--js", "tools/r41/qa/qa_p5.js", "--profile", (Join-Path $tmp "qa_p5")) }
   $jobs += @{ n = "qa_p5_resume"; a = @("--js", "tools/r41/qa/qa_p5.js", "--nostart", "--arg", "{\`"step\`":\`"b\`"}", "--profile", (Join-Path $tmp "qa_p5")) }
 }

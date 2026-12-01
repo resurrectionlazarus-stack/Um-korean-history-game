@@ -10849,6 +10849,16 @@
     6: { f: "era6_march", t: "\uAD11\uBCF5 \uD589\uC9C4\uACE1", a: [0.1, 33.1034], b: [35.3034, 16.5517] }
   };
   var R35_BGM_TAIL = 2.0;
+
+  // ═══════════ [R41 P4] 스테이지 전용 배경음악 — 5번 「개국의 북소리」 · 9번(내부 8) 「파랑새」 (tools/r41/bgm/bgm_r41.py 가 구운 mp3) ═══════════
+  R35_BGM[15] = { f: "st05_wanggeon", t: "개국의 북소리", a: [0.1, 41.7391], b: [43.9391, 20.8696] };
+  R35_BGM[18] = { f: "st09_bluebird", t: "파랑새", a: [0.1, 40.0], b: [42.2, 20.0] };
+  var R41_BGM_STAGE = { 5: 15, 8: 18 }; // 내부 스테이지 id → 곡 번호
+  var r41BgmKey = (era) => { const k = R41_BGM_STAGE[R39_CUR_STAGE]; return k && R35_BGM[k] ? k : era; };
+  // 다음 스테이지가 쓸 곡(미리 받아 둔다) — 전용 곡이 있으면 그 번호, 없으면 그 스테이지의 시대 곡
+  var r41BgmNext = () => { const nx = r41NextId(R39_CUR_STAGE); const S = nx && R39_STAGES[nx]; if (!S) return 0; const k = R41_BGM_STAGE[nx]; return k && R35_BGM[k] ? k : S.era; };
+  // 전용 곡이 있는 스테이지는 컷신 동안에도 곡을 끊지 않는다(5번: 궁예 오프닝부터 왕건의 북소리)
+  var r41BgmCine = (state) => state === "CINEMA" && !!R41_BGM_STAGE[R39_CUR_STAGE];
   //  반복: 구간 몸통 길이마다 새 소스를 정확한 시각에 겹쳐 튼다(앞 바퀴의 꼬리 = 잔향이 다음 바퀴 처음과 겹쳐 이음매가 없다).
   function createFileBgm(ac, destination, opts = {}) {
     const out = ac.createGain();
@@ -10889,10 +10899,12 @@
       });
     };
     // 디코딩한 곡은 지금 시대 + 다음 시대만 들고 있는다(곡 하나 ≈ 10MB)
+    const next41 = (era) => { const n = r41BgmNext(); return n && n !== era ? n : era < 10 ? era + 1 : 0; }; // [R41 P4]
     const prune = (era) => {
+      const nx = next41(era);
       Object.keys(cache).forEach((k) => {
         const e = +k;
-        if (e !== era && e !== era + 1 && cache[k].state !== "loading") delete cache[k];
+        if (e !== era && e !== nx && cache[k].state !== "loading") delete cache[k];
       });
     };
     const posNow = (c) => {
@@ -10986,7 +10998,7 @@
         cur = null;
         begin(era, sec, 0, 1, had ? 0.35 : 0.15);
         prune(era);
-        load(era + 1);
+        load(next41(era)); // [R41 P4] 다음 스테이지의 곡을 미리
         return true;
       },
       stop(sec = 0.3) {
@@ -11779,7 +11791,7 @@
           bgmFileInit();
           if (cmd === "play") {
             const m = /^field(\d)$/.exec(arg);
-            if (m) bgmEra = +m[1];
+            if (m) bgmEra = r41BgmKey(+m[1]); // [R41 P4] 스테이지 전용 곡(없으면 시대 곡)
             bgmWant = arg;
             bgmHold = false;
             const sec = arg === "boss" ? "b" : m ? "a" : null;
@@ -26608,6 +26620,8 @@
           r40naval: (why) => r40NavalSupport(gameRef.current, why || "ult"),
           r40tier: (t) => { gameRef.current.stats.weaponTier = t; return r40Tier(gameRef.current); },
           r40cleave: () => { r33Cleave(); return gameRef.current.r40heavyHit || 0; },
+          // [R41 P4] 배경음악 검증
+          r41bgm: () => { const g = gameRef.current; const S = sfxRef.current; const st = S && S.bgmStats ? S.bgmStats : null; return { stage: R39_CUR_STAGE, era: g.era, key: r41BgmKey(g.era), next: r41BgmNext(), want: g.bgmCur || null, table: Object.keys(R35_BGM).map((k) => k + ":" + R35_BGM[k].f), map: Object.assign({}, R41_BGM_STAGE), fileOn: st ? !!st.fileOn : false, track: st ? st.track : null, file: st && st.file ? { era: st.file.era, sec: st.file.sec, playing: st.file.playing, loaded: st.file.loaded, failed: st.file.failed, starts: st.file.starts, loops: st.file.loops, marks: st.file.marks, cached: st.file.cached, log: st.file.log.slice(-8), pos: st.file.pos } : null, audio: S ? S.audioState : null }; },
           // [R41 P3] 11스테이지 · 아군 · 미니게임 검증
           r41stage: (no, leg) => { if (no) r39SetStage(leg === 2 && R41_LEG2[r41Id(no)] ? R41_LEG2[r41Id(no)] : r41Id(no)); return { no: r41No(R39_CUR_STAGE), id: R39_CUR_STAGE, slot: r41Slot(R39_CUR_STAGE), leg: gameRef.current.r41leg || 1, era: gameRef.current.era, order: R41_ORDER.slice() }; },
           r41info: () => { const g = gameRef.current; const E = eraObjOf(); return { no: r41No(R39_CUR_STAGE), id: R39_CUR_STAGE, leg: g.r41leg || 1, era: g.era, zone: g.zoneIdx, zoneState: g.zoneState, hero: E.heroTitle, boss: E.bossName, field: E.fieldName, zones: r39ZoneNames(R39_CUR_STAGE), gun: r41Gun(), buff: R41_BUFF ? R41_BUFF.name : null, hero2: R41_HERO2_ON, branch: R40_BRANCHES[R39_CUR_STAGE] ? R40_BRANCHES[R39_CUR_STAGE].a.short + "/" + R40_BRANCHES[R39_CUR_STAGE].b.short : null, opening: (R41_OPENING[R39_CUR_STAGE] || []).map((s) => s.cine || (s.mini ? "mini:" + s.mini : "by")), ending: (R41_ENDING[R39_CUR_STAGE] || []).map((s) => s.cine || (s.snipe ? "snipe" : "by")), next: r41NextId(R39_CUR_STAGE), cineLog: (g.r40cineLog || []).slice(-8), miniLog: (g.r41miniLog || []).slice(), legLog: (g.r41legLog || []).slice(), x: g.r41x ? Object.assign({}, g.r41x, { al: undefined }) : null }; },
@@ -27092,7 +27106,11 @@
         }
         let want = null;
         let tempo = 1;
-        if (state2 === "PLAYING") {
+        { // [R41 P4] 스테이지의 곡 번호가 바뀌었으면 필드 곡을 다시 건다
+          const k41 = r41BgmKey(g.era);
+          if (g.bgmKey41 !== k41) { g.bgmKey41 = k41; if (typeof g.bgmCur === "string" && g.bgmCur.indexOf("field") === 0) g.bgmCur = null; }
+        }
+        if (state2 === "PLAYING" || r41BgmCine(state2)) {
           const b = g.boss;
           if (b && (b.dying || b.quizTriggered)) want = null;
           else if (g.bossActive && b) {

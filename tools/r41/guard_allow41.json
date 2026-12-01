@@ -1,0 +1,8 @@
+{
+ "note": "R41 마스터 오더로 명시 승인된 추가만 통과시킨다: PHASE 4 의 스테이지 전용 BGM 2곡 + 미술팀 R41 아트팩의 예약 원화(tools/r41/apply_pack41.py 가 넣은 것). 그 밖의 보존 구간 · 에셋 · 상수는 shinsi-R40 과 그대로 비교한다.",
+ "manifest": {
+  "removed": [],
+  "pack": "tools/r41/pack41.json",
+  "why": "PHASE 4: 스테이지 전용 BGM(st05_wanggeon · st09_bluebird) + R41 아트팩 예약 원화"
+ }
+}

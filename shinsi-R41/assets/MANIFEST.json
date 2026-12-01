@@ -7374,6 +7374,26 @@
    "facing": "right",
    "tone": "low_sat_dark_12pct",
    "r40": "R40-Final-Master-220"
+  },
+  "assets/bgm/st05_wanggeon.mp3": {
+   "format": "mp3_32000hz_mono",
+   "bytes": 535104,
+   "kind": "bgm",
+   "loop": "scheduled (sections in index.html R35_BGM)",
+   "r41": "synth (tools/r41/bgm/bgm_r41.py)",
+   "durationSec": 66.83,
+   "title": "개국의 북소리",
+   "stage": 5
+  },
+  "assets/bgm/st09_bluebird.mp3": {
+   "format": "mp3_32000hz_mono",
+   "bytes": 514080,
+   "kind": "bgm",
+   "loop": "scheduled (sections in index.html R35_BGM)",
+   "r41": "synth (tools/r41/bgm/bgm_r41.py)",
+   "durationSec": 64.22,
+   "title": "파랑새",
+   "stage": 8
   }
  },
  "r24HeroFileCount": 14,
@@ -7558,5 +7578,12 @@
   ],
   "totalFiles": 732,
   "naming": "st{NN}_ = 스테이지 전용(tools/r40 R40_STAGE_ART 가 읽는다) · r40_ = 공통 컷신/이펙트 · era5_hero_run* = 권율 달리기"
+ },
+ "r41": {
+  "note": "R41 AAA — 스테이지 전용 BGM + 미술팀 R41 아트팩(예약 원화). 목록 = tools/r41/pack41.json",
+  "pack": "R41",
+  "bgm": 2,
+  "art": 0,
+  "totalFiles": 734
  }
 }

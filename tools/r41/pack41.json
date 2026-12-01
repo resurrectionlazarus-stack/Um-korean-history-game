@@ -1,0 +1,14 @@
+{
+ "pack": "R41",
+ "count": 2,
+ "files": {
+  "assets/bgm/st05_wanggeon.mp3": {
+   "sha256": "ea8ad864542633e136e6f5053097de8f0647a09f58cc97a244e3d9e376e4a7c3",
+   "bytes": 535104
+  },
+  "assets/bgm/st09_bluebird.mp3": {
+   "sha256": "90644f399c70731ed8fceb94201ff190d67163a856600576d00af4a6ef4b68d7",
+   "bytes": 514080
+  }
+ }
+}
