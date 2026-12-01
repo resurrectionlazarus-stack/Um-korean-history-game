@@ -66,10 +66,36 @@ if phase >= 4:
             return False
         rr = run([os.path.join(here, "..", "r38", "guard38.py"), os.path.join(repo, "shinsi-R40"), root, "--allow", allow41])
         a = json.load(open(allow41, encoding="utf-8"))
-        return rr.returncode == 0 and a.get("manifest", {}).get("removed") == [] and set(a.keys()) <= {"note", "manifest"}
+        # [R41 P5] 승인 목록: 추가 + 발주로 승인된 리터치 15장(옛 원화 덮어쓰기) + 권율 새 자세 6장. 삭제는 여전히 0
+        return rr.returncode == 0 and a.get("manifest", {}).get("removed") == [] and len(a.get("manifest", {}).get("retouched", [])) in (0, 15) and set(a.keys()) <= {"note", "manifest", "heroSprites"}
 
     SUPERSEDED.update({
         "P8 guard38(오너 승인 목록 기준": ("R41 P4 — MANIFEST 에 R41 파일 추가(BGM 2곡 · 아트팩). R40 ↔ R41 guard38 + R41 승인 목록(추가만 · 삭제 0 · 구간 변경 0)으로 대체", _guard41_ok),
+    })
+if phase >= 5:
+    # [R41 P5] 발주로 바뀐 R40 점검 2건: ① 성물 12종 → 13종(「의열단 폭탄」 신설 · 옛 12종은 그대로) ② 220장 규격 감사 — 그 가운데 15장을 정식 개선본으로 덮어썼다(리터치)
+    def _relic13_ok():
+        ids = re.findall(r'(?m)^    \{ id: "([a-z]+)", n: (\d+), name: ', t)
+        pack = json.load(open(os.path.join(here, "pack41.json"), encoding="utf-8"))["files"]
+        want = ["axe", "pottery", "bell", "bipa", "chilji", "hwarang", "balhae", "tripitaka", "hwatong", "hwacha", "jangtae", "taegukgi", "uibomb"]
+        return [i for i, _ in ids] == want and [int(n) for _, n in ids] == list(range(1, 14)) and all(("assets/relic/r41_holy_%s.webp" % i) in pack for i in want)
+
+    def _audit220_ok():
+        import hashlib
+        p220 = json.load(open(os.path.join(here, "..", "r40", "final", "pack220.json"), encoding="utf-8"))["files"]
+        p41 = json.load(open(os.path.join(here, "pack41.json"), encoding="utf-8"))["files"]
+        same = ret = 0
+        for f, e in p220.items():
+            h = hashlib.sha256(open(os.path.join(root, f.replace("/", os.sep)), "rb").read()).hexdigest()
+            if h == e.get("sha256"):
+                same += 1
+            elif p41.get(f, {}).get("retouch") and h == p41[f]["sha256"]:
+                ret += 1
+        return len(p220) == 220 and ret == 15 and same == 205
+
+    SUPERSEDED.update({
+        "P4 성물 아이콘 12종이 발주서에 있음": ("R41 P5 — 성물 13종(옛 12종 그대로 + 「의열단 폭탄」 신설) · 13종 모두 R41 아트팩의 r41_holy_* 원화", _relic13_ok),
+        "P5 220장 규격 감사": ("R41 P5 — R40 220장 가운데 205장은 바이트 그대로 · 15장은 발주로 승인된 리터치(pack41 sha256 과 일치)", _audit220_ok),
     })
 r40 = run([os.path.join(here, "..", "r40", "check40.py"), root, "8"])
 lines40 = [ln for ln in r40.stdout.splitlines() if ln.startswith(("PASS", "FAIL"))]
@@ -160,7 +186,15 @@ NEED = {
         ("절망 3컷 자막: 코 · 귀 훼손은 정유재란(1597) 때의 일로 시기를 밝힘", r"뒷날 정유재란 때에는 전공의 증거라며 코와 귀까지 베어 갔다"),
         ("ST.3 기벌포 해설에 장보고의 청해진(828)을 잇는다", r"훗날\(828\) 장보고는 이 바다에 청해진을 세워"),
         ("서희 담판 답 카드 DOM 버튼(세로 화면 대비 · 새 CSS 클래스 없음)", r'"data-testid": "mini-cards"'),
-        ("주인공 어재연 idle 경로 분리(R40 조연 원화 보존)", r'var R41_HERO_ALIAS = \{ st09_eojaeyeon_h: \{ idle: "assets/hero/st09_eojaeyeon_h_idle\.webp" \} \};'),
+        ("풀트랙 BGM 10곡 + 엔딩곡 · 12스테이지 전용 곡 표", [r'R35_BGM\[21\] = \{ f: "st01_prehistoric", t: "[^"]+", full: true, g: 0\.\d+, len: [\d.]+ \};', r'R35_BGM\[40\] = \{ f: "shinsi_ending"', r"var R41_BGM_END = 40;", r"Object\.assign\(R41_BGM_STAGE, \{ 1: 21, 2: 22, 3: 23, 4: 24, 6: 26, 7: 27, 9: 30, 10: 31, 11: 28, 12: 28 \}\);"]),
+        ("fullLoop 엔진: 표지음 건너뜀 · 끝 0.6초 페이드 겹침 · 보스 무중단(+10%) · 미리 받지 않음 · 엔딩곡", [r"c\.t0 = T\.full \? 0 : findMark\(b\);", r"var R41_FULL = \{ fade: 0\.6, bossK: 1\.1,", r"if \(cur && cur\.era === era && cur\.full\) \{", r"if \(R35_BGM\[n\] && R35_BGM\[n\]\.full\) return 0;", r'else if \(state2 === "VICTORY" && R35_BGM\[R41_BGM_END\] && !g\.r40rush\) want = "ending";']),
+        ("굽기 보정(파편 지우기 · 조각 붙이기) · 실측 poseDX · 총기 리그(MANIFEST r41)", [r"r41FixAll\(A\.files, poses, imgs\);", r"r41FixAll\(M\.files, poses, imgs\);", r"weapon: spec && spec\.weapon \|\| r41GunRig\(A\) \|\| null,", r"R41\.poseDX\[r41ActorKey\(A\)\]", r"await r41LoadGuns\(H41, man\.files"]),
+        ("총기 리그 그리기(몸 앞 · 뒤 층) · 총구 원점 · 반동 · 쌍권총", [r"if \(A\.weapon && A\.weapon\.gun41\) return drawR41Rig\(A, P, p, g, 0\);", r"drawR41Rig\(HA, p\._poseLast, p, g, 1\);", r"const Z = r41MuzPt\(g, p, dir, yOff\);", r"p\._r41kick = \{ t0: performance\.now\(\), ms: R41_GUNFX\.kickMs,", r"if \(fr\.length >= 7 && showTier >= 2\)"]),
+        ("전투 안무(atk_prep 3틱 → atk3 / atk4_heavy / atk5_fin · air_atk · ult_cast)", [r"var R41_CHOREO = \{ prepT: 3, hold: 14, ult: 30 \};", r"if \(A\.choreo41 && !shoot\) \{ const C41 = r41Choreo\(A, p\);", r"if \(plan\.r41\) return r41AttackPose\(o, p, plan\);", r'r41PoseSeq\(g, p, "atk4_heavy", 20\);', r'r41Pose\(g, p, \["ult_cast"\], R41_CHOREO\.ult, 3\);']),
+        ("콤보 FX · 필살 컷인 / 대형 FX(몸 뒤 층) · 보스 배너(시계 시간으로 지움 · 입력 잠금 없음)", [r"r41ComboFx\(g, p, step\);", r"r41FinFx\(g2, pp\);", r"if \(drawR41Cutin\(g\)\) return;", r"r41BackFx\(g, R41_RO\.v, visL, visR\);", r"var R41_BANNER = \{ ms: 1500, slide: 600, guard: 2600 \};", r"drawR41Banner\(g, c\)"]),
+        ("ST.11 최종 사령관(alignWalk) · 새 배경 · 병종 갈래 · 개틀링 통째 스왑", [r'st11_boss_final1945: \{ role: "boss", kind: "mech", poses: \["idle", "slash", "gun", "burst", "hit"\], extra: \["walk"\],[^\n]*alignWalk: true', r"BOSS_POSE\.mech = r41FinalPose\(BOSS_POSE\.mech\);", r'"st04_bg_cheonmun"', r'"st05_bg_geumsansa"', r'"st08_bg_jeongmyo"', r'"st09_bg_jeonju"', r'var R41_MOB_ACT = \{ 4: \{ 3: "khitan" \} \};', r"const f41 = R41_GAT\.full && firing"]),
+        ("타이틀 키아트 · HUD 초상화 · 프롭 원화 · 성물 13 / 유물 webp · 무기 보상 12", [r"bg/title_keyart_r41\.webp", r'"data-testid": "hud-face"', r'"data-testid": "hud-danbi"', r"var R41_PROP = \{", r'\{ id: "uibomb", n: 13,', r'relicIconUrl = \(id\) => ASSET_BASE \+ "relic/" \+ id \+ \(r41Has\(', r'var R41_WEAPON_REWARD = \{ 4: \["st04_w_t2_cheonmun", "st04_w_t3_jujak"\]']),
+        ("289장 + BGM 12곡: pack41 = 디스크 = MANIFEST · 리터치 15 · 고아 파일 0 · 파생 수치(r41)", lambda: _p5_assets_ok()),
     ],
 }
 
@@ -177,6 +211,28 @@ def _bgm_ok():
         return True
     except Exception:
         return False
+
+
+def _p5_assets_ok():
+    import hashlib
+    try:
+        M = json.load(open(os.path.join(root, "assets", "MANIFEST.json"), encoding="utf-8"))
+        man, R = M["files"], M.get("r41") or {}
+        pack = json.load(open(os.path.join(here, "pack41.json"), encoding="utf-8"))["files"]
+        art = [k for k in pack if not k.startswith("assets/bgm/")]
+        if len(pack) != 301 or len(art) != 289 or R.get("art") != 289 or R.get("bgm") != 12 or R.get("retouched") != 15 or sum(1 for e in pack.values() if e.get("retouch")) != 15:
+            return False
+        for f, e in pack.items():
+            b = open(os.path.join(root, f.replace("/", os.sep)), "rb").read()
+            if f not in man or man[f].get("bytes") != len(b) or e.get("sha256") != hashlib.sha256(b).hexdigest():
+                return False
+        if any("_h_idle" in k for k in man) or os.path.exists(os.path.join(root, "_incoming_r41")) or os.path.exists(os.path.join(root, "_incoming_bgm")):
+            return False
+        return len(R.get("gun") or {}) == 4 and len(R.get("poseDX") or {}) == 9 and len(R.get("erase") or {}) == 8 and len(R.get("fix") or {}) == 2 and max(R["sync"]["st04_hero"]["slidePx"]) <= 8
+    except Exception:
+        return False
+
+
 for ph in range(1, phase + 1):
     for label, pat in NEED.get(ph, []):
         if pat is None:
@@ -218,7 +274,8 @@ dead = sorted(k for k in man if k not in set(disk))
 loose = sorted(k for k in disk if k not in man)
 chk("MANIFEST = 디스크(죽은 경로 0 · 목록 밖 파일 0)", not dead and not loose, f"MANIFEST {len(man)} · 디스크 {len(disk)}" + (" · 죽은 경로 " + ", ".join(dead[:3]) if dead else "") + (" · 목록 밖 " + ", ".join(loose[:3]) if loose else ""))
 
-if phase >= 5:
+if "--evidence" in sys.argv:
+    # (P5-A 는 정적 점검까지 — 통합 QA 를 돌린 뒤 `check41.py shinsi-R41 5 --evidence` 로 증거 파일까지 본다)
     # ── ⑥ 실행 증거(헤드리스 Chrome) — tools/r41/qa/run_all.ps1 -Tag final 이 새로 쓴 결과 파일: 실패 0 · 페이지 오류 0 · 요청 실패 0
     print("== ⑥ 실행 증거(tools/r41/evidence/*_final.json) ==")
     evd = os.path.join(here, "evidence")

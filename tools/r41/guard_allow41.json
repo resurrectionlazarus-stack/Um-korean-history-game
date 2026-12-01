@@ -1,8 +1,51 @@
 {
- "note": "R41 마스터 오더로 명시 승인된 추가만 통과시킨다: PHASE 4 의 스테이지 전용 BGM 2곡 + 미술팀 R41 아트팩의 예약 원화(tools/r41/apply_pack41.py 가 넣은 것). 그 밖의 보존 구간 · 에셋 · 상수는 shinsi-R40 과 그대로 비교한다.",
+ "note": "R41 PHASE 5 [FINAL CONSOLIDATION ORDER]로 명시 승인된 변경만 통과시킨다: 미술팀 R41 마스터 아트 289장(새 파일 + 아래 retouched 의 R40 원화 리터치 15장) · 풀트랙 BGM 10곡 · PHASE 4 합성 BGM 2곡. 그 밖의 보존 구간 · 에셋 · 상수는 shinsi-R40 과 그대로 비교한다.",
  "manifest": {
   "removed": [],
+  "retouched": [
+   "assets/boss/st05_boss_singeom_idle.webp",
+   "assets/boss/st07_boss_ukita_idle.webp",
+   "assets/boss/st07_boss_yonggoldae_foot_idle.webp",
+   "assets/fx/st08_gatling_idle.webp",
+   "assets/hero/st04_hero_run.webp",
+   "assets/hero/st04_hero_run2.webp",
+   "assets/hero/st04_hero_run3.webp",
+   "assets/hero/st04_hero_run4.webp",
+   "assets/hero/st04_hero_run5.webp",
+   "assets/hero/st04_hero_run6.webp",
+   "assets/hero/st04_hero_run7.webp",
+   "assets/hero/st04_hero_run8.webp",
+   "assets/hero/st09_eojaeyeon_idle.webp",
+   "assets/mob/st08_gatling_fire1.webp",
+   "assets/mob/st08_gatling_fire2.webp"
+  ],
   "pack": "tools/r41/pack41.json",
-  "why": "PHASE 4: 스테이지 전용 BGM(st05_wanggeon · st09_bluebird) + R41 아트팩 예약 원화"
+  "why": "PHASE 5 STEP 1: 289장 + BGM 12곡 병합. retouched = 대조영 달리기 8장 · 보스 하단선 제거 3장(신검 · 우키타 · 용골대) · 개틀링 진지 3장 · 어재연 idle(빈손 포수) — 정식 개선본으로 덮어씀"
+ },
+ "heroSprites": {
+  "keep": [
+   "era5_hero_atk1.png",
+   "era5_hero_atk2.png",
+   "era5_hero_hit.png",
+   "era5_hero_idle.png",
+   "era5_hero_run.webp",
+   "era5_hero_run2.webp",
+   "era5_hero_run3.webp",
+   "era5_hero_run4.webp",
+   "era5_hero_run5.webp",
+   "era5_hero_run6.webp",
+   "era5_hero_run7.webp",
+   "era5_hero_run8.webp"
+  ],
+  "new": [
+   "era5_hero_air_atk.webp",
+   "era5_hero_atk3.webp",
+   "era5_hero_atk4_heavy.webp",
+   "era5_hero_atk5_fin.webp",
+   "era5_hero_atk_prep.webp",
+   "era5_hero_ult_cast.webp"
+  ],
+  "pack": "tools/r41/pack41.json",
+  "why": "PHASE 5 STEP 2-3: 권율 새 전투 자세 6장(atk_prep · atk3 · atk4_heavy · atk5_fin · air_atk · ult_cast) 추가 — 옛 12장은 바이트 그대로"
  }
 }

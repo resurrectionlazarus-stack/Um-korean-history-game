@@ -136,13 +136,16 @@ for label, sub, pat in [("권율 스프라이트 assets/hero/era5_hero_*", "asse
             ma = json.load(open(os.path.join(A, "assets", "MANIFEST.json"), encoding="utf-8"))
             mb = json.load(open(os.path.join(B, "assets", "MANIFEST.json"), encoding="utf-8"))
             fa, fb = ma["files"], mb["files"]
-            kept = [k for k in fa if k not in M["removed"]]
+            # [R41 P5] retouched = 발주로 명시 승인된 '옛 원화 덮어쓰기'. 항목 값은 달라도 되지만 디스크의 파일이 승인 목록(pack)의 sha256 · bytes 와 같아야 한다
+            ret = M.get("retouched", [])
+            kept = [k for k in fa if k not in M["removed"] and k not in ret]
             same = all(k in fb and fb[k] == fa[k] for k in kept)
             gone = all(k not in fb for k in M["removed"])
+            ret_ok = all(k in fa and k in fb and k in pack and os.path.isfile(os.path.join(B, *k.split("/"))) and fsha(os.path.join(B, *k.split("/"))) == pack[k].get("sha256") and fb[k].get("bytes") == pack[k].get("bytes") for k in ret)
             newk = sorted(k for k in fb if k not in fa)
             tops = all(mb.get(k) == v for k, v in ma.items() if k != "files")
-            if same and gone and newk == sorted(pack) and tops:
-                print(f"PASS  {label}: 승인된 변경 — 옛 항목 {len(kept)}개 값까지 동일 · 삭제 {len(M['removed'])}개(옛 권율 달리기 PNG) · 추가 {len(newk)}개 = 최종 아트팩 목록 · files {len(fb)} — {M.get('why', '')}")
+            if same and gone and ret_ok and newk == sorted(k for k in pack if k not in ret) and tops:
+                print(f"PASS  {label}: 승인된 변경 — 옛 항목 {len(kept)}개 값까지 동일 · 삭제 {len(M['removed'])}개{'(옛 권율 달리기 PNG)' if M['removed'] else ''} · 추가 {len(newk)}개 = 최종 아트팩 목록" + (f" · 리터치 {len(ret)}개 = 승인 목록 sha256" if ret else "") + f" · files {len(fb)} — {M.get('why', '')}")
                 continue
         if label.startswith("효과음") and ALLOW.get("sfx"):
             X = ALLOW["sfx"]

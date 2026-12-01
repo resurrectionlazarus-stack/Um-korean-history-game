@@ -1,0 +1,217 @@
+{
+ "script": "bgm_loudness.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "tracks": [
+   {
+    "file": "era1_stone_fire.mp3",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSec": 60.38,
+    "lufs": -16.87,
+    "maxShortTermLufs": -13.63,
+    "peakDb": -1.37,
+    "rmsDb": -19.25,
+    "bytes": 0
+   },
+   {
+    "file": "era2_asadal.mp3",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSec": 66.83,
+    "lufs": -17.14,
+    "maxShortTermLufs": -15.2,
+    "peakDb": -1.37,
+    "rmsDb": -19.24,
+    "bytes": 0
+   },
+   {
+    "file": "era3_hwarang.mp3",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSec": 61.82,
+    "lufs": -16.42,
+    "maxShortTermLufs": -13.67,
+    "peakDb": -1.37,
+    "rmsDb": -19.24,
+    "bytes": 0
+   },
+   {
+    "file": "era4_frontline.mp3",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSec": 57.55,
+    "lufs": -16.4,
+    "maxShortTermLufs": -13.98,
+    "peakDb": -1.37,
+    "rmsDb": -19.24,
+    "bytes": 0
+   },
+   {
+    "file": "era5_haengju.mp3",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSec": 55.13,
+    "lufs": -16.1,
+    "maxShortTermLufs": -14.11,
+    "peakDb": -1.37,
+    "rmsDb": -19.24,
+    "bytes": 0
+   },
+   {
+    "file": "era6_march.mp3",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSec": 53.88,
+    "lufs": -16.43,
+    "maxShortTermLufs": -14.11,
+    "peakDb": -1.37,
+    "rmsDb": -19.24,
+    "bytes": 0
+   },
+   {
+    "file": "shinsi_ending.mp3",
+    "channels": 2,
+    "sampleRate": 44100,
+    "durationSec": 164.88,
+    "lufs": -11.08,
+    "maxShortTermLufs": -7.07,
+    "peakDb": 0,
+    "rmsDb": -14.27,
+    "bytes": 0
+   },
+   {
+    "file": "st01_prehistoric.mp3",
+    "channels": 2,
+    "sampleRate": 44100,
+    "durationSec": 160.26,
+    "lufs": -12.76,
+    "maxShortTermLufs": -8.84,
+    "peakDb": 0,
+    "rmsDb": -14.26,
+    "bytes": 0
+   },
+   {
+    "file": "st02_haemosu.mp3",
+    "channels": 2,
+    "sampleRate": 44100,
+    "durationSec": 174.89,
+    "lufs": -11.85,
+    "maxShortTermLufs": -8.62,
+    "peakDb": 0,
+    "rmsDb": -14.26,
+    "bytes": 0
+   },
+   {
+    "file": "st03_silla.mp3",
+    "channels": 2,
+    "sampleRate": 44100,
+    "durationSec": 176.59,
+    "lufs": -11.91,
+    "maxShortTermLufs": -8.52,
+    "peakDb": 0,
+    "rmsDb": -14.26,
+    "bytes": 0
+   },
+   {
+    "file": "st04_balhae.mp3",
+    "channels": 2,
+    "sampleRate": 44100,
+    "durationSec": 177.97,
+    "lufs": -12.16,
+    "maxShortTermLufs": -9.14,
+    "peakDb": 0,
+    "rmsDb": -14.26,
+    "bytes": 0
+   },
+   {
+    "file": "st05_wanggeon.mp3",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSec": 66.89,
+    "lufs": -16.64,
+    "maxShortTermLufs": -14.23,
+    "peakDb": -1.41,
+    "rmsDb": -19.24,
+    "bytes": 0
+   },
+   {
+    "file": "st06_goryeo.mp3",
+    "channels": 2,
+    "sampleRate": 44100,
+    "durationSec": 176.64,
+    "lufs": -11.29,
+    "maxShortTermLufs": -7.92,
+    "peakDb": 0,
+    "rmsDb": -14.27,
+    "bytes": 0
+   },
+   {
+    "file": "st07_imjin.mp3",
+    "channels": 2,
+    "sampleRate": 44100,
+    "durationSec": 173.77,
+    "lufs": -11.6,
+    "maxShortTermLufs": -6.26,
+    "peakDb": 0,
+    "rmsDb": -14.27,
+    "bytes": 0
+   },
+   {
+    "file": "st08_horan.mp3",
+    "channels": 2,
+    "sampleRate": 44100,
+    "durationSec": 175.75,
+    "lufs": -12.53,
+    "maxShortTermLufs": -8.38,
+    "peakDb": 0,
+    "rmsDb": -14.28,
+    "bytes": 0
+   },
+   {
+    "file": "st09_bluebird.mp3",
+    "channels": 1,
+    "sampleRate": 44100,
+    "durationSec": 64.26,
+    "lufs": -16.12,
+    "maxShortTermLufs": -14.59,
+    "peakDb": -1.41,
+    "rmsDb": -19.24,
+    "bytes": 0
+   },
+   {
+    "file": "st10_independence.mp3",
+    "channels": 2,
+    "sampleRate": 44100,
+    "durationSec": 172.88,
+    "lufs": -12.03,
+    "maxShortTermLufs": -8.27,
+    "peakDb": 0,
+    "rmsDb": -14.26,
+    "bytes": 0
+   },
+   {
+    "file": "st11_final1945.mp3",
+    "channels": 2,
+    "sampleRate": 44100,
+    "durationSec": 179.38,
+    "lufs": -12.28,
+    "maxShortTermLufs": -9.68,
+    "peakDb": 0,
+    "rmsDb": -14.26,
+    "bytes": 0
+   }
+  ],
+  "note": "lufs = integrated (absolute gate -70, relative gate -10 LU), 400 ms blocks / 100 ms hop; K-weighting = highshelf +4 dB @ 1682 Hz + highpass 38 Hz (Web Audio biquads)"
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 174,
+ "sec": 33.5
+}

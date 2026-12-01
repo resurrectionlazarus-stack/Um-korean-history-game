@@ -1,0 +1,51 @@
+{
+ "note": "R41 gun rig (weapon-less bodies + separated guns). Source of truth for tools/r41/apply_pack41.py, which resolves it against the per-pose gx / gy of MANIFEST_R41_ULTIMATE.json and writes the result into shinsi-R41/assets/MANIFEST.json (r41.gun). Frame = [\"m\", angleDeg, layer] -> grip at the manifest gx / gy of that pose; [x, y, angleDeg, layer] -> grip at the measured trigger hand (source pixels of the 512 body art; used where the manifest point is the torso anchor, not the hand); null -> the gun is not drawn (concealed). angle: 0 = muzzle to the front, + = muzzle down. layer: 0 = in front of the body, 1 = behind the body (slung on the back). Pistols may add an off hand: [x, y, angle, layer, x2, y2, angle2].",
+ "weapons": {
+  "st08_yangheonsu": { "scale": 1, "muzzle": { "1": [304, 45], "2": [305, 50], "3": [305, 50] } },
+  "st09_eojaeyeon": { "scale": 1, "muzzle": { "1": [305, 47], "2": [303, 59], "3": [305, 51] } },
+  "st10_hongbeomdo": { "scale": 1, "muzzle": { "1": [305, 45], "2": [305, 45], "3": [305, 46] } },
+  "st11_kimwonbong": { "scale": 0.46, "muzzle": { "1": [201, 25], "2": [213, 17], "3": [165, 27] }, "single": { "2": [[0, 0, 118, 120], [118, 0, 202, 27]], "3": [[0, 0, 100, 120], [100, 0, 66, 44]] } }
+ },
+ "heroes": {
+  "st08_yangheonsu": {
+   "kind": "rifle", "weapon": "st08_yangheonsu",
+   "frames": {
+    "idle": ["m", 5, 0],
+    "run": ["m", -5, 0], "run2": ["m", -5, 0], "run3": ["m", -5, 0], "run4": ["m", -5, 0], "run5": ["m", -5, 0], "run6": ["m", -5, 0], "run7": ["m", -5, 0], "run8": ["m", -5, 0],
+    "atk1": [252, 146, 0, 0], "atk2": [237, 257, 1, 0], "hit": ["m", 24, 0],
+    "atk_prep": [232, 227, 2, 0], "atk3": [242, 166, 1, 0], "atk4_heavy": [266, 223, 4, 0], "atk5_fin": [335, 181, 2, 0],
+    "air_atk": [311, 164, 29, 0], "ult_cast": [108, 112, -78, 0]
+   }
+  },
+  "st09_eojaeyeon_h": {
+   "kind": "rifle", "weapon": "st09_eojaeyeon", "files": "st09_eojaeyeon",
+   "frames": {
+    "idle": [225, 244, 3, 0],
+    "run": ["m", -5, 0], "run2": ["m", -5, 0], "run3": ["m", -5, 0], "run4": ["m", -5, 0], "run5": ["m", -5, 0], "run6": ["m", -5, 0], "run7": ["m", -5, 0], "run8": ["m", -5, 0],
+    "atk1": [287, 168, 1, 0], "atk2": [264, 231, -2, 0], "hit": ["m", 24, 0],
+    "atk_prep": [210, 149, -2, 0], "atk3": [224, 200, 5, 0], "atk4_heavy": [196, 199, 6, 0], "atk5_fin": [194, 162, -3, 0],
+    "air_atk": [294, 166, 27, 0], "ult_cast": ["m", -112, 1]
+   }
+  },
+  "st10_hongbeomdo": {
+   "kind": "rifle", "weapon": "st10_hongbeomdo",
+   "frames": {
+    "idle": ["m", -4, 0],
+    "run": ["m", -5, 0], "run2": ["m", -5, 0], "run3": ["m", -5, 0], "run4": ["m", -5, 0], "run5": ["m", -5, 0], "run6": ["m", -5, 0], "run7": ["m", -5, 0], "run8": ["m", -5, 0],
+    "atk1": [217, 127, 4, 0], "atk2": [384, 266, -1, 0], "hit": ["m", 24, 0],
+    "atk_prep": [256, 225, 0, 0], "atk3": [248, 141, 9, 0], "atk4_heavy": [376, 196, 6, 0], "atk5_fin": [218, 194, 8, 0],
+    "air_atk": [294, 139, 30, 0], "ult_cast": [179, 176, -8, 0]
+   }
+  },
+  "st11_kimwonbong": {
+   "kind": "pistol", "weapon": "st11_kimwonbong",
+   "frames": {
+    "idle": [338, 123, -78, 0, 209, 184, -15],
+    "run": null, "run2": null, "run3": null, "run4": null, "run5": null, "run6": null, "run7": null, "run8": null,
+    "atk1": [421, 154, 0, 0], "atk2": [462, 158, 0, 0, 452, 166, 0], "hit": [338, 155, -50, 0, 280, 116, -110],
+    "atk_prep": [239, 196, 12, 0], "atk3": [438, 136, 0, 0], "atk4_heavy": [427, 126, 0, 0, 64, 120, 180], "atk5_fin": [438, 108, 0, 0],
+    "air_atk": [427, 196, 28, 0, 393, 217, 28], "ult_cast": [425, 82, -32, 0, 75, 83, 212]
+   }
+  }
+ }
+}

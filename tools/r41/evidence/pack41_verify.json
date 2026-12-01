@@ -1,0 +1,28 @@
+{
+ "pack": "R41-Ultimate-289",
+ "files": 301,
+ "diskOk": 301,
+ "manifestOk": 301,
+ "sourceChecked": 299,
+ "sourceOk": 299,
+ "bad": [],
+ "art": 289,
+ "bgm": 12,
+ "retouched": [
+  "assets/boss/st05_boss_singeom_idle.webp",
+  "assets/boss/st07_boss_ukita_idle.webp",
+  "assets/boss/st07_boss_yonggoldae_foot_idle.webp",
+  "assets/fx/st08_gatling_idle.webp",
+  "assets/hero/st04_hero_run.webp",
+  "assets/hero/st04_hero_run2.webp",
+  "assets/hero/st04_hero_run3.webp",
+  "assets/hero/st04_hero_run4.webp",
+  "assets/hero/st04_hero_run5.webp",
+  "assets/hero/st04_hero_run6.webp",
+  "assets/hero/st04_hero_run7.webp",
+  "assets/hero/st04_hero_run8.webp",
+  "assets/hero/st09_eojaeyeon_idle.webp",
+  "assets/mob/st08_gatling_fire1.webp",
+  "assets/mob/st08_gatling_fire2.webp"
+ ]
+}
