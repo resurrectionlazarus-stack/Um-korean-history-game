@@ -4,7 +4,8 @@ const Q = X.Q;
 const checks = [];
 const chk = (name, ok, info) => { checks.push({ name, ok: !!ok, info: info === undefined ? null : info }); return !!ok; };
 const out = { checks, cases: {} };
-const CASES = ARG && ARG.cases || [{ stage: 9, kind: "posu", unit: "FR_RIFLE" }, { stage: 10, kind: "ssang", unit: "JP_BAYONET" }];
+// internal stage ids (PHASE 3 numbering): 12 = display 8 leg 2 (양헌수 · 어재연) · 9 = display 10 (홍범도) · 10 = display 11 (김원봉)
+const CASES = ARG && ARG.cases || [{ stage: 12, kind: "posu", unit: "FR_RIFLE" }, { stage: 9, kind: "posu", unit: "JP_BAYONET" }, { stage: 10, kind: "ssang", unit: "JP_BAYONET" }];
 
 for (const C of CASES) {
   const tag = "ST." + C.stage + " " + C.kind;
@@ -23,7 +24,9 @@ for (const C of CASES) {
   // watch every tick: no sword arcs, no ink ribbons, no melee frame, while the gun hero acts
   const W = R.watch = { ticks: 0, maxRibbonSlashes: 0, maxInkLive: 0, maxEll: 0, maxSlashFx: 0, atk1Frames: 0, poses: {} };
   let lastTick = -1;
-  const watcher = () => { if (g.tick === lastTick) return; lastTick = g.tick; const s = D.r41gun(); W.ticks++; W.maxRibbonSlashes = Math.max(W.maxRibbonSlashes, s.ribbonSlashes); W.maxInkLive = Math.max(W.maxInkLive, s.inkLive); W.maxEll = Math.max(W.maxEll, s.fx3dEll); if (s.pose === "atk1") W.atk1Frames++; if (s.pose) W.poses[s.pose] = (W.poses[s.pose] || 0) + 1; };
+  // sword arcs made by the HERO only: an enemy officer's telegraphed slash also draws a (dark-red rimmed) arc into the same list
+  const heroRibbons = () => g.ribbonSlashes.filter((r) => r.colorOuter !== "#450a0a" && r.colorOuter !== "#9f1239").length;
+  const watcher = () => { if (g.tick === lastTick) return; lastTick = g.tick; const s = D.r41gun(); W.ticks++; W.maxRibbonSlashes = Math.max(W.maxRibbonSlashes, heroRibbons()); W.maxInkLive = Math.max(W.maxInkLive, s.inkLive); W.maxEll = Math.max(W.maxEll, s.fx3dEll); if (s.pose === "atk1") W.atk1Frames++; if (s.pose) W.poses[s.pose] = (W.poses[s.pose] || 0) + 1; };
   X.samplers.push(watcher);
   const kindNow = D.r41gun().kind;
   chk(tag + ": stage runs the " + C.kind + " archetype", kindNow === C.kind, kindNow);
@@ -104,8 +107,8 @@ for (const C of CASES) {
   const u0 = D.r41gun().gunUlts;
   D.r41ult(); await T.frames(90);
   s = D.r41gun();
-  R.ult = { gunUlts: s.gunUlts - u0, beams: s.stat.beams, ribbonSlashes: s.ribbonSlashes };
-  chk(tag + ": U = volley barrage (no sword arcs)", s.gunUlts - u0 === 1 && s.stat.beams >= 8 && s.ribbonSlashes === 0, R.ult);
+  R.ult = { gunUlts: s.gunUlts - u0, beams: s.stat.beams, ribbonSlashes: heroRibbons(), allRibbons: s.ribbonSlashes };
+  chk(tag + ": U = volley barrage (no sword arcs)", s.gunUlts - u0 === 1 && s.stat.beams >= 8 && heroRibbons() === 0, R.ult);
 
   // ── G. a real fight with the bot (keeps the firing distance)
   T.clearEnemies(); g.zoneIdx = C.zone || 0; g.zoneState = "ROAM"; p.x = T.meta().zoneTrig[C.zone || 0] - 80;

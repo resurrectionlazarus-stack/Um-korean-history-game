@@ -1,0 +1,114 @@
+{
+ "script": "qa_p3_title.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "pass": 4,
+  "total": 4,
+  "fails": [],
+  "checks": [
+   {
+    "name": "시공 서고: 연표 카드 11장 · 화면 순서(8번 = 호란 · 양요) · STAGE 01~11",
+    "ok": true,
+    "detail": [
+     {
+      "id": 1,
+      "open": "1",
+      "txt": "STAGE 01 석장리 구석기·신석기 석-주-암-빗 미클리어 무쌍 정사 출격 ▶"
+     },
+     {
+      "id": 2,
+      "open": "0",
+      "txt": "STAGE 02 고조선·청동기 단-진-위-왕 🔒 STAGE 1 클리어 후 무쌍 정사"
+     },
+     {
+      "id": 3,
+      "open": "0",
+      "txt": "STAGE 03 삼국 시대 살·안-황-매·기-통 🔒 STAGE 2 클리어 후 무쌍 정사"
+     },
+     {
+      "id": 4,
+      "open": "0",
+      "txt": "STAGE 04 남북국 시대 — 발해 영-추-천-발 🔒 STAGE 3 클리어 후 무쌍 정사"
+     },
+     {
+      "id": 5,
+      "open": "0",
+      "txt": "STAGE 05 후삼국 통일 공-고-훤·신-일 🔒 STAGE 4 클리어 후 무쌍 정사"
+     },
+     {
+      "id": 6,
+      "open": "0",
+      "txt": "STAGE 06 고려의 대외 항쟁 거-여-몽-홍·왜 🔒 STAGE 5 클리어 후 무쌍 정사"
+     },
+     {
+      "id": 7,
+      "open": "0",
+      "txt": "STAGE 07 임진왜란 부·동-평-행-정 🔒 STAGE 6 클리어 후 무쌍 정사"
+     },
+     {
+      "id": 11,
+      "open": "0",
+      "txt": "STAGE 08 호란과 양요 정-병-병인-신미 🔒 STAGE 7 클리어 후 무쌍 정사"
+     },
+     {
+      "id": 8,
+      "open": "0",
+      "txt": "STAGE 09 개항기와 동학 농민 운동 고·백-황·황-전·집-우 🔒 STAGE 8 클리어 후 무쌍 정사"
+     },
+     {
+      "id": 9,
+      "open": "0",
+      "txt": "STAGE 10 무장 독립전쟁 삼-봉-청-간·자·삼·미 🔒 STAGE 9 클리어 후 무쌍 정사"
+     },
+     {
+      "id": 10,
+      "open": "0",
+      "txt": "STAGE 11 일제강점기 II ~ 광복 의-한-광-해 🔒 STAGE 10 클리어 후 무쌍 정사"
+     }
+    ]
+   },
+   {
+    "name": "시공 서고: 8번 카드 = 정-병-병인-신미(두 부 공통 사건 카드)",
+    "ok": true,
+    "detail": {
+     "id": 11,
+     "open": "0",
+     "txt": "STAGE 08 호란과 양요 정-병-병인-신미 🔒 STAGE 7 클리어 후 무쌍 정사"
+    }
+   },
+   {
+    "name": "성물 덱 12종 · 해금 스테이지 = 화면 번호(팔만대장경 호부 = ST.6 · 장태 = ST.9 · 태극기 = ST.10)",
+    "ok": true,
+    "detail": [
+     "axe:ST.1",
+     "pottery:ST.1",
+     "bell:ST.2",
+     "bipa:ST.2",
+     "chilji:ST.3",
+     "hwarang:ST.3",
+     "balhae:ST.4",
+     "tripitaka:ST.6",
+     "hwatong:ST.6",
+     "hwacha:ST.7",
+     "jangtae:ST.9",
+     "taegukgi:ST.10"
+    ]
+   },
+   {
+    "name": "시공 서고 탭 4개(연표 캠페인 · 성물 덱 · 시공의 균열 · 보스러시)",
+    "ok": true,
+    "detail": null
+   }
+  ]
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 97,
+ "sec": 12.0
+}

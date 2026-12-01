@@ -1,0 +1,36 @@
+{
+ "script": "qa40_run.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": false,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "summary": {
+   "e": {
+    "items": 7,
+    "fails": [],
+    "ms": 46598
+   }
+  },
+  "detail": {
+   "e": {
+    "rushStart": true,
+    "pair": true,
+    "passGroggy": true,
+    "failEnrage": true,
+    "result": true,
+    "clearText": true,
+    "backToLibrary": true,
+    "fails": [],
+    "ms": 46598
+   }
+  }
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 241,
+ "sec": 58.9
+}

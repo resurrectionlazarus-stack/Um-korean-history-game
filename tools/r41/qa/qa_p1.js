@@ -5,7 +5,8 @@ const checks = [];
 const chk = (name, ok, info) => { checks.push({ name, ok: !!ok, info: info === undefined ? null : info }); return !!ok; };
 const out = { checks };
 const ONLY = ARG && ARG.only; const on = (k) => !ONLY || ONLY.includes(k); // --arg '{"only":[9]}' runs a subset
-const MAP = ARG && ARG.map || { imjin: 7, ugeumchi: [8, 3], wanggeon: 5, goryeoWar: 6, bossStages: [3, 4, 5, 6, 7, 8, 9, 10] };
+// internal stage ids (PHASE 3 adds 11 = display 8 leg 1 · 12 = display 8 leg 2)
+const MAP = ARG && ARG.map || { imjin: 7, ugeumchi: [8, 3], wanggeon: 5, goryeoWar: 6, bossStages: typeof D.r41stage === "function" ? [3, 4, 5, 6, 7, 11, 12, 8, 9, 10] : [3, 4, 5, 6, 7, 8, 9, 10] };
 
 // ── 1. constants / feel numbers
 if (on(1)) {
@@ -124,7 +125,23 @@ if (on(6)) {
   const b = await run(MAP.goryeoWar);
   out.buddha = { wanggeon: a, goryeoWar: b };
   chk("ST.5 (Wang Geon): Buddha barrier never triggers", a.boss && !a.fortress && !a.on, a);
-  chk("ST.6 (Goryeo wars): Buddha barrier still triggers", b.boss && b.fortress && b.on, b);
+  if (typeof D.r41bud !== "function") chk("ST.6 (Goryeo wars): Buddha barrier still triggers", b.boss && b.fortress && b.on, b);
+  else {
+    // PHASE 3 moved the blessing inside ST.6: from the final boss (1361 Red Turbans) to the act-3 mid-boss (1232 Mongol general) — "Buddha blessing only in the Mongol act"
+    chk("ST.6 final boss: no Buddha barrier (PHASE 3: the blessing belongs to act 3)", b.boss && !b.fortress, b);
+    await Q.stage(MAP.goryeoWar);
+    T.safe(true, true);
+    D.r31autoQuiz(true);
+    await T.engage(2);
+    const g = G();
+    const mid = () => g.enemies.find((e) => e.isMidBoss && e.state !== "DYING");
+    for (let i = 0; i < 120 && !mid() && g.zoneState === "LOCKED"; i++) { for (const e of g.enemies) if (!e.isMidBoss && e.state !== "DYING") e.hp = 0; await T.ticks(8); }
+    const m = mid();
+    if (m) { m.hp = m.maxHp * 0.3; await T.ticks(14); }
+    const c = D.r41bud();
+    out.buddha.mongolAct = c;
+    chk("ST.6 act 3 (Mongol general): Buddha barrier triggers on the mid-boss", !!m && c.on && c.fortress, c);
+  }
 }
 
 // ── 7. ST.1 boss arena: leftover roaming mobs are swept on entry

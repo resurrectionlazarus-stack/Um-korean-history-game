@@ -1,0 +1,1012 @@
+{
+ "script": "qa_p2.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "checks": [
+   {
+    "name": "ST.12 posu: stage runs the posu archetype",
+    "ok": true,
+    "info": "posu"
+   },
+   {
+    "name": "ST.12 posu: pad labels are gun actions",
+    "ok": true,
+    "info": [
+     "사격",
+     "구르기",
+     "폭약"
+    ]
+   },
+   {
+    "name": "ST.12 posu: auto-aim bends the shot to a target 40px deeper and hits",
+    "ok": true,
+    "info": {
+     "dz": 40,
+     "vz": 5,
+     "aimedFlag": 1,
+     "shots": 1,
+     "aimed": 1,
+     "straight": 0,
+     "hits": 1,
+     "aimedHits": 1,
+     "dmg": 5568
+    }
+   },
+   {
+    "name": "ST.12 posu: auto-aim bends the shot to a target 40px shallower and hits",
+    "ok": true,
+    "info": {
+     "dz": -40,
+     "vz": -5,
+     "aimedFlag": 1,
+     "shots": 1,
+     "aimed": 1,
+     "straight": 0,
+     "hits": 1,
+     "aimedHits": 1,
+     "dmg": 2345
+    }
+   },
+   {
+    "name": "ST.12 posu: no aim outside the 48px band (straight shot, miss)",
+    "ok": true,
+    "info": {
+     "dz": 75,
+     "vz": 0,
+     "aimedFlag": 0,
+     "shots": 1,
+     "aimed": 0,
+     "straight": 1,
+     "hits": 0,
+     "aimedHits": 0,
+     "dmg": 0
+    }
+   },
+   {
+    "name": "ST.12 posu: J runs steps 1-2-3-4-5",
+    "ok": true,
+    "info": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "name": "ST.12 posu: 4th = shotgun, 5th = piercing sniper shot",
+    "ok": true,
+    "info": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "shots": 10,
+     "hits": 13,
+     "shotguns": 1,
+     "snipes": 1,
+     "timeBombs": 0,
+     "blasts": 0,
+     "sig": {
+      "kind": "snipe",
+      "tick": 553,
+      "stage": 12,
+      "hits": 3
+     }
+    }
+   },
+   {
+    "name": "ST.12 posu: K = evasive move + gunfire (no dash slash)",
+    "ok": true,
+    "info": {
+     "slides": 1,
+     "shots": 7,
+     "hits": 7,
+     "movedPeak": 153,
+     "movedEnd": 118,
+     "shotguns": 2
+    }
+   },
+   {
+    "name": "ST.12 posu: jump + J = downward gunfire (no air slash)",
+    "ok": true,
+    "info": {
+     "y": 99,
+     "air": 2,
+     "shots": 2,
+     "hits": 3,
+     "rains": 0,
+     "beams": 2
+    }
+   },
+   {
+    "name": "ST.12 posu: L = thrown explosive on a parabola, area blast",
+    "ok": true,
+    "info": {
+     "nadesFlying": 1,
+     "nades": 1,
+     "blasts": 1,
+     "hits": 2
+    }
+   },
+   {
+    "name": "ST.12 posu: U = volley barrage (no sword arcs)",
+    "ok": true,
+    "info": {
+     "gunUlts": 1,
+     "beams": 12,
+     "ribbonSlashes": 0,
+     "allRibbons": 0
+    }
+   },
+   {
+    "name": "ST.12 posu: bot fight — kills by gunfire, auto-aimed shots land",
+    "ok": true,
+    "info": {
+     "ko": 57,
+     "shots": 62,
+     "hits": 109,
+     "aimed": 61,
+     "aimedHits": 90,
+     "hitRate": 1.76,
+     "maxAlive": 15,
+     "battleAvgAlive": 7.97,
+     "melee": 0,
+     "slash": 0
+    }
+   },
+   {
+    "name": "ST.12 posu: melee hitbox calls = 0, slash ribbons = 0 over the whole run",
+    "ok": true,
+    "info": {
+     "melee": 0,
+     "slash": 0,
+     "watch": {
+      "ticks": 1428,
+      "maxRibbonSlashes": 0,
+      "maxInkLive": 0,
+      "maxEll": 0,
+      "maxSlashFx": 0,
+      "atk1Frames": 0,
+      "poses": {
+       "idle": 369,
+       "atk2": 686,
+       "run4": 47,
+       "run": 75,
+       "run2": 42,
+       "run3": 48,
+       "run5": 48,
+       "run6": 35,
+       "run7": 44,
+       "run8": 34
+      }
+     }
+    }
+   },
+   {
+    "name": "ST.12 posu: the melee frame (atk1) is never drawn",
+    "ok": true,
+    "info": {
+     "idle": 369,
+     "atk2": 686,
+     "run4": 47,
+     "run": 75,
+     "run2": 42,
+     "run3": 48,
+     "run5": 48,
+     "run6": 35,
+     "run7": 44,
+     "run8": 34
+    }
+   },
+   {
+    "name": "ST.12 posu: gun FX drawn",
+    "ok": true,
+    "info": 1988
+   },
+   {
+    "name": "ST.9 posu: stage runs the posu archetype",
+    "ok": true,
+    "info": "posu"
+   },
+   {
+    "name": "ST.9 posu: pad labels are gun actions",
+    "ok": true,
+    "info": [
+     "사격",
+     "구르기",
+     "폭약"
+    ]
+   },
+   {
+    "name": "ST.9 posu: auto-aim bends the shot to a target 40px deeper and hits",
+    "ok": true,
+    "info": {
+     "dz": 40,
+     "vz": 5,
+     "aimedFlag": 1,
+     "shots": 1,
+     "aimed": 1,
+     "straight": 0,
+     "hits": 1,
+     "aimedHits": 1,
+     "dmg": 5201
+    }
+   },
+   {
+    "name": "ST.9 posu: auto-aim bends the shot to a target 40px shallower and hits",
+    "ok": true,
+    "info": {
+     "dz": -40,
+     "vz": -5,
+     "aimedFlag": 1,
+     "shots": 1,
+     "aimed": 1,
+     "straight": 0,
+     "hits": 1,
+     "aimedHits": 1,
+     "dmg": 3855
+    }
+   },
+   {
+    "name": "ST.9 posu: no aim outside the 48px band (straight shot, miss)",
+    "ok": true,
+    "info": {
+     "dz": 75,
+     "vz": 0,
+     "aimedFlag": 0,
+     "shots": 1,
+     "aimed": 0,
+     "straight": 1,
+     "hits": 0,
+     "aimedHits": 0,
+     "dmg": 0
+    }
+   },
+   {
+    "name": "ST.9 posu: J runs steps 1-2-3-4-5",
+    "ok": true,
+    "info": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "name": "ST.9 posu: 4th = shotgun, 5th = piercing sniper shot",
+    "ok": true,
+    "info": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "shots": 10,
+     "hits": 13,
+     "shotguns": 9,
+     "snipes": 1,
+     "timeBombs": 0,
+     "blasts": 0,
+     "sig": {
+      "kind": "snipe",
+      "tick": 2309,
+      "stage": 9,
+      "hits": 3
+     }
+    }
+   },
+   {
+    "name": "ST.9 posu: K = evasive move + gunfire (no dash slash)",
+    "ok": true,
+    "info": {
+     "slides": 1,
+     "shots": 7,
+     "hits": 7,
+     "movedPeak": 153,
+     "movedEnd": 118,
+     "shotguns": 10
+    }
+   },
+   {
+    "name": "ST.9 posu: jump + J = downward gunfire (no air slash)",
+    "ok": true,
+    "info": {
+     "y": 99,
+     "air": 2,
+     "shots": 2,
+     "hits": 3,
+     "rains": 0,
+     "beams": 2
+    }
+   },
+   {
+    "name": "ST.9 posu: L = thrown explosive on a parabola, area blast",
+    "ok": true,
+    "info": {
+     "nadesFlying": 1,
+     "nades": 1,
+     "blasts": 1,
+     "hits": 2
+    }
+   },
+   {
+    "name": "ST.9 posu: U = volley barrage (no sword arcs)",
+    "ok": true,
+    "info": {
+     "gunUlts": 1,
+     "beams": 12,
+     "ribbonSlashes": 0,
+     "allRibbons": 0
+    }
+   },
+   {
+    "name": "ST.9 posu: bot fight — kills by gunfire, auto-aimed shots land",
+    "ok": true,
+    "info": {
+     "ko": 39,
+     "shots": 70,
+     "hits": 102,
+     "aimed": 57,
+     "aimedHits": 91,
+     "hitRate": 1.46,
+     "maxAlive": 16,
+     "battleAvgAlive": 9.34,
+     "melee": 0,
+     "slash": 0
+    }
+   },
+   {
+    "name": "ST.9 posu: melee hitbox calls = 0, slash ribbons = 0 over the whole run",
+    "ok": true,
+    "info": {
+     "melee": 0,
+     "slash": 0,
+     "watch": {
+      "ticks": 1428,
+      "maxRibbonSlashes": 0,
+      "maxInkLive": 0,
+      "maxEll": 0,
+      "maxSlashFx": 0,
+      "atk1Frames": 0,
+      "poses": {
+       "idle": 371,
+       "atk2": 726,
+       "run4": 45,
+       "run": 71,
+       "run2": 39,
+       "run3": 48,
+       "run5": 42,
+       "run6": 28,
+       "run8": 26,
+       "run7": 32
+      }
+     }
+    }
+   },
+   {
+    "name": "ST.9 posu: the melee frame (atk1) is never drawn",
+    "ok": true,
+    "info": {
+     "idle": 371,
+     "atk2": 726,
+     "run4": 45,
+     "run": 71,
+     "run2": 39,
+     "run3": 48,
+     "run5": 42,
+     "run6": 28,
+     "run8": 26,
+     "run7": 32
+    }
+   },
+   {
+    "name": "ST.9 posu: gun FX drawn",
+    "ok": true,
+    "info": 3930
+   },
+   {
+    "name": "ST.10 ssang: stage runs the ssang archetype",
+    "ok": true,
+    "info": "ssang"
+   },
+   {
+    "name": "ST.10 ssang: pad labels are gun actions",
+    "ok": true,
+    "info": [
+     "사격",
+     "스텝",
+     "수류탄"
+    ]
+   },
+   {
+    "name": "ST.10 ssang: auto-aim bends the shot to a target 40px deeper and hits",
+    "ok": true,
+    "info": {
+     "dz": 40,
+     "vz": 5,
+     "aimedFlag": 1,
+     "shots": 2,
+     "aimed": 2,
+     "straight": 0,
+     "hits": 2,
+     "aimedHits": 2,
+     "dmg": 8524
+    }
+   },
+   {
+    "name": "ST.10 ssang: auto-aim bends the shot to a target 40px shallower and hits",
+    "ok": true,
+    "info": {
+     "dz": -40,
+     "vz": -5,
+     "aimedFlag": 1,
+     "shots": 2,
+     "aimed": 2,
+     "straight": 0,
+     "hits": 2,
+     "aimedHits": 2,
+     "dmg": 5957
+    }
+   },
+   {
+    "name": "ST.10 ssang: no aim outside the 48px band (straight shot, miss)",
+    "ok": true,
+    "info": {
+     "dz": 75,
+     "vz": 0,
+     "aimedFlag": 0,
+     "shots": 2,
+     "aimed": 0,
+     "straight": 2,
+     "hits": 0,
+     "aimedHits": 0,
+     "dmg": 0
+    }
+   },
+   {
+    "name": "ST.10 ssang: J runs steps 1-2-3-4-5",
+    "ok": true,
+    "info": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "name": "ST.10 ssang: 4th = two-way spin fire, 5th = time bomb detonated by a mid-air shot",
+    "ok": true,
+    "info": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "shots": 15,
+     "hits": 26,
+     "shotguns": 17,
+     "snipes": 0,
+     "timeBombs": 1,
+     "blasts": 1,
+     "sig": {
+      "kind": "timebomb",
+      "tick": 3871,
+      "stage": 10
+     }
+    }
+   },
+   {
+    "name": "ST.10 ssang: K = evasive move + gunfire (no dash slash)",
+    "ok": true,
+    "info": {
+     "slides": 1,
+     "shots": 4,
+     "hits": 4,
+     "movedPeak": 165,
+     "movedEnd": 165,
+     "shotguns": 17
+    }
+   },
+   {
+    "name": "ST.10 ssang: jump + J = downward gunfire (no air slash)",
+    "ok": true,
+    "info": {
+     "y": 99,
+     "air": 1,
+     "shots": 10,
+     "hits": 8,
+     "rains": 1,
+     "beams": 10
+    }
+   },
+   {
+    "name": "ST.10 ssang: L = thrown explosive on a parabola, area blast",
+    "ok": true,
+    "info": {
+     "nadesFlying": 1,
+     "nades": 3,
+     "blasts": 3,
+     "hits": 6
+    }
+   },
+   {
+    "name": "ST.10 ssang: U = volley barrage (no sword arcs)",
+    "ok": true,
+    "info": {
+     "gunUlts": 1,
+     "beams": 12,
+     "ribbonSlashes": 0,
+     "allRibbons": 0
+    }
+   },
+   {
+    "name": "ST.10 ssang: bot fight — kills by gunfire, auto-aimed shots land",
+    "ok": true,
+    "info": {
+     "ko": 50,
+     "shots": 122,
+     "hits": 172,
+     "aimed": 82,
+     "aimedHits": 133,
+     "hitRate": 1.41,
+     "maxAlive": 16,
+     "battleAvgAlive": 9.98,
+     "melee": 0,
+     "slash": 0
+    }
+   },
+   {
+    "name": "ST.10 ssang: melee hitbox calls = 0, slash ribbons = 0 over the whole run",
+    "ok": true,
+    "info": {
+     "melee": 0,
+     "slash": 0,
+     "watch": {
+      "ticks": 1403,
+      "maxRibbonSlashes": 0,
+      "maxInkLive": 0,
+      "maxEll": 0,
+      "maxSlashFx": 0,
+      "atk1Frames": 0,
+      "poses": {
+       "idle": 306,
+       "pistol": 154,
+       "dual": 442,
+       "bomb": 86,
+       "run": 132,
+       "rifle": 53,
+       "run2": 40,
+       "run3": 42,
+       "run4": 31,
+       "run5": 36,
+       "run6": 26,
+       "run7": 31,
+       "run8": 24
+      }
+     }
+    }
+   },
+   {
+    "name": "ST.10 ssang: the melee frame (atk1) is never drawn",
+    "ok": true,
+    "info": {
+     "idle": 306,
+     "pistol": 154,
+     "dual": 442,
+     "bomb": 86,
+     "run": 132,
+     "rifle": 53,
+     "run2": 40,
+     "run3": 42,
+     "run4": 31,
+     "run5": 36,
+     "run6": 26,
+     "run7": 31,
+     "run8": 24
+    }
+   },
+   {
+    "name": "ST.10 ssang: gun FX drawn",
+    "ok": true,
+    "info": 5751
+   },
+   {
+    "name": "sword stage: no gun archetype, ink ribbon slashes still fire",
+    "ok": true,
+    "info": {
+     "kind": null,
+     "ink": 1
+    }
+   }
+  ],
+  "cases": {
+   "ST.12 posu": {
+    "watch": {
+     "ticks": 1428,
+     "maxRibbonSlashes": 0,
+     "maxInkLive": 0,
+     "maxEll": 0,
+     "maxSlashFx": 0,
+     "atk1Frames": 0,
+     "poses": {
+      "idle": 369,
+      "atk2": 686,
+      "run4": 47,
+      "run": 75,
+      "run2": 42,
+      "run3": 48,
+      "run5": 48,
+      "run6": 35,
+      "run7": 44,
+      "run8": 34
+     }
+    },
+    "pad": [
+     "사격",
+     "구르기",
+     "폭약"
+    ],
+    "aimDown": {
+     "dz": 40,
+     "vz": 5,
+     "aimedFlag": 1,
+     "shots": 1,
+     "aimed": 1,
+     "straight": 0,
+     "hits": 1,
+     "aimedHits": 1,
+     "dmg": 5568
+    },
+    "aimUp": {
+     "dz": -40,
+     "vz": -5,
+     "aimedFlag": 1,
+     "shots": 1,
+     "aimed": 1,
+     "straight": 0,
+     "hits": 1,
+     "aimedHits": 1,
+     "dmg": 2345
+    },
+    "aimOut": {
+     "dz": 75,
+     "vz": 0,
+     "aimedFlag": 0,
+     "shots": 1,
+     "aimed": 0,
+     "straight": 1,
+     "hits": 0,
+     "aimedHits": 0,
+     "dmg": 0
+    },
+    "combo": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "shots": 10,
+     "hits": 13,
+     "shotguns": 1,
+     "snipes": 1,
+     "timeBombs": 0,
+     "blasts": 0,
+     "sig": {
+      "kind": "snipe",
+      "tick": 553,
+      "stage": 12,
+      "hits": 3
+     }
+    },
+    "dash": {
+     "slides": 1,
+     "shots": 7,
+     "hits": 7,
+     "movedPeak": 153,
+     "movedEnd": 118,
+     "shotguns": 2
+    },
+    "air": {
+     "y": 99,
+     "air": 2,
+     "shots": 2,
+     "hits": 3,
+     "rains": 0,
+     "beams": 2
+    },
+    "special": {
+     "nadesFlying": 1,
+     "nades": 1,
+     "blasts": 1,
+     "hits": 2
+    },
+    "ult": {
+     "gunUlts": 1,
+     "beams": 12,
+     "ribbonSlashes": 0,
+     "allRibbons": 0
+    },
+    "fight": {
+     "ko": 57,
+     "shots": 62,
+     "hits": 109,
+     "aimed": 61,
+     "aimedHits": 90,
+     "hitRate": 1.76,
+     "maxAlive": 15,
+     "battleAvgAlive": 7.97,
+     "melee": 0,
+     "slash": 0
+    }
+   },
+   "ST.9 posu": {
+    "watch": {
+     "ticks": 1428,
+     "maxRibbonSlashes": 0,
+     "maxInkLive": 0,
+     "maxEll": 0,
+     "maxSlashFx": 0,
+     "atk1Frames": 0,
+     "poses": {
+      "idle": 371,
+      "atk2": 726,
+      "run4": 45,
+      "run": 71,
+      "run2": 39,
+      "run3": 48,
+      "run5": 42,
+      "run6": 28,
+      "run8": 26,
+      "run7": 32
+     }
+    },
+    "pad": [
+     "사격",
+     "구르기",
+     "폭약"
+    ],
+    "aimDown": {
+     "dz": 40,
+     "vz": 5,
+     "aimedFlag": 1,
+     "shots": 1,
+     "aimed": 1,
+     "straight": 0,
+     "hits": 1,
+     "aimedHits": 1,
+     "dmg": 5201
+    },
+    "aimUp": {
+     "dz": -40,
+     "vz": -5,
+     "aimedFlag": 1,
+     "shots": 1,
+     "aimed": 1,
+     "straight": 0,
+     "hits": 1,
+     "aimedHits": 1,
+     "dmg": 3855
+    },
+    "aimOut": {
+     "dz": 75,
+     "vz": 0,
+     "aimedFlag": 0,
+     "shots": 1,
+     "aimed": 0,
+     "straight": 1,
+     "hits": 0,
+     "aimedHits": 0,
+     "dmg": 0
+    },
+    "combo": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "shots": 10,
+     "hits": 13,
+     "shotguns": 9,
+     "snipes": 1,
+     "timeBombs": 0,
+     "blasts": 0,
+     "sig": {
+      "kind": "snipe",
+      "tick": 2309,
+      "stage": 9,
+      "hits": 3
+     }
+    },
+    "dash": {
+     "slides": 1,
+     "shots": 7,
+     "hits": 7,
+     "movedPeak": 153,
+     "movedEnd": 118,
+     "shotguns": 10
+    },
+    "air": {
+     "y": 99,
+     "air": 2,
+     "shots": 2,
+     "hits": 3,
+     "rains": 0,
+     "beams": 2
+    },
+    "special": {
+     "nadesFlying": 1,
+     "nades": 1,
+     "blasts": 1,
+     "hits": 2
+    },
+    "ult": {
+     "gunUlts": 1,
+     "beams": 12,
+     "ribbonSlashes": 0,
+     "allRibbons": 0
+    },
+    "fight": {
+     "ko": 39,
+     "shots": 70,
+     "hits": 102,
+     "aimed": 57,
+     "aimedHits": 91,
+     "hitRate": 1.46,
+     "maxAlive": 16,
+     "battleAvgAlive": 9.34,
+     "melee": 0,
+     "slash": 0
+    }
+   },
+   "ST.10 ssang": {
+    "watch": {
+     "ticks": 1403,
+     "maxRibbonSlashes": 0,
+     "maxInkLive": 0,
+     "maxEll": 0,
+     "maxSlashFx": 0,
+     "atk1Frames": 0,
+     "poses": {
+      "idle": 306,
+      "pistol": 154,
+      "dual": 442,
+      "bomb": 86,
+      "run": 132,
+      "rifle": 53,
+      "run2": 40,
+      "run3": 42,
+      "run4": 31,
+      "run5": 36,
+      "run6": 26,
+      "run7": 31,
+      "run8": 24
+     }
+    },
+    "pad": [
+     "사격",
+     "스텝",
+     "수류탄"
+    ],
+    "aimDown": {
+     "dz": 40,
+     "vz": 5,
+     "aimedFlag": 1,
+     "shots": 2,
+     "aimed": 2,
+     "straight": 0,
+     "hits": 2,
+     "aimedHits": 2,
+     "dmg": 8524
+    },
+    "aimUp": {
+     "dz": -40,
+     "vz": -5,
+     "aimedFlag": 1,
+     "shots": 2,
+     "aimed": 2,
+     "straight": 0,
+     "hits": 2,
+     "aimedHits": 2,
+     "dmg": 5957
+    },
+    "aimOut": {
+     "dz": 75,
+     "vz": 0,
+     "aimedFlag": 0,
+     "shots": 2,
+     "aimed": 0,
+     "straight": 2,
+     "hits": 0,
+     "aimedHits": 0,
+     "dmg": 0
+    },
+    "combo": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "shots": 15,
+     "hits": 26,
+     "shotguns": 17,
+     "snipes": 0,
+     "timeBombs": 1,
+     "blasts": 1,
+     "sig": {
+      "kind": "timebomb",
+      "tick": 3871,
+      "stage": 10
+     }
+    },
+    "dash": {
+     "slides": 1,
+     "shots": 4,
+     "hits": 4,
+     "movedPeak": 165,
+     "movedEnd": 165,
+     "shotguns": 17
+    },
+    "air": {
+     "y": 99,
+     "air": 1,
+     "shots": 10,
+     "hits": 8,
+     "rains": 1,
+     "beams": 10
+    },
+    "special": {
+     "nadesFlying": 1,
+     "nades": 3,
+     "blasts": 3,
+     "hits": 6
+    },
+    "ult": {
+     "gunUlts": 1,
+     "beams": 12,
+     "ribbonSlashes": 0,
+     "allRibbons": 0
+    },
+    "fight": {
+     "ko": 50,
+     "shots": 122,
+     "hits": 172,
+     "aimed": 82,
+     "aimedHits": 133,
+     "hitRate": 1.41,
+     "maxAlive": 16,
+     "battleAvgAlive": 9.98,
+     "melee": 0,
+     "slash": 0
+    }
+   }
+  },
+  "pass": true,
+  "failed": []
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 384,
+ "sec": 172.4
+}

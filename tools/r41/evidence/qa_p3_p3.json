@@ -1,0 +1,1184 @@
+{
+ "script": "qa_p3.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "pass": 95,
+  "total": 95,
+  "fails": [],
+  "checks": [
+   {
+    "name": "ST.3 오프닝 = 642 대야성 · 에필로그 = 청해진",
+    "ok": true,
+    "detail": [
+     "daeyaseong",
+     "cheonghaejin"
+    ]
+   },
+   {
+    "name": "ST.3 3막 = 기벌포 해전 포격 기믹(ST.4 에서 이동)",
+    "ok": true,
+    "detail": {
+     "cd": 168,
+     "warn": 0,
+     "z": 420,
+     "ship": 3,
+     "sunk": false,
+     "fired": 0,
+     "hits": 0
+    }
+   },
+   {
+    "name": "ST.3 포격 문구 = 당 수군(해적선 표기 없음)",
+    "ok": true,
+    "detail": [
+     "당 수군 투석 포격!"
+    ]
+   },
+   {
+    "name": "ST.2 오프닝 = 《삼국유사》(삼국사기 표기 없음)",
+    "ok": true,
+    "detail": [
+     "samgukyusa"
+    ]
+   },
+   {
+    "name": "ST.4 오프닝 = 발해 건국 · 해적선 기믹 없음",
+    "ok": true,
+    "detail": {
+     "opening": [
+      "balhae_found"
+     ],
+     "sea": null
+    }
+   },
+   {
+    "name": "ST.4 글에 해적 · 청해진 없음",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "ST.4 3막 = 천문령 매복 깃발",
+    "ok": true,
+    "detail": {
+     "zone": 2,
+     "kind": "cheonmun",
+     "x": 5820,
+     "z": 398,
+     "used": false,
+     "ready": false,
+     "volley": 0,
+     "hint": true,
+     "hits": 0
+    }
+   },
+   {
+    "name": "ST.4 천문령 매복 발동 → 적 피격",
+    "ok": true,
+    "detail": {
+     "used": true,
+     "hits": 44
+    }
+   },
+   {
+    "name": "ST.5 이름표: 후삼국 통일 · 왕건 · 신검",
+    "ok": true,
+    "detail": [
+     "STAGE 05 · 고려 건국 — 후삼국 통일",
+     "고려 태조 왕건",
+     "후백제 왕 신검"
+    ]
+   },
+   {
+    "name": "ST.5 컷신 순서: 궁예 오프닝 → 통일 · 만부교(942) 엔딩",
+    "ok": true,
+    "detail": [
+     "gungye",
+     "goryeo",
+     "manbugyo"
+    ]
+   },
+   {
+    "name": "ST.5 갈림길(서희 / 귀주) 없음 → ST.6 로",
+    "ok": true,
+    "detail": null
+   },
+   {
+    "name": "ST.5 잔재 0건(이름표 · 예고 문구 · 토스트 · 해설 · 퀴즈 · 성물 · 유물)",
+    "ok": true,
+    "detail": {
+     "n": 0,
+     "sample": []
+    }
+   },
+   {
+    "name": "ST.5 1막 중간보스 = 후백제 왕 견훤(엔진 이름 소손녕이 새지 않음)",
+    "ok": true,
+    "detail": {
+     "name": "후백제 왕 견훤",
+     "toast": "1막 보스 · 후백제 왕 견훤 | 후백제 왕 견훤 | 927 공산 — 신라를 친 견훤의 대군이 왕건을 에워쌌다"
+    }
+   },
+   {
+    "name": "ST.5 2막 고창: 후백제 장수 애술 등장(이름표 · 정예)",
+    "ok": true,
+    "detail": {
+     "name": "후백제 장수 애술",
+     "unit": "JURCHEN_CAV",
+     "scale": 1.24,
+     "hp": 26257,
+     "skin": "r41:aesul",
+     "art": "st05_hubaekje_cav"
+    }
+   },
+   {
+    "name": "ST.5 2막 중간보스 = 맹호 견훤(대머리 아골타 원화 아님)",
+    "ok": true,
+    "detail": {
+     "name": "후백제 왕 견훤(맹호)",
+     "key": "MB_AGUDA",
+     "art": "st05_boss_gyeonhwon",
+     "tiger": true,
+     "toast": "2막 보스 · 후백제 왕 견훤 | 후백제 왕 견훤(맹호) | 930 고창(안동) — 견훤이 몸소 대군을 이끌고 왔다"
+    }
+   },
+   {
+    "name": "ST.5 맹호 견훤 연출: 발톱 3줄 + 충격파 + 눈 광원",
+    "ok": true,
+    "detail": {
+     "tigerClaws": 2,
+     "claws": 2,
+     "labels": {
+      "cone": "견훤의 맹호 발톱!",
+      "charge": "맹호 돌격!",
+      "lunge": "호랑이 도약 베기!",
+      "storm": "맹호 연환 발톱!",
+      "dash3": "맹호 3연 발톱!"
+     }
+    }
+   },
+   {
+    "name": "ST.5 고창 격파 → 고창 컷신(애술 · 견훤)",
+    "ok": true,
+    "detail": {
+     "state": "CINEMA",
+     "key": "gochang"
+    }
+   },
+   {
+    "name": "ST.5 3막: 견훤 귀부 호위(아군 견훤 · 중간보스 없음)",
+    "ok": true,
+    "detail": {
+     "role": "a41",
+     "kind": "gyeon",
+     "art": "r41_gyeonhwon",
+     "pose": "walk",
+     "x": 5240,
+     "z": 459,
+     "hp": 99,
+     "a": 1,
+     "say": "신검 이놈… 고려로 가자!"
+    }
+   },
+   {
+    "name": "ST.5 3막 뒤 → 견훤 귀부 컷신",
+    "ok": true,
+    "detail": {
+     "state": "CINEMA",
+     "key": "gwibu",
+     "log": [
+      "gochang",
+      "gwibu"
+     ]
+    }
+   },
+   {
+    "name": "ST.5 일리천: 견훤이 아군으로 합류(호랑이 오라 · 원화 = 견훤)",
+    "ok": true,
+    "detail": {
+     "name": "견훤(상보)",
+     "aura": true,
+     "pose": "walk",
+     "art": "MB_SOSON",
+     "say": "신검아 — 아비가 왔다!"
+    }
+   },
+   {
+    "name": "ST.5 일리천: 견훤이 호위병을 실제로 친다",
+    "ok": true,
+    "detail": {
+     "strikes": 5,
+     "claws": 7
+    }
+   },
+   {
+    "name": "ST.5 최종 보스 HUD 이름 = 후백제 왕 신검",
+    "ok": true,
+    "detail": "ERA BOSS 후백제 왕 신검"
+   },
+   {
+    "name": "ST.5 일리천: 견훤이 최종 보스 신검을 타격(r40Near 에 보스 포함)",
+    "ok": true,
+    "detail": {
+     "bossHits": 3,
+     "bossDmg": 14448,
+     "hp": 99
+    }
+   },
+   {
+    "name": "ST.5 부처님의 가호(결계) 없음",
+    "ok": true,
+    "detail": {
+     "fortress": false,
+     "log": []
+    }
+   },
+   {
+    "name": "ST.5 실제 플레이 중 화면 글(토스트 · 보스 HUD) 잔재 0건",
+    "ok": true,
+    "detail": {
+     "captured": 15,
+     "sample": [],
+     "all": [
+      "1막 · 927 공산 전투 | 후삼국 통일 | 팔공산 — 견훤의 대군에 포위된 왕건. 신숭겸이 왕의 갑옷을 입고 대신 싸운다",
+      "1막 · 927 공산 전투 | 후삼국 통일 | 팔공산 — 견훤의 대군이 왕건을 에워싼다",
+      "1막 보스 · 후백제 왕 견훤 | 후백제 왕 견훤 | 927 공산 — 신라를 친 견훤의 대군이 왕건을 에워쌌다",
+      "MID BOSS 후백제 왕 견훤",
+      "2막 · 930 고창 전투 | 후삼국 통일 | 고창(안동) — 후백제 장수 애술과 맹호 견훤. 여기서 전세를 뒤집는다",
+      "2막 · 930 고창 전투 | 후삼국 통일 | 고창(안동) — 고려가 전세를 뒤집는다",
+      "2막 보스 · 후백제 왕 견훤 | 후백제 왕 견훤(맹호) | 930 고창(안동) — 견훤이 몸소 대군을 이끌고 왔다",
+      "MID BOSS 후백제 왕 견훤(맹호)",
+      "3막 · 935 견훤 귀부 · 신라 항복 | 후삼국 통일 | 금산사를 빠져나온 견훤을 지켜라 — 경순왕도 나라를 바친다",
+      "3막 · 935 견훤 귀부 · 신라 항복 | 후삼국 통일 | 신검에게 쫓겨난 견훤이 고려로 — 경순왕도 나라를 바친다",
+      "최종막 · 936 일리천 전투 | 후삼국 통일 | 일리천(구미) — 견훤과 함께, 신검의 후백제군과 마지막 결전",
+      "최종막 · 936 일리천 전투 | 후삼국 통일 | 일리천(구미) — 신검의 후백제군과 마지막 결전"
+     ]
+    }
+   },
+   {
+    "name": "ST.6 로 이동: 거란 · 여진 · 몽골 · 홍건적/왜구 4연전의 글",
+    "ok": true,
+    "detail": {
+     "miss": [],
+     "zones": [
+      "[거] 거란 침입 · 귀주대첩",
+      "[여] 여진 정벌 · 동북 9성",
+      "[몽] 대몽 항쟁 · 처인성",
+      "[홍·왜] 홍건적 · 진포 · 황산"
+     ]
+    }
+   },
+   {
+    "name": "ST.6 갈림길 = 서희의 담판 / 귀주대첩",
+    "ok": true,
+    "detail": "서희/귀주"
+   },
+   {
+    "name": "ST.6 오프닝 = 서희 담판 컷신 → 미니게임 → 결과 컷신",
+    "ok": true,
+    "detail": [
+     "seohui",
+     "mini:seohui",
+     "by"
+    ]
+   },
+   {
+    "name": "ST.6 서희 담판 미니게임 시작(카드 3장 · 1/3)",
+    "ok": true,
+    "detail": {
+     "round": 0,
+     "phase": "ask",
+     "okAt": 1,
+     "wrong": 0,
+     "cards": [
+      "땅을 드릴 테니 그만 돌아가 주세요.",
+      "우리는 고구려를 이은 나라다!",
+      "신라 땅만 있어도 충분합니다."
+     ],
+     "frames": 10,
+     "key": "mini_seohui"
+    }
+   },
+   {
+    "name": "ST.6 담판: 한 번 틀리면 3연승 아님 → 가호 없음",
+    "ok": true,
+    "detail": {
+     "cine": "seohui_end",
+     "buff": null,
+     "log": [
+      {
+       "kind": "seohui",
+       "tick": 3224,
+       "win": false,
+       "wrong": 1
+      }
+     ]
+    }
+   },
+   {
+    "name": "ST.6 담판 정답 3개 = 지시서 문구 그대로",
+    "ok": true,
+    "detail": [
+     "우리는 고구려를 이은 나라다!",
+     "중간에 여진족이 길을 막고 있다!",
+     "압록강 동쪽 강동 6주를 달라!"
+    ]
+   },
+   {
+    "name": "ST.6 담판 3연승 → 소손녕 멘붕 컷신 + 강동 6주 가호(공격 +10% · 피해 −15%)",
+    "ok": true,
+    "detail": {
+     "cine": "seohui_win",
+     "buff": "강동 6주 가호",
+     "atkK": [
+      1,
+      1.1
+     ],
+     "log": [
+      {
+       "kind": "seohui",
+       "tick": 3224,
+       "win": false,
+       "wrong": 1
+      },
+      {
+       "kind": "seohui",
+       "tick": 3274,
+       "win": true,
+       "wrong": 0
+      }
+     ]
+    }
+   },
+   {
+    "name": "ST.6 강동 6주 가호: 받는 피해 −15%",
+    "ok": true,
+    "detail": {
+     "res": "hit",
+     "lost": 2210
+    }
+   },
+   {
+    "name": "ST.6 1막 보스 = 거란 장수 소배압(귀주대첩)",
+    "ok": true,
+    "detail": {
+     "name": "거란 장수 소배압",
+     "labels": {
+      "cone": "소배압의 언월도 베기!",
+      "lunge": "거란 철기 돌진!",
+      "volley": "거란 궁기병 일제 사격!",
+      "storm": "10만 대군 호령 연격!"
+     }
+    }
+   },
+   {
+    "name": "ST.6 귀주대첩 연출: 남풍 · 강감찬의 화살비",
+    "ok": true,
+    "detail": {
+     "wind": true,
+     "hits": 7
+    }
+   },
+   {
+    "name": "ST.6 2막 여진 정벌: 별무반 신기군 돌격",
+    "ok": true,
+    "detail": {
+     "cd": 598,
+     "n": 1,
+     "hits": 17
+    }
+   },
+   {
+    "name": "ST.6 3막: 처인성의 백성(아군 · 실제 피격 대상) 합류",
+    "ok": true,
+    "detail": [
+     "uib:walk:3",
+     "uib:walk:3",
+     "uib:walk:3",
+     "uib:walk:3"
+    ]
+   },
+   {
+    "name": "ST.6 3막 보스 = 몽골 장수 살리타이",
+    "ok": true,
+    "detail": "몽골 장수 살리타이"
+   },
+   {
+    "name": "ST.6 부처님의 가호: 살리타이전에서 결계 발동(피해 95% 감소)",
+    "ok": true,
+    "detail": {
+     "on": true,
+     "name": "몽골 장수 살리타이",
+     "fortress": true,
+     "done": false,
+     "hp": 30,
+     "log": [
+      {
+       "ev": "barrier",
+       "hp": 30
+      }
+     ],
+     "bossFortress": false,
+     "arrow": false
+    }
+   },
+   {
+    "name": "ST.6 부처님의 가호: 기원 → 강림 → 결계 파쇄",
+    "ok": true,
+    "detail": {
+     "on": true,
+     "name": "몽골 장수 살리타이",
+     "fortress": false,
+     "done": true,
+     "hp": 0,
+     "log": [
+      {
+       "ev": "barrier",
+       "hp": 30
+      },
+      {
+       "ev": "pray",
+       "score": 3,
+       "pass": true,
+       "auto": true
+      },
+      {
+       "ev": "shatter",
+       "blast": 107104,
+       "hp": 10
+      }
+     ],
+     "bossFortress": false,
+     "arrow": true
+    }
+   },
+   {
+    "name": "ST.6 처인성: 김윤후의 화살로 살리타이 사살",
+    "ok": true,
+    "detail": {
+     "arrow": true,
+     "mids": 0
+    }
+   },
+   {
+    "name": "ST.6 최종막: 최무선의 진포 화포 지원",
+    "ok": true,
+    "detail": {
+     "cd": 64,
+     "n": 1,
+     "hits": 13
+    }
+   },
+   {
+    "name": "ST.6 최종 보스 HUD = 홍건적 대장 파두반",
+    "ok": true,
+    "detail": "ERA BOSS 홍건적 대장 파두반"
+   },
+   {
+    "name": "ST.6 최종 보스에게는 결계가 없다(가호는 3막 전용)",
+    "ok": true,
+    "detail": {
+     "fortress": false,
+     "p2": true
+    }
+   },
+   {
+    "name": "ST.6 엔딩 = 아지발도 → 10.00초 저격 → 결과 → 위화도",
+    "ok": true,
+    "detail": [
+     "ajibaldo",
+     "snipe",
+     "by",
+     "wihwado"
+    ]
+   },
+   {
+    "name": "ST.7 이름표: 임진왜란 4막 · 권율 · 우키타",
+    "ok": true,
+    "detail": [
+     "[부·동] 부산진 · 동래성",
+     "[평] 평양성 탈환",
+     "[행] 행주대첩",
+     "[정] 정유재란 · 왜장 결전",
+     "도원수 권율",
+     "왜군 총대장 우키타 히데이에"
+    ]
+   },
+   {
+    "name": "ST.7 글에 병자호란 · 청 · 용골대 없음(8번으로)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "ST.7 엔딩 = 이순신 3컷",
+    "ok": true,
+    "detail": [
+     "yisunsin"
+    ]
+   },
+   {
+    "name": "ST.7 1막: 60초 수성전 시작(3600틱) · 군민 8명",
+    "ok": true,
+    "detail": {
+     "siege": {
+      "phase": "run",
+      "t": 22,
+      "max": 3600,
+      "sent": 8,
+      "hud": 23,
+      "log": []
+     },
+     "allies": 8
+    }
+   },
+   {
+    "name": "ST.7 수성전 물량: 동시 20명 이상(상한 25~30) · 끝없는 증원",
+    "ok": true,
+    "detail": {
+     "maxAlive": 28,
+     "avgAlive": 17.74,
+     "maxAttackers": 6,
+     "waves": [
+      9,
+      10
+     ]
+    }
+   },
+   {
+    "name": "ST.7 아군 실제 피격: 맞고(피격 수) · 밀리고(넉백) · 쓰러진다(fall)",
+    "ok": true,
+    "detail": {
+     "hits": 24,
+     "by": {
+      "melee": 42,
+      "shot": 2
+     },
+     "falls": 8,
+     "byKind": {
+      "uib": 8,
+      "ming": 1
+     },
+     "kbTicks": 192,
+     "hurtTicks": 192,
+     "enemyTargetTicks": 3750
+    }
+   },
+   {
+    "name": "ST.7 쓰러진 군민 = fall 자세 · 다시 일어나지 않음",
+    "ok": true,
+    "detail": {
+     "downTicks": 550,
+     "notFallTicks": 0,
+     "maxDownAtOnce": 8,
+     "falls": 8
+    }
+   },
+   {
+    "name": "ST.7 수성전 HUD(남은 시간) 표시 · K.O. 증가",
+    "ok": true,
+    "detail": {
+     "hud": 1346,
+     "ko": [
+      293,
+      476
+     ]
+    }
+   },
+   {
+    "name": "ST.7 60초 → 강제 암전 → 절망 컷신 3컷(파천 · 방화 · 만행)",
+    "ok": true,
+    "detail": {
+     "state": "CINEMA",
+     "key": "imjin_despair",
+     "n": 3,
+     "siege": [
+      {
+       "tick": 5983,
+       "t": 3600,
+       "falls": 8,
+       "hits": 24,
+       "ko": 476,
+       "alive": 24,
+       "maxAlive": 28
+      }
+     ]
+    }
+   },
+   {
+    "name": "ST.7 절망 컷신: 3번째 컷까지 진행",
+    "ok": true,
+    "detail": 2
+   },
+   {
+    "name": "ST.7 컷신 뒤 1막 종료(남은 왜군 0 · 쓰러진 군민은 사라짐) → 2막으로",
+    "ok": true,
+    "detail": {
+     "zone": 1,
+     "phase": "done",
+     "alive": 0,
+     "state": "PLAYING"
+    }
+   },
+   {
+    "name": "ST.7 2막 평양성: 조선 · 명 연합군(명군 5 + 조선군 3)",
+    "ok": true,
+    "detail": [
+     "ming",
+     "ming",
+     "ming",
+     "ming",
+     "ming",
+     "uib",
+     "uib",
+     "uib"
+    ]
+   },
+   {
+    "name": "ST.7 예약 원화(명 원군 · 평양성 배경) 미투입 → 먹 실루엣 폴백 · 요청 없음",
+    "ok": true,
+    "detail": {
+     "props": [
+      "st07_gwakjaeu",
+      "st07_uibyeong_a"
+     ],
+     "plates": [
+      "dongnae",
+      "haengju"
+     ],
+     "figDrawn": 60
+    }
+   },
+   {
+    "name": "ST.7 2막 보스 = 왜장 고니시 유키나가",
+    "ok": true,
+    "detail": "왜장 고니시 유키나가"
+   },
+   {
+    "name": "ST.7 3막 행주대첩: 의병 봉기 기믹(2막 → 3막 이동)",
+    "ok": true,
+    "detail": {
+     "phase": 1,
+     "t": 32,
+     "allies": 0,
+     "dmg": 0
+    }
+   },
+   {
+    "name": "ST.7 3막: 신기전 화차 일제 발사",
+    "ok": true,
+    "detail": {
+     "cd": 500,
+     "n": 1,
+     "hits": 13
+    }
+   },
+   {
+    "name": "ST.7 최종 보스 = 우키타 히데이에(HUD 이름 · 6자세 원화)",
+    "ok": true,
+    "detail": {
+     "hud": "ERA BOSS 왜군 총대장 우키타 히데이에",
+     "art": "st07_boss_ukita_b",
+     "frame": "walk1",
+     "pat": [
+      "slash",
+      "arrowfan",
+      "charge",
+      "slash",
+      "stomp"
+     ]
+    }
+   },
+   {
+    "name": "ST.8 1부(호란): 화면 번호 8 · 조선 엔진 · 청군 · 용골대",
+    "ok": true,
+    "detail": [
+     8,
+     1,
+     5,
+     "청 팔기군 대장 용골대",
+     "[정] 정묘호란 · 압록강",
+     "[용] 용골산성의 의병",
+     "[병] 병자호란 · 한양으로",
+     "[남] 남한산성"
+    ]
+   },
+   {
+    "name": "ST.8 1부 병종 = 후금 · 청",
+    "ok": true,
+    "detail": [
+     "QING_RIDER",
+     "QING_ARCHER",
+     "QING_SABER"
+    ]
+   },
+   {
+    "name": "ST.8 용골산성: 정봉수와 의병(아군)",
+    "ok": true,
+    "detail": [
+     "uib",
+     "uib",
+     "uib",
+     "uib"
+    ]
+   },
+   {
+    "name": "ST.8 1부 보스 HUD = 용골대 · 연표 봉인은 2부 보스 앞에서",
+    "ok": true,
+    "detail": {
+     "hud": "ERA BOSS 청 팔기군 대장 용골대",
+     "seal": true
+    }
+   },
+   {
+    "name": "ST.8 용골대 2페이즈(낙마 · 쌍도끼)",
+    "ok": true,
+    "detail": {
+     "skin": "r40:phase2",
+     "pat": [
+      "slash",
+      "charge",
+      "stomp",
+      "slash",
+      "charge"
+     ],
+     "p2": true,
+     "phase": 0,
+     "hp": 2848749,
+     "maxHp": 5697497,
+     "frame": "hit",
+     "name": "청 장수 용골대(낙마)",
+     "labels": {
+      "slash": "용골대 쌍도끼 가르기!",
+      "charge": "쌍도끼 돌진!"
+     }
+    }
+   },
+   {
+    "name": "ST.8 삼전도 뒤 2부(양요)로 이어짐 — 클리어 기록은 아직",
+    "ok": true,
+    "detail": {
+     "id": 12,
+     "leg": 2,
+     "era": 6,
+     "clears": [
+      0,
+      0
+     ],
+     "legLog": [
+      {
+       "to": 12,
+       "tick": 7401
+      }
+     ],
+     "run": 12
+    }
+   },
+   {
+    "name": "ST.8 엔딩 순서: 삼전도 → 230년 뒤 컷신 / 수자기",
+    "ok": true,
+    "detail": {
+     "ending": [
+      "sujagi"
+     ],
+     "cines": [
+      "samjeondo:4",
+      "sujagi:3",
+      "bridge230:1"
+     ]
+    }
+   },
+   {
+    "name": "ST.8 2부: 포수 양헌수(총기 전용) · 프랑스 · 미군",
+    "ok": true,
+    "detail": [
+     "posu",
+     "천총 양헌수 (임시 원화: 홍범도)",
+     "[문] 병인양요 · 강화 상륙",
+     "[정] 정족산성",
+     "[초] 신미양요 · 초지진",
+     "[광] 광성보"
+    ]
+   },
+   {
+    "name": "ST.8 2부 양헌수: 근접 0 · 검기 0 · 조준 사격 명중",
+    "ok": true,
+    "detail": {
+     "shots": 40,
+     "hits": 62,
+     "aimed": 39,
+     "straight": 1,
+     "aimedHits": 55,
+     "nades": 0,
+     "blasts": 0,
+     "melee": 0,
+     "slash": 0,
+     "slides": 0,
+     "air": 0,
+     "snipes": 4,
+     "timeBombs": 0,
+     "live": 0,
+     "beams": 4
+    }
+   },
+   {
+    "name": "ST.8 신미양요(3 · 4구역): 주인공 = 어재연으로 교대",
+    "ok": true,
+    "detail": {
+     "hero2": true,
+     "hero": "진무중군 어재연 (임시 원화: 홍범도)"
+    }
+   },
+   {
+    "name": "ST.8 2부 어재연: 근접 0 · 조준 사격 명중",
+    "ok": true,
+    "detail": {
+     "shots": 33,
+     "hits": 61,
+     "aimed": 32,
+     "straight": 1,
+     "aimedHits": 44,
+     "nades": 0,
+     "blasts": 0,
+     "melee": 0,
+     "slash": 0,
+     "slides": 0,
+     "air": 0,
+     "snipes": 3,
+     "timeBombs": 0,
+     "live": 0,
+     "beams": 3
+    }
+   },
+   {
+    "name": "ST.8 2부 보스 = 미군 상륙 부대 지휘관(6자세 원화) · 광성보의 수자기",
+    "ok": true,
+    "detail": {
+     "hud": "ERA BOSS 미군 상륙 부대 지휘관",
+     "art": "st08_boss_us",
+     "ents": [
+      "sujagi"
+     ]
+    }
+   },
+   {
+    "name": "ST.8 2부 보스 격파 → 8번 클리어 기록 · 9번(동학) 해금 · 다음 = 동학",
+    "ok": true,
+    "detail": {
+     "id": 8,
+     "clears": [
+      0,
+      1
+     ],
+     "next": true,
+     "last": {
+      "stage": 11,
+      "mode": "jeongsa",
+      "grade": "A",
+      "t": 1796120422723
+     }
+    }
+   },
+   {
+    "name": "ST.9 동학: 화면 번호 9 · UI 표기 「우금치」(우금티 없음)",
+    "ok": true,
+    "detail": {
+     "no": 9,
+     "zones": [
+      "[고·백] 고부 봉기 · 백산 집결",
+      "[황·황] 황토현 · 황룡촌(장태)",
+      "[전·집] 전주성 · 전주화약 · 집강소",
+      "[우] 우금치 전투"
+     ],
+     "bad": []
+    }
+   },
+   {
+    "name": "ST.9 우금치: 개틀링 진지 2 + 농민군 돌격 준비",
+    "ok": true,
+    "detail": {
+     "gat": 2,
+     "nong": {
+      "waves": 0,
+      "sent": 0,
+      "over": false,
+      "live": 0,
+      "down": 0,
+      "poses": [],
+      "hp": [],
+      "faces": []
+     }
+    }
+   },
+   {
+    "name": "ST.9 농민군 연속 돌격 웨이브(5~6명씩) · 실제 체력 2~3",
+    "ok": true,
+    "detail": {
+     "waves": 3,
+     "sent": 17,
+     "live": 0,
+     "hp": []
+    }
+   },
+   {
+    "name": "ST.9 농민군의 외침: \"보국안민!\" · \"우금티 고개를 넘자!\"",
+    "ok": true,
+    "detail": [
+     "보국안민!",
+     "우금티 고개를 넘자!"
+    ]
+   },
+   {
+    "name": "ST.9 농민군이 실제로 맞고 쓰러진다(개틀링 · 총탄 → fall) — 불사 좀비 없음",
+    "ok": true,
+    "detail": {
+     "falls": {
+      "nong": 17
+     },
+     "by": {
+      "melee": 37,
+      "shot": 5
+     },
+     "down": 6,
+     "log": [
+      {
+       "kind": "nong",
+       "how": "shot",
+       "tick": 10124
+      },
+      {
+       "kind": "nong",
+       "how": "shot",
+       "tick": 10126
+      },
+      {
+       "kind": "nong",
+       "how": "shot",
+       "tick": 10132
+      },
+      {
+       "kind": "nong",
+       "how": "melee",
+       "tick": 10224
+      }
+     ]
+    }
+   },
+   {
+    "name": "ST.9 농민군 자세: 앞으로 기운 몸 · 제자리 뒤집힘(12틱 안 급반전) 0회",
+    "ok": true,
+    "detail": {
+     "movedTicks": 1633,
+     "leanTicks": 1633,
+     "rapidFlips": 0,
+     "faceTurns": 5,
+     "sent": 17,
+     "run2Ticks": 0
+    }
+   },
+   {
+    "name": "ST.9 농민군이 적을 실제로 친다",
+    "ok": true,
+    "detail": {
+     "strikes": 36
+    }
+   },
+   {
+    "name": "ST.9 최종 보스 HUD = 우금치의 일본군 지휘관",
+    "ok": true,
+    "detail": "ERA BOSS 우금치의 일본군 지휘관"
+   },
+   {
+    "name": "ST.9 싸움이 끝나면 농민군 돌격 종료(무한 대기 좀비 없음)",
+    "ok": true,
+    "detail": {
+     "liveAtBoss": 5,
+     "after": {
+      "waves": 4,
+      "sent": 22,
+      "over": true,
+      "live": 5,
+      "down": 1,
+      "poses": [
+       "idle",
+       "idle",
+       "idle",
+       "idle",
+       "idle"
+      ],
+      "hp": [
+       2,
+       3,
+       2,
+       3,
+       2
+      ],
+      "faces": [
+       -1,
+       -1,
+       -1,
+       -1,
+       -1
+      ]
+     }
+    }
+   },
+   {
+    "name": "ST.10 독립전쟁: 포수 홍범도 고정 · 봉오동(1 · 2막) → 청산리(3막) → 간도 참변(4막)",
+    "ok": true,
+    "detail": [
+     10,
+     "posu",
+     "대한독립군 사령관 홍범도",
+     "[삼] 삼둔자 · 봉오동으로",
+     "[봉] 봉오동 전투",
+     "[청] 청산리 대첩",
+     "[간·자·삼·미] 간도 참변 · 자유시 · 3부 · 미쓰야"
+    ]
+   },
+   {
+    "name": "ST.10 글에 병인 · 신미양요 없음(8번으로)",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "ST.10 봉오동 매복 신호 = 2막",
+    "ok": true,
+    "detail": {
+     "zone": 1,
+     "kind": "bongo",
+     "x": 3570,
+     "z": 398,
+     "used": false,
+     "ready": false,
+     "volley": 0,
+     "hint": false,
+     "hits": 0
+    }
+   },
+   {
+    "name": "ST.10 병종 = 전 구역 일본군(프랑스 · 미군 없음)",
+    "ok": true,
+    "detail": [
+     "units0: [\"일본군 총검병\",\"기관총 진지\",\"일본군 총검병\",\"일본군 기수 장교\"]",
+     "units1: [\"일본군 총검병\",\"기관총 진지\",\"일본군 총검병\",\"일본군 기수 장교\"]",
+     "units2: [\"일본군 총검병\",\"기관총 진지\",\"일본군 총검병\",\"일본군 기수 장교\"]",
+     "units3: [\"일본군 총검병\",\"기관총 진지\",\"일본군 총검병\",\"일본군 기수 장교\"]"
+    ]
+   },
+   {
+    "name": "ST.10 3막 청산리: 김좌진 합류(실제 피격 대상 · 쓰러지지 않는 사령관)",
+    "ok": true,
+    "detail": {
+     "pose": "atk1",
+     "r41": true,
+     "immortal": true
+    }
+   },
+   {
+    "name": "ST.10 김좌진 능동 AI: 적을 직접 사격 · 6초마다 point → 북로군정서 일제사격",
+    "ok": true,
+    "detail": {
+     "shots": 17,
+     "volleys": 2,
+     "volleyHits": 14,
+     "poses": {
+      "idle": 26,
+      "atk1": 600,
+      "point": 94,
+      "n": 720
+     }
+    }
+   },
+   {
+    "name": "ST.10 김좌진 idle 93.7% 해소(싸움 중 가만히 선 비율)",
+    "ok": true,
+    "detail": {
+     "fightTicks": 634,
+     "idleTicks": 0,
+     "idlePct": 0,
+     "aimPct": 99.4,
+     "poseIdlePct": 3.6
+    }
+   },
+   {
+    "name": "ST.10 보스전: 김좌진이 보스를 사격(보스 타격) + 일제사격 호출",
+    "ok": true,
+    "detail": {
+     "bossShots": 13,
+     "volleys": 2,
+     "bossVolley": 2,
+     "bossHits": 15,
+     "inRangePct": 89.2,
+     "hud": "ERA BOSS 일본군 간도 토벌대장"
+    }
+   },
+   {
+    "name": "세이브 호환: R40 10스테이지 세이브 불러오기 성공",
+    "ok": true,
+    "detail": {
+     "ok": true,
+     "cleared": 7,
+     "relics": 2,
+     "sealed": 0
+    }
+   },
+   {
+    "name": "세이브 호환: 클리어 기록이 같은 스테이지에 남는다(1~7) · 새 칸(8번 호란 · 양요)은 7번을 깼으므로 열림",
+    "ok": true,
+    "detail": {
+     "layout": 11,
+     "stages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "unlocked": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      11,
+      8
+     ],
+     "cleared": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   {
+    "name": "세이브 호환: 이미 가진 성물(팔만대장경 호부)은 그대로",
+    "ok": true,
+    "detail": [
+     "axe",
+     "tripitaka"
+    ]
+   }
+  ]
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 813,
+ "sec": 381.4
+}

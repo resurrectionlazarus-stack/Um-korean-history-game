@@ -43,8 +43,33 @@ SUPERSEDED = {
                                         lambda: "R40_Z4_WAVES[8] = [7, 8, 9, 8];" in t and "alive <= r41ReinforceAt(g) && !qn && !g.bossActive" in t and "gg.waves = r41ScaleWaves(gg, W.slice());" in t),
 }
 if phase >= 3:
+    # R41 이 새로 넣은 컷신(코드 그림 + 예약 원화 13장은 R41 아트팩 발주분 — R40 발주서에는 없다)
+    R41_CINES = ["samgukyusa", "daeyaseong", "cheonghaejin", "balhae_found", "gochang", "gwibu", "seohui", "seohui_win", "seohui_end", "imjin_despair", "yisunsin", "bridge230"]
+    R41_CINE_ART = ["samgukyusa_01", "samgukyusa_02", "daeyaseong_01", "daeyaseong_02", "balhae_found_01", "seohui_01", "seohui_02", "imjin_despair_01", "imjin_despair_02", "imjin_despair_03", "yisunsin_01", "yisunsin_02", "yisunsin_03"]
+
+    def _cines_ok():
+        order = open(os.path.join(repo, "R40_ASSET_ORDER.md"), encoding="utf-8").read() if os.path.exists(os.path.join(repo, "R40_ASSET_ORDER.md")) else ""
+        cines = re.findall(r"(?m)^    ([a-z0-9_]+): [{] shots: [\[]", t)
+        old = [c for c in cines if c not in R41_CINES]
+        new = [c for c in cines if c in R41_CINES]
+        return len(old) == 9 and all(("r40_" + c + "_") in order for c in old) and sorted(new) == sorted(R41_CINES) and all(('c41Art("%s")' % a) in t for a in R41_CINE_ART) and 'var c41Art = (name) => "assets/cine/r41_" + name + ".webp";' in t
+
     SUPERSEDED.update({
-        "10스테이지 데이터": ("R41 P3 — 11스테이지", lambda: has(r"var R39_STAGES = ") and has(r"\n    11: \{ id: 11, era: 6")),
+        "P4 컷신 9편 원화가 발주서에 있음": ("R41 P3 — R40 컷신 9편은 그대로(발주서 일치) + R41 컷신 12편(코드 그림 · 예약 원화 13장은 R41 아트팩)", _cines_ok),
+    })
+if phase >= 4:
+    # check40 의 guard38 은 'shinsi-R39 ↔ 이 폴더'를 R40 승인 목록(220장)으로 본다 → R41 이 MANIFEST 에 파일을 더하면(BGM 2곡 · 아트팩) 걸린다.
+    # 대체: 같은 guard38 을 'shinsi-R40 ↔ shinsi-R41' + R41 승인 목록(tools/r41/guard_allow41.json = 추가만 · 목록은 pack41.json)으로 돌려 PASS 여야 한다.
+    def _guard41_ok():
+        allow41 = os.path.join(here, "guard_allow41.json")
+        if not os.path.exists(allow41):
+            return False
+        rr = run([os.path.join(here, "..", "r38", "guard38.py"), os.path.join(repo, "shinsi-R40"), root, "--allow", allow41])
+        a = json.load(open(allow41, encoding="utf-8"))
+        return rr.returncode == 0 and a.get("manifest", {}).get("removed") == [] and set(a.keys()) <= {"note", "manifest"}
+
+    SUPERSEDED.update({
+        "P8 guard38(오너 승인 목록 기준": ("R41 P4 — MANIFEST 에 R41 파일 추가(BGM 2곡 · 아트팩). R40 ↔ R41 guard38 + R41 승인 목록(추가만 · 삭제 0 · 구간 변경 0)으로 대체", _guard41_ok),
     })
 r40 = run([os.path.join(here, "..", "r40", "check40.py"), root, "8"])
 lines40 = [ln for ln in r40.stdout.splitlines() if ln.startswith(("PASS", "FAIL"))]
@@ -100,7 +125,58 @@ NEED = {
         ("예약 원화 슬롯(st08_yangheonsu · st09_eojaeyeon · st10_hongbeomdo · st11_kimwonbong)", [r"st08_yangheonsu: \{ role: \"hero\"", r"st09_eojaeyeon_h: \{ role: \"hero\"", r"st10_hongbeomdo: \{ role: \"hero\"", r"st11_kimwonbong: \{ role: \"hero\"", r'var R41_HERO_PREFIX = \{ st09_eojaeyeon_h: "st09_eojaeyeon_" \};']),
         ("조작 패드 글자(사격 / 구르기 · 스텝 / 폭약 · 수류탄)", [r'"data-testid": "pad-atk" \}, r41Gun\(\) \? R41_PAD\[r41Gun\(\)\]\[0\]', r'"data-testid": "pad-dash"', r'"data-testid": "pad-upper"']),
     ],
+    3: [
+        ("화면 번호(1~11) ↔ 내부 id · 2부 구성(호란 11 → 양요 12)", [r"var R41_ORDER = \[1, 2, 3, 4, 5, 6, 7, 11, 8, 9, 10\];", r"var R41_LEG2 = \{ 11: 12 \};", r"S\[11\] = \{ id: 11, era: 5, events: EV8,", r"S\[12\] = \{ id: 12, era: 6, events: EV8,"]),
+        ("세이브 11칸 · 옛 10스테이지 세이브 보정 · 중단 저장 stage 1~12", [r"for \(let i = 1; i <= 11; i\+\+\) stages\[i\] = r40BlankStage\(i\);", r"b\.layout = 11;", r"r\.stage >= 1 && r\.stage <= 12 && r\.stats"]),
+        ("진행: 화면 순서 · 2부로 이어가기(클리어 기록은 2부 뒤)", [r"if \(R41_LEG2\[R39_CUR_STAGE\]\) \{ r41ToLeg2\(g, R41_LEG2\[R39_CUR_STAGE\]\); return; \}", r"r40StageClear\(g, r41Slot\(R39_CUR_STAGE\)\);", r"const next41 = r41NextId\(R39_CUR_STAGE\);", r"g\.r39sealDone = !!R41_LEG2\[st\];"]),
+        ("시공 서고 · HUD 의 화면 번호(r41No)", [r"R41_ORDER\.map\(\(id41\) => R39_STAGES\[id41\]\)\.map\(\(S\) => \{", r'"STAGE " \+ r41Pad2\(S\.id\)', r"`STAGE \$\{r41No\(r39StageUi\)\}`", r'"ST\." \+ r41No\(R\.stage\)']),
+        ("예약 원화는 MANIFEST 에 있을 때만(404 0건) · 주인공 후보 · 3 · 4구역 주인공", [r"var r41ActorPlan = \(files, name, dir, prefixOrMap\) => \{", r"R41_RESERVED = \{ st08_yangheonsu: 1,", r"var r41Has = \(path\) => !!\(state\.manifest", r'hero2: \["st09_eojaeyeon_h", "st09_hero"\]', r"if \(s41\.art41 && !s41\.art && r41Has\(s41\.art41\)\) s41\.art = s41\.art41;"]),
+        ("오프닝 · 엔딩 컷신 표(삼국유사 · 대야성 · 발해 건국 · 서희 담판 / 청해진 · 만부교 · 이순신 · 삼전도 → 230년 · 수자기)", [r'2: \[\{ cine: "samgukyusa" \}\], 3: \[\{ cine: "daeyaseong" \}\], 4: \[\{ cine: "balhae_found" \}\], 5: \[\{ cine: "gungye" \}\],', r'6: \[\{ cine: "seohui" \}, \{ mini: "seohui" \},', r'5: \[\{ cine: "goryeo" \}, \{ cine: "manbugyo" \}\],', r'7: \[\{ cine: "yisunsin" \}\], 11: \[\{ cine: "samjeondo" \}, \{ cine: "bridge230" \}\], 12: \[\{ cine: "sujagi" \}\]']),
+        ("ST.2 오프닝 = 《삼국유사》(삼국사기 표기 없음)", lambda: bool(re.search(r"\n    samgukyusa: \{ shots: \[[\s\S]*?\n    daeyaseong: \{", t)) and "삼국유사" in re.search(r"\n    samgukyusa: \{ shots: \[[\s\S]*?\n    daeyaseong: \{", t).group(0) and "삼국사기" not in re.search(r"\n    samgukyusa: \{ shots: \[[\s\S]*?\n    daeyaseong: \{", t).group(0)),
+        ("ST.3 기벌포 해전 포격(ST.4 청해진에서 이동) · ST.4 천문령 매복", [r"g\.r40sea = st === 3 \?", r'kind: "cheonmun", x: ZONE_CAM\[2\] \+ 720', r"const r41Cheonmun = \(g, sg\) => \{", r'label: "당 수군 투석 포격!"']),
+        ("ST.5 후삼국 통일 전용: 갈림길 이동 · 맹호 견훤(MB_AGUDA = 견훤 원화) · 애술(예약 원화 스킨) · 엔진 이름 차단", [r"R40_BRANCHES\[6\] = R40_BRANCHES\[5\];", r"delete R40_BRANCHES\[5\];", r'MB_AGUDA: "st05_boss_gyeonhwon"', r'"r41:aesul": "st05_mid_aesul"', r'r41SpawnNamed\(gg, "JURCHEN_CAV", "후백제 장수 애술", "r41:aesul"', r'name: r39MidName\(M, g\.zoneIdx, "name"\), detail: M\.toast\[1\]', r"\[\$\{mb\.name\}\]"]),
+        ("ST.5 문구 분리: 방패 · 필살 대사 · 정수 해설 · 피니시 퀴즈 · 문제 은행 · 무기 유물 이름 · 성물 해금 스테이지", [r'shieldName: "개국 공신의 방패"', r"var r41QuizPool = \(pool, era, count\) => \{", r"var r41RelicText = \(stage\) => \{", r'if \(R\.id === "tripitaka"\) R\.stage = 6;', r"const L0 = r39MidQuizList\(g\.era\) \|\| \[\]; // \[R41 P3\]"]),
+        ("ST.5 견훤 귀부 호위 → 일리천 합류(호랑이 오라 · 보스 타격) · 고창 / 귀부 컷신", [r'r41Ally\(g, "gyeon", p\.x - 110, p\.z \+ 20, \{ esc: true', r"e\.aura = true;", r'r40PlayCine\("gochang", offer\)', r'r40PlayCine\("gwibu", offer\)', r"const r41Claw = \(g, x, z, d, big\) => \{"]),
+        ("ST.6 서희 담판 미니게임(정답 3문구 · 3연승 = 강동 6주 가호)", [r"var R41_SEOHUI = \[", r'ok: "우리는 고구려를 이은 나라다!"', r'ok: "중간에 여진족이 길을 막고 있다!"', r'ok: "압록강 동쪽 강동 6주를 달라!"', r"const r41MiniStart = \(kind\) => \{", r"if \(st\.mini\) return r41MiniStart\(st\.mini\);", r'name: "강동 6주 가호", takenK: 0\.85, atkK: 1\.1']),
+        ("ST.6 4연전 연출: 귀주 남풍 · 별무반 신기군 · 처인성(부처님의 가호 · 김윤후의 화살) · 진포 화포", [r'"남풍이 분다!"', r'"별무반 신기군 돌격!"', r"stepBuddhaBarrier\(g, mid\);", r'"김윤후의 화살!"', r"const r41Jinpo = \(g, J\) => \{"]),
+        ("부처님의 가호 = ST.6 3막 전용(최종 보스 결계 해제 · 대상 일반화)", lambda: has([r"r41BuddhaOn = \(g\) => false;", r"var r41BudOf = \(g\) => g\.r41bud \|\| g\.boss;", r"const b = r41BudOf\(g\); // \[R41 P3\]", r"if \(en\.fortress && en\.state !== \"DYING\"\) drawFortressDome\(en, g\);"]) and "target === g.boss && target.fortress" not in t),
+        ("ST.7 동래성 60초 수성전 → 강제 암전 → 절망 3컷 · 구역 붙잡기", [r'X\.siege = \{ phase: "run", t: 0, max: 3600,', r"const r41SiegeEnd = \(g, X, S\) => \{", r'r40PlayCine\("imjin_despair", done\)', r"\} else if \(r41HoldZone\(g\)\) \{", r"const drawR41P3Hud = \(g, c\) => \{"]),
+        ("ST.7 평양성 명 원군(예약 원화 · 실루엣 폴백) · 행주 화차 · 의병 봉기 3막 · 우키타 최종 보스", [r'r41Ally\(g, "ming", L0 - 30 - i \* 44', r"const r41Hwacha = \(g, H\) => \{", r"if \(up && zi === 2 && up\.phase === 0\) \{", r'bannerman: "st07_boss_ukita_b"', r"BOSS_POSE\.r41wajang = r41WajangBossPose;"]),
+        ("아군 NPC 실제 피격: 예고 공격 · 보스 예고 · 총탄 · 돌격 → 넉백 · fall", [r"const r41AllyHurt = \(g, e, dmg, dir, how\) => \{", r"const r41AllyFall = \(g, e, how\) => \{", r"r41TeleAllies\(g, tl, o, teleInside\);", r"r41TeleAllies\(g, tl, b, teleInside\);", r'r41AllyHurt\(g, e, 1, s\.vx >= 0 \? 1 : -1, "shot"\);', r'en\.charge\.dir, "charge"\);']),
+        ("적의 표적 고르기(아군 조준 · 조준 고정 · 기관포 진지)", [r"const r41Target = \(g, en, p\) => \{", r"const t41 = r41Target\(g, en, p\);", r"tgt41: en\._r41t && en\._r41t\.r41", r"const q41 = tl\.tgt41 \? tl\.tgt41\.r41 \? tl\.tgt41 : null : p;"]),
+        ("아군의 표적에 최종 보스 포함(r40Near) · 보스 타격의 안전 경로", [r"const b41 = g\.boss; // \[R41 P3\]", r"if \(en === g\.boss\) return r41AllyHitBoss\(g, en, k\);", r"const r41AllyHitBoss = \(g, b, k\) => \{"]),
+        ("ST.9 우금치 농민군: 불사 좀비(if (alive > 2)) 삭제 · 소모 돌격 웨이브 · 실제 체력 2~3 · 앞으로 기운 몸 · 방향 히스테리시스", lambda: has([r"const r41NongStep = \(g, e\) => \{", r'N\.waves % 2 \? "보국안민!" : "우금티 고개를 넘자!"', r"hp: 2 \+ \(i \+ N\.waves\) % 2", r"const r41Face = \(g, e, dir\) => \{", r'ACTOR_SPEC\.st08_nongmin_a\.opt41 = \["run2", "atk"\];', r"rot: o\.rot \|\| 0, lift: o\.lift \|\| 0"]) and "if (alive > 2)" not in t),
+        ("ST.10 김좌진 능동 AI: 적 · 보스 사격 + 6초마다 point 일제사격(170px 후퇴 대기 삭제)", lambda: has([r"const r41Kjj = \(g, e\) => \{", r"r41Kjj\(g, e\); // \[R41 P3\]", r"const r41KjjVolley = \(g, e, J\) => \{", r"J\.vt = 360;"]) and "Math.abs(g.boss.x - e.x) < 170" not in t),
+        ("ST.8 2부 양요: 포수 고정 · 어재연 교대 · 미군 지휘관 보스 · 수자기", [r'R41_GUN_STAGE = \{ 12: "posu", 9: "posu", 10: "ssang" \};', r"R41_HERO2_ON = R39_CUR_STAGE === 12 && g\.zoneIdx >= 2;", r'mech: "st08_boss_us"', r'if \(st === 12\) r40Ent\(g, "st09_sujagi", ZONE_CAM\[3\] \+ 180']),
+        ("DEV 훅 r41stage · r41info · r41texts", [r"r41stage: \(no, leg\) => \{", r"r41info: \(\) => \{", r"r41texts: \(\) => \{"]),
+    ],
+    4: [
+        ("스테이지 전용 BGM 2곡(R35_BGM 15 「개국의 북소리」 · 18 「파랑새」) + 스테이지 → 곡 번호 표", [r'R35_BGM\[15\] = \{ f: "st05_wanggeon", t: "개국의 북소리", a: \[0\.1, [\d.]+\], b: \[[\d.]+, [\d.]+\] \};', r'R35_BGM\[18\] = \{ f: "st09_bluebird", t: "파랑새", a: \[0\.1, [\d.]+\], b: \[[\d.]+, [\d.]+\] \};', r"var R41_BGM_STAGE = \{ 5: 15, 8: 18 \};"]),
+        ("필드 곡 고르기: 스테이지 전용 곡 우선(r41BgmKey) · 다음 스테이지의 곡 미리 받기", [r"if \(m\) bgmEra = r41BgmKey\(\+m\[1\]\);", r"const next41 = \(era\) => \{", r"load\(next41\(era\)\);"]),
+        ("스테이지가 바뀌면 곡을 다시 고른다 · 전용 곡 스테이지는 컷신 동안에도 이어 튼다", [r"if \(g\.bgmKey41 !== k41\)", r'if \(state2 === "PLAYING" \|\| r41BgmCine\(state2\)\) \{']),
+        ("mp3 2곡이 디스크 · MANIFEST · pack41.json(sha256)에 있음", lambda: _bgm_ok()),
+    ],
+    5: [
+        ("절망 3컷 자막: 코 · 귀 훼손은 정유재란(1597) 때의 일로 시기를 밝힘", r"뒷날 정유재란 때에는 전공의 증거라며 코와 귀까지 베어 갔다"),
+        ("ST.3 기벌포 해설에 장보고의 청해진(828)을 잇는다", r"훗날\(828\) 장보고는 이 바다에 청해진을 세워"),
+        ("서희 담판 답 카드 DOM 버튼(세로 화면 대비 · 새 CSS 클래스 없음)", r'"data-testid": "mini-cards"'),
+        ("주인공 어재연 idle 경로 분리(R40 조연 원화 보존)", r'var R41_HERO_ALIAS = \{ st09_eojaeyeon_h: \{ idle: "assets/hero/st09_eojaeyeon_h_idle\.webp" \} \};'),
+    ],
 }
+
+
+def _bgm_ok():
+    import hashlib
+    try:
+        man = json.load(open(os.path.join(root, "assets", "MANIFEST.json"), encoding="utf-8"))["files"]
+        pack = json.load(open(os.path.join(here, "pack41.json"), encoding="utf-8"))["files"]
+        for f in ("assets/bgm/st05_wanggeon.mp3", "assets/bgm/st09_bluebird.mp3"):
+            b = open(os.path.join(root, f.replace("/", os.sep)), "rb").read()
+            if f not in man or man[f].get("bytes") != len(b) or pack.get(f, {}).get("sha256") != hashlib.sha256(b).hexdigest():
+                return False
+        return True
+    except Exception:
+        return False
 for ph in range(1, phase + 1):
     for label, pat in NEED.get(ph, []):
         if pat is None:
@@ -113,7 +189,7 @@ for ph in range(1, phase + 1):
                 ok = bool(nz) and all(14 <= c <= 30 for c in nz) and 18 in nz and any(25 <= c <= 30 for c in nz) and "const CAP = r41Cap(g);" in t and "alive < (r41Cap(g) || 99)" in t
                 chk(f"P{ph} {label}", ok, "상한 " + ",".join(map(str, sorted(set(nz)))))
             continue
-        chk(f"P{ph} {label}", has(pat))
+        chk(f"P{ph} {label}", pat() if callable(pat) else has(pat))
 
 # ── ③ 정적 CSS(Tailwind JIT 없음 — 새 클래스는 tools/r40/r40_css.css · tools/r41/r41_css.css 에 직접)
 print("== ③ 정적 CSS 클래스 점검 ==")
@@ -142,7 +218,30 @@ dead = sorted(k for k in man if k not in set(disk))
 loose = sorted(k for k in disk if k not in man)
 chk("MANIFEST = 디스크(죽은 경로 0 · 목록 밖 파일 0)", not dead and not loose, f"MANIFEST {len(man)} · 디스크 {len(disk)}" + (" · 죽은 경로 " + ", ".join(dead[:3]) if dead else "") + (" · 목록 밖 " + ", ".join(loose[:3]) if loose else ""))
 
-print("== ⑥ 크기 ==")
+if phase >= 5:
+    # ── ⑥ 실행 증거(헤드리스 Chrome) — tools/r41/qa/run_all.ps1 -Tag final 이 새로 쓴 결과 파일: 실패 0 · 페이지 오류 0 · 요청 실패 0
+    print("== ⑥ 실행 증거(tools/r41/evidence/*_final.json) ==")
+    evd = os.path.join(here, "evidence")
+    names = sorted(f for f in os.listdir(evd) if f.endswith("_final.json")) if os.path.isdir(evd) else []
+    tot = 0
+    for f in names:
+        d = json.load(open(os.path.join(evd, f), encoding="utf-8"))
+        r = d.get("result") or {}
+        bad = [k for k in ("error", "pageErrors", "console", "exceptions", "failedRequests", "http4xx") if d.get(k)]
+        if isinstance(r, dict) and "checks" in r:
+            n, nf = len(r["checks"]), sum(1 for c in r["checks"] if not c.get("ok"))
+        elif isinstance(r, dict) and "summary" in r:
+            n = sum(v.get("items", 0) for v in r["summary"].values())
+            nf = sum(len(v.get("fails", [])) for v in r["summary"].values())
+        elif isinstance(r, dict) and "stages" in r:
+            n, nf = len(r["stages"]), sum(1 for s in r["stages"] if s.get("want") != s.get("no") or s.get("art") != "ready" or s.get("state") != "PLAYING")
+        else:
+            n, nf = 1, 0 if r else 1
+        tot += n
+        chk("증거 " + f, nf == 0 and not bad and n > 0, "%d항목 · 실패 %d" % (n, nf) + (" · " + ",".join(bad) if bad else ""))
+    chk("증거 파일 묶음(부팅 · 타이틀 · P1~P5 · R40 회귀 a~e)", len(names) >= 13, "%d개 · 검사 %d항목" % (len(names), tot))
+
+print("== ⑦ 크기 ==")
 n41 = len(re.findall(r"\[R41( P\d)?\]", t))
 print("INFO  index.html %d줄 · %.2fMB · [R41] 표식 %d" % (t.count("\n"), len(t.encode("utf-8")) / 1e6, n41))
 print()
