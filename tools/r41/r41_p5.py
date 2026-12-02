@@ -338,8 +338,6 @@ def p5_bgm(B):
 
 def p5_misc(B):
     rep = B.rep
-    # ST.3 3막 기벌포 해전(676)의 마무리 해설에 장보고의 청해진(828)을 잇는다 — 해전 기믹의 원래 주인공을 3번 안에서 다시 만난다(에필로그 컷신 '청해진'과 이어짐)
-    rep("""삼국 통일을 마무리한 바다 싸움이에요!", 250));""", """삼국 통일을 마무리한 바다 싸움이에요! 훗날(828) 장보고는 이 바다에 청해진을 세워 해적을 몰아냈지요.", 270));""")
     # 절망 3컷의 자막: 코 · 귀를 베어 간 일은 주로 정유재란(1597) 때의 일 — 시기를 밝혀 적는다
     rep("""왜군은 가는 곳마다 마을을 불태우고 백성을 해쳤으며, 전공의 증거라며 코와 귀를 베어 갔다(일본 교토에는 지금도 그 무덤이 남아 있다). 절망의 봄 — 그러나 백성들이 스스로 일어선다.""",
         """왜군은 가는 곳마다 마을을 불태우고 백성을 해쳤다. 뒷날 정유재란 때에는 전공의 증거라며 코와 귀까지 베어 갔다(일본 교토에 그 무덤이 남아 있다). 절망의 봄 — 그러나 백성들이 스스로 일어선다.""")
@@ -566,3 +564,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_c(B)
+    # P5-D(오너 피드백 외과 패치 — 제거 · 버그 · 척준경 FX 절제 · 공산 전투 · Lv.1 초기화 · UI) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5d.py
+    spec = importlib.util.spec_from_file_location("r41_p5d", os.path.join(HERE, "r41_p5d.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_d(B)

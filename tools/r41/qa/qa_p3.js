@@ -25,7 +25,7 @@ X.samplers.push(() => { if (!capOn || (X.frames & 15)) return; const t = T.toast
 await run("st34", async () => {
   await Q.stage(3); Q.deployHero();
   const I3 = D.r41info();
-  ck("ST.3 오프닝 = 642 대야성 · 에필로그 = 청해진", I3.opening.join() === "daeyaseong" && I3.ending.join() === "cheonghaejin", I3.opening.concat(I3.ending));
+  ck("ST.3 오프닝 = 642 대야성 · 에필로그 컷씬 없음(P5-D: 청해진 제거)", I3.opening.join() === "daeyaseong" && I3.ending.length === 0 && D.r40cines().indexOf("cheonghaejin") < 0, I3.opening.concat(I3.ending));
   await T.engage(2);
   const p3 = D.r40p3();
   ck("ST.3 3막 = 기벌포 해전 포격 기믹(ST.4 에서 이동)", !!p3.sea && p3.zone === 2, p3.sea);

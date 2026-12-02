@@ -19,8 +19,6 @@ await X.v.cine("daeyaseong", 0);
 //# SHOT cine_daeyaseong_1
 await X.v.cine("daeyaseong", 1);
 //# SHOT cine_daeyaseong_2
-await X.v.cine("cheonghaejin", 0);
-//# SHOT cine_cheonghaejin
 await X.v.cine("balhae_found", 0);
 //# SHOT cine_balhae_found
 await X.v.cine("gochang", 0);

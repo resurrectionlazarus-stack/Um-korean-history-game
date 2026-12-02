@@ -12,21 +12,22 @@
         g.flashColor = C[0];
         addShock(p.x, p.z, C[0], 150, 18);
         addLight(p.x, p.z, 50, 110, C[0], 1, 16);
-        sfx("orb");
+        sfx("relicAwaken", { v: 0.8 }); // [P5-D] 삐 소리(orb) 대신 녹음
       } else if (how === "reso") {
         setEssenceToast({ msg: "✦ 공명(共鳴) — " + nm + " 피해 +" + Math.round((R41_COMBO.resoK - 1) * 100) + "% · 전용 이펙트 강화 (레벨 × 무기 TI." + (g.stats.weaponTier || 1) + ")", id: Math.random() });
         addDamagePopup(p.x, p.z, p.y + 132, "공명!", true, nm + " 강화", 0, "#fde047");
         addShock(p.x, p.z, "#fde047", 120, 14);
-        sfx("orb", { v: 0.7, r: 1.2 });
+        sfx("relicAwaken", { v: 0.6, r: 1.2 }); // [P5-D] 삐 소리(orb) 대신 녹음
       }
     };
     const r41ComboWatch = (g) => {
       const C = r41ComboSt(g);
       let M = g.r41cm;
-      if (!M || M.st !== R39_CUR_STAGE) { g.r41cm = M = { st: R39_CUR_STAGE, max: C.max, reso: C.reso, log: [] }; return; } // 스테이지 시작: 조용히 맞춘다(무기 등급은 1로 돌아간다)
+      if (!M || M.st !== R39_CUR_STAGE) { g.r41cm = M = { st: R39_CUR_STAGE, max: C.max, reso: C.reso, log: [] }; g.r41first = null; return; } // 스테이지 시작: 조용히 맞춘다(무기 등급 · [P5-D] 레벨도 1로 돌아간다)
       if (C.max > M.max) {
         const how = C.byLv >= C.max ? "lv" : "tier"; // 레벨로 열린 단은 레벨업 배너(announceSkill)가 알린다
         if (how === "tier") r41ComboNote(g, C.max, "tier");
+        r41UnlockCall(g, C.max, how); // [P5-D] 화면 중앙 대형 콜아웃(4단 연격 해금 / 5단 피니시 해금 + 누르는 법) + 첫 적중 강조 예약
         M.log.push({ tick: g.tick, max: C.max, how });
       }
       if (C.reso > M.reso && C.reso >= 4) { addTimer(how41(M) ? 70 : 20, () => r41ComboNote(gameRef.current, C.reso, "reso")); M.log.push({ tick: g.tick, reso: C.reso }); }
@@ -57,6 +58,7 @@
         if (step >= 4) { kickDirShake(g, p.facing, S.kick); g.cameraZoom = Math.min(R41_FEEL.zoomMax, g.cameraZoom + S.zoom * 0.5); }
         if (S.slow) g.slowMo = Math.max(g.slowMo || 0, S.slow);
         if (S.flash) { g.flashAlpha = Math.max(g.flashAlpha, S.flash); g.flashColor = r41Pal().core; }
+        if (step >= 4) r41FirstHit(g, p, step); // [P5-D] 해금 뒤 첫 4 / 5단 적중 한 번만: 슬로 12프레임 + 먹 번짐
       }
       const L = g.r41stepLog || (g.r41stepLog = []);
       L.push({ step, hit: !!hitAny, stop: hitAny ? +g.hitStop.toFixed(2) : 0, trauma: +g.trauma.toFixed(2), kick: S.kick, zoom: S.zoom, inkW: S.inkW, echo: S.echo, reso: step >= 4 && r41ComboSt(g).reso >= step, tick: g.tick });
@@ -81,12 +83,13 @@
         spawnDust(p.x + f * 60, p.z, 5, 3.4);
         spawnDust(p.x - f * 60, p.z, 4, 3);
         for (let i = 1; i <= 2; i++) p.ghosts.push({ x: p.x - f * i * 16, z: p.z, y: p.y, facing: f, anim: "run", fi: i, name: p._assetFrame, alpha: 0.5 - i * 0.14 });
-        if (reso) { addShock(p.x, p.z, "#fde047", 214, 20); if (r40Fx("r41_fx_combo4_cross", p.x, p.z, p.y + 60, 0.6, 14, 0, f, 2, 1.08)) g.r41cfx = (g.r41cfx || 0) + 1; }
+        if (reso) { addShock(p.x, p.z, "#fde047", 214, 20); if (!r41Cheok() && r40Fx("r41_fx_combo4_cross", p.x, p.z, p.y + 60, 0.6, 14, 0, f, 2, 1.08)) g.r41cfx = (g.r41cfx || 0) + 1; } // [P5-D] 척준경: 공명의 십자 수묵 제거(금빛 고리만)
       } else if (step === 5) {
         const cx = p.x + f * 150;
+        g._fin41 = g.tick; // [P5-D] 5단 마무리 시각(척준경: 곧바로 이어지는 공중 내리꽂기의 십자 수묵을 겹치지 않게)
         addShock(cx, p.z, P.primary, 250, 20);
         addTimer(4, () => addShock(cx, p.z, P.secondary, 330, 24));
-        if (r40Fx("r41_fx_combo4_cross", cx, p.z, 70, 0.8, 18, 0, f, 2, 1.4)) g.r41cfx = (g.r41cfx || 0) + 1;
+        if (!r41Cheok() && r40Fx("r41_fx_combo4_cross", cx, p.z, 70, 0.8, 18, 0, f, 2, 1.4)) g.r41cfx = (g.r41cfx || 0) + 1; // [P5-D] 척준경: 5단 = 크레이터 한 장 + 먹 고리 3
         r41Splat(cx, p.z - 60, f, 16, P, 1.7, performance.now());
         r41Splat(cx, p.z - 60, -f, 8, P, 1.3, performance.now());
         r41Embers(cx, p.z, 18, P.secondary, 1.5);
@@ -160,7 +163,7 @@
       const n = ult ? C.ultPulses : C.pulses, t0 = ult ? 24 : 5;
       p._r31pose = { name: "dragon_stance", until: g.tick + (ult ? 62 : t0 + n * C.pulseGap + 4), lift: 0 };
       p.invincibleTimer = Math.max(p.invincibleTimer || 0, t0 + n * C.pulseGap);
-      if (!ult) { pushArtFx("fx_azure_dragon", p.x + p.facing * 30, p.z - p.y - 96, { k: "dragon", dur: 900, s: 0.92, dir: p.facing }); sfx("dragonRoar", { v: 0.7 }); }
+      if (!ult) r41CheokRoar(false); // [P5-D] 5단 뒤의 파동: 청룡 원화 · 용 포효 제거 — 먹 고리 3 + 도깨비 울음
       K.dragons++;
       for (let i = 0; i < n; i++) addTimer(t0 + i * C.pulseGap, () => {
         const gg = gameRef.current, pp = gg.player;
@@ -183,7 +186,7 @@
         K.pulses++;
         K.pulseHits += hits;
       });
-      addDamagePopup(p.x, p.z, p.y + 164, ult ? "청룡 승천 3연파!" : "청룡 파동!", true, null, 0, P.secondary);
+      addDamagePopup(p.x, p.z, p.y + 164, ult ? R41_CHEOK_TXT.ult : R41_CHEOK_TXT.pulse, true, null, 0, P.secondary); // [P5-D] 청룡 → 도깨비불(귀신 무장 톤)
     };
 
     // ── 스테이지 압박(ST.6 · ST.7): 스폰 때의 수치 · 엇박자 마디(원거리 → 근접 → 특수) · 증원 돌격 · 동래성 총공세
@@ -287,7 +290,11 @@
       }
       r41Callout(C);
     };
-    const r41CallEl = (C, state) => !C || state !== "PLAYING" ? null : React.createElement("div", { key: C.key, className: "r41-call" + (C.kind === "stage" ? " r41-call-stage" : ""), "data-testid": "stage-callout", "data-kind": C.kind },
+    const r41CallEl = (C, state) => !C || state !== "PLAYING" ? null : C.kind === "unlock" ? React.createElement("div", { key: C.key, className: "r41-call r41-call-unlock", "data-testid": "unlock-callout", "data-kind": "unlock", "data-step": C.step }, // [P5-D] 4 · 5단 해금의 대형 콜아웃
+      React.createElement("div", { className: "r41-call-ink" }),
+      React.createElement("div", { className: "r41-call-title" }, C.title),
+      React.createElement("div", { className: "r41-call-keys" }, React.createElement("kbd", null, C.keys[0]), React.createElement("b", null, C.keys[1])),
+      React.createElement("div", { className: "r41-call-sub" }, C.sub)) : React.createElement("div", { key: C.key, className: "r41-call" + (C.kind === "stage" ? " r41-call-stage" : ""), "data-testid": "stage-callout", "data-kind": C.kind },
       React.createElement("div", { className: "r41-call-ink" }),
       React.createElement("div", { className: "r41-call-no" }, "STAGE ", React.createElement("b", null, C.no), C.leg ? React.createElement("i", null, C.leg) : null, C.year ? React.createElement("em", null, C.year) : null),
       React.createElement("div", { className: "r41-call-title" }, C.title),
@@ -303,20 +310,21 @@
           React.createElement("span", { className: "r41-ko-lab" }, "K.O.", R ? React.createElement("i", null, R[1]) : null),
           React.createElement("b", { className: "r41-ko-num", key: n }, n),
           React.createElement("span", { className: "r41-ko-gauge" }, React.createElement("i", { style: { width: pct + "%" } })),
-          React.createElement("span", { className: "r41-ko-next" }, N ? "▸ " + N.next : "MAX")),
+          React.createElement("span", { className: "r41-ko-next" }, hud.combo > 1 ? React.createElement("b", { className: "r41-ko-hit", "data-testid": "hud-combo-hit", "data-combo": hud.combo }, hud.combo, "연격") : null, React.createElement("i", null, N ? "▸ " + N.next : "MAX"))), // [P5-D] 연격 수(옛 영문 콤보 등급 자리)를 K.O. 엠블럼에 통합
         hud.koMile ? React.createElement("span", { className: "r41-ko-flag", key: "m" + hud.koMile, "data-testid": "hud-ko-mile" }, hud.koMile, " K.O.!", (r41KoRank(hud.koMile) ? React.createElement("small", null, r41KoRank(hud.koMile)[1]) : null)) : null);
     };
     const r41ComboEl = (hud) => {
-      const C = hud.combo41 || { max: 3, byLv: 3, byT: 3, reso: 3 };
+      const C = hud.combo41 || { max: 3, byLv: 3, byT: 3, reso: 3 }, N = hud.next41 || null;
       const pip = (step, lv, tier) => {
         const open = C.max >= step, st = !open ? "lock" : step >= 4 && C.reso >= step ? "reso" : step >= 4 && C.byLv < step ? "early" : "open";
         return React.createElement("span", { key: step, className: "r41-cb-p " + R41_CB_CLS[st], "data-step": step, "data-state": st },
           React.createElement("b", null, step, "단"),
           step === 3 ? null : React.createElement("small", null, st === "lock" ? "🔒 LV." + lv + " · TI." + tier : st === "early" ? "TI." + tier + " 선행" : st === "reso" ? "공명" : "해금"));
       };
-      return React.createElement("div", { className: "r41-cb", "data-testid": "hud-combo-steps", "data-max": C.max, "data-reso": C.reso },
+      return React.createElement(React.Fragment, null, React.createElement("div", { className: "r41-cb", "data-testid": "hud-combo-steps", "data-max": C.max, "data-reso": C.reso },
         React.createElement("span", { className: "r41-cb-lab" }, "연격"),
-        pip(3, 1, 1), pip(4, R41_COMBO.lv4, R41_COMBO.tier4), pip(5, R41_COMBO.lv5, R41_COMBO.tier5));
+        pip(3, 1, 1), pip(4, R41_COMBO.lv4, R41_COMBO.tier4), pip(5, R41_COMBO.lv5, R41_COMBO.tier5)),
+        N ? React.createElement("div", { className: "r41-cb-next", "data-testid": "hud-combo-next", "data-step": N.step, "data-kills": N.kills }, N.open ? N.step + "단 공명까지 " : "다음 단까지 ", React.createElement("b", null, N.kills), "격파") : null); // [P5-D] 다음 단까지 남은 격파 수
     };
     const r41PadPips = (hud) => {
       const m = (hud.combo41 || { max: 3 }).max;

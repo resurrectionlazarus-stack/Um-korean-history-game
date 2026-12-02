@@ -44,7 +44,7 @@ SUPERSEDED = {
 }
 if phase >= 3:
     # R41 이 새로 넣은 컷신(코드 그림 + 예약 원화 13장은 R41 아트팩 발주분 — R40 발주서에는 없다)
-    R41_CINES = ["samgukyusa", "daeyaseong", "cheonghaejin", "balhae_found", "gochang", "gwibu", "seohui", "seohui_win", "seohui_end", "imjin_despair", "yisunsin", "bridge230"]
+    R41_CINES = ["samgukyusa", "daeyaseong", "balhae_found", "gochang", "gwibu", "seohui", "seohui_win", "seohui_end", "imjin_despair", "yisunsin", "bridge230"]
     R41_CINE_ART = ["samgukyusa_01", "samgukyusa_02", "daeyaseong_01", "daeyaseong_02", "balhae_found_01", "seohui_01", "seohui_02", "imjin_despair_01", "imjin_despair_02", "imjin_despair_03", "yisunsin_01", "yisunsin_02", "yisunsin_03"]
 
     def _cines_ok():
@@ -157,7 +157,7 @@ NEED = {
         ("진행: 화면 순서 · 2부로 이어가기(클리어 기록은 2부 뒤)", [r"if \(R41_LEG2\[R39_CUR_STAGE\]\) \{ r41ToLeg2\(g, R41_LEG2\[R39_CUR_STAGE\]\); return; \}", r"r40StageClear\(g, r41Slot\(R39_CUR_STAGE\)\);", r"const next41 = r41NextId\(R39_CUR_STAGE\);", r"g\.r39sealDone = !!R41_LEG2\[st\];"]),
         ("시공 서고 · HUD 의 화면 번호(r41No)", [r"R41_ORDER\.map\(\(id41\) => R39_STAGES\[id41\]\)\.map\(\(S\) => \{", r'"STAGE " \+ r41Pad2\(S\.id\)', r"`STAGE \$\{r41No\(r39StageUi\)\}`", r'"ST\." \+ r41No\(R\.stage\)']),
         ("예약 원화는 MANIFEST 에 있을 때만(404 0건) · 주인공 후보 · 3 · 4구역 주인공", [r"var r41ActorPlan = \(files, name, dir, prefixOrMap\) => \{", r"R41_RESERVED = \{ st08_yangheonsu: 1,", r"var r41Has = \(path\) => !!\(state\.manifest", r'hero2: \["st09_eojaeyeon_h", "st09_hero"\]', r"if \(s41\.art41 && !s41\.art && r41Has\(s41\.art41\)\) s41\.art = s41\.art41;"]),
-        ("오프닝 · 엔딩 컷신 표(삼국유사 · 대야성 · 발해 건국 · 서희 담판 / 청해진 · 만부교 · 이순신 · 삼전도 → 230년 · 수자기)", [r'2: \[\{ cine: "samgukyusa" \}\], 3: \[\{ cine: "daeyaseong" \}\], 4: \[\{ cine: "balhae_found" \}\], 5: \[\{ cine: "gungye" \}\],', r'6: \[\{ cine: "seohui" \}, \{ mini: "seohui" \},', r'5: \[\{ cine: "goryeo" \}, \{ cine: "manbugyo" \}\],', r'7: \[\{ cine: "yisunsin" \}\], 11: \[\{ cine: "samjeondo" \}, \{ cine: "bridge230" \}\], 12: \[\{ cine: "sujagi" \}\]']),
+        ("오프닝 · 엔딩 컷신 표(삼국유사 · 대야성 · 발해 건국 · 서희 담판 / 만부교 · 이순신 · 삼전도 → 230년 · 수자기)", [r'2: \[\{ cine: "samgukyusa" \}\], 3: \[\{ cine: "daeyaseong" \}\], 4: \[\{ cine: "balhae_found" \}\], 5: \[\{ cine: "gungye" \}\],', r'6: \[\{ cine: "seohui" \}, \{ mini: "seohui" \},', r'5: \[\{ cine: "goryeo" \}, \{ cine: "manbugyo" \}\],', r'7: \[\{ cine: "yisunsin" \}\], 11: \[\{ cine: "samjeondo" \}, \{ cine: "bridge230" \}\], 12: \[\{ cine: "sujagi" \}\]']),
         ("ST.2 오프닝 = 《삼국유사》(삼국사기 표기 없음)", lambda: bool(re.search(r"\n    samgukyusa: \{ shots: \[[\s\S]*?\n    daeyaseong: \{", t)) and "삼국유사" in re.search(r"\n    samgukyusa: \{ shots: \[[\s\S]*?\n    daeyaseong: \{", t).group(0) and "삼국사기" not in re.search(r"\n    samgukyusa: \{ shots: \[[\s\S]*?\n    daeyaseong: \{", t).group(0)),
         ("ST.3 기벌포 해전 포격(ST.4 청해진에서 이동) · ST.4 천문령 매복", [r"g\.r40sea = st === 3 \?", r'kind: "cheonmun", x: ZONE_CAM\[2\] \+ 720', r"const r41Cheonmun = \(g, sg\) => \{", r'label: "당 수군 투석 포격!"']),
         ("ST.5 후삼국 통일 전용: 갈림길 이동 · 맹호 견훤(MB_AGUDA = 견훤 원화) · 애술(예약 원화 스킨) · 엔진 이름 차단", [r"R40_BRANCHES\[6\] = R40_BRANCHES\[5\];", r"delete R40_BRANCHES\[5\];", r'MB_AGUDA: "st05_boss_gyeonhwon"', r'"r41:aesul": "st05_mid_aesul"', r'r41SpawnNamed\(gg, "JURCHEN_CAV", "후백제 장수 애술", "r41:aesul"', r'name: r39MidName\(M, g\.zoneIdx, "name"\), detail: M\.toast\[1\]', r"\[\$\{mb\.name\}\]"]),
@@ -184,7 +184,6 @@ NEED = {
     ],
     5: [
         ("절망 3컷 자막: 코 · 귀 훼손은 정유재란(1597) 때의 일로 시기를 밝힘", r"뒷날 정유재란 때에는 전공의 증거라며 코와 귀까지 베어 갔다"),
-        ("ST.3 기벌포 해설에 장보고의 청해진(828)을 잇는다", r"훗날\(828\) 장보고는 이 바다에 청해진을 세워"),
         ("서희 담판 답 카드 DOM 버튼(세로 화면 대비 · 새 CSS 클래스 없음)", r'"data-testid": "mini-cards"'),
         ("풀트랙 BGM 10곡 + 엔딩곡 · 12스테이지 전용 곡 표", [r'R35_BGM\[21\] = \{ f: "st01_prehistoric", t: "[^"]+", full: true, g: 0\.\d+, len: [\d.]+ \};', r'R35_BGM\[40\] = \{ f: "shinsi_ending"', r"var R41_BGM_END = 40;", r"Object\.assign\(R41_BGM_STAGE, \{ 1: 21, 2: 22, 3: 23, 4: 24, 6: 26, 7: 27, 9: 30, 10: 31, 11: 28, 12: 28 \}\);"]),
         ("fullLoop 엔진: 표지음 건너뜀 · 끝 0.6초 페이드 겹침 · 보스 무중단(+10%) · 미리 받지 않음 · 엔딩곡", [r"c\.t0 = T\.full \? 0 : findMark\(b\);", r"var R41_FULL = \{ fade: 0\.6, bossK: 1\.1,", r"if \(cur && cur\.era === era && cur\.full\) \{", r"if \(R35_BGM\[n\] && R35_BGM\[n\]\.full\) return 0;", r'else if \(state2 === "VICTORY" && R35_BGM\[R41_BGM_END\] && !g\.r40rush\) want = "ending";']),
@@ -196,7 +195,7 @@ NEED = {
         ("타이틀 키아트 · HUD 초상화 · 프롭 원화 · 성물 13 / 유물 webp · 무기 보상 12", [r"bg/title_keyart_r41\.webp", r'"data-testid": "hud-face"', r'"data-testid": "hud-danbi"', r"var R41_PROP = \{", r'\{ id: "uibomb", n: 13,', r'relicIconUrl = \(id\) => ASSET_BASE \+ "relic/" \+ id \+ \(r41Has\(', r'var R41_WEAPON_REWARD = \{ 4: \["st04_w_t2_cheonmun", "st04_w_t3_jujak"\]']),
         ("아트 299장(마스터 289 + 패치 24장: 교체 14 · 새 FX 10) + BGM 12곡: pack41 = 디스크 = MANIFEST · 리터치 15 · 고아 파일 0 · 파생 수치(r41)", lambda: _p5_assets_ok()),
         # ── P5-B(최종 통합 마감 · tools/r41/r41_p5b.py)
-        ("P5-B 레벨 기반 콤보 단수(3단 → Lv.6 4단 → Lv.12 5단) · 무기 등급 선행 해금(TI.2 / TI.3) · 공명 ×1.12", [r"var R41_COMBO = \{ lv4: 6, lv5: 12, tier4: 2, tier5: 3, resoK: 1\.12 \};", r"r41Lv = \(g\) => \{ const m = r41ComboSt\(g\)\.max;", r"dmgRatio = r9\.ratio \* r41ResoK\(g\);", r"SKILL_UNLOCKS\[R41_COMBO\.lv4\] = \{", r"SKILL_UNLOCKS\[R41_COMBO\.lv5\] = \{", r"delete SKILL_UNLOCKS\[4\];", r"const r41ComboWatch = \(g\) => \{"]),
+        ("P5-B 레벨 기반 콤보 단수(3단 → Lv.6 4단 → Lv.10 5단 — P5-D 에서 12 → 10) · 무기 등급 선행 해금(TI.2 / TI.3) · 공명 ×1.12", [r"var R41_COMBO = \{ lv4: 6, lv5: 10, tier4: 2, tier5: 3, resoK: 1\.12 \};", r"r41Lv = \(g\) => \{ const m = r41ComboSt\(g\)\.max;", r"dmgRatio = r9\.ratio \* r41ResoK\(g\);", r"SKILL_UNLOCKS\[R41_COMBO\.lv4\] = \{", r"SKILL_UNLOCKS\[R41_COMBO\.lv5\] = \{", r"delete SKILL_UNLOCKS\[4\];", r"const r41ComboWatch = \(g\) => \{"]),
         ("P5-B 콤보 3 · 4 · 5단 타격 계층(히트스톱 5.4 / 7.2 / 9f = 90 / 120 / 150ms · 셰이크 · 킥 · 줌 · 수묵 굵기 / 겹)", [r"3: \{ stop: 5\.4, trauma: 0\.62, kick: 6,", r"4: \{ stop: 7\.2, trauma: 0\.9, kick: 9,", r"5: \{ stop: 9, trauma: 1, kick: 12,", r"r41StepPunch\(g, p, p\.facing, finHit, heavyHit\);", r"r41StepFeel\(g, p, step, hitAny\);", r"const SK41 = r41StepInk\(g, p\);", r"r41InkEcho\(g, p, o, e, SK41, now\);", r"p\._r41fin5 = last;"]),
         ("P5-B 척준경(ST.6): 공격 간격 ×0.8 · 선딜 단축 · 연속 베기(cleave_hit) · 선봉 돌파(charge 2격) · 청룡 3연 파동(dragon_stance)", [r"var R41_CHEOK = \{ stage: 6, durK: 0\.8,", r"r41CheokT\(g, T, step\);", r"if \(r41Cheok\(\)\) r41CheokCleave\(g, p\);", r"if \(r41Cheok\(\)\) r41CheokDash\(g, p\);", r"if \(r41Cheok\(\)\) r41CheokRam\(g\);", r"if \(r41Cheok\(\)\) r41CheokDragon\(g, true\);", r"if \(r41Cheok\(\)\) r41CheokDragon\(g, false\);"]),
         ("P5-B 스테이지 압박(ST.6 · ST.7): 재공격 · 예고 · 동시 공격 · 엇박자 마디(원거리 → 근접 → 특수) · 증원 돌격 · 동래성 총공세", [r"6: \{ cdK: 0\.72, teleK: 0\.92,", r"7: \{ cdK: 0\.74, teleK: 0\.9,", r'var R41_BEAT = \["ranged", "melee", "special"\];', r"r41PressSpawn\(g, en\);", r"\* R38_MOB_CD_K \* \(en\.r41cdK \|\| 1\)\);", r"en\.r41teleK && t\.t > 12", r"const r41PressTick = \(g\) => \{", r"siege: \[1200, 2400, 3120\]"]),
@@ -205,14 +204,62 @@ NEED = {
         ("P5-B UI: 스킨 범위 · K.O. 우측 상단 엠블럼 · 누적 구간 7단 · 화면 중앙 콜아웃 · 콤보 단수 표시 · 옛 시작 토스트 대체", [r'<style id="r41-ui">', r'"data-r41ui": "1"', r"r41KoEl\(hud\), ", r"r41ComboEl\(hud\), ", r"r41PadPips\(hud\),", r"r41CallEl\(r41Call, gameState\),", r"r41OnEngageP5b\(g, zi\);", r"var R41_KO_DOM = true;", r"R41_KO_MILE\.push\(500, 750, 1000\);", r"if \(!R41_CALL\.on\) setStageToast\(", r"var R41_CALL = \{ on: true, ms: 1900,"]),
         ("P5-B UI 스킨 CSS(tools/r41/r41_css.css)가 빌드에 그대로 들어감 · 콜아웃은 pointer-events: none", lambda: _css41_ok()),
         # ── P5-C(R41-Patch-24: 영웅 14장 교체 + 왕건 · 척준경 전용 FX 10장 · tools/r41/r41_p5c.py)
-        ("P5-C 전용 FX 표(왕건 ST.5 · 척준경 ST.6) · 크기 · 스테이지 묶음 목록(MANIFEST 에 있을 때만 받는다)", [r'5: \{ who: "wanggeon", swap: true, glow: 0, arc: "r41_fx_wanggeon_combo3", heavy: "r41_fx_wanggeon_slash_arc", fin: "r41_fx_wanggeon_combo5", shock: "r41_fx_wanggeon_shock", ult: "r41_ultfx_wanggeon_dragon", ult2: "r41_ultfx_gyeonhwon_tiger" \}', r'6: \{ who: "cheok", swap: false, glow: 1, arc: "r41_fx_cheok_combo3", charge: "r41_fx_cheok_charge", cleave: "r41_fx_cheok_cleave", spark: "r41_fx_cheok_spark", ult: "r41_ultfx_cheok_dragonfang" \}', r"r41_fx_wanggeon_combo3: 0\.66,", r"r41_ultfx_cheok_dragonfang: 1 \}\);", r"const fx0 = r41StageFx;\s*r41StageFx = \(stage\) => \{"]),
+        ("P5-C 전용 FX 표(왕건 ST.5 · 척준경 ST.6) · 크기 · 스테이지 묶음 목록(MANIFEST 에 있을 때만 받는다)", [r'5: \{ who: "wanggeon", swap: true, glow: 0, arc: "r41_fx_wanggeon_combo3", heavy: "r41_fx_wanggeon_slash_arc", fin: "r41_fx_wanggeon_combo5", shock: "r41_fx_wanggeon_shock", ult: "r41_ultfx_wanggeon_dragon", ult2: "r41_ultfx_gyeonhwon_tiger" \}', r'6: \{ who: "cheok", swap: false, drop: \{ cleave: "arc", ram: "charge", storm: "cleave", dragon: "cleave" \}, glow: 1, arc: "r41_fx_cheok_combo3", charge: "r41_fx_cheok_charge", cleave: "r41_fx_cheok_cleave", spark: "r41_fx_cheok_spark", ult: "r41_ultfx_cheok_dragonfang" \}', r"r41_fx_wanggeon_combo3: 0\.66,", r"r41_ultfx_cheok_dragonfang: 1 \}\);", r"const fx0 = r41StageFx;\s*r41StageFx = \(stage\) => \{"]),
         ("P5-C 콤보 3 · 4 · 5단 · 강타 섬광: 전용 FX 우선(없으면 공통 FX 로 돌아간다)", [r"const e = r41HfxCombo\(g, p, step, k\) \|\| \(step === 3 \? r40Fx\(\"r41_fx_combo3_arc\"", r"if \(r41HfxFin\(g, p\) \|\| r40Fx\(\"r41_fx_combo5_crater\"", r"\(r41HfxSpark\(x, z, y, F\) \|\| r40Fx\(\"r40_hit_spark\"", r"const r41Hfx = \(key\) => \{", r"return SA && SA\.fx\[H\[key\]\] \? H\[key\] : null;"]),
-        ("P5-C 돌진 · 대참격: 왕건 겹 참격(몸을 따라감) + 충격 고리 / 척준경 관통(charge) · 2격 · 연속 베기(cleave) · 파동 섬광", [r"r41HfxDash\(g, p\); // \[R41 P5\] P5-C", r"r41HfxDashHit\(gameRef\.current\); // \[R41 P5\] P5-C", r"r41HfxRam\(gg, pp, hit\); // \[R41 P5\] P5-C", r"r41HfxCleave\(gg, pp, k, hit\); // \[R41 P5\] P5-C", r"r41HfxPulse\(gg, cx, pp\.z, i\); // \[R41 P5\] P5-C", r"if \(f\.fol\) \{ f\.x = f\.fol\.x \+ f\.fdx; f\.z = f\.fol\.z; \}", r"S\.translate\(f\.fol \? f\.fol\.x \+ f\.fdx : f\.x, \(f\.fol \? f\.fol\.z : f\.z\) - f\.y\);", r"S\.drawImage\(FX\.img, -FX\.w \* f\.ax, -FX\.h \* f\.ay, FX\.w, FX\.h\);"]),
+        ("P5-C 돌진 · 대참격: 왕건 겹 참격(몸을 따라감) + 충격 고리 / 척준경 관통(charge) — P5-D: 2격 · 연속 베기의 원화는 걷고 파동 섬광은 필살에서만", [r"r41HfxDash\(g, p\); // \[R41 P5\] P5-C", r"r41HfxDashHit\(gameRef\.current\); // \[R41 P5\] P5-C", r"r41HfxRam\(gg, pp, hit\); // \[R41 P5\] P5-C", r"r41HfxCleave\(gg, pp, k, hit\); // \[R41 P5\] P5-C", r"r41HfxPulse\(gg, cx, pp\.z, i\); \} // \[R41 P5\] P5-C", r"if \(f\.fol\) \{ f\.x = f\.fol\.x \+ f\.fdx; f\.z = f\.fol\.z; \}", r"S\.translate\(f\.fol \? f\.fol\.x \+ f\.fdx : f\.x, \(f\.fol \? f\.fol\.z : f\.z\) - f\.y\);", r"S\.drawImage\(FX\.img, -FX\.w \* f\.ax, -FX\.h \* f\.ay, FX\.w, FX\.h\);"]),
         ("P5-C 필살: 전용 대형 FX 우선(왕건 금룡 · 척준경 용아) · 둘째 칸(견훤의 맹호 — 용호 합격) · 4시대 원화 FX 4종 바꿔 끼우기", [r'const own41 = r41Hfx\("ult"\);', r"const nm = own41 \? own41\.slice\(10\) : R41_ULTFX\[R39_CUR_STAGE\];", r"r41HfxUlt\(g, p, trueUlt, own41, SA\);", r'const key41 = s41 \? "r41ultArt2" : "r41ultArt";', r'if \(!r41HfxSwap\("cleave", "arc"\)\) pushArtFx\("fx_armor_break"', r'if \(!r41HfxSwap\("ram", "heavy"\)\) pushArtFx\("fx_fortress_ram"', r'if \(r41HfxSwap\("dragon", ult \? "ult" : "heavy"\)\)', r'else if \(!\(ult && r41Hfx\("ult"\)\)\) pushArtFx\("fx_azure_dragon"', r'if \(r41HfxSwap\("storm", "heavy"\)\) r41HfxBurst\(g, p, false\); else pushArtFx\("fx_blade_storm"']),
         ("P5-C 교체된 영웅 14장의 파생 수치: poseDX(김유신 · 왕건 12자세 · 양헌수 atk1 · 홍범도 hit) · 총기 리그(양헌수 atk1 손 · 홍범도 hit gx / gy) · 조각 붙이기 0건", lambda: _p5c_derive_ok()),
         ("P5-C DEV 훅 r41p5c · r41hfxReset", [r"r41p5c: \(\) => \{ const g = gameRef\.current, H = R41_HFX\[R39_CUR_STAGE\] \|\| null,", r"r41hfxReset: \(\) => \{"]),
+        # ── P5-D(오너 피드백 외과 패치 · tools/r41/r41_p5d.py)
+        ("P5-D 제거: 청해진 컷씬(정의 · 배치 · ST.3 말풍선 문장) 없음 — 퀴즈 은행의 청해진 문항은 유지", lambda: "cheonghaejin" not in t and "청해진을 세워 해적을 몰아냈지요" not in t and "828 · 청해진" not in t and "청해진" in t),
+        ("P5-D 제거: 사각파 비프 / 박자음 — 대체 표(R41_SND) · 낮은 나팔 · 폴백 차단 · 컷씬 비프 큐 0", lambda: _p5d_beep_ok()),
+        ("P5-D 제거: MEGA CRASH(처리기 · 상수 · Q 키 · 동시 입력 · 버튼 · 안내 글) 없음 — megaCrash 소리 정의 · g.ultSelfHit 는 보존 · 12칸 = 링 2 + 아이템 6 + 막기 4", lambda: _p5d_crash_ok()),
+        ("P5-D 버그: heroTitle 의 '(임시 원화: …)' 꼬리표 없음(임경업 · 양헌수) · 광복 연출 / 색 복원은 마지막 스테이지 전용", lambda: "임경업 (임시 원화" not in t and "양헌수 (임시 원화" not in t and len(re.findall(r"if \(g\.era === 6 && r41IsFinal\(\)\) \{", t)) == 2 and "if (targetEra < 6 || !r41IsFinal()) {" in t and "var r41IsFinal = () => !r41NextId(R39_CUR_STAGE);" in t),
+        ("P5-D 버그: 녹두장군(내부 8) 도트 장면 — 시대 묶음 유지 · 다음 스테이지의 시대 묶음 미리 받기 · 스테이지 원화 관문(수묵 가림막 · 최대 20초)", [r"releaseEraAssets\(r41EraKeep\(targetEra\)\);", r"if \(e41n && e41n !== g\.era\) loadEraAssets\(e41n, g\.quality\.dpr \|\| 1\);", r"loadEraAssets\(r41EraOf\(st6\), r40Dpr\(\)\);", r"if \(r41GateCheck\(g, syncRef\.current\.gameState\)\) \{ acc = 0; renderScene\(\); return; \}", r"if \(r41GateCheck\(g, sync\.gameState\)\) \{ // \[R41 P5\] P5-D 스테이지 원화 관문", r"var R41_GATE = \{ on: false, open: false, key: \"\", t0: 0, max: 20000,"]),
+        ("P5-D 척준경 FX 절제(한 동작 = 원화 FX 한 장 · 섬광 한 타 한 장) · 도깨비 톤 표기 / 소리 · 필살(용아)은 그대로", lambda: _p5d_cheok_ok()),
+        ("P5-D ST.5 1막 공산 전투: 구역 압박(r41Press) · 포위 물결(기병 한 쌍 + 방패 정예) · 신숭겸 후위 호위 · 대사", [r"var R41_GONGSAN = \{", r"press: \{ cdK: 0\.7, teleK: 0\.9, spdK: 1\.1, atk: 2,", r"R39_CUR_STAGE === R41_GONGSAN\.stage && R41_ZI\.v === R41_GONGSAN\.zone \? R41_GONGSAN\.press : null", r"const r = r41SsgGuard\(g, e\);", r"r41GongsanTick\(g\);", r"r40Say\(e, R41_GONGSAN\.ssg\.say\.in, 170\);", r"등 뒤는 이 신숭겸이 막겠습니다"]),
+        ("P5-D 스테이지 진입 = Lv.1(레벨 · 경험치 · 공격력 기준치 · powerAtEraStart) · +110 이월 / 출격 레벨 보정 없음 · 레벨업 회복 25%", lambda: all(k in t for k in ["r41StageLv1(g.stats, targetEra);", "var r41StageLv1 = (st, era) => { st.level = 1; st.exp = 0; st.maxExp = R41_LV.exp0; st.atk = r41BaseAtk(era); st.powerAtEraStart = st.atk + st.level * 38; return st; };", "st.hp = Math.min(st.maxHp, st.hp + Math.round(st.maxHp * R41_LV.healK));", "var R41_LV = { healK: 0.25,"]) and "g.stats.atk += 110" not in t and "(r41No(stage) - 1) * 2 + 1" not in t and "st.hp = st.maxHp;\n        sfx(\"levelup\");" not in t),
+        ("P5-D 연격 해금 강조: 화면 중앙 대형 콜아웃(4단 연격 해금 / 5단 피니시 해금 + 누르는 법) · 첫 적중 슬로 12 · HUD '다음 단까지 N격파'", [r"r41UnlockCall\(g, C\.max, how\);", r'4: \{ title: "4단 연격 해금", key: \["J", "×4"\],', r'5: \{ title: "5단 피니시 해금", key: \["J", "×5"\],', r"if \(step >= 4\) r41FirstHit\(g, p, step\);", r"g\.slowMo = Math\.max\(g\.slowMo \|\| 0, R41_UNLOCK\.slow\);", r"var R41_UNLOCK = \{\s*slow: 12, ms: 2300,", r'"data-testid": "unlock-callout"', r'"data-testid": "hud-combo-next"', r"next41: r41NextStep\(g\),", r"\(r41Call\.ms \|\| R41_CALL\.ms\) \+ 40\);"]),
+        ("P5-D UI: 영문 콤보 등급 표시 제거 → K.O. 엠블럼의 연격 수 · 전투 중 연표 접기 · 세로 화면 말풍선 고정 띠 · 캔버스 팝업 동시 상한", lambda: "comboRank.title" not in t and "comboRank.rank" not in t and all(k in t for k in ['"data-testid": "hud-combo-hit"', '"data-r41fight": gameState === "PLAYING" && hud.zoneState === "LOCKED" ? "1" : "0",', "{ const B41 = r41BubbleFit(bx, by, t.w, t.h); bx = B41.x; by = B41.y; }", "if (R41_LAYOUT.wide) return { x: Math.max(lo, Math.min(hi, bx)), y: by };", "var R41_POP = { num: 10, numCrowd: 8, text: 3 };", "if (num41 && n41 >= (crowd41 ? R41_POP.numCrowd : R41_POP.num))", "num41: typeof value === \"number\","])),
+        ("P5-D UI 스킨 원칙: 네온 번짐(0 0 Npx) 0 · 상시 애니메이션 0(infinite 없음) · 이중 outline 0 · 크래시 버튼 규칙 없음 · col-span-4 / 6 정의", lambda: _p5d_css_ok()),
+        ("P5-D DEV 훅 r41p5d · r41gate · r41lv1 · r41kills", [r"r41p5d: \(\) => \{ const g = gameRef\.current, st = g\.stats,", r"r41gate: \(on\) => \{", r"r41lv1: \(\) => \{", r"r41kills: \(n\) => \{"]),
     ],
 }
+
+
+def _p5d_beep_ok():
+    """사각파 비프: 대체 표가 있고, 지운 정의 · 폴백 · 컷씬 큐가 남아 있지 않다."""
+    need = ['const R41_SND = { alarm: { horn: 1, gap: 3600 }, levelup: { to: "buddhaChime",', 'coin: { to: "buddhaChime",', 'go: { to: "missionGong",', 'orb: "", ui: "", bad: "" };', 'sfx("relicAwaken", { v: 0.8 }); // [R41 P5] P5-D 기술 해금',
+            "const r41Horn = (o) => {", 'missionGong: "", bombBlast: "explosion", buddhaBell: "ult", buddhaChime: "",', "if (DEFS[name]) DEFS[name]();", "const Q41 = R41_SND[name];"]
+    gone = ['tone("square", 1180, 1180', 'tone("square", 840, 840', 'tone("square", 988, 988', 'tone("square", 200, 140', 'tone("square", 1320, 1180', 'tone("sine", 660, 660, 0.07', '[523, 659, 784, 1046].forEach', '[784, 988, 1319].forEach', "(DEFS[name] || DEFS.ui)()", 'missionGong: "levelup"', 'buddhaChime: "levelup"']
+    cues = re.findall(r'\[\d+(?:\.\d+)?, "(?:levelup|alarm|guardUp|coin|orb|ui|bad|go)"', t)  # 컷씬 sfx 큐([초, 이름, …])
+    return all(k in t for k in need) and not any(k in t for k in gone) and not cues
+
+
+def _p5d_crash_ok():
+    gone = ["triggerMegaCrash", "MEGA_CRASH", "megaLock", "megaCrashCount", "lastJumpPress", "MEGA CRASH", 'k === "q"']
+    keep = ["megaCrash: () => {", "g.ultSelfHit", "col-span-6 py-2 rounded-xl border font-black text-xs flex items-center", "relative overflow-hidden col-span-4 py-2 rounded-xl border", "[data-r41ui] .col-span-4{grid-column:span 4/span 4}", "[data-r41ui] .col-span-6{grid-column:span 6/span 6}"]
+    esc = lambda s: "".join(ch if ord(ch) < 0x80 else ("\\x%02X" % ord(ch) if ord(ch) < 0x100 else "\\u%04X" % ord(ch)) for ch in s)
+    words = ["크래시", "메가 크"]
+    return not any(k in t for k in gone) and all(k in t for k in keep) and not any(w in t or esc(w) in t for w in words)
+
+
+def _p5d_cheok_ok():
+    need = ['drop: { cleave: "arc", ram: "charge", storm: "cleave", dragon: "cleave" }', "if (H && H.drop && H.drop[what] && r41Hfx(H.drop[what])) {", "if (g41._spk41 === g41.tick) { R41_HFX_STAT.sparkCut++; return true; }",
+            "const r41HfxRam = (g, p, hit) => { R41_HFX_STAT.dropped.ram2", "const r41HfxCleave = (g, p, k, hit) => { R41_HFX_STAT.dropped.cleave2", "if (ult) { addShock(cx, pp.z, P.primary, R, 16); r41HfxPulse(gg, cx, pp.z, i); }",
+            "if (r41Cheok()) r41CheokRoar(ult); else sfx(\"dragonRoar\");", "const nm = r41Cheok() ? R41_CHEOK_TXT.special : SPECIAL_NAME[g.era] || SPECIAL_NAME[1];", 'var R41_CHEOK_TXT = { ult: "도깨비불 3연파!", pulse: "도깨비불 파동!",',
+            "if (!r41Cheok() && r40Fx(\"r41_fx_combo4_cross\", p.x, p.z, p.y + 60,", "if (!r41Cheok() && r40Fx(\"r41_fx_combo4_cross\", cx, p.z, 70,", "if (!(r41Cheok() && g.tick - (g._fin41 == null ? -999 : g._fin41) < 50) && r40Fx(\"r41_fx_combo4_cross\", p.x, p.z, p.y + 40,", 'ult: "r41_ultfx_cheok_dragonfang" }']
+    gone = ["청룡 승천 3연파!", "청룡 파동!", 'if (c) r41HfxPut("spark", p.x + f * 196', 'if (r41HfxPut("cleave", cx, p.z, p.y + 76', 'pushArtFx("fx_azure_dragon", p.x + p.facing * 30, p.z - p.y - 96, { k: "dragon", dur: 900']
+    return all(k in t for k in need) and not any(k in t for k in gone)
+
+
+def _p5d_css_ok():
+    try:
+        css = open(os.path.join(here, "r41_css.css"), encoding="utf-8").read()
+        glow = re.findall(r"(?<!0 )(?<![\d.])0 0 [1-9]\d*px", css)  # 번짐 = 가로 · 세로 0 + 흐림 N('0 0 0 1px' 같은 실선 고리는 번짐이 아니다)
+        return not glow and "infinite" not in css and "outline:1px" not in css and "outline-offset" not in css and "from-pink-500" not in css and ".col-span-4{" in css and ".col-span-6{" in css and "r41cbreso" not in css and "r41kospin" not in css and "r41koflare" not in css
+    except Exception:
+        return False
 
 
 def _bgm_ok():

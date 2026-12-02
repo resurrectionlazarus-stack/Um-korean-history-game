@@ -84,8 +84,8 @@
   QA.c = async () => {
     const r = {}; r.started = await start(); const Dv = D(), g = G();
     Dv.r40noCine(false); Dv.r40cineSkip(); await sleep(150);
-    r.cines24 = Dv.r40cines().length === 24; // [R40 final art] 9 + balhae / manbugyo / gando
-    let minPix = 99; for (const k of ["gungye", "goryeo", "ajibaldo", "snipe_hit", "snipe_dodge", "wihwado", "samjeondo", "gatling", "sujagi", "balhae", "manbugyo", "gando", "samgukyusa", "daeyaseong", "cheonghaejin", "balhae_found", "gochang", "gwibu", "seohui", "seohui_win", "seohui_end", "imjin_despair", "yisunsin", "bridge230"]) { Dv.r40cine(k); await waitFor(() => q('[data-testid="cinema-canvas"]') && Dv.r40cineState().frames > 20, 3000); minPix = Math.min(minPix, pix()); Dv.r40cineSkip(); await sleep(120); }
+    r.cines23 = Dv.r40cines().length === 23; // [R40 final art] 9 + balhae / manbugyo / gando
+    let minPix = 99; for (const k of ["gungye", "goryeo", "ajibaldo", "snipe_hit", "snipe_dodge", "wihwado", "samjeondo", "gatling", "sujagi", "balhae", "manbugyo", "gando", "samgukyusa", "daeyaseong", "balhae_found", "gochang", "gwibu", "seohui", "seohui_win", "seohui_end", "imjin_despair", "yisunsin", "bridge230"]) { Dv.r40cine(k); await waitFor(() => q('[data-testid="cinema-canvas"]') && Dv.r40cineState().frames > 20, 3000); minPix = Math.min(minPix, pix()); Dv.r40cineSkip(); await sleep(120); }
     r.allDrawn = minPix >= 4; r.minColors = minPix;
     const n45 = (g.r40cineLog || []).length; Dv.r39stage(4); await ready(); Dv.advance(); await sleep(300);
     r.ending4 = (await waitFor(() => Dv.r40cineState().state === "CINEMA", 4000)) && Dv.r40cineState().key === "balhae"; await shots(); // [R40 final art] ST.4 ending = Balhae 926

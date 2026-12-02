@@ -227,7 +227,7 @@
         r41Embers(cx, gz, 20, P.secondary, 1.3);
         r41Aoe(g, cx, gz, 240, 92, 2.2, 12, 13, 2);
       }
-      addDamagePopup(p.x, p.z, p.y + 142, R41_SIG_NAME[sig] || "SIGNATURE!", true, null, 0, P.secondary);
+      addDamagePopup(p.x, p.z, p.y + 142, (typeof R41_CHEOK_TXT !== "undefined" && R41_CHEOK_TXT && r41Cheok() ? R41_CHEOK_TXT.sig : R41_SIG_NAME[sig]) || "SIGNATURE!", true, null, 0, P.secondary); // [P5-D] 척준경(내부 6): 청룡 승천 → 귀신 무장 톤
     };
     // 벼락 한 줄기(고정 8칸) — 화면 위에서 (x, z) 로 내리꽂는 꺾은선
     const r41Bolt = (x, z, pal) => {

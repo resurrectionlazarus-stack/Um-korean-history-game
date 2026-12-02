@@ -11,7 +11,7 @@ import os
 here = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(here, "..", "..", "r40", "qa40_console.js"), encoding="utf-8").read()
 
-R41_CINES = '"samgukyusa", "daeyaseong", "cheonghaejin", "balhae_found", "gochang", "gwibu", "seohui", "seohui_win", "seohui_end", "imjin_despair", "yisunsin", "bridge230"'
+R41_CINES = '"samgukyusa", "daeyaseong", "balhae_found", "gochang", "gwibu", "seohui", "seohui_win", "seohui_end", "imjin_despair", "yisunsin", "bridge230"'
 
 EDITS = [
     # (원문, 바꾼 글, 까닭)
@@ -27,7 +27,7 @@ EDITS = [
      'const want = { 6: ["seohui", "gwiju"], 7: ["hansan", "haengju"], 8: ["jeonju", "ugeumchi"], 9: ["bongo", "cheongsan"] };',
      "R41 P3: 서희의 담판 / 귀주대첩 갈림길은 5번(후삼국 통일)에서 6번(고려의 대외 항쟁)으로"),
     ('for (const st of [5, 7, 8, 9]) for (const i of [0, 1]) {', 'for (const st of [6, 7, 8, 9]) for (const i of [0, 1]) {', "위와 같음"),
-    ('r.cines12 = Dv.r40cines().length === 12;', 'r.cines24 = Dv.r40cines().length === 24;', "R41 P3: R40 컷신 12편 + R41 컷신 12편"),
+    ('r.cines12 = Dv.r40cines().length === 12;', 'r.cines23 = Dv.r40cines().length === 23;', "R41 P3: R40 컷신 12편 + R41 컷신 11편(P5-D: 청해진 컷씬 제거)"),
     ('for (const k of ["gungye", "goryeo", "ajibaldo", "snipe_hit", "snipe_dodge", "wihwado", "samjeondo", "gatling", "sujagi", "balhae", "manbugyo", "gando"]) {',
      'for (const k of ["gungye", "goryeo", "ajibaldo", "snipe_hit", "snipe_dodge", "wihwado", "samjeondo", "gatling", "sujagi", "balhae", "manbugyo", "gando", ' + R41_CINES + ']) {',
      "R41 컷신 12편도 모두 그려지는지(빈 화면이 아닌지) 함께 본다"),

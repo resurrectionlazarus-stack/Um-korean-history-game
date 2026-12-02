@@ -1,0 +1,44 @@
+{
+ "script": "qa_p5d_smoke.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "suite": "qa_p5d_smoke(portrait)",
+  "pass": 2,
+  "total": 2,
+  "fails": [],
+  "checks": [
+   {
+    "name": "세로 화면: 배치 = classic · 말풍선이 고정 띠에 놓인다(HUD 패널 아래)",
+    "ok": true,
+    "detail": {
+     "layout": {
+      "wide": false
+     },
+     "bubble": {
+      "cam": 0,
+      "n": 2,
+      "y0": 268,
+      "gap": 34
+     },
+     "timer": 120,
+     "text": "⚡ [삼국 시대] 붉은 말총 흑철 종장판주 · 이마 붉은 문장 · 흑철 찰갑과 다크 레드 가죽 견갑 · 진홍 전포 · 짧은 수염 & [신라 환두대도] 장착!"
+    }
+   },
+   {
+    "name": "세로 화면: 연표는 접지 않는다(머리띠가 캔버스를 덮지 않는다)",
+    "ok": true,
+    "detail": "grid"
+   }
+  ]
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 255,
+ "sec": 40.4
+}

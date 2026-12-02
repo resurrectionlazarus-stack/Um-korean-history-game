@@ -22,8 +22,7 @@
       r39SetStage(id);
       g.r40stageRevives = rv;
       g.r40stageMaxCombo = mc;
-      g.stats.atk += 110;
-      r39SoftCap(g.stats, g.era);
+      r39SoftCap(g.stats, g.era); // [P5-D] 2부도 스테이지 진입 = Lv.1 · 공격력은 시대 기준치(r39SetStage 가 되돌렸다 — +110 이월 없음)
       g.stats.hp = g.stats.maxHp;
       g.r41leg = 2;
       (g.r41legLog || (g.r41legLog = [])).push({ to: id, tick: g.tick });

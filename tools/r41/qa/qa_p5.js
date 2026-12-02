@@ -438,13 +438,13 @@ const sameDx = (got, want) => !!got && Object.keys(want).every((p) => got[p] ===
   await T.engage(0); await T.ticks(20); hold();
   await T.sleep(2100); // 스테이지 콜아웃이 지나간 뒤
   const C = B5().comboCfg;
-  ck("해금 표: 4단 = Lv.6 / TI.2 · 5단 = Lv.12 / TI.3", C.lv4 === 6 && C.lv5 === 12 && C.tier4 === 2 && C.tier5 === 3, C);
+  ck("해금 표: 4단 = Lv.6 / TI.2 · 5단 = Lv.10 / TI.3(P5-D: 12 → 10)", C.lv4 === 6 && C.lv5 === 10 && C.tier4 === 2 && C.tier5 === 3, C);
   const press = async (n) => { reset(); g.special = null; st.combo = 0; await T.ticks(3); const L = []; const r0 = g.rushes || 0; for (let i = 0; i < n; i++) { T.tap("j"); await T.ticks(i < 3 ? 17 : 24); L.push(p.rush ? "R" : p.comboStep); } await T.ticks(70); return { steps: L, rush: (g.rushes || 0) - r0 }; };
   st.level = 1; st.weaponTier = 1; await T.ticks(8);
   const a = await press(4);
   ck("Lv.1 · TI.1 = 3단: J 4연타가 1-2-3-1(4단 없음)", B5().combo.max === 3 && a.steps.join() === "1,2,3,1" && a.rush === 0, { combo: B5().combo, a });
   await T.frames(8);
-  ck("HUD 단수 표시: 3단 열림 · 4단 🔒 LV.6 · TI.2 · 5단 🔒 LV.12 · TI.3", !!dom("hud-combo-steps") && dom("hud-combo-steps").dataset.max === "3" && /4단 🔒 LV\.6 · TI\.2/.test(txt("hud-combo-steps")) && /5단 🔒 LV\.12 · TI\.3/.test(txt("hud-combo-steps")) && dom("pad-combo-pips").dataset.max === "3", { steps: txt("hud-combo-steps"), pips: dom("pad-combo-pips") && dom("pad-combo-pips").dataset.max });
+  ck("HUD 단수 표시: 3단 열림 · 4단 🔒 LV.6 · TI.2 · 5단 🔒 LV.10 · TI.3", !!dom("hud-combo-steps") && dom("hud-combo-steps").dataset.max === "3" && /4단 🔒 LV\.6 · TI\.2/.test(txt("hud-combo-steps")) && /5단 🔒 LV\.10 · TI\.3/.test(txt("hud-combo-steps")) && dom("pad-combo-pips").dataset.max === "3", { steps: txt("hud-combo-steps"), pips: dom("pad-combo-pips") && dom("pad-combo-pips").dataset.max });
   // 레벨업으로 Lv.6 도달 → 4단 해금 배너
   st.level = 5; await T.ticks(8);
   const lg0 = (g.skillUnlockLog || []).length;
@@ -458,13 +458,13 @@ const sameDx = (got, want) => !!got && Object.keys(want).every((p) => got[p] ===
   // 퀴즈 무기 TI.2 → 공명
   await T.sleep(3800); st.weaponTier = 2; await T.ticks(40); await T.frames(8);
   ck("Lv.6 + TI.2 = 공명: 4단 표시가 '공명' · 4단 타격 피해 ×1.12", B5().combo.reso === 4 && document.querySelector('[data-testid="hud-combo-steps"] [data-step="4"]').dataset.state === "reso" && (() => { const c0 = p.comboStep; g._comboStep = 4; p.comboStep = 4; const k = B5().resoK; g._comboStep = 0; p.comboStep = c0; return k === 1.12 && B5().resoK === 1; })(), { combo: B5().combo, steps: txt("hud-combo-steps") });
-  // Lv.12 → 5단
-  st.level = 11; await T.ticks(8); await T.sleep(1200);
+  // Lv.10 → 5단(P5-D: 12 → 10)
+  st.level = 9; await T.ticks(8); await T.sleep(1200);
   D.r41levelup(); await T.ticks(6); await T.frames(8); await T.sleep(150);
   const bn5 = txt("skill-banner") || "";
-  ck("Lv.12 도달: 「5단 콤보 해금」 배너", st.level === 12 && /5단 콤보 해금/.test(bn5) && B5().combo.max === 5, { bn5: bn5.slice(0, 90) });
+  ck("Lv.10 도달: 「5단 콤보 해금」 배너", st.level === 10 && /5단 콤보 해금/.test(bn5) && B5().combo.max === 5, { bn5: bn5.slice(0, 90) });
   const c5 = await press(5);
-  ck("Lv.12 = 5단: 4단 뒤 J 한 번 더 = 질풍연참 피니시(시그니처)", c5.steps.slice(0, 4).join() === "1,2,3,4" && c5.rush === 1 && G().r41sig && G().r41sig.kind === "hwangryong", c5);
+  ck("Lv.10 = 5단: 4단 뒤 J 한 번 더 = 질풍연참 피니시(시그니처)", c5.steps.slice(0, 4).join() === "1,2,3,4" && c5.rush === 1 && G().r41sig && G().r41sig.kind === "hwangryong", c5);
   // 무기 등급 선행 해금(낮은 레벨)
   await T.sleep(3800); st.level = 3; st.weaponTier = 1; await T.ticks(10);
   st.weaponTier = 2; await T.ticks(10); await T.frames(8); await T.sleep(150);
