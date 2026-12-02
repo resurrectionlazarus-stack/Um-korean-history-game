@@ -1,0 +1,1243 @@
+{
+ "script": "qa_p5.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "pass": 92,
+  "total": 92,
+  "fails": [],
+  "checks": [
+   {
+    "name": "MANIFEST: R41 마스터 아트 289장(새 274 + 리터치 15) · BGM 12곡 · 전체 1018",
+    "ok": true,
+    "detail": {
+     "art": 289,
+     "bgm": 12,
+     "total": 1018,
+     "cat": {
+      "boss": 13,
+      "fx": 31,
+      "hero": 112,
+      "mob": 30,
+      "cine": 13,
+      "bg": 9,
+      "weapon": 12,
+      "prop": 13,
+      "relic": 42,
+      "ui": 14
+     }
+    }
+   },
+   {
+    "name": "289장 전부: 요청 200 · 바이트 = MANIFEST · 디코딩 성공 · 크기 = MANIFEST",
+    "ok": true,
+    "detail": {
+     "ok": 289,
+     "mb": 22.17,
+     "bad": []
+    }
+   },
+   {
+    "name": "BGM 12곡: 요청 200 · 길이 = MANIFEST",
+    "ok": true,
+    "detail": {
+     "bgm": [
+      "st05_wanggeon.mp3",
+      "st09_bluebird.mp3",
+      "st01_prehistoric.mp3",
+      "st02_haemosu.mp3",
+      "st03_silla.mp3",
+      "st04_balhae.mp3",
+      "st06_goryeo.mp3",
+      "st07_imjin.mp3",
+      "st08_horan.mp3",
+      "st10_independence.mp3",
+      "st11_final1945.mp3",
+      "shinsi_ending.mp3"
+     ],
+     "bad": []
+    }
+   },
+   {
+    "name": "총기 리그 4인 · 실측 poseDX 9 · 굽기 보정(erase 8 · fix 2) · 보폭 동기",
+    "ok": true,
+    "detail": {
+     "gun": [
+      "st08_yangheonsu",
+      "st09_eojaeyeon_h",
+      "st10_hongbeomdo",
+      "st11_kimwonbong"
+     ]
+    }
+   },
+   {
+    "name": "12개 스테이지 묶음: 원화 ready · 주인공 원화 · HUD 초상화",
+    "ok": true,
+    "detail": [
+     "1:ready:hunter:22:st01",
+     "2:ready:hero:26:st02",
+     "3:ready:hero:18:st03",
+     "4:ready:st04_hero:18:st04",
+     "5:ready:st05_hero:18:st05",
+     "6:ready:hero:26:st06",
+     "7:ready:hero:18:st07",
+     "11:ready:hero:18:st07",
+     "12:ready:st08_yangheonsu:18:st08_yangheonsu",
+     "8:ready:st08_hero:18:st09",
+     "9:ready:st10_hongbeomdo:18:st10",
+     "10:ready:st11_kimwonbong:18:st11"
+    ]
+   },
+   {
+    "name": "새 원화가 온 주인공에 '임시 원화' 표기 없음(양헌수 · 어재연 · 홍범도 · 김원봉)",
+    "ok": true,
+    "detail": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "name": "ST.3 주인공: 새 자세 6장 포함 18자세 · 안무 · 실측 poseDX",
+    "ok": true,
+    "detail": {
+     "name": "hero",
+     "poses": 18,
+     "choreo": true,
+     "gun": false,
+     "tiers": 0,
+     "anchorX": 282,
+     "poseDX": {
+      "atk_prep": 12,
+      "atk3": 73,
+      "atk4_heavy": 49,
+      "atk5_fin": 18,
+      "air_atk": 20,
+      "ult_cast": -5
+     }
+    }
+   },
+   {
+    "name": "ST.3 콤보 자세: atk_prep → atk3 → atk4_heavy → atk5_fin 이 실제로 그려진다",
+    "ok": true,
+    "detail": [
+     "idle",
+     "atk1",
+     "idle",
+     "atk2",
+     "idle",
+     "atk_prep",
+     "atk3",
+     "idle",
+     "atk_prep",
+     "atk4_heavy",
+     "idle",
+     "atk1",
+     "atk2",
+     "idle",
+     "atk1",
+     "idle",
+     "atk2",
+     "idle",
+     "atk1",
+     "idle",
+     "atk_prep",
+     "atk5_fin",
+     "air_atk",
+     "atk2",
+     "idle",
+     "atk1",
+     "idle",
+     "atk2",
+     "idle"
+    ]
+   },
+   {
+    "name": "ST.3 콤보 FX 원화 4종 준비 · 그려짐",
+    "ok": true,
+    "detail": {
+     "cfx": 5,
+     "fx": [
+      "r41_fx_combo3_arc",
+      "r41_fx_combo4_spin",
+      "r41_fx_combo4_cross",
+      "r41_fx_combo5_crater",
+      "r41_ultfx_silla_dragon"
+     ]
+    }
+   },
+   {
+    "name": "ST.3 필살: 컷인 원화 · 대형 수묵 FX",
+    "ok": true,
+    "detail": {
+     "cutins": 1,
+     "ultDrawn": 132
+    }
+   },
+   {
+    "name": "ST.10 홍범도: 총기 리그(18자세 · 분리 총기 3등급) · 총구 원점 · 고친 원화",
+    "ok": true,
+    "detail": {
+     "hero": "st10_hongbeomdo",
+     "gun": 276,
+     "muz": {
+      "x": 89,
+      "up": 78,
+      "rig": true,
+      "pose": "atk4_heavy",
+      "tick": 3214,
+      "dir": 1
+     },
+     "frames": [
+      "atk1",
+      "idle",
+      "atk2",
+      "idle",
+      "atk3",
+      "idle",
+      "atk_prep",
+      "atk4_heavy",
+      "idle"
+     ]
+    }
+   },
+   {
+    "name": "ST.11 김원봉: 쌍권총(두 손) · 무기 보상 = 모젤 / 의열 폭탄 · 성물 13종",
+    "ok": true,
+    "detail": {
+     "dual": 117,
+     "reward": [
+      "st11_w_t2_mauser",
+      "st11_w_t3_uibomb_dual"
+     ],
+     "relics": 13
+    }
+   },
+   {
+    "name": "ST.8 2부: 양헌수 초상화 · 프롭 원화 · 개틀링 통째 스왑 준비",
+    "ok": true,
+    "detail": {
+     "face": "st08_yangheonsu",
+     "img": {
+      "prop_crate_jar.webp": "ready",
+      "prop_barrel_fire.webp": "ready",
+      "prop_crate_wood.webp": "ready",
+      "prop_crate_comb.webp": "ready",
+      "pickup_meat.webp": "ready",
+      "pickup_gem.webp": "ready",
+      "relic_obj_broken.webp": "ready",
+      "relic_obj_era1_boulder.webp": "ready",
+      "relic_obj_era2_dolmen.webp": "ready",
+      "r41_cutin_haemosu.webp": "ready",
+      "relic_obj_era3_stele.webp": "ready",
+      "r41_cutin_hwarang.webp": "ready",
+      "r41_cutin_daejoyeong.webp": "ready",
+      "relic_obj_era4_pagoda.webp": "ready",
+      "r41_cutin_wanggeon.webp": "ready",
+      "r41_bossin_gyeonhwon.webp": "ready",
+      "r41_bossin_singeom.webp": "ready",
+      "r41_bossin_ajibaldo.webp": "ready",
+      "r41_snipe_ysg_aim.webp": "ready",
+      "r41_snipe_ysg_fire.webp": "ready",
+      "relic_obj_era5_lantern.webp": "ready",
+      "r41_cutin_gwonyul.webp": "ready",
+      "r41_bossin_yonggoldae.webp": "ready",
+      "relic_obj_era6_brick.webp": "ready",
+      "r41_cutin_jeonbongjun.webp": "ready",
+      "r41_bossin_ugeumchi.webp": "ready",
+      "r41_cutin_hongbeomdo.webp": "ready",
+      "r41_cutin_kimwonbong.webp": "ready",
+      "r41_bossin_final1945.webp": "ready"
+     }
+    }
+   },
+   {
+    "name": "HUD 초상화 DOM: 주인공 · 단비",
+    "ok": true,
+    "detail": {
+     "face": "http://127.0.0.1:8051/assets/ui/portrait_st08_yangheonsu.webp",
+     "danbi": "http://127.0.0.1:8051/assets/ui/portrait_danbi_idle.webp"
+    }
+   },
+   {
+    "name": "ST.7 3막 행주: 백성이 돌을 던진다(포물선 투사체 · atk 자세)",
+    "ok": true,
+    "detail": {
+     "thrown": 5,
+     "maxAir": 3,
+     "seen": {
+      "idle": 1,
+      "walk": 1,
+      "atk": 1
+     }
+    }
+   },
+   {
+    "name": "투석이 닿는 순간 피해 · 그려짐",
+    "ok": true,
+    "detail": {
+     "hits": 1,
+     "drawn": 95
+    }
+   },
+   {
+    "name": "ST.10 김좌진: 이동할 때 walk 자세(원화)가 실제로 쓰인다",
+    "ok": true,
+    "detail": {
+     "poses": {
+      "point": 115,
+      "shoot": 87,
+      "idle": 60,
+      "walk": 158
+     },
+     "walk": 158,
+     "shots": 7
+    }
+   },
+   {
+    "name": "김좌진: 사격 = shoot · 지휘 = point 자세 유지",
+    "ok": true,
+    "detail": {
+     "poses": {
+      "point": 115,
+      "shoot": 87,
+      "idle": 60,
+      "walk": 158
+     },
+     "volleys": 1
+    }
+   },
+   {
+    "name": "ST.11 최종 사령관: 전용 패턴 목록(기갑 대장군 패턴 없음) · 예고 문구 표",
+    "ok": true,
+    "detail": {
+     "pat": [
+      "f45slash",
+      "f45dash",
+      "f45cross",
+      "f45slash",
+      "f45dash"
+     ],
+     "phase": 1,
+     "labels": {
+      "f45slash": "군도 일섬(一閃)!",
+      "f45dash": "군도 돌진 베기!",
+      "f45cross": "십자 참격!",
+      "f45aim": "권총 조준 사격!",
+      "f45search": "탐조등 제압 사격!",
+      "f45shell": "포격 요청 — 착탄 주의!",
+      "f45burst": "흑적 폭주(黑赤暴走)!"
+     }
+    }
+   },
+   {
+    "name": "HUD 보스명 = 조선총독부 최종 사령관",
+    "ok": true,
+    "detail": "ERA BOSS 조선총독부 최종 사령관 PHASE 1/3"
+   },
+   {
+    "name": "전용 예고 문구 6종이 실제 예고에 붙는다",
+    "ok": true,
+    "detail": [
+     "군도 일섬(一閃)!",
+     "십자 참격!",
+     "권총 조준 사격!",
+     "포격 요청 — 착탄 주의!",
+     "흑적 폭주(黑赤暴走)!",
+     "탐조등 제압 사격!"
+    ]
+   },
+   {
+    "name": "예고 문구에 기갑 대장군의 것이 없다(해머 · 광선 · 기관총)",
+    "ok": true,
+    "detail": [
+     "군도 일섬(一閃)!",
+     "십자 참격!",
+     "권총 조준 사격!",
+     "포격 요청 — 착탄 주의!",
+     "흑적 폭주(黑赤暴走)!",
+     "탐조등 제압 사격!"
+    ]
+   },
+   {
+    "name": "전용 연출(f45slash · f45shot · f45burst) 실행 · 전용 자세(slash · gun · burst) 사용",
+    "ok": true,
+    "detail": {
+     "fx": 17,
+     "seenFx": [
+      "f45slash",
+      "f45shot",
+      "boom",
+      "f45burst",
+      "none",
+      "f45core",
+      "bullet"
+     ],
+     "pose": {
+      "idle": 398,
+      "hit": 15,
+      "slash": 198,
+      "gun": 213,
+      "burst": 78
+     }
+    }
+   },
+   {
+    "name": "보스 패턴 기록: 전용 패턴만",
+    "ok": true,
+    "detail": [
+     "f45slash",
+     "f45slash",
+     "f45cross",
+     "f45aim",
+     "f45aim",
+     "f45shell",
+     "f45shell",
+     "f45burst",
+     "f45burst",
+     "f45dash",
+     "f45dash",
+     "f45search"
+    ]
+   },
+   {
+    "name": "2페이즈: 전용 배너 · 대사(장갑 · 기총소사 문구 없음) · 2페이즈 패턴 목록",
+    "ok": true,
+    "detail": {
+     "phase": 2,
+     "toast": "PHASE 2 · 서치라이트 점등 | 2페이즈 · 서치라이트 제압 사격 | 「탐조등을 켜라! 경성의 밤에 숨을 곳은 없다 — 한 놈도 놓치지 마라!」",
+     "pat": [
+      "f45aim",
+      "f45search",
+      "f45slash",
+      "f45shell",
+      "f45aim"
+     ]
+    }
+   },
+   {
+    "name": "3페이즈: 흑적 폭주 배너 · 패턴 목록",
+    "ok": true,
+    "detail": {
+     "phase": 3,
+     "toast": "PHASE 3 · 흑적 폭주 | 3페이즈 · 흑적 폭주(黑赤暴走) | 「제국은 무너지지 않는다… 이 군도가 부러질 때까지는!」",
+     "pat": [
+      "f45burst",
+      "f45dash",
+      "f45cross",
+      "f45burst",
+      "f45aim"
+     ]
+    }
+   },
+   {
+    "name": "ST.6 저격: 전경이 원화(조준)로 그려진다 — 코드 실루엣 대체",
+    "ok": true,
+    "detail": {
+     "started": true,
+     "n": 89,
+     "last": "aim"
+    }
+   },
+   {
+    "name": "화살의 출발점 = 원화의 활(옛 실루엣 자리 300, 330 아님)",
+    "ok": true,
+    "detail": {
+     "x": 340.39781846999995,
+     "y": 293.449811441743
+    }
+   },
+   {
+    "name": "명중 판정 그대로 · 발사 뒤 원화(fire)로 바뀐다",
+    "ok": true,
+    "detail": {
+     "res": "perfect",
+     "last": "fire"
+    }
+   },
+   {
+    "name": "콤보 3 · 4 · 5단이 모두 적중 기록",
+    "ok": true,
+    "detail": [
+     "3:5.4:0.62",
+     "4:7.2:0.9",
+     "5:9:1"
+    ]
+   },
+   {
+    "name": "히트스톱이 단수별로 길어진다: 3단 90ms < 4단 120ms < 5단 150ms",
+    "ok": true,
+    "detail": {
+     "ms": [
+      90,
+      120,
+      150
+     ]
+    }
+   },
+   {
+    "name": "카메라 셰이크 · 방향 킥 · 줌이 단수별로 커진다",
+    "ok": true,
+    "detail": {
+     "trauma": [
+      0.62,
+      0.9,
+      1
+     ],
+     "kick": [
+      6,
+      9,
+      12
+     ],
+     "zoom": [
+      0.016,
+      0.03,
+      0.05
+     ],
+     "logged3": 0.62
+    }
+   },
+   {
+    "name": "수묵 리본: 굵기 ×1.16 → ×1.46 → ×1.86 · 메아리 획 0 → 1 → 2겹",
+    "ok": true,
+    "detail": {
+     "inkW": [
+      1.16,
+      1.46,
+      1.86
+     ],
+     "echo": 3
+    }
+   },
+   {
+    "name": "단수별 전용 FX(3단 · 4단 · 5단) 실행 · 공명 FX",
+    "ok": true,
+    "detail": {
+     "3": 1,
+     "4": 1,
+     "5": 1,
+     "reso": 2
+    }
+   },
+   {
+    "name": "척준경: 공격 간격 15 → 12틱 · 4단 20 → 16틱(×0.8) · 선딜 4 → 3틱 / 6 → 4틱",
+    "ok": true,
+    "detail": {
+     "dur": [
+      null,
+      12,
+      12,
+      12,
+      16
+     ],
+     "hit": [
+      null,
+      3,
+      3,
+      3,
+      4
+     ]
+    }
+   },
+   {
+    "name": "척준경 3단 = 연속 베기(cleave_hit 2회 추가 · 적중)",
+    "ok": true,
+    "detail": {
+     "cleaves": 2,
+     "hits": 2,
+     "frames": {
+      "atk_prep": 4,
+      "atk1": 2,
+      "atk1_2": 4,
+      "atk1_3": 7,
+      "idle": 115,
+      "atk2_prep": 1,
+      "atk2": 3,
+      "atk2_2": 1,
+      "atk2_3": 7,
+      "cleave_prep": 3,
+      "cleave_hit": 4,
+      "atk3_prep": 4,
+      "dragon_stance": 31,
+      "atk3_2": 2,
+      "atk3": 1,
+      "atk3_3": 3
+     }
+    }
+   },
+   {
+    "name": "척준경 5단 = 청룡 3연 파동(dragon_stance · 3회 · 광역 적중)",
+    "ok": true,
+    "detail": {
+     "dragons": 1,
+     "pulses": 3,
+     "hits": 6,
+     "stance": 31
+    }
+   },
+   {
+    "name": "척준경 돌진 = 선봉 돌파: 재사용 ×0.7(150 → 105) · charge 자세 · 2격 적중",
+    "ok": true,
+    "detail": {
+     "cd": 103,
+     "rams": 1,
+     "ramHits": 1,
+     "moved": 211,
+     "fr": [
+      "charge",
+      "idle"
+     ]
+    }
+   },
+   {
+    "name": "척준경 필살 = 청룡 승천 3연파(파동 +3)",
+    "ok": true,
+    "detail": {
+     "pulses": 3,
+     "dragons": 1
+    }
+   },
+   {
+    "name": "ST.7 압박 수치: 재공격 ×0.74 · 예고 ×0.9 · 평타 ×1.2 · 동시 공격 8 · 증원 18명 이하 · 상한 28",
+    "ok": true,
+    "detail": {
+     "press": {
+      "cdK": 0.74,
+      "teleK": 0.9,
+      "spdK": 1.1,
+      "atk": 1,
+      "dmgK": 1.2,
+      "reinforce": 18,
+      "gap": 14,
+      "bar": 132,
+      "surge": 1.34,
+      "siege": [
+       1200,
+       2400,
+       3120
+      ],
+      "name": "왜군의 총공세"
+     },
+     "maxAtk": 8,
+     "reinforceAt": 18,
+     "cap": 28,
+     "mobs": 24
+    }
+   },
+   {
+    "name": "엇박자 마디: 원거리 → 근접 → 특수 순서로 돈다(132틱 한 마디)",
+    "ok": true,
+    "detail": {
+     "bars": 6,
+     "beats": [
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0
+     ]
+    }
+   },
+   {
+    "name": "박자마다 그 병종의 공격이 모인다(원거리 · 근접 · 특수 모두 기록) · 다른 병종은 한 박자 늦춘다",
+    "ok": true,
+    "detail": {
+     "cut": [
+      7,
+      21,
+      6
+     ],
+     "held": 18,
+     "have": [
+      "melee:1:1",
+      "special:0:0",
+      "ranged:0:1",
+      "melee:0:0",
+      "special:0:0",
+      "ranged:0:0"
+     ]
+    }
+   },
+   {
+    "name": "증원 돌격: 웨이브 합류 때 나팔 · 돌격병",
+    "ok": true,
+    "detail": {
+     "surges": 1,
+     "surged": 28
+    }
+   },
+   {
+    "name": "ST.7 전투 밀도 유지(동시 20명 이상) · 동시 공격자는 상한 8명을 넘지 않는다(늘어난 정도는 qa_p5_press 가 잰다)",
+    "ok": true,
+    "detail": {
+     "maxAlive": 28,
+     "avgAlive": 7.98,
+     "avgAtk": 0.63,
+     "maxAtk": 5
+    }
+   },
+   {
+    "name": "동래성 수성전 20초: 왜군 총공세(증원 + 일제 돌격)",
+    "ok": true,
+    "detail": {
+     "siege": 1,
+     "log": [
+      {
+       "tick": 8448,
+       "beat": 0,
+       "role": "ranged",
+       "n": 0,
+       "held": 0,
+       "have": 0
+      },
+      {
+       "tick": 8486,
+       "siege": 1,
+       "n": 6
+      },
+      {
+       "tick": 8492,
+       "beat": 1,
+       "role": "melee",
+       "n": 5,
+       "held": 7,
+       "have": 12
+      }
+     ]
+    }
+   },
+   {
+    "name": "ST.6 압박 수치: 재공격 ×0.72 · 예고 ×0.92 · 평타 ×1.2 · 동시 공격 8 · 상한 18 · 머릿수 ×3.2",
+    "ok": true,
+    "detail": {
+     "maxAtk": 8,
+     "cap": 18,
+     "wave0": [
+      22,
+      26
+     ],
+     "mobs": 18
+    }
+   },
+   {
+    "name": "대조(ST.3): 압박 없음 · 동시 공격 6 · 적 수치 그대로",
+    "ok": true,
+    "detail": {
+     "maxAtk": 6,
+     "mobs": 15
+    }
+   },
+   {
+    "name": "해금 표: 4단 = Lv.6 / TI.2 · 5단 = Lv.12 / TI.3",
+    "ok": true,
+    "detail": {
+     "lv4": 6,
+     "lv5": 12,
+     "tier4": 2,
+     "tier5": 3,
+     "resoK": 1.12
+    }
+   },
+   {
+    "name": "Lv.1 · TI.1 = 3단: J 4연타가 1-2-3-1(4단 없음)",
+    "ok": true,
+    "detail": {
+     "combo": {
+      "max": 3,
+      "byLv": 3,
+      "byT": 3,
+      "reso": 3,
+      "lv": 1,
+      "tier": 1
+     },
+     "a": {
+      "steps": [
+       1,
+       2,
+       3,
+       1
+      ],
+      "rush": 0
+     }
+    }
+   },
+   {
+    "name": "HUD 단수 표시: 3단 열림 · 4단 🔒 LV.6 · TI.2 · 5단 🔒 LV.12 · TI.3",
+    "ok": true,
+    "detail": {
+     "steps": "연격 3단 4단 🔒 LV.6 · TI.2 5단 🔒 LV.12 · TI.3",
+     "pips": "3"
+    }
+   },
+   {
+    "name": "Lv.6 도달: 「4단 콤보 해금」 배너 + 공격 버튼 해금 섬광",
+    "ok": true,
+    "detail": {
+     "lvNow": 6,
+     "bn": "🔓 ✦ SKILL EVOLVE · 기술 진화 ✦ 4단 콤보 해금 · 강타 피니시LV.6 조작 · J 4연타 J 연타가 4단까지 이어져요 — 4단은 앞뒤를 쓸어 "
+    }
+   },
+   {
+    "name": "Lv.6 = 4단: J 연타가 1-2-3-4 까지(5단 없음)",
+    "ok": true,
+    "detail": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      1
+     ],
+     "rush": 0
+    }
+   },
+   {
+    "name": "HUD: 4단 = 해금 · 5단 = 잠김",
+    "ok": true,
+    "detail": "연격 3단 4단 해금 5단 🔒 LV.12 · TI.3"
+   },
+   {
+    "name": "Lv.6 + TI.2 = 공명: 4단 표시가 '공명' · 4단 타격 피해 ×1.12",
+    "ok": true,
+    "detail": {
+     "combo": {
+      "max": 4,
+      "byLv": 4,
+      "byT": 4,
+      "reso": 4,
+      "lv": 6,
+      "tier": 2
+     },
+     "steps": "연격 3단 4단 공명 5단 🔒 LV.12 · TI.3"
+    }
+   },
+   {
+    "name": "Lv.12 도달: 「5단 콤보 해금」 배너",
+    "ok": true,
+    "detail": {
+     "bn5": "🔓 ✦ SKILL EVOLVE · 기술 진화 ✦ 5단 콤보 해금 · 질풍연참 피니시LV.12 조작 · J 5연타 4단 뒤 J 한 번 더 — 다섯 줄기 연참 끝에"
+    }
+   },
+   {
+    "name": "Lv.12 = 5단: 4단 뒤 J 한 번 더 = 질풍연참 피니시(시그니처)",
+    "ok": true,
+    "detail": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      "R"
+     ],
+     "rush": 1
+    }
+   },
+   {
+    "name": "Lv.3 + TI.2 = 4단 선행 해금: 배너(TI.2) · HUD 'TI.2 선행'",
+    "ok": true,
+    "detail": {
+     "bt": "🔓 ✦ SKILL EVOLVE · 기술 진화 ✦ 4단 콤보 선행 해금 · 무기 TI.2TI.2 조작 · J 4연타 퀴즈로 강화한 무기가 4단을",
+     "steps": "연격 3단 4단 TI.2 선행 5단 🔒 LV.12 · TI.3"
+    }
+   },
+   {
+    "name": "선행 해금 상태에서 실제 입력이 4단까지",
+    "ok": true,
+    "detail": {
+     "steps": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "rush": 0
+    }
+   },
+   {
+    "name": "Lv.3 + TI.3 = 5단 선행 해금 · 실제 입력이 5단(질풍연참)까지",
+    "ok": true,
+    "detail": {
+     "bt5": "🔓 ✦ SKILL EVOLVE · 기술 진화 ✦ 5단 피니시 선행 해금 · 무기 TI.3TI.3 조작 · J 5연타 퀴즈로 강화한 무기가 5단",
+     "e5": {
+      "steps": [
+       1,
+       2,
+       3,
+       4,
+       "R"
+      ],
+      "rush": 1
+     }
+    }
+   },
+   {
+    "name": "옛 규칙 호환: r41Lv 값(4단 = 3 · 5단 = 4)",
+    "ok": true,
+    "detail": null
+   },
+   {
+    "name": "총기 주인공(홍범도)도 같은 해금 규칙: Lv.5 = 1-2-3-1 · Lv.12 = 1-2-3-4-5",
+    "ok": true,
+    "detail": {
+     "g3": [
+      1,
+      2,
+      3,
+      1
+     ],
+     "g5": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   {
+    "name": "UI 스킨 범위(data-r41ui) · 스킨 스타일(#r41-ui) 적용",
+    "ok": true,
+    "detail": {
+     "root": true
+    }
+   },
+   {
+    "name": "HUD 패널: 먹판 + 금장 실선(2px 둥근 상자 아님) · 모서리 꺾쇠",
+    "ok": true,
+    "detail": {
+     "border": "rgb(201, 162, 74)",
+     "radius": "2px"
+    }
+   },
+   {
+    "name": "체력 게이지: 슬림(8px) · 사선 · 혈홍",
+    "ok": true,
+    "detail": {
+     "h": "8px",
+     "tf": "matrix(1, 0, -0.32492, 1, 0, 0",
+     "fill": "linear-gradient(rgb(244, 63, 94), rgb(127, 13, 22))"
+    }
+   },
+   {
+    "name": "조작 패드: 각진 금장 테(clip-path 팔각) · 둥근 상자 아님",
+    "ok": true,
+    "detail": {
+     "clip": "polygon(12px 0px, calc(100% - 12px) 0px, 100% 12px"
+    }
+   },
+   {
+    "name": "K.O. 엠블럼이 게임 화면의 우측 상단에 있다",
+    "ok": true,
+    "detail": {
+     "ko": [
+      1115,
+      10,
+      155,
+      50
+     ],
+     "frame": [
+      0,
+      0,
+      1280,
+      720
+     ]
+    }
+   },
+   {
+    "name": "K.O. 실시간 갱신(8틱 안에 숫자 반영) · 다음 구간 표시",
+    "ok": true,
+    "detail": "擊 K.O. 7 ▸ 50"
+   },
+   {
+    "name": "실제 처치로 K.O. 가 오른다(봇 전투) · 엠블럼 숫자 = 누계(HUD 갱신 주기 6틱 안에 반영)",
+    "ok": true,
+    "detail": {
+     "ko": 67,
+     "dom": "67",
+     "ticks": 22,
+     "state": "PLAYING"
+    }
+   },
+   {
+    "name": "누적 50 달성: 엠블럼 강조(r41-ko-mile) + 「50 K.O.!」 깃발 + 구간 이름",
+    "ok": true,
+    "detail": {
+     "ko": 50,
+     "mile": "50",
+     "cls": "r41-ko r41-ko-mile",
+     "flag": "50 K.O.!선봉",
+     "rank": "선봉"
+    }
+   },
+   {
+    "name": "구간 표: 50 · 100 · 200 · 300 · 500 · 750 · 1000",
+    "ok": true,
+    "detail": [
+     50,
+     100,
+     200,
+     300,
+     500,
+     750,
+     1000
+    ]
+   },
+   {
+    "name": "강조 연출은 1.2초 뒤 스스로 끝난다",
+    "ok": true,
+    "detail": "r41-ko"
+   },
+   {
+    "name": "스테이지 시작: 콜아웃(번호 · 이름 · 부제)이 스스로 뜬다 · 옛 상단 토스트는 뜨지 않는다",
+    "ok": true,
+    "detail": {
+     "kind": "stage",
+     "no": "04",
+     "leg": "",
+     "title": "남북국 시대 — 발해",
+     "sub": "696 영주 탈출 → 698 천문령 → 발해 건국 → 해동성국",
+     "year": "696 ~ 698 ~ 926",
+     "tick": 12194
+    }
+   },
+   {
+    "name": "콜아웃이 화면 중앙에 뜬다(가로 한가운데 · 세로 30 ~ 52%)",
+    "ok": true,
+    "detail": {
+     "cy": 0.4,
+     "h": 108
+    }
+   },
+   {
+    "name": "콜아웃 내용: STAGE 번호 · 스테이지 이름 · 부제",
+    "ok": true,
+    "detail": "STAGE 04 696 ~ 698 ~ 926 남북국 시대 — 발해 696 영주 탈출 → 698 천문령 → 발해 건국 → 해동성국"
+   },
+   {
+    "name": "콜아웃은 입력을 막지 않는다(pointer-events: none · 화면의 28% 이하 높이)",
+    "ok": true,
+    "detail": {
+     "pe": "none",
+     "hPct": 0.15
+    }
+   },
+   {
+    "name": "콜아웃이 떠 있는 동안 이동 · 공격 입력 정상(조작 방해 0건)",
+    "ok": true,
+    "detail": {
+     "moved": 101,
+     "atkOn": true,
+     "calloutStillUp": true
+    }
+   },
+   {
+    "name": "콜아웃은 1.9초 뒤 스스로 사라진다",
+    "ok": true,
+    "detail": false
+   },
+   {
+    "name": "막 전환(구역 돌입): 콜아웃(막 번호 · 구역 이름 · 연도)",
+    "ok": true,
+    "detail": {
+     "kind": "act",
+     "no": "04",
+     "leg": "",
+     "title": "2막 · 당의 추격",
+     "sub": "걸사비우가 쓰러졌다 — 흩어진 무리를 모아 천문령으로",
+     "year": "697",
+     "tick": 12667
+    }
+   },
+   {
+    "name": "막 문구가 따로 있는 스테이지는 그 문구를 콜아웃에 쓴다(ST.7 2막 평양성)",
+    "ok": true,
+    "detail": {
+     "kind": "act",
+     "no": "07",
+     "leg": "",
+     "title": "2막 · 1593. 1 평양성 탈환",
+     "sub": "조선 · 명 연합군과 함께 성문을 넘어라",
+     "year": "1593. 1",
+     "tick": 12999
+    }
+   },
+   {
+    "name": "2부 구성 스테이지: 화면 번호 08 · '2부' 표식",
+    "ok": true,
+    "detail": {
+     "kind": "stage",
+     "no": "08",
+     "leg": "2부",
+     "title": "호란과 양요",
+     "sub": "정묘 · 병자호란 → 230년 뒤 병인 · 신미양요",
+     "year": "1866. 9 ~ 1871. 4",
+     "tick": 13008
+    }
+   },
+   {
+    "name": "ST.5 콜아웃 문구에 다른 스테이지의 내용이 새지 않는다",
+    "ok": true,
+    "detail": {
+     "kind": "stage",
+     "no": "05",
+     "leg": "",
+     "title": "후삼국 통일",
+     "sub": "[공-고-훤-신-일] 918 고려 건국에서 936 통일까지",
+     "year": "927 ~ 936",
+     "tick": 13209
+    }
+   },
+   {
+    "name": "팝업(일시정지): 금장 겹 테 먹판 — 둥근 3xl 상자 아님 · 해금 표가 새 규칙",
+    "ok": true,
+    "detail": {
+     "radius": "3px",
+     "border": "rgb(201, 162, 74)",
+     "outline": "solid"
+    }
+   },
+   {
+    "name": "정사 기본 모드 유지 · 모드 2종",
+    "ok": true,
+    "detail": {
+     "modeDefault": "jeongsa",
+     "modes": [
+      "jeongsa",
+      "musou"
+     ]
+    }
+   },
+   {
+    "name": "연표 봉인 20초 · 카드 4장 · 경고 5초 유지",
+    "ok": true,
+    "detail": {
+     "sec": 20,
+     "warn": 5,
+     "fast": 5,
+     "fastScore": 3000,
+     "cards": 4,
+     "atk": 1.25,
+     "buffTicks": 1800,
+     "groggy": 180,
+     "enrageDmg": 1.3,
+     "enrageSpd": 1.15
+    }
+   },
+   {
+    "name": "ST.8 연표 봉인 카드 = 정묘호란 · 병자호란 · 병인양요 · 신미양요",
+    "ok": true,
+    "detail": {
+     "open": true,
+     "cards": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "state": "SEAL_TRIAL"
+    }
+   },
+   {
+    "name": "팝업(연표 봉인)에도 스킨 적용",
+    "ok": true,
+    "detail": {
+     "radius": "0px",
+     "clip": "polygon(8px 0px, calc(100% - 8"
+    }
+   },
+   {
+    "name": "ST.8 연표 봉인 성공 → 기록은 8번 칸(내부 11) · 등급 재료로 인정",
+    "ok": true,
+    "detail": {
+     "result": {
+      "stage": 11,
+      "pass": true,
+      "why": "done",
+      "ms": 733
+     },
+     "grade": {
+      "grade": "A",
+      "pts": 3,
+      "noRevive": true,
+      "sealOk": true,
+      "hpOk": true,
+      "combo": 0
+     }
+    }
+   },
+   {
+    "name": "K.O. 누계가 중단 저장(이어하기)에 실린다",
+    "ok": true,
+    "detail": {
+     "ko": 57,
+     "stage": 12
+    }
+   },
+   {
+    "name": "서희 담판: 답 카드 3장이 DOM 버튼으로도 표시(글자 = 캔버스 카드와 같음)",
+    "ok": true,
+    "detail": [
+     "1. 땅을 드릴 테니 그만 돌아가 주세요.",
+     "2. 우리는 고구려를 이은 나라다!",
+     "3. 신라 땅만 있어도 충분합니다."
+    ]
+   },
+   {
+    "name": "서희 담판: DOM 버튼으로 정답 선택 → 논파",
+    "ok": true,
+    "detail": {
+     "round": 0,
+     "phase": "right",
+     "okAt": 1,
+     "wrong": 0,
+     "cards": [
+      "땅을 드릴 테니 그만 돌아가 주세요.",
+      "우리는 고구려를 이은 나라다!",
+      "신라 땅만 있어도 충분합니다."
+     ],
+     "frames": 72,
+     "key": "mini_seohui"
+    }
+   },
+   {
+    "name": "이 실행 동안 R41 원화 289장이 10개 분류 모두에서 요청됨(검사 A 의 전수 요청 포함)",
+    "ok": true,
+    "detail": {
+     "used": 289,
+     "cats": [
+      "boss",
+      "fx",
+      "hero",
+      "mob",
+      "cine",
+      "bg",
+      "weapon",
+      "prop",
+      "relic",
+      "ui"
+     ]
+    }
+   },
+   {
+    "name": "중단 저장: 8번 2부(내부 12)",
+    "ok": true,
+    "detail": {
+     "stage": 12
+    }
+   }
+  ]
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 3547,
+ "sec": 531.7
+}

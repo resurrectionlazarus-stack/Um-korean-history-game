@@ -1,0 +1,558 @@
+{
+ "script": "qa_p4.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "pass": 25,
+  "total": 25,
+  "fails": [],
+  "checks": [
+   {
+    "name": "곡 표: 시대 6 + 합성 2(15 「개국의 북소리」 · 18 「파랑새」) + 풀트랙 10 = 18곡 · 엔딩곡 40",
+    "ok": true,
+    "detail": [
+     "1:era1_stone_fire",
+     "2:era2_asadal",
+     "3:era3_hwarang",
+     "4:era4_frontline",
+     "5:era5_haengju",
+     "6:era6_march",
+     "15:st05_wanggeon",
+     "18:st09_bluebird",
+     "21:st01_prehistoric",
+     "22:st02_haemosu",
+     "23:st03_silla",
+     "24:st04_balhae",
+     "26:st06_goryeo",
+     "27:st07_imjin",
+     "28:st08_horan",
+     "30:st10_independence",
+     "31:st11_final1945",
+     "40:shinsi_ending"
+    ]
+   },
+   {
+    "name": "내부 스테이지 12개(화면 11스테이지 · 8번은 2부 구성) 전부 전용 곡",
+    "ok": true,
+    "detail": {
+     "1": 21,
+     "2": 22,
+     "3": 23,
+     "4": 24,
+     "5": 15,
+     "6": 26,
+     "7": 27,
+     "8": 18,
+     "9": 30,
+     "10": 31,
+     "11": 28,
+     "12": 28
+    }
+   },
+   {
+    "name": "풀트랙 곡별 게인 10개 · 0.55 ~ 0.70(-16 LUFS 맞춤)",
+    "ok": true,
+    "detail": {
+     "21": 0.689,
+     "22": 0.62,
+     "23": 0.624,
+     "24": 0.643,
+     "26": 0.581,
+     "27": 0.603,
+     "28": 0.671,
+     "30": 0.633,
+     "31": 0.652,
+     "40": 0.568
+    }
+   },
+   {
+    "name": "오디오 컨텍스트 running(헤드리스 · 자동 재생 허용)",
+    "ok": true,
+    "detail": "running"
+   },
+   {
+    "name": "ST.1 st01_prehistoric: 풀트랙 재생(표지음 · A/B 구간 없음 — 0초부터 전곡 · 한 바퀴 = 전곡 − 0.6초)",
+    "ok": true,
+    "detail": {
+     "key": 21,
+     "track": "field1",
+     "pending": 0,
+     "era": 21,
+     "sec": "a",
+     "playing": true,
+     "full": true,
+     "lvl": 0.689,
+     "dur": 160.26,
+     "period": 159.66,
+     "pos": 5.04,
+     "starts": 1,
+     "loops": 0,
+     "keep41": 0,
+     "bufs": 1,
+     "cached": [
+      "21:ready"
+     ],
+     "freed": 0,
+     "pin": 0,
+     "failed": 0,
+     "live": 1
+    }
+   },
+   {
+    "name": "ST.1 출력 세기 = 곡별 게인",
+    "ok": true,
+    "detail": {
+     "lvl": 0.689,
+     "gain": 0.689
+    }
+   },
+   {
+    "name": "ST.1 곡이 실제로 흐른다(재생 위치 전진)",
+    "ok": true,
+    "detail": {
+     "p0": 5.04,
+     "p1": 5.77,
+     "ok": true
+    }
+   },
+   {
+    "name": "풀트랙은 다음 스테이지의 곡을 미리 받지 않는다(디코딩한 곡 1개)",
+    "ok": true,
+    "detail": [
+     "21:ready"
+    ]
+   },
+   {
+    "name": "ST.1 보스 아레나: 곡을 끊거나 다시 시작하지 않는다(시작 횟수 그대로 · 위치 이어짐) · 세기 +10%",
+    "ok": true,
+    "detail": {
+     "before": {
+      "starts": 1,
+      "pos": 5.77
+     },
+     "now": {
+      "key": 21,
+      "track": "boss",
+      "pending": 0,
+      "era": 21,
+      "sec": "b",
+      "playing": true,
+      "full": true,
+      "lvl": 0.758,
+      "dur": 160.26,
+      "period": 159.66,
+      "pos": 6.89,
+      "starts": 1,
+      "loops": 0,
+      "keep41": 1,
+      "bufs": 1,
+      "cached": [
+       "21:ready"
+      ],
+      "freed": 0,
+      "pin": 0,
+      "failed": 0,
+      "live": 1
+     },
+     "want": 0.7579
+    }
+   },
+   {
+    "name": "보스전이 끝나도 같은 곡이 그대로 이어진다(세기만 원래대로)",
+    "ok": true,
+    "detail": {
+     "key": 21,
+     "track": "field1",
+     "pending": 0,
+     "era": 21,
+     "sec": "a",
+     "playing": true,
+     "full": true,
+     "lvl": 0.689,
+     "dur": 160.26,
+     "period": 159.66,
+     "pos": 7.05,
+     "starts": 1,
+     "loops": 0,
+     "keep41": 2,
+     "bufs": 1,
+     "cached": [
+      "21:ready"
+     ],
+     "freed": 0,
+     "pin": 0,
+     "failed": 0,
+     "live": 1
+    }
+   },
+   {
+    "name": "풀트랙 반복: 끝 0.6초 페이드에 다음 바퀴가 겹쳐 시작한다(이음매 없음 · 0초부터 다시)",
+    "ok": true,
+    "detail": {
+     "loops": [
+      0,
+      1
+     ],
+     "pos": 1.35,
+     "liveAtOverlap": 2,
+     "live": 1
+    }
+   },
+   {
+    "name": "스테이지 전환(1 → 2): 그 곡만 받아 재생 · 앞 곡의 버퍼는 해제",
+    "ok": true,
+    "detail": {
+     "key": 22,
+     "track": "field2",
+     "pending": 0,
+     "era": 22,
+     "sec": "a",
+     "playing": true,
+     "full": true,
+     "lvl": 0.62,
+     "dur": 174.89,
+     "period": 174.29,
+     "pos": 2.9,
+     "starts": 3,
+     "loops": 1,
+     "keep41": 2,
+     "bufs": 1,
+     "cached": [
+      "22:ready"
+     ],
+     "freed": 1,
+     "pin": 0,
+     "failed": 0,
+     "live": 1
+    }
+   },
+   {
+    "name": "풀트랙 9곡(화면 1·2·3·4·6·7·8·10·11번) 전부 읽기 · 디코딩 · 재생 · 세기 = 곡별 게인",
+    "ok": true,
+    "detail": {
+     "3": {
+      "ok": true,
+      "key": 23,
+      "full": true,
+      "dur": 176.59,
+      "lvl": 0.624,
+      "gain": 0.624,
+      "bufs": 1,
+      "cached": [
+       "23:ready"
+      ]
+     },
+     "4": {
+      "ok": true,
+      "key": 24,
+      "full": true,
+      "dur": 177.97,
+      "lvl": 0.643,
+      "gain": 0.643,
+      "bufs": 2,
+      "cached": [
+       "15:ready",
+       "24:ready"
+      ]
+     },
+     "6": {
+      "ok": true,
+      "key": 26,
+      "full": true,
+      "dur": 176.64,
+      "lvl": 0.581,
+      "gain": 0.581,
+      "bufs": 1,
+      "cached": [
+       "26:ready"
+      ]
+     },
+     "7": {
+      "ok": true,
+      "key": 27,
+      "full": true,
+      "dur": 173.77,
+      "lvl": 0.603,
+      "gain": 0.603,
+      "bufs": 1,
+      "cached": [
+       "27:ready"
+      ]
+     },
+     "9": {
+      "ok": true,
+      "key": 30,
+      "full": true,
+      "dur": 172.88,
+      "lvl": 0.633,
+      "gain": 0.633,
+      "bufs": 1,
+      "cached": [
+       "30:ready"
+      ]
+     },
+     "10": {
+      "ok": true,
+      "key": 31,
+      "full": true,
+      "dur": 179.38,
+      "lvl": 0.652,
+      "gain": 0.652,
+      "bufs": 1,
+      "cached": [
+       "31:ready"
+      ]
+     },
+     "11": {
+      "ok": true,
+      "key": 28,
+      "full": true,
+      "dur": 175.75,
+      "lvl": 0.671,
+      "gain": 0.671,
+      "bufs": 1,
+      "cached": [
+       "28:ready"
+      ]
+     },
+     "12": {
+      "ok": true,
+      "key": 28,
+      "starts": [
+       8,
+       8
+      ]
+     }
+    }
+   },
+   {
+    "name": "화면 8번 1부(호란) → 2부(양요): 같은 곡이 끊기지 않고 이어진다",
+    "ok": true,
+    "detail": {
+     "ok": true,
+     "key": 28,
+     "starts": [
+      8,
+      8
+     ]
+    }
+   },
+   {
+    "name": "ST.5 st05_wanggeon(합성): 표지음 보정 + A 구간(풀트랙 아님)",
+    "ok": true,
+    "detail": {
+     "key": 15,
+     "track": "field4",
+     "pending": 0,
+     "era": 15,
+     "sec": "a",
+     "playing": true,
+     "full": false,
+     "lvl": 1,
+     "dur": 66.89,
+     "period": 41.74,
+     "pos": 5.77,
+     "starts": 11,
+     "loops": 1,
+     "keep41": 2,
+     "bufs": 1,
+     "cached": [
+      "15:ready"
+     ],
+     "freed": 10,
+     "pin": 0,
+     "failed": 0,
+     "live": 1
+    }
+   },
+   {
+    "name": "ST.5 보스전: 합성곡은 B 구간으로 넘어간다(몰아치는 판)",
+    "ok": true,
+    "detail": {
+     "key": 15,
+     "track": "boss",
+     "pending": 0,
+     "era": 15,
+     "sec": "b",
+     "playing": true,
+     "full": false,
+     "lvl": 1,
+     "dur": 66.89,
+     "period": 20.87,
+     "pos": 0.08,
+     "starts": 12,
+     "loops": 1,
+     "keep41": 2,
+     "bufs": 1,
+     "cached": [
+      "15:ready"
+     ],
+     "freed": 10,
+     "pin": 0,
+     "failed": 0,
+     "live": 1
+    }
+   },
+   {
+    "name": "ST.9 동학(내부 8) st09_bluebird(합성) A 구간",
+    "ok": true,
+    "detail": {
+     "key": 18,
+     "track": "field5",
+     "pending": 0,
+     "era": 18,
+     "sec": "a",
+     "playing": true,
+     "full": false,
+     "lvl": 1,
+     "dur": 64.26,
+     "period": 40,
+     "pos": 5.67,
+     "starts": 13,
+     "loops": 1,
+     "keep41": 2,
+     "bufs": 1,
+     "cached": [
+      "18:ready"
+     ],
+     "freed": 11,
+     "pin": 0,
+     "failed": 0,
+     "live": 1
+    }
+   },
+   {
+    "name": "컷신(서희 담판) 동안에도 스테이지 곡이 이어진다(무음 0)",
+    "ok": true,
+    "detail": {
+     "state": "CINEMA",
+     "pos": [
+      3.61,
+      4.36
+     ]
+    }
+   },
+   {
+    "name": "ST.11 보스전 시작: 엔딩곡은 아직 받지 않았다",
+    "ok": true,
+    "detail": [
+     "31:ready"
+    ]
+   },
+   {
+    "name": "마지막 보스 체력 45% 아래: 엔딩곡을 미리 받는다 · 디코딩한 곡 2개(상한)",
+    "ok": true,
+    "detail": {
+     "key": 31,
+     "track": "boss",
+     "pending": 0,
+     "era": 31,
+     "sec": "b",
+     "playing": true,
+     "full": true,
+     "lvl": 0.717,
+     "dur": 179.38,
+     "period": 178.78,
+     "pos": 4.14,
+     "starts": 15,
+     "loops": 1,
+     "keep41": 3,
+     "bufs": 2,
+     "cached": [
+      "31:ready",
+      "40:ready"
+     ],
+     "freed": 13,
+     "pin": 40,
+     "failed": 0,
+     "live": 1
+    }
+   },
+   {
+    "name": "ST.11 클리어 → VICTORY(광복 엔딩 · 크레딧): shinsi_ending 으로 전환 · 풀트랙 · 재생 중",
+    "ok": true,
+    "detail": {
+     "state": "VICTORY",
+     "now": {
+      "key": 31,
+      "track": "ending",
+      "pending": 0,
+      "era": 40,
+      "sec": "a",
+      "playing": true,
+      "full": true,
+      "lvl": 0.568,
+      "dur": 164.88,
+      "period": 164.28,
+      "pos": 0.29,
+      "starts": 17,
+      "loops": 1,
+      "keep41": 4,
+      "bufs": 1,
+      "cached": [
+       "40:ready"
+      ],
+      "freed": 14,
+      "pin": 0,
+      "failed": 0,
+      "live": 1
+     },
+     "startsBefore": 15
+    }
+   },
+   {
+    "name": "엔딩곡이 실제로 흐른다(예전: PLAYING 이 아니면 무음)",
+    "ok": true,
+    "detail": {
+     "p0": 0.29,
+     "p1": 1.02,
+     "ok": true
+    }
+   },
+   {
+    "name": "엔딩 전환 뒤 스테이지 곡 버퍼 해제(디코딩한 곡 1개)",
+    "ok": true,
+    "detail": [
+     "40:ready"
+    ]
+   },
+   {
+    "name": "디코딩해 들고 있는 곡은 어느 순간에도 2개 이하(모바일 메모리)",
+    "ok": true,
+    "detail": {
+     "maxBufs": 2
+    }
+   },
+   {
+    "name": "mp3 12곡 모두 받음(실패 0)",
+    "ok": true,
+    "detail": [
+     "st01_prehistoric.mp3:200",
+     "st02_haemosu.mp3:200",
+     "st03_silla.mp3:200",
+     "st04_balhae.mp3:200",
+     "st05_wanggeon.mp3:200",
+     "st06_goryeo.mp3:200",
+     "st07_imjin.mp3:200",
+     "st08_horan.mp3:200",
+     "st10_independence.mp3:200",
+     "st11_final1945.mp3:200",
+     "st05_wanggeon.mp3:200",
+     "st09_bluebird.mp3:200",
+     "st06_goryeo.mp3:200",
+     "st11_final1945.mp3:200",
+     "shinsi_ending.mp3:200"
+    ]
+   }
+  ]
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 1390,
+ "sec": 130.5
+}

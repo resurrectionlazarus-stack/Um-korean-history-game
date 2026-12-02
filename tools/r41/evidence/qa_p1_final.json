@@ -1,0 +1,570 @@
+{
+ "script": "qa_p1.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "checks": [
+   {
+    "name": "ST.7 cap 25~30",
+    "ok": true,
+    "info": 28
+   },
+   {
+    "name": "max attackers 6~8 (P5-B: the Imjin stage pressure adds one — 7 -> 8)",
+    "ok": true,
+    "info": 8
+   },
+   {
+    "name": "queue release 4~5 ticks",
+    "ok": true,
+    "info": 4
+   },
+   {
+    "name": "hit-stop light 40ms / heavy 90ms / fin 90~110ms / kill 90~110ms",
+    "ok": true,
+    "info": {
+     "light": 2.4,
+     "heavy": 5.4,
+     "fin": 6.5,
+     "kill": 5.4
+    }
+   },
+   {
+    "name": "shake peak 12px · ribbon 280ms",
+    "ok": true,
+    "info": null
+   },
+   {
+    "name": "ST.7 simultaneous enemies >= 20",
+    "ok": true,
+    "info": 28
+   },
+   {
+    "name": "ST.7 average alive in zone battles >= 10 (R40: 3.94)",
+    "ok": true,
+    "info": 18.14
+   },
+   {
+    "name": "K.O. counter increases with kills",
+    "ok": true,
+    "info": 448
+   },
+   {
+    "name": "K.O. HUD drawn (top-right emblem shows the count)",
+    "ok": true,
+    "info": {
+     "koDrawn": 2243,
+     "dom": "448",
+     "ko": 449
+    }
+   },
+   {
+    "name": "ink ribbons drawn",
+    "ok": true,
+    "info": {
+     "ink": 128,
+     "drawn": 3989
+    }
+   },
+   {
+    "name": "mob HP does not follow hero growth",
+    "ok": true,
+    "info": {
+     "compared": 9,
+     "changed": 0
+    }
+   },
+   {
+    "name": "mobs die in 1~2 hits after growth",
+    "ok": true,
+    "info": 1.92
+   },
+   {
+    "name": "mobs take 2~3 basic hits at stage entry",
+    "ok": true,
+    "info": 2.01
+   },
+   {
+    "name": "mob damage multiplier is 35% of before x the stage pressure (machine-gun nests keep 100%)",
+    "ok": true,
+    "info": {
+     "want": 0.42,
+     "sample": [
+      [
+       "YARI",
+       2.681,
+       1.126
+      ],
+      [
+       "JP_GUNNER",
+       2.438,
+       1.024
+      ],
+      [
+       "RONIN",
+       1.414,
+       0.594
+      ]
+     ]
+    }
+   },
+   {
+    "name": "no roaming ambush spawns between zones",
+    "ok": true,
+    "info": {
+     "maxRoam": 0,
+     "points": 2
+    }
+   },
+   {
+    "name": "rest point drops a heal item",
+    "ok": true,
+    "info": 1
+   },
+   {
+    "name": "HUD boss name matches the stage boss on all stages",
+    "ok": true,
+    "info": "10 stages"
+   },
+   {
+    "name": "ST.5 (Wang Geon): Buddha barrier never triggers",
+    "ok": true,
+    "info": {
+     "boss": true,
+     "fortress": false,
+     "log": 0,
+     "on": false
+    }
+   },
+   {
+    "name": "ST.6 final boss: no Buddha barrier (PHASE 3: the blessing belongs to act 3)",
+    "ok": true,
+    "info": {
+     "boss": true,
+     "fortress": false,
+     "log": 0,
+     "on": false
+    }
+   },
+   {
+    "name": "ST.6 act 3 (Mongol general): Buddha barrier triggers on the mid-boss",
+    "ok": true,
+    "info": {
+     "on": true,
+     "name": "몽골 장수 살리타이",
+     "fortress": true,
+     "done": false,
+     "hp": 30,
+     "log": [
+      {
+       "ev": "barrier",
+       "hp": 30
+      }
+     ],
+     "bossFortress": false,
+     "arrow": false
+    }
+   },
+   {
+    "name": "ST.1 arena: roaming leftovers removed on entry",
+    "ok": true,
+    "info": {
+     "planted": 3,
+     "swept": 3,
+     "left": 0,
+     "boss": true
+    }
+   },
+   {
+    "name": "loader recovers after 2 failures (250 + 500 ms back-off)",
+    "ok": true,
+    "info": {
+     "ok": true,
+     "ms": 783,
+     "tried": 2,
+     "recovered": 1,
+     "giveUp": false,
+     "failed": 1,
+     "tried2": 3
+    }
+   },
+   {
+    "name": "loader gives up after 3 retries",
+    "ok": true,
+    "info": null
+   },
+   {
+    "name": "weapon tier 2 opens the 4th hit, tier 3 opens the 5th",
+    "ok": true,
+    "info": {
+     "lv1": 1,
+     "lv2": 3,
+     "lv3": 4
+    }
+   },
+   {
+    "name": "5th press runs the rush and fires the stage signature",
+    "ok": true,
+    "info": {
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      2
+     ],
+     "rushes": 12,
+     "sig": {
+      "kind": "hwangryong",
+      "tick": 6793,
+      "stage": 3
+     },
+     "sigLog": [
+      "hwacha",
+      "hwacha",
+      "hwacha",
+      "hwacha",
+      "hwacha",
+      "hwacha",
+      "hwacha",
+      "hwacha",
+      "hwacha",
+      "hwacha",
+      "hwangryong"
+     ],
+     "punch": {
+      "lvl": 3,
+      "tick": 6793
+     },
+     "poolDrawn": 714
+    }
+   },
+   {
+    "name": "ult takes over the screen (overlay + ribbons)",
+    "ok": true,
+    "info": {
+     "count": 1,
+     "drawn": 87
+    }
+   },
+   {
+    "name": "K.O. milestones 50 / 100 / 200 / 300",
+    "ok": true,
+    "info": {
+     "ko": 500,
+     "mile": [
+      50,
+      100,
+      200,
+      300,
+      500
+     ],
+     "mileDrawn": 308
+    }
+   }
+  ],
+  "feel": {
+   "cap": 28,
+   "maxAtk": 8,
+   "reinforceAt": 18,
+   "queueCd": 4,
+   "hitstop": {
+    "light": 2.4,
+    "heavy": 5.4,
+    "fin": 6.5,
+    "kill": 5.4
+   },
+   "shakePx": 12,
+   "ribbonMs": 280,
+   "mobDmgK": 0.35,
+   "wave0": [
+    24,
+    28,
+    28
+   ]
+  },
+  "hero7": {
+   "atk": 650,
+   "level": 13,
+   "p0": 1144
+  },
+  "st7": {
+   "ko": 448,
+   "waves": [
+    10,
+    11
+   ],
+   "hits": 1,
+   "ticks": 1500,
+   "samples": 1500,
+   "maxAlive": 28,
+   "avgAlive": 18.14,
+   "maxAttackers": 8,
+   "avgAttackers": 1.48,
+   "emptyPct": 2.1,
+   "battleTicks": 1500,
+   "battleAvgAlive": 18.14,
+   "battleAvgAttackers": 1.48
+  },
+  "scaling": {
+   "before": {
+    "JP_GUNNER": 21686,
+    "RONIN": 26023,
+    "SAMURAI": 41926,
+    "YARI": 30360
+   },
+   "afterSample": [
+    {
+     "unit": "YARI",
+     "hp": 30360,
+     "maxHp": 30360,
+     "dmg": 1.126,
+     "dmg0": 2.681,
+     "tactic": "pike",
+     "elite": false,
+     "mid": false,
+     "r41": 1,
+     "powerF": 1
+    },
+    {
+     "unit": "JP_GUNNER",
+     "hp": 21686,
+     "maxHp": 21686,
+     "dmg": 1.024,
+     "dmg0": 2.438,
+     "tactic": "ranged",
+     "elite": false,
+     "mid": false,
+     "r41": 1,
+     "powerF": 1
+    },
+    {
+     "unit": "RONIN",
+     "hp": 26023,
+     "maxHp": 26023,
+     "dmg": 0.594,
+     "dmg0": 1.414,
+     "tactic": "rusher",
+     "elite": false,
+     "mid": false,
+     "r41": 1,
+     "powerF": 1
+    },
+    {
+     "unit": "SAMURAI",
+     "hp": 41926,
+     "maxHp": 41926,
+     "dmg": 1.638,
+     "dmg0": 3.9,
+     "tactic": "heavy",
+     "elite": false,
+     "mid": false,
+     "r41": 1,
+     "powerF": 1
+    }
+   ],
+   "heroHitBefore": 10582,
+   "heroHitAfter": 11066,
+   "hitsToKillBefore": 2.01,
+   "hitsToKillAfter": 1.92,
+   "powerF": [
+    1,
+    1,
+    1
+   ]
+  },
+  "roam": {
+   "maxRoam": 0,
+   "log": [
+    {
+     "era": 3,
+     "zone": 1,
+     "k": 0,
+     "x": 2330,
+     "n": 0,
+     "tick": 2072,
+     "r41": "rest"
+    },
+    {
+     "era": 3,
+     "zone": 1,
+     "k": 1,
+     "x": 2739,
+     "n": 0,
+     "tick": 2080,
+     "r41": "rest"
+    }
+   ],
+   "restDrops": 1,
+   "story": {
+    "era": 3,
+    "zone": 1,
+    "k": 1,
+    "warn": null,
+    "text": "📜 660년 황산벌 — 김유신의 신라군과 계백의 백제 결사대 5천이 맞섰어요. 화랑 관창의 용기가 신라군을 일으켰지요.",
+    "tick": 2080,
+    "r41": "rest"
+   }
+  },
+  "bossNames": {
+   "3": {
+    "hud": "ERA BOSS 당나라 대총관 소정방",
+    "name": "당나라 대총관 소정방",
+    "ok": true
+   },
+   "4": {
+    "hud": "ERA BOSS 거란군 선봉 대장",
+    "name": "거란군 선봉 대장",
+    "ok": true
+   },
+   "5": {
+    "hud": "ERA BOSS 후백제 왕 신검",
+    "name": "후백제 왕 신검",
+    "ok": true
+   },
+   "6": {
+    "hud": "ERA BOSS 홍건적 대장 파두반",
+    "name": "홍건적 대장 파두반",
+    "ok": true
+   },
+   "7": {
+    "hud": "ERA BOSS 왜군 총대장 우키타 히데이에",
+    "name": "왜군 총대장 우키타 히데이에",
+    "ok": true
+   },
+   "8": {
+    "hud": "ERA BOSS 우금치의 일본군 지휘관",
+    "name": "우금치의 일본군 지휘관",
+    "ok": true
+   },
+   "9": {
+    "hud": "ERA BOSS 일본군 간도 토벌대장",
+    "name": "일본군 간도 토벌대장",
+    "ok": true
+   },
+   "10": {
+    "hud": "ERA BOSS 조선총독부 최종 사령관 PHASE 1/3",
+    "name": "조선총독부 최종 사령관",
+    "ok": true
+   },
+   "11": {
+    "hud": "ERA BOSS 청 팔기군 대장 용골대",
+    "name": "청 팔기군 대장 용골대",
+    "ok": true
+   },
+   "12": {
+    "hud": "ERA BOSS 미군 상륙 부대 지휘관",
+    "name": "미군 상륙 부대 지휘관",
+    "ok": true
+   }
+  },
+  "buddha": {
+   "wanggeon": {
+    "boss": true,
+    "fortress": false,
+    "log": 0,
+    "on": false
+   },
+   "goryeoWar": {
+    "boss": true,
+    "fortress": false,
+    "log": 0,
+    "on": false
+   },
+   "mongolAct": {
+    "on": true,
+    "name": "몽골 장수 살리타이",
+    "fortress": true,
+    "done": false,
+    "hp": 30,
+    "log": [
+     {
+      "ev": "barrier",
+      "hp": 30
+     }
+    ],
+    "bossFortress": false,
+    "arrow": false
+   }
+  },
+  "arena": {
+   "planted": 3,
+   "swept": 3,
+   "left": 0,
+   "boss": true
+  },
+  "retry": {
+   "ok": true,
+   "ms": 783,
+   "tried": 2,
+   "recovered": 1,
+   "giveUp": false,
+   "failed": 1,
+   "tried2": 3
+  },
+  "tiers": {
+   "lv1": 1,
+   "lv2": 3,
+   "lv3": 4
+  },
+  "signature": {
+   "steps": [
+    1,
+    2,
+    3,
+    4,
+    2
+   ],
+   "rushes": 12,
+   "sig": {
+    "kind": "hwangryong",
+    "tick": 6793,
+    "stage": 3
+   },
+   "sigLog": [
+    "hwacha",
+    "hwacha",
+    "hwacha",
+    "hwacha",
+    "hwacha",
+    "hwacha",
+    "hwacha",
+    "hwacha",
+    "hwacha",
+    "hwacha",
+    "hwangryong"
+   ],
+   "punch": {
+    "lvl": 3,
+    "tick": 6793
+   },
+   "poolDrawn": 714
+  },
+  "ult": {
+   "count": 1,
+   "drawn": 87
+  },
+  "ko": {
+   "ko": 500,
+   "mile": [
+    50,
+    100,
+    200,
+    300,
+    500
+   ],
+   "mileDrawn": 308
+  },
+  "pass": true,
+  "failed": []
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 1366,
+ "sec": 213.1
+}

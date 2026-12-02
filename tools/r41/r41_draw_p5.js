@@ -163,11 +163,8 @@
         c.restore();
         g.r41bannerDrawn = (g.r41bannerDrawn || 0) + 1;
       };
-      // 1945 최종 사령관: 기갑 대장군의 전투 틀(3페이즈)을 그대로 쓰고 자세 이름만 새 원화로 — 1P 참격 · 돌진 = slash / 2P 제압 사격 = gun / 3P 폭주 = burst
+      // 1945 최종 사령관: 3페이즈 체력 틀만 기갑 대장군과 함께 쓰고, 패턴 · 예고 문구 · 연출 · 자세는 전용(r41F45Sig · r41F45Fx · r41F45Pose — r41_draw_p5b.js)
       const r41FinalPose = (f0) => (b, g) => {
         const o = f0(b, g);
-        if (R39_CUR_STAGE !== 10 || !r41Has("assets/boss/st11_boss_final1945_idle.webp")) return o;
-        const n = o.name;
-        o.name = n === "laser360" ? "burst" : n === "smash" ? (b.phase || 0) >= 1 ? "gun" : "slash" : n === "charge" ? "slash" : n === "walk1" ? "walk" : n === "walk2" ? "idle" : n;
-        return o;
+        return r41F45On() ? r41F45Pose(b, g, o) : o;
       };

@@ -1,0 +1,42 @@
+{
+ "script": "qa40_run.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": false,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "summary": {
+   "a": {
+    "items": 13,
+    "fails": [],
+    "ms": 6309
+   }
+  },
+  "detail": {
+   "a": {
+    "syntax": true,
+    "titleButtons": true,
+    "tabs4": true,
+    "cards11": true,
+    "libBgOpaque": true,
+    "rowScrolls": true,
+    "deck13": true,
+    "confuse16": true,
+    "rushTab": true,
+    "exportOk": true,
+    "importOk": true,
+    "importBadRejected": true,
+    "crackSealed2": true,
+    "fails": [],
+    "ms": 6309
+   }
+  }
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 173,
+ "sec": 17.8
+}

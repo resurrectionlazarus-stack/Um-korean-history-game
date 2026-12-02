@@ -408,7 +408,8 @@ def p5_art(B):
         if (firing && !R41_GAT.full) {
           const f = (g.tick >> 1) & 1 ? "fire2" : "fire1";""")
     # 김좌진: 사격 자세(shoot) · 어재연 표기 · 최종 사령관 자세
-    rep("""      e.pose = e.atk > 0 || aim ? "atk1" : "idle";""", """      e.pose = e.atk > 0 || aim ? r41HasPose(e, "shoot") ? "shoot" : "atk1" : "idle"; // [R41 P5]""")
+    rep("""      e.pose = e.atk > 0 || aim ? "atk1" : "idle";""", """      e.pose = e.atk > 0 ? r41HasPose(e, "shoot") ? "shoot" : "atk1" : e.mv > 0 && r41HasPose(e, "walk") ? "walk" : aim ? r41HasPose(e, "shoot") ? "shoot" : "atk1" : "idle"; // [R41 P5] 쏘는 순간 · 서서 겨눌 때 = shoot · 자리를 옮길 때 = walk(걷는 동안은 한 장을 유지 — 몸은 lift 로 출렁인다)
+      if (e.pose === "walk") J.walk = (J.walk || 0) + 1;""")
     rep("""eraObjOf().heroTitle = "진무중군 어재연 (임시 원화: 홍범도)";""", """eraObjOf().heroTitle = r41Tmp("진무중군 어재연", "assets/hero/st09_eojaeyeon_run.webp", "임시 원화: 홍범도");""")
     rep("""      BOSS_POSE.r40foot = r40FootBossPose; // [R40 P6] 새 도보 보스 · 5자세 중간보스""", """      BOSS_POSE.r40foot = r40FootBossPose; // [R40 P6] 새 도보 보스 · 5자세 중간보스
       BOSS_POSE.mech = r41FinalPose(BOSS_POSE.mech); // [R41 P5] 1945 최종 사령관(기갑 대장군의 3페이즈 틀 · 새 6자세)""")
@@ -554,3 +555,9 @@ def apply(B):
     p5_combat(B)
     p5_ui(B)
     p5_misc(B)
+    # P5-B(최종 통합 마감) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5b.py
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("r41_p5b", os.path.join(HERE, "r41_p5b.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_b(B)

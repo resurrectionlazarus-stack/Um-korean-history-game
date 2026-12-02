@@ -1,0 +1,40 @@
+{
+ "script": "qa40_run.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": false,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "summary": {
+   "d": {
+    "items": 11,
+    "fails": [],
+    "ms": 67519
+   }
+  },
+  "detail": {
+   "d": {
+    "started": true,
+    "seaSunk": true,
+    "siegeWaves": true,
+    "uprising": true,
+    "alliesFight": true,
+    "jangtaeRoll": true,
+    "jangtaeBlock": true,
+    "stage10Map": true,
+    "signal": true,
+    "yangyoMap": true,
+    "refugeeFollow": true,
+    "fails": [],
+    "ms": 67519
+   }
+  }
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 620,
+ "sec": 78.9
+}

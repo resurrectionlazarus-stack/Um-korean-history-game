@@ -195,6 +195,15 @@ NEED = {
         ("ST.11 최종 사령관(alignWalk) · 새 배경 · 병종 갈래 · 개틀링 통째 스왑", [r'st11_boss_final1945: \{ role: "boss", kind: "mech", poses: \["idle", "slash", "gun", "burst", "hit"\], extra: \["walk"\],[^\n]*alignWalk: true', r"BOSS_POSE\.mech = r41FinalPose\(BOSS_POSE\.mech\);", r'"st04_bg_cheonmun"', r'"st05_bg_geumsansa"', r'"st08_bg_jeongmyo"', r'"st09_bg_jeonju"', r'var R41_MOB_ACT = \{ 4: \{ 3: "khitan" \} \};', r"const f41 = R41_GAT\.full && firing"]),
         ("타이틀 키아트 · HUD 초상화 · 프롭 원화 · 성물 13 / 유물 webp · 무기 보상 12", [r"bg/title_keyart_r41\.webp", r'"data-testid": "hud-face"', r'"data-testid": "hud-danbi"', r"var R41_PROP = \{", r'\{ id: "uibomb", n: 13,', r'relicIconUrl = \(id\) => ASSET_BASE \+ "relic/" \+ id \+ \(r41Has\(', r'var R41_WEAPON_REWARD = \{ 4: \["st04_w_t2_cheonmun", "st04_w_t3_jujak"\]']),
         ("289장 + BGM 12곡: pack41 = 디스크 = MANIFEST · 리터치 15 · 고아 파일 0 · 파생 수치(r41)", lambda: _p5_assets_ok()),
+        # ── P5-B(최종 통합 마감 · tools/r41/r41_p5b.py)
+        ("P5-B 레벨 기반 콤보 단수(3단 → Lv.6 4단 → Lv.12 5단) · 무기 등급 선행 해금(TI.2 / TI.3) · 공명 ×1.12", [r"var R41_COMBO = \{ lv4: 6, lv5: 12, tier4: 2, tier5: 3, resoK: 1\.12 \};", r"r41Lv = \(g\) => \{ const m = r41ComboSt\(g\)\.max;", r"dmgRatio = r9\.ratio \* r41ResoK\(g\);", r"SKILL_UNLOCKS\[R41_COMBO\.lv4\] = \{", r"SKILL_UNLOCKS\[R41_COMBO\.lv5\] = \{", r"delete SKILL_UNLOCKS\[4\];", r"const r41ComboWatch = \(g\) => \{"]),
+        ("P5-B 콤보 3 · 4 · 5단 타격 계층(히트스톱 5.4 / 7.2 / 9f = 90 / 120 / 150ms · 셰이크 · 킥 · 줌 · 수묵 굵기 / 겹)", [r"3: \{ stop: 5\.4, trauma: 0\.62, kick: 6,", r"4: \{ stop: 7\.2, trauma: 0\.9, kick: 9,", r"5: \{ stop: 9, trauma: 1, kick: 12,", r"r41StepPunch\(g, p, p\.facing, finHit, heavyHit\);", r"r41StepFeel\(g, p, step, hitAny\);", r"const SK41 = r41StepInk\(g, p\);", r"r41InkEcho\(g, p, o, e, SK41, now\);", r"p\._r41fin5 = last;"]),
+        ("P5-B 척준경(ST.6): 공격 간격 ×0.8 · 선딜 단축 · 연속 베기(cleave_hit) · 선봉 돌파(charge 2격) · 청룡 3연 파동(dragon_stance)", [r"var R41_CHEOK = \{ stage: 6, durK: 0\.8,", r"r41CheokT\(g, T, step\);", r"if \(r41Cheok\(\)\) r41CheokCleave\(g, p\);", r"if \(r41Cheok\(\)\) r41CheokDash\(g, p\);", r"if \(r41Cheok\(\)\) r41CheokRam\(g\);", r"if \(r41Cheok\(\)\) r41CheokDragon\(g, true\);", r"if \(r41Cheok\(\)\) r41CheokDragon\(g, false\);"]),
+        ("P5-B 스테이지 압박(ST.6 · ST.7): 재공격 · 예고 · 동시 공격 · 엇박자 마디(원거리 → 근접 → 특수) · 증원 돌격 · 동래성 총공세", [r"6: \{ cdK: 0\.72, teleK: 0\.92,", r"7: \{ cdK: 0\.74, teleK: 0\.9,", r'var R41_BEAT = \["ranged", "melee", "special"\];', r"r41PressSpawn\(g, en\);", r"\* R38_MOB_CD_K \* \(en\.r41cdK \|\| 1\)\);", r"en\.r41teleK && t\.t > 12", r"const r41PressTick = \(g\) => \{", r"siege: \[1200, 2400, 3120\]"]),
+        ("P5-B 미구현 연결 4건: 이성계 저격 전경 원화 · 최종 사령관 전용 패턴 / 페이즈 표 · 김좌진 walk · 행주 백성 투석", [r"if \(!r41SnipeFg\(S, N, now, pull\)\) c40Fig\(", r"const r41F45Sig = \(g, b, p, pat\) => \{", r"if \(r41F45Sig\(g, b, p, pat\)\) return;", r'if \(tl\.fx && tl\.fx\.indexOf\("f45"\) === 0\) return r41F45Fx\(g, b, tl\);', r"const P = r41F45Phase\(g, b, n\) \|\| FINAL_BOSS_PHASES\[n\];", r'r41HasPose\(e, "walk"\) \? "walk"', r"if \(K\.thrower\) r41StoneThrow\(g, e, en,", r"overlay\.push\(\(o\) => drawR41P5b\(g, o\)\);"]),
+        ("P5-B 최종 사령관 문구: 전용 예고 7종 · 기갑 대장군의 낱말(장갑 · 동력로 · 광선 · 해머) 없음", lambda: _f45_text_ok()),
+        ("P5-B UI: 스킨 범위 · K.O. 우측 상단 엠블럼 · 누적 구간 7단 · 화면 중앙 콜아웃 · 콤보 단수 표시 · 옛 시작 토스트 대체", [r'<style id="r41-ui">', r'"data-r41ui": "1"', r"r41KoEl\(hud\), ", r"r41ComboEl\(hud\), ", r"r41PadPips\(hud\),", r"r41CallEl\(r41Call, gameState\),", r"r41OnEngageP5b\(g, zi\);", r"var R41_KO_DOM = true;", r"R41_KO_MILE\.push\(500, 750, 1000\);", r"if \(!R41_CALL\.on\) setStageToast\(", r"var R41_CALL = \{ on: true, ms: 1900,"]),
+        ("P5-B UI 스킨 CSS(tools/r41/r41_css.css)가 빌드에 그대로 들어감 · 콜아웃은 pointer-events: none", lambda: _css41_ok()),
     ],
 }
 
@@ -209,6 +218,23 @@ def _bgm_ok():
             if f not in man or man[f].get("bytes") != len(b) or pack.get(f, {}).get("sha256") != hashlib.sha256(b).hexdigest():
                 return False
         return True
+    except Exception:
+        return False
+
+
+def _f45_text_ok():
+    m = re.search(r"\n  var R41_F45 = \{[\s\S]*?\n  \};", t)
+    if not m:
+        return False
+    blk = m.group(0)
+    labels = re.search(r"labels: \{([^}]*)\}", blk)
+    return bool(labels) and len(re.findall(r'f45[a-z]+: "', labels.group(1))) == 7 and not re.search(r"장갑|동력로|광선|해머|기관총", blk)
+
+
+def _css41_ok():
+    try:
+        css = open(os.path.join(here, "r41_css.css"), encoding="utf-8").read().rstrip("\n")
+        return css in t and bool(re.search(r"\.r41-call\{[^}]*pointer-events:none", css)) and bool(re.search(r"\.r41-ko\{", css))
     except Exception:
         return False
 
@@ -249,7 +275,7 @@ for ph in range(1, phase + 1):
 
 # ── ③ 정적 CSS(Tailwind JIT 없음 — 새 클래스는 tools/r40/r40_css.css · tools/r41/r41_css.css 에 직접)
 print("== ③ 정적 CSS 클래스 점검 ==")
-srcs = sorted(os.path.join(here, f) for f in os.listdir(here) if re.match(r"r41_(app|mod|draw)_p\d+\.js$|r41_p\d+\.py$", f))
+srcs = sorted(os.path.join(here, f) for f in os.listdir(here) if re.match(r"r41_(app|mod|draw)_p\d+b?\.js$|r41_p\d+b?\.py$", f))
 r2 = run([os.path.join(here, "..", "r40", "css_audit.py"), os.path.join(root, "index.html")] + srcs)
 miss = [ln for ln in r2.stdout.splitlines() if ln.startswith("MISSING")]
 chk("css_audit(R41 UI 클래스가 모두 정적 CSS 에 있음)", r2.returncode == 0, (r2.stdout.strip().splitlines() or [""])[0] + ("" if not miss else " · " + " / ".join(m.split()[1] for m in miss[:8])))
@@ -296,7 +322,7 @@ if "--evidence" in sys.argv:
             n, nf = 1, 0 if r else 1
         tot += n
         chk("증거 " + f, nf == 0 and not bad and n > 0, "%d항목 · 실패 %d" % (n, nf) + (" · " + ",".join(bad) if bad else ""))
-    chk("증거 파일 묶음(부팅 · 타이틀 · P1~P5 · R40 회귀 a~e)", len(names) >= 13, "%d개 · 검사 %d항목" % (len(names), tot))
+    chk("증거 파일 묶음(부팅 · 타이틀 · P1~P5 · 이어하기 · 압박 A/B · R40 회귀 a~e)", len(names) >= 15, "%d개 · 검사 %d항목" % (len(names), tot))
 
 print("== ⑦ 크기 ==")
 n41 = len(re.findall(r"\[R41( P\d)?\]", t))

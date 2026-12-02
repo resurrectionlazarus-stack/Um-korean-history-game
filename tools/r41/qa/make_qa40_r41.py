@@ -15,6 +15,8 @@ R41_CINES = '"samgukyusa", "daeyaseong", "cheonghaejin", "balhae_found", "gochan
 
 EDITS = [
     # (원문, 바꾼 글, 까닭)
+    ('r.deck12 = qa("[data-relic]").length === 12;', 'r.deck13 = qa("[data-relic]").length === 13;',
+     "R41 P5-A: 성물 13종(옛 12종 그대로 + 「의열단 폭탄」 신설 — check41 의 성물 대체 항목과 같은 까닭)"),
     ('r.cards10 = qa("[data-stage]").length === 10 && qa(\'[data-unlocked="1"]\').length === 1;',
      'r.cards11 = qa("[data-stage]").length === 11 && qa(\'[data-unlocked="1"]\').length === 1;',
      "R41: 연표 카드 11장(8번 호란 · 양요가 새로 생김)"),

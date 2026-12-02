@@ -1,0 +1,154 @@
+{
+ "script": "qa_p3_siege60.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "pass": 6,
+  "total": 6,
+  "fails": [],
+  "checks": [
+   {
+    "name": "60초(3600틱) 내내 수성전이 이어진다 — 시간 건너뛰기 없음",
+    "ok": true,
+    "detail": {
+     "tAtSampleEnd": 3540,
+     "endedAt": 3600,
+     "per10": [
+      {
+       "sec": 10,
+       "alive": 23,
+       "allies": 6,
+       "ko": 171,
+       "falls": 2
+      },
+      {
+       "sec": 20,
+       "alive": 18,
+       "allies": 6,
+       "ko": 356,
+       "falls": 8
+      },
+      {
+       "sec": 30,
+       "alive": 23,
+       "allies": 5,
+       "ko": 569,
+       "falls": 12
+      },
+      {
+       "sec": 40,
+       "alive": 13,
+       "allies": 1,
+       "ko": 777,
+       "falls": 19
+      },
+      {
+       "sec": 50,
+       "alive": 18,
+       "allies": 0,
+       "ko": 990,
+       "falls": 20
+      }
+     ]
+    }
+   },
+   {
+    "name": "60초 평균 물량: 동시 최대 25~30 · 전투 평균 12 이상 · 빈 화면 3% 미만",
+    "ok": true,
+    "detail": {
+     "maxAlive": 28,
+     "avgAlive": 18.53,
+     "emptyPct": 0.6,
+     "maxAttackers": 8,
+     "avgAttackers": 1.41
+    }
+   },
+   {
+    "name": "60초 동안 K.O. 가 계속 오른다(무쌍)",
+    "ok": true,
+    "detail": {
+     "ko": 1186,
+     "per10": [
+      171,
+      356,
+      569,
+      777,
+      990
+     ]
+    }
+   },
+   {
+    "name": "군민이 실제로 맞고 · 밀리고 · 쓰러진다(쓰러진 수 1명 이상)",
+    "ok": true,
+    "detail": {
+     "hits": 60,
+     "by": {
+      "melee": 58,
+      "shot": 2
+     },
+     "falls": 20,
+     "needFalls": 1,
+     "kbTicks": 474,
+     "maxAlliesAtOnce": 8,
+     "maxDownAtOnce": 8,
+     "spawned": 20
+    }
+   },
+   {
+    "name": "60초 → 강제 암전 → 절망 컷신(3컷)",
+    "ok": true,
+    "detail": {
+     "state": "CINEMA",
+     "key": "imjin_despair",
+     "n": 3,
+     "siegeLog": [
+      {
+       "tick": 3835,
+       "t": 3600,
+       "falls": 20,
+       "hits": 60,
+       "ko": 1196,
+       "alive": 23,
+       "maxAlive": 28
+      }
+     ]
+    }
+   },
+   {
+    "name": "3컷을 차례로 본 뒤 2막(평양성)으로",
+    "ok": true,
+    "detail": {
+     "seen": [
+      "imjin_despair:0",
+      "imjin_despair:1",
+      "imjin_despair:2"
+     ],
+     "zone": 1,
+     "phase": "done",
+     "state": "PLAYING"
+    }
+   }
+  ],
+  "sample": {
+   "ticks": 3528,
+   "samples": 3528,
+   "maxAlive": 28,
+   "avgAlive": 18.53,
+   "maxAttackers": 8,
+   "avgAttackers": 1.41,
+   "emptyPct": 0.6,
+   "battleTicks": 3528,
+   "battleAvgAlive": 18.53,
+   "battleAvgAttackers": 1.41
+  }
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 286,
+ "sec": 156.0
+}

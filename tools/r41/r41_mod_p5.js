@@ -258,7 +258,7 @@
     const F = A.frames;
     if ((p.y > 8 || p.plunge) && F.air_atk) return { prep: "air_atk", chain: ["air_atk"], key: "atk1", shoot: false, r41: "air", prepT: 0, hold: 99 };
     if (p._atkSrc !== "combo") return null;
-    const name = p.rush ? p._fin ? "atk5_fin" : null : p._fin || p.comboStep === 4 ? "atk4_heavy" : p.comboStep === 3 ? "atk3" : null;
+    const name = p.rush || p._r41fin5 ? p._fin ? "atk5_fin" : null : p._fin || p.comboStep === 4 ? "atk4_heavy" : p.comboStep === 3 ? "atk3" : null; // _r41fin5 = 5단 마무리의 잔심(p.rush 가 풀린 뒤에도 atk5_fin 유지)
     if (!name || !F[name]) return null;
     return { prep: F.atk_prep ? "atk_prep" : name, chain: [name], key: name === "atk3" ? "atk1" : "atk2", shoot: false, r41: name, prepT: R41_CHOREO.prepT, hold: R41_CHOREO.hold };
   };

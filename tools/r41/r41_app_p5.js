@@ -15,13 +15,18 @@
       return "atk_prep";
     };
     // 콤보 수묵 이펙트(원화): 3타 = 초승달 호 · 4타 = 회전 고리 — 주인공 색에 묻히지 않게 일반 합성(먹색이 살아 있다)
+    //  크기는 단수별 타격 계층(R41_STEP.fx)을 따른다 — 3단 < 4단 < 5단. 코드 그림 층(충격 고리 · 잔상 · 공명)은 r41StepFx(r41_app_p5b.js)
     const r41ComboFx = (g, p, step) => {
-      const e = step === 3 ? r40Fx("r41_fx_combo3_arc", p.x + p.facing * 74, p.z, p.y + 64, 0.8, 14, 0, p.facing, 2, 1.12) : step === 4 ? r40Fx("r41_fx_combo4_spin", p.x, p.z, p.y + 58, 0.7, 16, 0, p.facing, 2, 1.2) : null;
+      const k = (R41_STEP[step] || { fx: 1 }).fx;
+      const e = step === 3 ? r40Fx("r41_fx_combo3_arc", p.x + p.facing * 74, p.z, p.y + 64, 0.8, 14, 0, p.facing, 2, k) : step === 4 ? r40Fx("r41_fx_combo4_spin", p.x, p.z, p.y + 58, 0.7, 18, 0, p.facing, 2, k) : null;
       if (e) g.r41cfx = (g.r41cfx || 0) + 1;
+      if (step >= 3) r41StepFx(g, p, step);
     };
     // 5타 마무리: 땅이 갈라지는 크레이터 + 성물 「의열단 폭탄」의 추가 폭발
     const r41FinFx = (g, p) => {
-      if (r40Fx("r41_fx_combo5_crater", p.x + p.facing * 150, p.z, 8, 0.85, 26, 0, p.facing, 2, 1.15)) g.r41cfx = (g.r41cfx || 0) + 1;
+      if (r40Fx("r41_fx_combo5_crater", p.x + p.facing * 150, p.z, 8, 0.85, 28, 0, p.facing, 2, R41_STEP[5].fx)) g.r41cfx = (g.r41cfx || 0) + 1;
+      r41StepFx(g, p, 5);
+      r41StepFeel(g, p, 5, true);
       r41UiBomb(g, p.x + p.facing * 170, p.z);
     };
     const r41UiBomb = (g, x, z) => {

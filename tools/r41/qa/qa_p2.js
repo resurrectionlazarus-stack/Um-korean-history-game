@@ -127,7 +127,12 @@ for (const C of CASES) {
   X.samplers.splice(X.samplers.indexOf(watcher), 1);
   const st = D.r41gun().stat;
   chk(tag + ": melee hitbox calls = 0, slash ribbons = 0 over the whole run", st.melee === 0 && st.slash === 0 && W.maxRibbonSlashes === 0 && W.maxInkLive === 0 && W.maxEll === 0, { melee: st.melee, slash: st.slash, watch: W });
-  chk(tag + ": the melee frame (atk1) is never drawn", W.atk1Frames === 0, W.poses);
+  // P2 (temporary R40 art): atk1 was a sword swing and had to stay unused. P5-A (289-file pack): the gun heroes have their own 18-pose
+  // sets where atk1 = standing aimed shot, drawn with the separate gun rig — so the rule is now "only gun-set poses, and the rig is on every frame".
+  { const P5 = typeof D.r41p5 === "function" ? D.r41p5() : null; const rig = !!(P5 && P5.hero && P5.hero.gun && P5.hero.tiers === 3);
+    const GUNSET = ["idle", "run", "run2", "run3", "run4", "run5", "run6", "run7", "run8", "atk1", "atk2", "atk3", "atk_prep", "atk4_heavy", "atk5_fin", "air_atk", "ult_cast", "hit"];
+    const stray = Object.keys(W.poses).filter((k) => !GUNSET.includes(k));
+    chk(tag + ": only gun-set poses are drawn (atk1 = aimed shot with the gun rig; no sword frame)", rig ? stray.length === 0 && P5.gun.n > 0 && P5.gun.hidden < P5.gun.n * 0.2 : W.atk1Frames === 0, { rig, stray, gun: P5 && P5.gun && { n: P5.gun.n, hidden: P5.gun.hidden }, poses: W.poses }); }
   chk(tag + ": gun FX drawn", D.r41gun().drawn > 0, D.r41gun().drawn);
 }
 // sword heroes are untouched: melee still works on a sword stage

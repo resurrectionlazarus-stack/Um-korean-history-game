@@ -243,7 +243,9 @@ await run("st7", async () => {
   const art = D.r40art();
   ck("ST.7 2막 평양성: 조선 · 명 연합군(명군 5 + 조선군 3)", al.filter((a) => a.kind === "ming").length >= 5 && al.filter((a) => a.kind === "uib").length >= 3, al.map((a) => a.kind));
   await T.frames(30);
-  ck("ST.7 예약 원화(명 원군 · 평양성 배경) 미투입 → 먹 실루엣 폴백 · 요청 없음", !art.props.includes("st07_ming_ally") && !art.plates.includes("pyongyang") && (g.r41figDrawn || 0) > 0, { props: art.props, plates: art.plates, figDrawn: g.r41figDrawn || 0 });
+  // P5-A: the 289-file pack brought the Ming ally art -> drawn from art (no ink-silhouette fallback). Without the art the fallback must draw.
+  { const hasMing = art.props.includes("st07_ming_ally");
+    ck("ST.7 2막 명 원군: 원화가 있으면 원화로(먹 실루엣 0) · 없으면 먹 실루엣 폴백", hasMing ? (g.r41figDrawn || 0) === 0 && art.plates.includes("pyongyang") : (g.r41figDrawn || 0) > 0, { hasMing, props: art.props, plates: art.plates, figDrawn: g.r41figDrawn || 0 }); }
   const m1 = await untilMid(); await T.ticks(10);
   ck("ST.7 2막 보스 = 왜장 고니시 유키나가", !!m1 && /고니시/.test(m1.name), m1 && m1.name);
   // ── 3막 행주: 의병 봉기 + 화차

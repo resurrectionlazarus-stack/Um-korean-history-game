@@ -16,7 +16,7 @@ if (on(1)) {
   const r = D.r41();
   out.feel = { cap: r.cap, maxAtk: r.maxAtk, reinforceAt: r.reinforceAt, queueCd: r.queueCd, hitstop: r.hitstop, shakePx: r.feel.shakePx, ribbonMs: r.feel.ribbonMs, mobDmgK: r.feel.mobDmgK, wave0: r.wave0 };
   chk("ST.7 cap 25~30", r.cap >= 25 && r.cap <= 30, r.cap);
-  chk("max attackers 6~7", r.maxAtk >= 6 && r.maxAtk <= 7, r.maxAtk);
+  chk("max attackers 6~8 (P5-B: the Imjin stage pressure adds one — 7 -> 8)", r.maxAtk >= 6 && r.maxAtk <= 8, r.maxAtk);
   chk("queue release 4~5 ticks", r.queueCd >= 4 && r.queueCd <= 5, r.queueCd);
   chk("hit-stop light 40ms / heavy 90ms / fin 90~110ms / kill 90~110ms", Math.abs(r.hitstop.light * 16.667 - 40) < 1 && Math.abs(r.hitstop.heavy * 16.667 - 90) < 1 && r.hitstop.fin * 16.667 >= 90 && r.hitstop.fin * 16.667 <= 110 && r.hitstop.kill * 16.667 >= 90 && r.hitstop.kill * 16.667 <= 110, r.hitstop);
   chk("shake peak 12px · ribbon 280ms", r.feel.shakePx === 12 && r.feel.ribbonMs === 280);
@@ -38,7 +38,8 @@ if (on(2)) {
   // R40 baseline (X-ray, same kind of bot): 3.94 alive on average in ST.7 — the bot is a perfect, tireless attacker, so this is a lower bound for a child
   chk("ST.7 average alive in zone battles >= 10 (R40: 3.94)", s.battleAvgAlive >= 10, s.battleAvgAlive);
   chk("K.O. counter increases with kills", r.ko - ko0 >= 10, r.ko - ko0);
-  chk("K.O. HUD drawn", r.koDrawn > 0, r.koDrawn);
+  // P5-B: the K.O. number is a DOM emblem at the top right (the canvas keeps only the milestone ink flash)
+  { await T.frames(8); const el = document.querySelector('[data-testid="hud-ko"]'); chk("K.O. HUD drawn (top-right emblem shows the count)", r.koDrawn > 0 && !!el && Math.abs(+el.dataset.ko - G().stats.ko) <= 3, { koDrawn: r.koDrawn, dom: el && el.dataset.ko, ko: G().stats.ko }); }
   chk("ink ribbons drawn", r.inkDrawn > 0 && r.inkCount > 0, { ink: r.inkCount, drawn: r.inkDrawn });
 }
 
@@ -66,7 +67,9 @@ if (on(3)) {
   chk("mob HP does not follow hero growth", a.length > 0 && b.length > 0 && diff.length === 0, { compared: b.length, changed: diff.length });
   chk("mobs die in 1~2 hits after growth", out.scaling.hitsToKillAfter != null && out.scaling.hitsToKillAfter <= 2.05, out.scaling.hitsToKillAfter);
   chk("mobs take 2~3 basic hits at stage entry", out.scaling.hitsToKillBefore != null && out.scaling.hitsToKillBefore >= 1.2 && out.scaling.hitsToKillBefore <= 3.2, out.scaling.hitsToKillBefore);
-  chk("mob damage multiplier is 35% of before (machine-gun nests keep 100%)", b.length > 0 && b.every((m) => m.tactic === "mg" ? Math.abs(m.dmg / m.dmg0 - 1) < 0.01 : Math.abs(m.dmg / m.dmg0 - 0.35) < 0.01), b.slice(0, 3).map((m) => [m.unit, m.dmg0, m.dmg]));
+  // P5-B: the pressure stages (ST.6 / ST.7) multiply the 35% by their dmgK (x1.2 -> 42%); every other stage stays at 35%
+  { const K = typeof D.r41p5b === "function" && D.r41p5b().press ? D.r41p5b().press.dmgK : 1; const want = 0.35 * K;
+    chk("mob damage multiplier is 35% of before x the stage pressure (machine-gun nests keep 100%)", b.length > 0 && Math.abs(want - 0.42) < 0.001 && b.every((m) => m.tactic === "mg" ? Math.abs(m.dmg / m.dmg0 - 1) < 0.01 : Math.abs(m.dmg / m.dmg0 - want) < 0.01), { want, sample: b.slice(0, 3).map((m) => [m.unit, m.dmg0, m.dmg]) }); }
 }
 
 // ── 4. roaming ambush removed: walking between zones spawns no enemies, drops a heal item, tells the story

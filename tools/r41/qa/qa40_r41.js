@@ -1,4 +1,4 @@
-// 자동 생성: tools/r41/qa/make_qa40_r41.py — tools/r40/qa40_console.js 를 R41 스테이지 배치에 맞춘 판(치환 12곳 · 까닭은 생성 스크립트에)
+// 자동 생성: tools/r41/qa/make_qa40_r41.py — tools/r40/qa40_console.js 를 R41 스테이지 배치에 맞춘 판(치환 13곳 · 까닭은 생성 스크립트에)
 // R40 통합 QA — 브라우저 콘솔용(테스트 부팅 페이지 /tools/r40/shimboot.html#/shinsi-R40/index.html 에서 붙여 넣는다).
 // window.__QA40.a() ~ .e() 를 차례로 await 한다(built-in 브라우저의 javascript_tool 은 호출당 45초 제한이라 다섯 토막).
 //   a 세이브 · 서고 / b 성물 12종 · 갈림길 / c 컷신 9편 · 10.00초 저격 · 스테이지 전환 / d 전술 기믹 5종 / e 보스러시 3연승
@@ -33,7 +33,7 @@
     r.cards11 = qa("[data-stage]").length === 11 && qa('[data-unlocked="1"]').length === 1;
     r.libBgOpaque = getComputedStyle(q('[data-testid="library"]')).backgroundColor !== "rgba(0, 0, 0, 0)";
     r.rowScrolls = getComputedStyle(q('[data-testid="campaign-row"]')).overflowX === "auto";
-    Dv.r40lib("deck"); await sleep(200); r.deck12 = qa("[data-relic]").length === 12;
+    Dv.r40lib("deck"); await sleep(200); r.deck13 = qa("[data-relic]").length === 13;
     Dv.r40lib("cracks"); await sleep(200); q('[data-testid="confuse-toggle"]').click(); await sleep(150); r.confuse16 = /16세트 전체/.test(document.body.innerText);
     Dv.r40lib("rush"); await sleep(200); r.rushTab = !!q('[data-testid="rush-start"]');
     q('[data-testid="save-export"]').click(); await sleep(250);
@@ -154,6 +154,6 @@
     return out;
   };
   window.__QA40 = QA;
-  window.__QA40_R41 = 12;
+  window.__QA40_R41 = 13;
   return "QA40(R41 layout) ready — await __QA40.a() … __QA40.e(), __QA40.layout()";
 })();

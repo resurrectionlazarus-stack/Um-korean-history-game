@@ -1,0 +1,61 @@
+{
+ "script": "qa_p5.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.37",
+ "result": {
+  "pass": 4,
+  "total": 4,
+  "fails": [],
+  "checks": [
+   {
+    "name": "이어하기: 타이틀에 [이어하기] 버튼 · 화면 번호 STAGE 8(내부 12 = 2부)",
+    "ok": true,
+    "detail": {
+     "text": "▶ 이어하기 (STAGE 8 · 정사 · 286,900점)",
+     "run": {
+      "stage": 12,
+      "ko": 57,
+      "level": 23
+     }
+    }
+   },
+   {
+    "name": "타이틀 메뉴 스킨: [이어하기] 버튼이 각진 금장 판(clip-path)",
+    "ok": true,
+    "detail": {
+     "clip": "polygon(8px 0px, calc(100% - 8px) 0px, 1",
+     "radius": "0px"
+    }
+   },
+   {
+    "name": "이어하기: 8번 2부(양요 · 포수)에서 다시 시작 · K.O. 누계 복원",
+    "ok": true,
+    "detail": {
+     "id": 12,
+     "no": 8,
+     "leg": 2,
+     "gun": "posu",
+     "ko": 57,
+     "resumed": true
+    }
+   },
+   {
+    "name": "이어하기: 우측 상단 K.O. 엠블럼이 복원된 누계를 보여 준다",
+    "ok": true,
+    "detail": {
+     "ko": "57",
+     "text": "擊 K.O. 선봉 57 ▸ 100"
+    }
+   }
+  ]
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 303,
+ "sec": 28.1
+}

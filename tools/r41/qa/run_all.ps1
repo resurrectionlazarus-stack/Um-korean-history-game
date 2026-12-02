@@ -32,6 +32,7 @@ $p5 = (Test-Path (Join-Path $repo "tools\r41\qa\qa_p5.js")) -and [bool](Select-S
 if ($p5) {
   $jobs += @{ n = "qa_p5"; a = @("--js", "tools/r41/qa/qa_p5.js", "--profile", (Join-Path $tmp "qa_p5")) }
   $jobs += @{ n = "qa_p5_resume"; a = @("--js", "tools/r41/qa/qa_p5.js", "--nostart", "--arg", "{\`"step\`":\`"b\`"}", "--profile", (Join-Path $tmp "qa_p5")) }
+  if (Test-Path (Join-Path $repo "tools\r41\qa\qa_p5_press.js")) { $jobs += @{ n = "qa_p5_press"; a = @("--js", "tools/r41/qa/qa_p5_press.js") } }
 }
 foreach ($k in @("a", "b", "c", "d", "e")) {
   $jobs += @{ n = "qa40_r41_$k"; a = @("--real", "--nostart", "--pre", "tools/r41/qa/qa40_r41.js", "--js", "tools/r41/qa/qa40_run.js", "--arg", "{\`"parts\`":\`"$k\`"}", "--profile", (Join-Path $tmp "qa40_$k")) }
