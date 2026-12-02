@@ -8,7 +8,7 @@ const watch = async (n, taps, key) => { const L = []; for (let i = 0; i < n; i++
 await Q.stage(3); Q.deployHero(3);
 await T.ticks(20); await T.frames(6);
 let s = P5();
-ck("MANIFEST r41 파생 수치 읽음 · ST.3 주인공 새 자세 포함 · 안무 켜짐", s.rig && s.hero && s.hero.choreo && s.hero.poses >= 18 && s.hero.poseDX.atk3 === 73, s.hero);
+ck("MANIFEST r41 파생 수치 읽음 · ST.3 주인공 새 자세 포함 · 안무 켜짐", s.rig && s.hero && s.hero.choreo && s.hero.poses >= 18 && s.hero.poseDX.atk3 === 44, s.hero); // P5-C: R41-Patch-24 redrew the pose (was 73)
 const f3 = await watch(90, 14);
 ck("ST.3 콤보: atk_prep → atk3 → atk4_heavy 자세가 실제로 그려진다", f3.includes("atk_prep") && f3.includes("atk3") && f3.includes("atk4_heavy"), f3);
 ck("ST.3 콤보 FX 원화 · HUD 초상화(portrait_st03) · 단비 초상화", P5().cfx > 0 && P5().face === "st03" && /portrait_st03/.test((document.querySelector('[data-testid="hud-face"]') || {}).src || "") && !!document.querySelector('[data-testid="hud-danbi"]'), { cfx: P5().cfx, fx: P5().fx });
@@ -21,7 +21,8 @@ s = P5();
 ck("ST.10 홍범도: 총기 리그(18자세 · 분리 총기 3등급)", s.hero && s.hero.name === "st10_hongbeomdo" && s.hero.gun && s.hero.tiers === 3 && s.hero.poses === 18, s.hero);
 const f9 = await watch(60, 16);
 s = P5();
-ck("ST.10 사격: 총이 그려지고 총구 원점이 리그에서 나온다 · 고친 원화(머리 붙이기)", s.gun.n > 0 && s.muz && s.muz.rig && f9.includes("atk1") && s.fixed["assets/hero/st10_hongbeomdo_hit.webp"] === "fix", { gun: s.gun, muz: s.muz, frames: f9, fixed: s.fixed });
+// P5-C: the patched hit art has its own head -> nothing is pasted any more; the stray head left inside atk1 is still erased
+ck("ST.10 사격: 총이 그려지고 총구 원점이 리그에서 나온다 · 굽기 보정(atk1 의 파편 지우기 · hit 는 온전한 새 원화)", s.gun.n > 0 && s.muz && s.muz.rig && f9.includes("atk1") && s.fixed["assets/hero/st10_hongbeomdo_atk1.webp"] === "erase" && s.fixed["assets/hero/st10_hongbeomdo_hit.webp"] === undefined, { gun: s.gun, muz: s.muz, frames: f9, fixed: s.fixed });
 // dual pistols (stage 11 internal 10) + final boss art
 await Q.stage(10); Q.deployHero(2);
 await T.ticks(20); await T.frames(6);

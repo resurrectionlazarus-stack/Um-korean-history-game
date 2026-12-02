@@ -121,7 +121,7 @@
     ],
     "next": 6,
     "art": "ready",
-    "names": 20,
+    "names": 25,
     "fails": [],
     "state": "PLAYING",
     "heroArt": "idle"
@@ -151,7 +151,7 @@
     ],
     "next": 7,
     "art": "ready",
-    "names": 10,
+    "names": 15,
     "fails": [],
     "state": "PLAYING",
     "heroArt": "idle"
@@ -337,6 +337,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1078,
- "sec": 99.2
+ "responses": 1081,
+ "sec": 124.2
 }

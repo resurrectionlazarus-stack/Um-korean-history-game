@@ -9,7 +9,7 @@
    "b": {
     "items": 24,
     "fails": [],
-    "ms": 86684
+    "ms": 93091
    }
   },
   "detail": {
@@ -39,7 +39,7 @@
     "branchChip": true,
     "branchSaved": true,
     "fails": [],
-    "ms": 86684
+    "ms": 93091
    }
   }
  },
@@ -48,6 +48,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 700,
- "sec": 97.9
+ "responses": 707,
+ "sec": 103.3
 }

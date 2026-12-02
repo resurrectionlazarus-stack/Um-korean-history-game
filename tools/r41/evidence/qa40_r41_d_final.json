@@ -9,7 +9,7 @@
    "d": {
     "items": 11,
     "fails": [],
-    "ms": 67519
+    "ms": 67786
    }
   },
   "detail": {
@@ -26,7 +26,7 @@
     "yangyoMap": true,
     "refugeeFollow": true,
     "fails": [],
-    "ms": 67519
+    "ms": 67786
    }
   }
  },
@@ -35,6 +35,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 620,
- "sec": 78.9
+ "responses": 624,
+ "sec": 79.2
 }

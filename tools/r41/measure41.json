@@ -84,50 +84,15 @@
    ]
   ]
  },
- "fix": {
-  "assets/hero/st10_hongbeomdo_hit.webp": [
-   {
-    "from": "assets/hero/st10_hongbeomdo_atk1.webp",
-    "src": [
-     345,
-     386,
-     120,
-     87
-    ],
-    "dst": [
-     189,
-     22
-    ],
-    "under": true,
-    "what": "피격 자세의 머리(atk1 오른쪽 아래에 들어가 있었다)"
-   }
-  ],
-  "assets/hero/st08_yangheonsu_atk1.webp": [
-   {
-    "from": "assets/hero/st08_yangheonsu_atk2.webp",
-    "src": [
-     112,
-     43,
-     91,
-     77
-    ],
-    "dst": [
-     324,
-     127
-    ],
-    "under": false,
-    "what": "조준 자세의 앞팔(atk2 왼쪽 위에 들어가 있었다 · atk1 은 x 326 에서 잘려 있다)"
-   }
-  ]
- },
+ "fix": {},
  "poseDX": {
   "era3_hero": {
-   "atk_prep": 12,
-   "atk3": 73,
-   "atk4_heavy": 49,
-   "atk5_fin": 18,
-   "air_atk": 20,
-   "ult_cast": -5
+   "atk_prep": 1,
+   "atk3": 44,
+   "atk4_heavy": 39,
+   "atk5_fin": 62,
+   "air_atk": -60,
+   "ult_cast": 12
   },
   "st04_hero": {
    "atk_prep": 9,
@@ -146,11 +111,11 @@
    "run8": 3
   },
   "st05_hero": {
-   "atk_prep": 5,
-   "atk3": 26,
-   "atk4_heavy": 0,
-   "atk5_fin": 25,
-   "air_atk": -9,
+   "atk_prep": 12,
+   "atk3": 14,
+   "atk4_heavy": 28,
+   "atk5_fin": 11,
+   "air_atk": -78,
    "ult_cast": 14
   },
   "era5_hero": {
@@ -170,7 +135,7 @@
    "ult_cast": 3
   },
   "st08_yangheonsu": {
-   "atk1": -12,
+   "atk1": -2,
    "atk2": 8,
    "hit": -15,
    "atk_prep": 25,
@@ -210,7 +175,7 @@
   "st10_hongbeomdo": {
    "atk1": 69,
    "atk2": -111,
-   "hit": -11,
+   "hit": 15,
    "atk_prep": 24,
    "atk3": -11,
    "atk4_heavy": -66,

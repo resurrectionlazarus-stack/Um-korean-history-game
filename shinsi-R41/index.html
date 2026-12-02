@@ -6577,6 +6577,31 @@
   // ── ⑨ UI 기준 색(수묵 먹 · 혈홍 · 금장) — HUD 틀은 hudFrame(이 조각 뒤쪽에서 덮는다) · 모양은 r41_css.css
   var R41_UI = { gold: "#c9a24a", goldHi: "#f6e3a1", goldLo: "#6f5220", blood: "#b3121d", ink: "#08070b" };
 
+
+  // ═══════════ [R41 P5] P5-C 왕건 · 척준경 전용 FX(모듈 범위) — R41-Patch-24 의 새 FX 10장 ═══════════
+  //  스테이지(내부 id) → 전용 FX 원화. 그 원화가 MANIFEST 에 있어 스테이지 묶음에 구워졌을 때만 쓰고, 없으면 공통 FX(P5-A)로 돌아간다.
+  //   arc = 3단 초승달 호 · heavy = 4단 대참격(겹 참격) · fin = 5단 마무리(땅을 가르는 호) · shock = 발밑 충격 고리
+  //   charge = 돌진 관통 · cleave = 연속 베기 / 4단 대참격 · spark = 강타 섬광 · ult = 필살 대형 FX(몸 뒤 층) · ult2 = 함께 싸우는 아군의 필살 FX
+  //   swap = 이 스테이지가 빌려 쓰던 4시대(척준경) 원화 FX 4종(갑옷 쪼개기 · 충차 · 청룡 · 칼날 폭풍)을 전용 FX 로 바꾼다
+  //   glow = 원화 위에 가산 심지를 한 겹 더(도깨비불) · 0 이면 원화만(먹선이 살아 있는 수묵 붓)
+  var R41_HFX = {
+    5: { who: "wanggeon", swap: true, glow: 0, arc: "r41_fx_wanggeon_combo3", heavy: "r41_fx_wanggeon_slash_arc", fin: "r41_fx_wanggeon_combo5", shock: "r41_fx_wanggeon_shock", ult: "r41_ultfx_wanggeon_dragon", ult2: "r41_ultfx_gyeonhwon_tiger" },
+    6: { who: "cheok", swap: false, glow: 1, arc: "r41_fx_cheok_combo3", charge: "r41_fx_cheok_charge", cleave: "r41_fx_cheok_cleave", spark: "r41_fx_cheok_spark", ult: "r41_ultfx_cheok_dragonfang" }
+  };
+  var R41_HFX_KEYS = ["arc", "heavy", "fin", "shock", "charge", "cleave", "spark", "ult"];
+  Object.assign(R40_FX_VIEW, { r41_fx_wanggeon_combo3: 0.66, r41_fx_wanggeon_slash_arc: 0.7, r41_fx_wanggeon_combo5: 0.9, r41_fx_wanggeon_shock: 0.78,
+    r41_fx_cheok_combo3: 0.66, r41_fx_cheok_charge: 0.72, r41_fx_cheok_cleave: 0.74, r41_fx_cheok_spark: 0.5, r41_ultfx_wanggeon_dragon: 1, r41_ultfx_cheok_dragonfang: 1 });
+  // 검증용: 갈래별 발동 횟수 · 원화별 그린 프레임 수 · 필살 FX 기록 · 바꿔 낀(swap) 4시대 FX
+  var R41_HFX_STAT = { put: {}, drawn: {}, ult: [], swapped: {} };
+  { // 스테이지 묶음이 받을 이펙트 목록에 전용 FX 를 더한다(MANIFEST 에 없는 이름은 r40StagePlan 이 건너뛴다 → 요청 0건)
+    const fx0 = r41StageFx;
+    r41StageFx = (stage) => {
+      const H = R41_HFX[stage], L = fx0(stage).slice();
+      if (H) for (const k of R41_HFX_KEYS) if (H[k] && L.indexOf(H[k]) < 0) L.push(H[k]);
+      return L;
+    };
+  }
+
   // src/painters.js
   var _lightenCache = /* @__PURE__ */ new Map();
   function lightenHex(hex, k) {
@@ -16666,7 +16691,7 @@
       const g = gameRef.current;
       const p = g.player;
       const x = p.x + p.facing * 104;
-      pushArtFx("fx_armor_break", x, p.z - p.y - 58, { k: "burst", dur: 460, dir: p.facing });
+      if (!r41HfxSwap("cleave", "arc")) pushArtFx("fx_armor_break", x, p.z - p.y - 58, { k: "burst", dur: 460, dir: p.facing }); // [R41 P5] P5-C 왕건: 전용 3단 호가 대신한다
       r31Hfx(4, x, p.z - 4, 300, { c: "#93c5fd", s: 1.25 });
       r40HeavyHit(x, 1); // [R40 P7] 쇠 울림(cutArmor) 대신 묵직한 검격 + 둔탁한 타격
       addTrauma(0.18);
@@ -16675,21 +16700,23 @@
     const r33Ram = () => {
       const g = gameRef.current;
       const p = g.player;
-      pushArtFx("fx_fortress_ram", p.x + p.facing * 70, p.z - p.y - 52, { k: "ram", dur: 420, dir: p.facing });
+      if (!r41HfxSwap("ram", "heavy")) pushArtFx("fx_fortress_ram", p.x + p.facing * 70, p.z - p.y - 52, { k: "ram", dur: 420, dir: p.facing }); // [R41 P5] P5-C 왕건: 겹 참격(r41HfxDash)이 대신한다
       g.r33rams = (g.r33rams || 0) + 1;
     };
     const r33Dragon = (ult) => {
       const g = gameRef.current;
       const p = g.player;
       p._r31pose = { name: "dragon_stance", until: g.tick + (ult ? 60 : 18), lift: 0 };
-      pushArtFx("fx_azure_dragon", p.x + p.facing * 30, p.z - p.y - 96, { k: "dragon", dur: ult ? 1400 : 980, s: ult ? 1.18 : 1, dir: p.facing });
+      // [R41 P5] P5-C 왕건: 필살 = 금룡(r41UltArt) · 일섬 = 겹 참격 / 척준경의 필살: 용아(dragonfang)가 청룡 원화를 대신한다(일섬 · 5단의 청룡은 그대로)
+      if (r41HfxSwap("dragon", ult ? "ult" : "heavy")) { if (!ult) r41HfxBurst(g, p, true); }
+      else if (!(ult && r41Hfx("ult"))) pushArtFx("fx_azure_dragon", p.x + p.facing * 30, p.z - p.y - 96, { k: "dragon", dur: ult ? 1400 : 980, s: ult ? 1.18 : 1, dir: p.facing });
       sfx("dragonRoar");
       g.r33dragons = (g.r33dragons || 0) + 1;
     };
     const r33Storm = () => {
       const g = gameRef.current;
       const p = g.player;
-      pushArtFx("fx_blade_storm", p.x + p.facing * 60, p.z - p.y - 64, { k: "storm", dur: 820, dir: p.facing });
+      if (r41HfxSwap("storm", "heavy")) r41HfxBurst(g, p, false); else pushArtFx("fx_blade_storm", p.x + p.facing * 60, p.z - p.y - 64, { k: "storm", dur: 820, dir: p.facing }); // [R41 P5] P5-C 왕건: 겹 참격 + 충격 고리
       g.r33storms = (g.r33storms || 0) + 1;
     };
     // [R33] 6시대 김원봉 각성 = 소총(rifle 자세) + 묵직한 소총 사격음
@@ -17955,6 +17982,7 @@
       p.comboResetTimer = 58;
       p.vx = p.facing * (evo ? 33 : 29);
       if (r41Cheok()) r41CheokDash(g, p); // [R41 P5] 선봉 돌파(더 멀리 + 먹빛 궤적)
+      r41HfxDash(g, p); // [R41 P5] P5-C 돌진 전용 FX(왕건 겹 참격 · 척준경 관통)
       p.invincibleTimer = evo ? 36 : 30;
       g.targetZoom = 1.085;
       g.speedlineAlpha = 0.55;
@@ -18003,6 +18031,7 @@
         }
         checkMeleeHitbox(evo ? 290 : 245, evo ? 76 : 68, evo ? 2.15 : 1.65, evo ? 15 : 12, 9, evo ? 5 : 4, true);
         if (r41Cheok()) r41CheokRam(g); // [R41 P5] 뚫고 지나간 뒤 한 번 더(2격)
+        r41HfxDashHit(gameRef.current); // [R41 P5] P5-C 닿는 자리의 충격 고리(왕건)
       }, false);
     };
     const triggerEraUpperSkill = () => {
@@ -20336,7 +20365,7 @@
     const r40FxRef = useRef(null);
     if (!r40FxRef.current) {
       const L = [];
-      for (let i = 0; i < 40; i++) L.push({ on: false, name: "", x: 0, z: 0, y: 0, t: 0, life: 1, sc: 1, sc1: 1, rot: 0, flip: 1, mode: 0, vx: 0, vy: 0, tint: 0 });
+      for (let i = 0; i < 40; i++) L.push({ on: false, name: "", x: 0, z: 0, y: 0, t: 0, life: 1, sc: 1, sc1: 1, rot: 0, flip: 1, mode: 0, vx: 0, vy: 0, tint: 0, ax: 0.5, ay: 0.5, fol: null, fdx: 0, hfx: 0 }); // [R41 P5] P5-C 기준점 · 따라가기 · 전용 FX 표식
       r40FxRef.current = { L, head: 0, n: 0, seen: {} };
     }
     const r40Fx = (name, x, z, y, sc, life, rot, flip, mode, sc1, vx, vy) => {
@@ -20346,13 +20375,13 @@
       let e = null;
       for (let i = 0; i < P.L.length; i++) { const c = P.L[(P.head + i) % P.L.length]; if (!c.on) { e = c; P.head = (P.head + i + 1) % P.L.length; break; } }
       if (!e) { e = P.L[P.head]; P.head = (P.head + 1) % P.L.length; }
-      e.on = true; e.name = name; e.x = x; e.z = z; e.y = y || 0; e.t = 0; e.life = life || 12; e.sc = sc || 1; e.sc1 = sc1 != null ? sc1 : e.sc; e.rot = rot || 0; e.flip = flip || 1; e.mode = mode || 0; e.vx = vx || 0; e.vy = vy || 0; e.tint = 0;
+      e.on = true; e.name = name; e.x = x; e.z = z; e.y = y || 0; e.t = 0; e.life = life || 12; e.sc = sc || 1; e.sc1 = sc1 != null ? sc1 : e.sc; e.rot = rot || 0; e.flip = flip || 1; e.mode = mode || 0; e.vx = vx || 0; e.vy = vy || 0; e.tint = 0; e.ax = 0.5; e.ay = 0.5; e.fol = null; e.fdx = 0; e.hfx = 0;
       P.n++;
       P.seen[name] = (P.seen[name] || 0) + 1;
       return e;
     };
     // 강타 · 피니시 · 치명타의 타격 섬광(원화) — 무기 등급이 오를수록 크고 오래 남는다
-    const r40HitFx = (x, z, y) => { const g = gameRef.current; const F = R40_TIER_FX[r40Tier(g)]; r40Fx("r40_hit_spark", x, z, y, F.spark, F.life, Math.random() * 1.2 - 0.6, 1, 1, F.sparkTo); if (F.shake) addTrauma(F.shake); }; // [R40 P7] 등급별 크기 · 길이 · 흔들림
+    const r40HitFx = (x, z, y) => { const g = gameRef.current; const F = R40_TIER_FX[r40Tier(g)]; (r41HfxSpark(x, z, y, F) || r40Fx("r40_hit_spark", x, z, y, F.spark, F.life, Math.random() * 1.2 - 0.6, 1, 1, F.sparkTo)); if (F.shake) addTrauma(F.shake); }; // [R40 P7] 등급별 크기 · 길이 · 흔들림
     // ── 조연 · 아군 · 오브젝트
     const r40Ent = (g, art, x, z, o) => {
       const e = Object.assign({ art, pose: null, x, z, y: 0, face: 1, a: 1, t: 0, role: "", cd: 0, atk: 0, hp: 3, mv: 0, flash: 0, lift: 0, gone: false, name: null }, o || {});
@@ -20561,7 +20590,7 @@
       const st = R39_CUR_STAGE, p = g.player, X = g.r40x;
       // 이펙트 풀
       const FP = r40FxRef.current.L;
-      for (let i = 0; i < FP.length; i++) { const f = FP[i]; if (!f.on) continue; f.t++; f.x += f.vx; f.y += f.vy; if (f.t >= f.life) f.on = false; }
+      for (let i = 0; i < FP.length; i++) { const f = FP[i]; if (!f.on) continue; f.t++; f.x += f.vx; f.y += f.vy; if (f.fol) { f.x = f.fol.x + f.fdx; f.z = f.fol.z; } if (f.t >= f.life) { f.on = false; f.fol = null; } } // [R41 P5] P5-C 몸을 따라가는 FX(돌진)
       // 총탄이 나가는 순간 총구 불꽃(적 조총 · 소총 · 기관포)
       const SH = g.mobShots;
       if (SH && SH.length) for (let i = 0; i < SH.length; i++) {
@@ -22443,13 +22472,13 @@
     //  크기는 단수별 타격 계층(R41_STEP.fx)을 따른다 — 3단 < 4단 < 5단. 코드 그림 층(충격 고리 · 잔상 · 공명)은 r41StepFx(r41_app_p5b.js)
     const r41ComboFx = (g, p, step) => {
       const k = (R41_STEP[step] || { fx: 1 }).fx;
-      const e = step === 3 ? r40Fx("r41_fx_combo3_arc", p.x + p.facing * 74, p.z, p.y + 64, 0.8, 14, 0, p.facing, 2, k) : step === 4 ? r40Fx("r41_fx_combo4_spin", p.x, p.z, p.y + 58, 0.7, 18, 0, p.facing, 2, k) : null;
+      const e = r41HfxCombo(g, p, step, k) || (step === 3 ? r40Fx("r41_fx_combo3_arc", p.x + p.facing * 74, p.z, p.y + 64, 0.8, 14, 0, p.facing, 2, k) : step === 4 ? r40Fx("r41_fx_combo4_spin", p.x, p.z, p.y + 58, 0.7, 18, 0, p.facing, 2, k) : null); // [R41 P5] P5-C 왕건 · 척준경 전용 FX 우선
       if (e) g.r41cfx = (g.r41cfx || 0) + 1;
       if (step >= 3) r41StepFx(g, p, step);
     };
     // 5타 마무리: 땅이 갈라지는 크레이터 + 성물 「의열단 폭탄」의 추가 폭발
     const r41FinFx = (g, p) => {
-      if (r40Fx("r41_fx_combo5_crater", p.x + p.facing * 150, p.z, 8, 0.85, 28, 0, p.facing, 2, R41_STEP[5].fx)) g.r41cfx = (g.r41cfx || 0) + 1;
+      if (r41HfxFin(g, p) || r40Fx("r41_fx_combo5_crater", p.x + p.facing * 150, p.z, 8, 0.85, 28, 0, p.facing, 2, R41_STEP[5].fx)) g.r41cfx = (g.r41cfx || 0) + 1; // [R41 P5] P5-C 왕건: 땅을 가르는 호
       r41StepFx(g, p, 5);
       r41StepFeel(g, p, 5, true);
       r41UiBomb(g, p.x + p.facing * 170, p.z);
@@ -22462,10 +22491,13 @@
     const r41UltArt = (g, trueUlt) => {
       const p = g.player;
       r41Pose(g, p, ["ult_cast"], R41_CHOREO.ult, 3);
-      const nm = R41_ULTFX[R39_CUR_STAGE];
       const SA = r40SA();
+      const own41 = r41Hfx("ult"); // [R41 P5] P5-C 전용 필살 FX(왕건 금룡 · 척준경 용아)가 묶음에 있으면 그것을 먼저
+      const nm = own41 ? own41.slice(10) : R41_ULTFX[R39_CUR_STAGE];
+      g.r41ultArt2 = null;
       if (!nm || !SA || !SA.fx["r41_ultfx_" + nm]) return;
-      g.r41ultArt = { name: "r41_ultfx_" + nm, t0: performance.now() + 140, ms: trueUlt ? 1150 : 950, x: p.x + p.facing * 150, z: p.z, dir: p.facing };
+      g.r41ultArt = { name: "r41_ultfx_" + nm, t0: performance.now() + 140, ms: trueUlt ? 1150 : 950, x: p.x + p.facing * 150, z: p.z, dir: p.facing, hfx: own41 ? 1 : 0 };
+      r41HfxUlt(g, p, trueUlt, own41, SA);
       g.flashAlpha = Math.min(g.flashAlpha, 0.34);
       g.r41ults = (g.r41ults || 0) + 1;
     };
@@ -22631,6 +22663,7 @@
           gg._comboStep = 0;
           pp.comboStep = 3;
           r31Hfx(4, pp.x + pp.facing * 104, pp.z - 4, 220, { c: "#93c5fd", s: 0.9 });
+          r41HfxCleave(gg, pp, k, hit); // [R41 P5] P5-C 도깨비불 대참격(올려 베기 ↔ 내려 베기)
           K.cleaves++;
           if (hit) K.cleaveHits++;
         });
@@ -22652,6 +22685,7 @@
         gg._cutAng = null;
         r41Ink({ follow: true, h: 60, dx: 100, rx: 210, ry: 26, rot: 0.05 * pp.facing, a0: Math.PI + 0.2, a1: -0.2, w: 26, dir: pp.facing, ms: 300, pool: 1, lvl: 2, pal: R41_PAL.cheongryong });
         spawnDust(pp.x + pp.facing * 120, pp.z, 6, 3.6);
+        r41HfxRam(gg, pp, hit); // [R41 P5] P5-C 도깨비불 관통 + 섬광
         if (hit) { r41Ck(gg).ramHits++; addDamagePopup(pp.x, pp.z, pp.y + 120, "선봉 돌파!", true, null, 0, "#67e8f9"); }
       });
     };
@@ -22678,6 +22712,7 @@
         const hits = r41Aoe(gg, cx, pp.z, R, 96, ult ? 1.3 : 0.95, 8 + i * 3, last ? 13 : 4, 1);
         r41Ink({ follow: false, x: cx, y: pp.z - 40, rx: R, ry: R * 0.2, rot: 0, a0: Math.PI * 1.5, a1: Math.PI * 1.5 - Math.PI * 2.05, w: 18 + i * 7, dir: pp.facing, ms: 360, pool: last ? 1.3 : 0.5, lvl: last ? 3 : 2, pal: P });
         addShock(cx, pp.z, P.primary, R, 16);
+        r41HfxPulse(gg, cx, pp.z, i); // [R41 P5] P5-C 파동마다 커지는 섬광
         spawnDust(cx + R * 0.5, pp.z, 4, 3.6);
         spawnDust(cx - R * 0.5, pp.z, 4, 3.6);
         if (hits) { gg.hitStop = Math.max(gg.hitStop, last ? HITSTOP_FIN : HITSTOP_LIGHT * 1.5); r41Punch(gg, pp.facing, last ? 3 : 2); }
@@ -22914,6 +22949,106 @@
         b.patIdx = 0;
         addTimer(150, () => setCompanionBubble(R41_F45.intro, 260));
       }
+    };
+    // ═══════════ [R41 P5] P5-C 왕건 · 척준경 전용 FX(App 범위) ═══════════
+    // 지금 스테이지의 전용 FX 이름 — 근접 주인공이고 그 원화가 스테이지 묶음에 구워져 있을 때만(없으면 null → 공통 FX)
+    const r41Hfx = (key) => {
+      const H = R41_HFX[R39_CUR_STAGE];
+      if (!H || !H[key] || r41Gun()) return null;
+      const SA = r40SA();
+      return SA && SA.fx[H[key]] ? H[key] : null;
+    };
+    // 전용 FX 한 장을 이펙트 풀에 올린다. rot = 바라보는 쪽 기준 각도(+ = 아래로) · o: { dir, mode, ay(세로 기준점 0 ~ 1), fol(따라갈 대상) }
+    const r41HfxPut = (key, x, z, y, sc, life, rot, sc1, o) => {
+      const nm = r41Hfx(key);
+      if (!nm) return null;
+      const H = R41_HFX[R39_CUR_STAGE], f = o && o.dir || gameRef.current.player.facing;
+      const e = r40Fx(nm, x, z, y, sc, life, (rot || 0) * f, f, o && o.mode != null ? o.mode : H.glow ? 0 : 2, sc1);
+      if (!e) return null;
+      e.hfx = 1;
+      if (o && o.ay != null) e.ay = o.ay;
+      if (o && o.fol) { e.fol = o.fol; e.fdx = x - o.fol.x; }
+      R41_HFX_STAT.put[key] = (R41_HFX_STAT.put[key] || 0) + 1;
+      return e;
+    };
+    // 빌려 쓰던 4시대(척준경) 원화 FX 를 이 스테이지의 전용 FX 로 바꿔 끼울 차례인가(왕건 스테이지) — true 면 옛 FX 는 그리지 않는다
+    const r41HfxSwap = (what, key) => {
+      const H = R41_HFX[R39_CUR_STAGE];
+      if (!H || !H.swap || !r41Hfx(key)) return false;
+      R41_HFX_STAT.swapped[what] = (R41_HFX_STAT.swapped[what] || 0) + 1;
+      return true;
+    };
+    // 콤보 3 · 4단: 전용 FX 가 있으면 공통 초승달 호 · 회전 고리 대신 그린다(없으면 null → r41ComboFx 가 공통 FX 를 그린다)
+    const r41HfxCombo = (g, p, step, k) => {
+      const f = p.facing;
+      if (step === 3) return r41HfxPut("arc", p.x + f * 88, p.z, p.y + 66, 0.74, 15, 0, k);
+      if (step !== 4) return null;
+      const a = r41HfxPut("heavy", p.x + f * 132, p.z, p.y + 60, 0.7, 18, -0.04, 0.86 * k); // 왕건: 겹 대참격(몸 앞쪽에 — 주인공을 가리지 않는다)
+      r41HfxPut("shock", p.x, p.z, 4, 0.56, 20, 0, 0.8 * k, { mode: 2 }); // 왕건: 발밑 충격 고리(앞뒤 둘레 베기 — 고리 안은 비어 있다)
+      const c = r41HfxPut("cleave", p.x + f * 150, p.z, p.y + 70, 0.66, 18, 0, 0.82 * k); // 척준경: 도깨비불 대참격(몸 앞쪽에)
+      if (c) r41HfxPut("spark", p.x + f * 196, p.z, p.y + 62, 0.46, 13, 0, 0.9);
+      return a || c;
+    };
+    // 5단 마무리: 왕건 = 땅을 가르는 호(공통 크레이터 대신) + 충격 고리 / 척준경 = 공통 크레이터 위에 마무리 대참격 + 섬광
+    const r41HfxFin = (g, p) => {
+      const f = p.facing, cx = p.x + f * 150;
+      const e = r41HfxPut("fin", cx, p.z, 6, 0.76, 28, 0, 0.92 * R41_STEP[5].fx, { ay: 0.74, mode: 2 }); // 갈라진 땅 = 그림 높이의 74% 자리를 바닥에 맞춘다
+      if (e) r41HfxPut("shock", cx, p.z, 4, 0.62, 22, 0, 1.2, { mode: 2 });
+      if (r41HfxPut("cleave", cx, p.z, p.y + 76, 0.74, 20, 0, 1.16)) r41HfxPut("spark", cx + f * 40, p.z, 64, 0.6, 16, 0, 1.2);
+      return e;
+    };
+    // 돌진: 왕건 = 겹 참격이 몸을 따라 뻗는다 / 척준경 = 도깨비불 관통(charge)이 몸 앞에 붙어 나간다 — 닿는 순간 충격 고리
+    const r41HfxDash = (g, p) => {
+      const f = p.facing;
+      r41HfxPut("heavy", p.x + f * 128, p.z, p.y + 56, 0.76, 15, 0, 1, { fol: p });
+      r41HfxPut("charge", p.x + f * 132, p.z, p.y + 56, 0.76, 17, 0, 0.98, { fol: p });
+    };
+    const r41HfxDashHit = (g) => {
+      const p = g.player;
+      r41HfxPut("shock", p.x + p.facing * 140, p.z, 4, 0.5, 18, 0, 0.98, { mode: 2 });
+    };
+    // 척준경: 선봉 돌파의 2격 · 연속 베기 · 청룡 파동 — 그때마다 전용 FX 를 한 장씩
+    const r41HfxRam = (g, p, hit) => {
+      r41HfxPut("charge", p.x + p.facing * 170, p.z, p.y + 58, 0.86, 14, 0, 1.16);
+      if (hit) r41HfxPut("spark", p.x + p.facing * 214, p.z, p.y + 60, 0.46, 12, 0, 0.92);
+    };
+    const r41HfxCleave = (g, p, k, hit) => {
+      r41HfxPut("cleave", p.x + p.facing * 124, p.z, p.y + 64, 0.46, 12, k % 2 ? 0 : 1.15, 0.72); // 올려 베기 ↔ 내려 베기
+      if (hit) r41HfxPut("spark", p.x + p.facing * 140, p.z, p.y + 60, 0.34, 9, 0, 0.62);
+    };
+    const r41HfxPulse = (g, cx, z, i) => { r41HfxPut("spark", cx, z, 64, 0.46 + i * 0.14, 14, 0, 0.9 + i * 0.2); };
+    // 강타 · 치명타의 타격 섬광: 전용 섬광이 있으면 공통 섬광(r40_hit_spark) 대신(크기 · 길이는 무기 등급 표 그대로)
+    const r41HfxSpark = (x, z, y, F) => {
+      const nm = r41Hfx("spark");
+      if (!nm) return null;
+      const e = r40Fx(nm, x, z, y, F.spark * 0.7, F.life + 1, Math.random() * 1.2 - 0.6, 1, 1, F.sparkTo * 0.72); // 가산만(먹 방울 없이 빛만) — 여러 적을 한꺼번에 쳐도 화면을 덮지 않는다
+      if (e) { e.hfx = 1; R41_HFX_STAT.put.hit = (R41_HFX_STAT.put.hit || 0) + 1; }
+      return e;
+    };
+    // 일섬(조건부 특수기) · 질풍연참의 시작: 왕건 스테이지에서는 청룡 · 칼날 폭풍 대신 겹 참격 + 충격 고리
+    const r41HfxBurst = (g, p, big) => {
+      r41HfxPut("heavy", p.x + p.facing * 140, p.z, p.y + 60, big ? 0.86 : 0.7, big ? 20 : 16, 0, big ? 1.24 : 1);
+      r41HfxPut("shock", p.x, p.z, 4, 0.54, 18, 0, big ? 1.16 : 0.96, { mode: 2 });
+    };
+    // 필살: 전용 대형 FX 가 떴을 때 덧붙는 연출 — 발밑 충격 고리 · 섬광. 왕건은 견훤이 곁에서 싸우고 있으면 맹호가 금룡의 뒤를 잇는다(용호 합격)
+    const r41HfxUlt = (g, p, trueUlt, own, SA) => {
+      g.r41ultArt2 = null;
+      if (!own) return;
+      const H = R41_HFX[R39_CUR_STAGE], f = p.facing, now = performance.now();
+      R41_HFX_STAT.put.ult = (R41_HFX_STAT.put.ult || 0) + 1;
+      R41_HFX_STAT.ult.push(own);
+      const L = g.r40ents || [];
+      let ally = null;
+      for (let i = 0; i < L.length; i++) if (L[i].r41 && L[i].kind41 === "gyeon" && !L[i].leave) ally = L[i];
+      if (H.ult2 && SA.fx[H.ult2] && ally) {
+        const d = ally.face || f;
+        g.r41ultArt2 = { name: H.ult2, t0: now + 430, ms: trueUlt ? 900 : 780, x: ally.x + d * 130, z: ally.z, dir: d, k0: 0.5, k1: 0.3, dy: 120, hfx: 1 };
+        R41_HFX_STAT.put.ult2 = (R41_HFX_STAT.put.ult2 || 0) + 1;
+        R41_HFX_STAT.ult.push(H.ult2);
+        addTimer(26, () => addDamagePopup(ally.x, ally.z, 170, "용호(龍虎) 합격!", true, "금룡과 맹호가 함께 친다", 0, "#fdba74"));
+      }
+      if (R41_HFX_STAT.ult.length > 8) R41_HFX_STAT.ult.splice(0, R41_HFX_STAT.ult.length - 8);
+      addTimer(9, () => { const gg = gameRef.current, pp = gg.player; r41HfxPut("shock", pp.x + pp.facing * 40, pp.z, 4, 0.7, 26, 0, 1.5, { mode: 2 }); r41HfxPut("spark", pp.x + pp.facing * 230, pp.z, 96, 0.6, 18, 0, 1.25); });
     };
     const advanceToNextEraImmediate = () => {
       const g = gameRef.current;
@@ -25158,13 +25293,14 @@
           const a = u < 0.15 ? u / 0.15 : 1 - Math.pow((u - 0.15) / 0.85, 1.6);
           S.save();
           S.imageSmoothingEnabled = true;
-          S.translate(f.x, f.z - f.y);
+          S.translate(f.fol ? f.fol.x + f.fdx : f.x, (f.fol ? f.fol.z : f.z) - f.y); // [R41 P5] P5-C 따라가는 FX = 지금의 주인공 자리
           if (f.rot) S.rotate(f.rot);
           S.scale(f.flip * s, s);
           if (f.mode === 1) S.globalCompositeOperation = "lighter";
           S.globalAlpha = Math.max(0, a);
-          S.drawImage(FX.img, -FX.w / 2, -FX.h / 2, FX.w, FX.h);
-          if (f.mode === 0) { S.globalCompositeOperation = "lighter"; S.globalAlpha = Math.max(0, a) * 0.45; S.drawImage(FX.img, -FX.w / 2, -FX.h / 2, FX.w, FX.h); }
+          S.drawImage(FX.img, -FX.w * f.ax, -FX.h * f.ay, FX.w, FX.h); // [R41 P5] P5-C 기준점(기본 가운데 — 땅을 가르는 호는 갈라진 땅을 바닥에)
+          if (f.mode === 0) { S.globalCompositeOperation = "lighter"; S.globalAlpha = Math.max(0, a) * 0.45; S.drawImage(FX.img, -FX.w * f.ax, -FX.h * f.ay, FX.w, FX.h); }
+          if (f.hfx) R41_HFX_STAT.drawn[f.name] = (R41_HFX_STAT.drawn[f.name] || 0) + 1;
           S.restore();
         }
         // 신기전(성물 · 화차): 날아가는 불화살을 로켓 원화로
@@ -26014,15 +26150,18 @@
           const im = r41PickImg(pk);
           if (im) { put(im, pk.x, pk.z - pk.y + 6 + (pk.y <= 0 ? Math.sin(g.rtick * 0.1 + pk.seed) * 4 : 0), R41_PROP.kPick, 236, 0, 1); R41_PROPDRAW.pick++; }
         }
-        const U = g.r41ultArt;
-        if (U) {
+        for (let s41 = 0; s41 < 2; s41++) { // [R41 P5] P5-C 둘째 칸(r41ultArt2) = 함께 싸우는 아군의 필살 FX(견훤의 맹호)
+          const key41 = s41 ? "r41ultArt2" : "r41ultArt";
+          const U = g[key41];
+          if (!U) continue;
           const el = performance.now() - U.t0;
           const FX = frameAssets.r40 && frameAssets.r40.fx[U.name];
-          if (el > U.ms || !FX) { if (el > U.ms) g.r41ultArt = null; }
+          if (el > U.ms || !FX) { if (el > U.ms) g[key41] = null; }
           else if (el >= 0) {
             const u = el / U.ms;
-            put(FX.img, U.x, U.z - 150, 0.85 + 0.5 * (1 - (1 - u) * (1 - u)), FX.h / 2, 0, u < 0.12 ? u / 0.12 : 1 - Math.pow((u - 0.12) / 0.88, 2), U.dir, FX.w, FX.h);
+            put(FX.img, U.x, U.z - (U.dy || 150), (U.k0 || 0.85) + (U.k1 || 0.5) * (1 - (1 - u) * (1 - u)), FX.h / 2, 0, u < 0.12 ? u / 0.12 : 1 - Math.pow((u - 0.12) / 0.88, 2), U.dir, FX.w, FX.h);
             g.r41ultDrawn = (g.r41ultDrawn || 0) + 1;
+            if (U.hfx) R41_HFX_STAT.drawn[U.name] = (R41_HFX_STAT.drawn[U.name] || 0) + 1;
           }
         }
       };
@@ -28225,6 +28364,9 @@
           // [R41 P5] 원화 연결 검증
           r41p5: () => { const g = gameRef.current; const HA = r41HA(g); const R = r41Rig(); return { stage: R39_CUR_STAGE, rig: !!R, fixed: Object.assign({}, R41_FIXED), hero: HA ? { name: HA.name, poses: Object.keys(HA.frames).length, choreo: !!HA.choreo41, gun: !!(HA.weapon && HA.weapon.gun41), tiers: HA.weapons ? Object.keys(HA.weapons).length : 0, anchorX: HA.anchorX, poseDX: Object.assign({}, HA.poseDX) } : null, gun: Object.assign({}, R41_GUNDRAW), muz: g.r41muz || null, frame: g.player._assetFrame || null, prop: Object.assign({}, R41_PROPDRAW), img: r41ImgState(), fx: Object.keys((r40SA() || { fx: {} }).fx).filter((k) => k.indexOf("r41_") === 0), cfx: g.r41cfx || 0, cutins: g.r41cutins || 0, ults: g.r41ults || 0, ultDrawn: g.r41ultDrawn || 0, banners: (g.r41banners || []).slice(), bannerDrawn: g.r41bannerDrawn || 0, face: r41FaceKey(r41Hero2(g)), danbiAlert: r41DanbiAlert(g), sync: R41_SYNC.st04_hero, gat: Object.assign({}, R41_GAT), relics: R40_RELICS.length, reward: (r39MidQuizList(g.era) || []).map((q) => q.upgradeReward ? q.upgradeReward.relic : null) }; },
           r41banner: (slot) => r41BossIn(gameRef.current, slot || "boss"),
+          // [R41 P5] P5-C 검증(왕건 · 척준경 전용 FX)
+          r41p5c: () => { const g = gameRef.current, H = R41_HFX[R39_CUR_STAGE] || null, SA = r40SA(); return { stage: R39_CUR_STAGE, who: H ? H.who : null, swap: !!(H && H.swap), table: H ? Object.assign({}, H) : null, loaded: H && SA ? R41_HFX_KEYS.filter((k) => H[k] && SA.fx[H[k]]) : [], on: R41_HFX_KEYS.filter((k) => !!r41Hfx(k)), put: Object.assign({}, R41_HFX_STAT.put), drawn: Object.assign({}, R41_HFX_STAT.drawn), ult: R41_HFX_STAT.ult.slice(), swapped: Object.assign({}, R41_HFX_STAT.swapped), ultArt: g.r41ultArt ? g.r41ultArt.name : null, ultArt2: g.r41ultArt2 ? g.r41ultArt2.name : null, artFx: g.artFxCount || 0, live: r40FxRef.current.L.filter((f) => f.on && f.hfx).map((f) => ({ name: f.name, x: Math.round(f.fol ? f.fol.x + f.fdx : f.x), y: Math.round(f.y), fol: !!f.fol, ay: f.ay, mode: f.mode, sc: f.sc, sc1: f.sc1 })), seen: Object.fromEntries(Object.keys(r40FxRef.current.seen).filter((k) => k.indexOf("r41_") === 0 || k === "r40_hit_spark").map((k) => [k, r40FxRef.current.seen[k]])), view: Object.fromEntries(Object.keys(R40_FX_VIEW).filter((k) => /^r41_(fx|ultfx)_(wanggeon|cheok)_/.test(k)).map((k) => [k, R40_FX_VIEW[k]])), stageFx: r41StageFx(R39_CUR_STAGE) }; },
+          r41hfxReset: () => { R41_HFX_STAT.put = {}; R41_HFX_STAT.drawn = {}; R41_HFX_STAT.ult = []; R41_HFX_STAT.swapped = {}; return true; },
           // [R41 P5] P5-B 검증
           r41p5b: () => { const g = gameRef.current, X = g.r41pr, b = g.boss; return { stage: R39_CUR_STAGE, combo: r41ComboSt(g), comboCfg: Object.assign({}, R41_COMBO), cm: g.r41cm ? { max: g.r41cm.max, reso: g.r41cm.reso, log: g.r41cm.log.slice() } : null, lv: r41Lv(g), resoK: r41ResoK(g), step: R41_STEP, stepLog: (g.r41stepLog || []).slice(), stepFx: Object.assign({}, g.r41sfx || {}), echo: g.r41echo || 0, cheok: r41Cheok() ? Object.assign({}, r41Ck(g)) : null, cheokCfg: R41_CHEOK, press: r41Press(), pr: X ? { beat: X.beat, bars: X.bars, cut: X.cut.slice(), held: X.held, surges: X.surges, surged: X.surged, siege: X.siege, log: X.log.slice() } : null, maxAtk: r41MaxAtk(g), reinforceAt: r41ReinforceAt(g), cap: r41Cap(g), calls: (g.r41callLog || []).slice(), call: g.r41call || null, ko: g.stats.ko || 0, koMile: R41_KO_MILE.slice(), stone: Object.assign({}, R41_STONE_STAT), stones: R41_STONE.filter((s) => s.on).length, snipe: { n: R41_SNIPE_FG.n, last: R41_SNIPE_FG.last, at: Object.assign({}, R41_SNIPE_AT) }, f45: { on: r41F45On(), sig: R41_F45_STAT.sig, fx: R41_F45_STAT.fx, pose: Object.assign({}, R41_F45_STAT.pose), log: R41_F45_STAT.log.slice(), pat: b ? b._r40pat || null : null, phase: b ? b.phase || 0 : 0, labels: g.r40bossLabels || null, tele: (g.bossTele || []).map((t) => ({ shape: t.shape, label: t.label || null, fx: t.fx, t: t.t })) }, kjj: g.r41kjj ? Object.assign({}, g.r41kjj) : null }; },
           r41callout: (zi) => r41Callout(r41CallText(R39_CUR_STAGE, zi == null ? -1 : zi)),

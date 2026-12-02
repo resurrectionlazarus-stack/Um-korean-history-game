@@ -44,20 +44,23 @@
    {
     "name": "ST.7 average alive in zone battles >= 10 (R40: 3.94)",
     "ok": true,
-    "info": 18.14
+    "info": 18.77
    },
    {
     "name": "K.O. counter increases with kills",
     "ok": true,
-    "info": 448
+    "info": 459
    },
    {
     "name": "K.O. HUD drawn (top-right emblem shows the count)",
     "ok": true,
     "info": {
-     "koDrawn": 2243,
-     "dom": "448",
-     "ko": 449
+     "koDrawn": 2242,
+     "dom": "460",
+     "ko": 460,
+     "atSampleEnd": 459,
+     "ticks": 22,
+     "state": "PLAYING"
     }
    },
    {
@@ -65,7 +68,7 @@
     "ok": true,
     "info": {
      "ink": 128,
-     "drawn": 3989
+     "drawn": 4021
     }
    },
    {
@@ -79,7 +82,7 @@
    {
     "name": "mobs die in 1~2 hits after growth",
     "ok": true,
-    "info": 1.92
+    "info": 1.91
    },
    {
     "name": "mobs take 2~3 basic hits at stage entry",
@@ -182,7 +185,7 @@
     "ok": true,
     "info": {
      "ok": true,
-     "ms": 783,
+     "ms": 825,
      "tried": 2,
      "recovered": 1,
      "giveUp": false,
@@ -218,10 +221,11 @@
      "rushes": 12,
      "sig": {
       "kind": "hwangryong",
-      "tick": 6793,
+      "tick": 7172,
       "stage": 3
      },
      "sigLog": [
+      "hwacha",
       "hwacha",
       "hwacha",
       "hwacha",
@@ -236,9 +240,9 @@
      ],
      "punch": {
       "lvl": 3,
-      "tick": 6793
+      "tick": 7172
      },
-     "poolDrawn": 714
+     "poolDrawn": 780
     }
    },
    {
@@ -246,14 +250,14 @@
     "ok": true,
     "info": {
      "count": 1,
-     "drawn": 87
+     "drawn": 89
     }
    },
    {
     "name": "K.O. milestones 50 / 100 / 200 / 300",
     "ok": true,
     "info": {
-     "ko": 500,
+     "ko": 510,
      "mile": [
       50,
       100,
@@ -261,7 +265,7 @@
       300,
       500
      ],
-     "mileDrawn": 308
+     "mileDrawn": 360
     }
    }
   ],
@@ -291,35 +295,34 @@
    "p0": 1144
   },
   "st7": {
-   "ko": 448,
+   "ko": 459,
    "waves": [
-    10,
     11
    ],
    "hits": 1,
    "ticks": 1500,
    "samples": 1500,
    "maxAlive": 28,
-   "avgAlive": 18.14,
+   "avgAlive": 18.77,
    "maxAttackers": 8,
-   "avgAttackers": 1.48,
+   "avgAttackers": 2.03,
    "emptyPct": 2.1,
    "battleTicks": 1500,
-   "battleAvgAlive": 18.14,
-   "battleAvgAttackers": 1.48
+   "battleAvgAlive": 18.77,
+   "battleAvgAttackers": 2.03
   },
   "scaling": {
    "before": {
-    "JP_GUNNER": 21686,
-    "RONIN": 26023,
-    "SAMURAI": 41926,
-    "YARI": 30360
+    "JP_GUNNER": 20455,
+    "RONIN": 24546,
+    "SAMURAI": 39546,
+    "YARI": 28637
    },
    "afterSample": [
     {
      "unit": "YARI",
-     "hp": 30360,
-     "maxHp": 30360,
+     "hp": 28637,
+     "maxHp": 28637,
      "dmg": 1.126,
      "dmg0": 2.681,
      "tactic": "pike",
@@ -330,8 +333,8 @@
     },
     {
      "unit": "JP_GUNNER",
-     "hp": 21686,
-     "maxHp": 21686,
+     "hp": 20455,
+     "maxHp": 20455,
      "dmg": 1.024,
      "dmg0": 2.438,
      "tactic": "ranged",
@@ -342,8 +345,8 @@
     },
     {
      "unit": "RONIN",
-     "hp": 26023,
-     "maxHp": 26023,
+     "hp": 24546,
+     "maxHp": 24546,
      "dmg": 0.594,
      "dmg0": 1.414,
      "tactic": "rusher",
@@ -354,8 +357,8 @@
     },
     {
      "unit": "SAMURAI",
-     "hp": 41926,
-     "maxHp": 41926,
+     "hp": 39546,
+     "maxHp": 39546,
      "dmg": 1.638,
      "dmg0": 3.9,
      "tactic": "heavy",
@@ -365,10 +368,10 @@
      "powerF": 1
     }
    ],
-   "heroHitBefore": 10582,
-   "heroHitAfter": 11066,
+   "heroHitBefore": 9981,
+   "heroHitAfter": 10465,
    "hitsToKillBefore": 2.01,
-   "hitsToKillAfter": 1.92,
+   "hitsToKillAfter": 1.91,
    "powerF": [
     1,
     1,
@@ -384,7 +387,7 @@
      "k": 0,
      "x": 2330,
      "n": 0,
-     "tick": 2072,
+     "tick": 2185,
      "r41": "rest"
     },
     {
@@ -393,7 +396,7 @@
      "k": 1,
      "x": 2739,
      "n": 0,
-     "tick": 2080,
+     "tick": 2193,
      "r41": "rest"
     }
    ],
@@ -404,7 +407,7 @@
     "k": 1,
     "warn": null,
     "text": "📜 660년 황산벌 — 김유신의 신라군과 계백의 백제 결사대 5천이 맞섰어요. 화랑 관창의 용기가 신라군을 일으켰지요.",
-    "tick": 2080,
+    "tick": 2193,
     "r41": "rest"
    }
   },
@@ -497,7 +500,7 @@
   },
   "retry": {
    "ok": true,
-   "ms": 783,
+   "ms": 825,
    "tried": 2,
    "recovered": 1,
    "giveUp": false,
@@ -520,10 +523,11 @@
    "rushes": 12,
    "sig": {
     "kind": "hwangryong",
-    "tick": 6793,
+    "tick": 7172,
     "stage": 3
    },
    "sigLog": [
+    "hwacha",
     "hwacha",
     "hwacha",
     "hwacha",
@@ -538,16 +542,16 @@
    ],
    "punch": {
     "lvl": 3,
-    "tick": 6793
+    "tick": 7172
    },
-   "poolDrawn": 714
+   "poolDrawn": 780
   },
   "ult": {
    "count": 1,
-   "drawn": 87
+   "drawn": 89
   },
   "ko": {
-   "ko": 500,
+   "ko": 510,
    "mile": [
     50,
     100,
@@ -555,7 +559,7 @@
     300,
     500
    ],
-   "mileDrawn": 308
+   "mileDrawn": 360
   },
   "pass": true,
   "failed": []
@@ -565,6 +569,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1366,
- "sec": 213.1
+ "responses": 1450,
+ "sec": 337.3
 }

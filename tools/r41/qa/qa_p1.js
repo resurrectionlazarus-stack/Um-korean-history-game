@@ -38,8 +38,16 @@ if (on(2)) {
   // R40 baseline (X-ray, same kind of bot): 3.94 alive on average in ST.7 — the bot is a perfect, tireless attacker, so this is a lower bound for a child
   chk("ST.7 average alive in zone battles >= 10 (R40: 3.94)", s.battleAvgAlive >= 10, s.battleAvgAlive);
   chk("K.O. counter increases with kills", r.ko - ko0 >= 10, r.ko - ko0);
-  // P5-B: the K.O. number is a DOM emblem at the top right (the canvas keeps only the milestone ink flash)
-  { await T.frames(8); const el = document.querySelector('[data-testid="hud-ko"]'); chk("K.O. HUD drawn (top-right emblem shows the count)", r.koDrawn > 0 && !!el && Math.abs(+el.dataset.ko - G().stats.ko) <= 3, { koDrawn: r.koDrawn, dom: el && el.dataset.ko, ko: G().stats.ko }); }
+  // P5-B: the K.O. number is a DOM emblem at the top right (the canvas keeps only the milestone ink flash).
+  // The emblem is refreshed with the HUD: every 6 ticks while PLAYING. So stop the fight first and read the number after play has
+  // run for a full refresh period — then it must equal the running total exactly (same method as qa_p5 F).
+  // (P5-C: the old form compared 8 frames after the bot stopped with a +-3 tolerance. Those frames can all fall inside the hit-stop
+  //  of a multi-kill finisher, with the HUD not refreshed yet: one run read 469 on the emblem against 475.)
+  { T.clearEnemies(); G().waves = []; G().spawnQ = [];
+    const t0 = Date.now(); while (Date.now() - t0 < 12000 && T.state() !== "PLAYING") { await T.frames(4); await T.sleep(50); }
+    const tk = G().tick; await T.ticks(14); await T.frames(8);
+    const el = document.querySelector('[data-testid="hud-ko"]');
+    chk("K.O. HUD drawn (top-right emblem shows the count)", r.koDrawn > 0 && !!el && G().tick - tk >= 6 && +el.dataset.ko === G().stats.ko && G().stats.ko >= r.ko, { koDrawn: r.koDrawn, dom: el && el.dataset.ko, ko: G().stats.ko, atSampleEnd: r.ko, ticks: G().tick - tk, state: T.state() }); }
   chk("ink ribbons drawn", r.inkDrawn > 0 && r.inkCount > 0, { ink: r.inkCount, drawn: r.inkDrawn });
 }
 

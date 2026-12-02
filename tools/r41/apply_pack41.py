@@ -7,10 +7,14 @@ MANIFEST.json · tools/r41/pack41.json(목록 + sha256) · tools/r41/guard_allow
   python -I -X utf8 tools/r41/apply_pack41.py --bgm <신시 bgm.zip 또는 폴더> [--dry]   풀트랙 10곡(영문 이름으로) + P4 합성 2곡 등록
   python -I -X utf8 tools/r41/apply_pack41.py --derive                               실측 · 리그(measure41.json · rig41.json)를 MANIFEST r41 에 다시 싣는다
   python -I -X utf8 tools/r41/apply_pack41.py --verify [<_incoming_r41>] [<bgm.zip>]  디스크 sha256 = pack41.json (= 원본) 검증 → tools/r41/evidence/pack41_verify.json
+  python -I -X utf8 tools/r41/apply_pack41.py --patch <패치 zip | zip 이 든 폴더 | 풀어 둔 폴더> [--dry]   패치 묶음(MANIFEST_R41_PATCH*.json + assets/…)을 얹는다: R41 원화 교체 + 새 파일
+  python -I -X utf8 tools/r41/apply_pack41.py --verify-patch <패치 원본>              디스크 = pack41.json = 패치 원본(sha256) → tools/r41/evidence/patch24_verify.json
   python -I -X utf8 tools/r41/apply_pack41.py --list                                 분류별 개수
 
 원칙
  · 묶음의 경로 · 바이트를 그대로 넣는다(289장 = 새 파일 274 + R40 원화를 덮어쓰는 리터치 15). 리터치 15장은 guard_allow41.json 의 manifest.retouched 에 적는다.
+ · 패치(R41-Patch-24: 24장)는 R41 이 들여온 원화만 바꾸거나 새 파일을 더한다 — R40 원화(승인 목록 밖)를 덮어쓰는 패치는 받지 않는다.
+   바뀐 파일은 pack41.json 에 patch(묶음 이름) · was(옛 sha256 · bytes · 옛 묶음)를 남기고, MANIFEST files[경로].r41 = 그 바이트가 온 묶음 이름으로 적는다.
  · MANIFEST_R41_ULTIMATE.json 의 메타데이터(category · pose · groundY · bottomOpaqueY · facing · tone · gx · gy · weaponless · grip)는 files[경로]에 그대로 싣는다.
  · 게임이 쓰는 파생 수치(poseDX · 파편 지우기 · 총기 리그)는 MANIFEST 의 r41 키에 싣는다 — R40 의 옛 항목 · 옛 최상위 키는 건드리지 않는다(guard38).
  · zip · 폴더는 믿지 않는 자료로 다룬다: 풀지 않고 읽고, 표에 있는 이름만 받는다."""
@@ -18,6 +22,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import struct
 import sys
 import zipfile
@@ -32,6 +37,9 @@ ALLOW = os.path.join(HERE, "guard_allow41.json")
 META_BGM = os.path.join(HERE, "bgm", "bgm_meta41.json")
 PACK_NAME = "R41-Ultimate-289"
 CATS = {"bg": 9, "boss": 13, "cine": 13, "fx": 31, "hero": 112, "mob": 30, "prop": 13, "relic": 42, "ui": 14, "weapon": 12}
+# 패치 묶음이 쓸 수 있는 경로(분류 폴더 · 소문자 이름 · webp) — 이 모양이 아닌 항목은 읽지 않는다
+PATCH_PATH = re.compile(r"^assets/(%s)/[a-z0-9_]+\.webp$" % "|".join(sorted(CATS)))
+PATCH_MAN = re.compile(r"^MANIFEST_R41_PATCH[A-Za-z0-9_]*\.json$")
 # 풀트랙 BGM: (zip 안의 이름, 넣는 이름, 내부 스테이지 id 들, 곡 번호(R35_BGM 키), 곡 이름)
 #  화면 8번(호란 → 양요)은 내부 11 · 12 두 스테이지가 한 곡을 쓴다. 화면 10 · 11번 = 내부 9 · 10.
 FULL_BGM = [
@@ -105,17 +113,30 @@ def commit(m, pack):
     ret = sorted(k for k in pack["files"] if k in old)
     n_bgm = sum(1 for k in pack["files"] if k.startswith("assets/bgm/"))
     n_art = len(pack["files"]) - n_bgm
+    # 패치 묶음(R41-Patch-24 …): patch 표식이 있는 파일 · 그 가운데 was 가 있으면 교체, 없으면 새 파일
+    pt = [k for k, e in pack["files"].items() if e.get("patch")]
+    pt_rep = [k for k in pt if pack["files"][k].get("was")]
+    pt_new = len(pt) - len(pt_rep)
+    base = n_art - pt_new  # 마스터 아트 묶음의 장수(289)
+    pnames = [p["name"] for p in pack.get("patches") or []]
     R = m.get("r41") if isinstance(m.get("r41"), dict) else {}
-    R.update({"note": "R41 AAA — 미술팀 R41 마스터 아트 289장(새 파일 %d + R40 리터치 %d) + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json" % (n_art - len(ret), len(ret)),
-              "pack": PACK_NAME, "bgm": n_bgm, "art": n_art, "artNew": n_art - len(ret), "retouched": len(ret), "totalFiles": len(m["files"])})
+    note = "R41 AAA — 미술팀 R41 마스터 아트 %d장(새 파일 %d + R40 리터치 %d)" % (base, base - len(ret), len(ret))
+    if pt:
+        note += " + 패치 %s %d장(R41 원화 교체 %d + 새 파일 %d) = 아트 %d장" % (" · ".join(pnames), len(pt), len(pt_rep), pt_new, n_art)
+    note += " + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json"
+    R.update({"note": note, "pack": PACK_NAME, "bgm": n_bgm, "art": n_art, "artNew": n_art - len(ret), "retouched": len(ret), "totalFiles": len(m["files"])})
+    if pt:
+        R["patch"] = {"name": " · ".join(pnames), "files": len(pt), "replaced": len(pt_rep), "added": pt_new, "base": base}
+    elif "patch" in R:
+        del R["patch"]
     m["r41"] = R
     save_manifest(m)
     hero_old = sorted(os.path.basename(k) for k in old if k.startswith("assets/hero/era5_hero_"))
     hero_new = sorted(os.path.basename(k) for k in pack["files"] if k.startswith("assets/hero/era5_hero_") and k not in old)
     allow = {
-        "note": "R41 PHASE 5 [FINAL CONSOLIDATION ORDER]로 명시 승인된 변경만 통과시킨다: 미술팀 R41 마스터 아트 289장(새 파일 + 아래 retouched 의 R40 원화 리터치 15장) · 풀트랙 BGM 10곡 · PHASE 4 합성 BGM 2곡. 그 밖의 보존 구간 · 에셋 · 상수는 shinsi-R40 과 그대로 비교한다.",
+        "note": "R41 PHASE 5 [FINAL CONSOLIDATION ORDER]로 명시 승인된 변경만 통과시킨다: 미술팀 R41 마스터 아트 289장(새 파일 + 아래 retouched 의 R40 원화 리터치 15장) · 풀트랙 BGM 10곡 · PHASE 4 합성 BGM 2곡" + (" · 패치 %s(R41 이 들여온 원화 %d장 교체 + 새 파일 %d장 — R40 원화는 건드리지 않는다)" % (" · ".join(pnames), len(pt_rep), pt_new) if pt else "") + ". 그 밖의 보존 구간 · 에셋 · 상수는 shinsi-R40 과 그대로 비교한다.",
         "manifest": {"removed": [], "retouched": ret, "pack": "tools/r41/pack41.json",
-                     "why": "PHASE 5 STEP 1: 289장 + BGM 12곡 병합. retouched = 대조영 달리기 8장 · 보스 하단선 제거 3장(신검 · 우키타 · 용골대) · 개틀링 진지 3장 · 어재연 idle(빈손 포수) — 정식 개선본으로 덮어씀"},
+                     "why": "PHASE 5 STEP 1: 289장 + BGM 12곡 병합. retouched = 대조영 달리기 8장 · 보스 하단선 제거 3장(신검 · 우키타 · 용골대) · 개틀링 진지 3장 · 어재연 idle(빈손 포수) — 정식 개선본으로 덮어씀" + (" / P5-C: 패치 %d장(교체 %d · 추가 %d)은 pack41.json 의 patch · was 로 추적" % (len(pt), len(pt_rep), pt_new) if pt else "")},
     }
     if hero_new:
         allow["heroSprites"] = {"keep": hero_old, "new": hero_new, "pack": "tools/r41/pack41.json", "why": "PHASE 5 STEP 2-3: 권율 새 전투 자세 6장(atk_prep · atk3 · atk4_heavy · atk5_fin · air_atk · ult_cast) 추가 — 옛 12장은 바이트 그대로"}
@@ -200,6 +221,194 @@ def do_install(src, dry):
         pack["files"][rel] = ent
     commit(m, pack)
     print("넣음 %d장 → MANIFEST files %d · pack41 %d" % (len(items), len(m["files"]), len(pack["files"])))
+
+
+# ───────────────────────── 패치 묶음(R41-Patch-24 …) ─────────────────────────
+def read_patch_source(src):
+    """패치 원본 → (메타 dict, {경로: bytes}, 출처 이름, 출처 sha256 | None, 표에 없는 항목들).
+    zip 은 풀지 않고 읽는다. 폴더면 그 안의 zip 하나, 또는 풀어 둔 묶음(MANIFEST_R41_PATCH*.json + assets/). 표에 있고 경로 모양이 맞는 항목만 읽는다."""
+    if os.path.isdir(src):
+        mans = sorted(f for f in os.listdir(src) if PATCH_MAN.match(f))
+        if mans:
+            U = json.loads(rbytes(os.path.join(src, mans[0])).decode("utf-8"))
+            got, disk = {}, []
+            for d, _, fs in os.walk(src):
+                for f in fs:
+                    disk.append(os.path.relpath(os.path.join(d, f), src).replace("\\", "/"))
+            for rel in U.get("files") or {}:
+                p = os.path.join(src, rel.replace("/", os.sep))
+                if PATCH_PATH.match(rel) and os.path.isfile(p) and os.path.getsize(p) <= 8 * 1024 * 1024:
+                    got[rel] = rbytes(p)
+            return U, got, os.path.basename(os.path.normpath(src)), None, sorted(k for k in disk if k not in (U.get("files") or {}) and k != mans[0])
+        zips = sorted(f for f in os.listdir(src) if f.lower().endswith(".zip"))
+        if len(zips) != 1:
+            sys.exit("패치 폴더에 묶음 표(MANIFEST_R41_PATCH*.json)도, zip 하나도 없다: %s" % src)
+        src = os.path.join(src, zips[0])
+    with zipfile.ZipFile(src) as z:
+        infos = {i.filename: i for i in z.infolist() if not i.is_dir()}
+        mans = sorted(n for n in infos if PATCH_MAN.match(n))
+        if len(mans) != 1 or infos[mans[0]].file_size > 4 * 1024 * 1024:
+            sys.exit("zip 안에 패치 묶음 표(MANIFEST_R41_PATCH*.json)가 하나가 아니다")
+        U = json.loads(z.read(mans[0]).decode("utf-8"))
+        got = {}
+        for rel in U.get("files") or {}:
+            if PATCH_PATH.match(rel) and rel in infos and infos[rel].file_size <= 8 * 1024 * 1024:
+                got[rel] = z.read(infos[rel])
+        extra = sorted(n for n in infos if n not in (U.get("files") or {}) and n != mans[0])
+    return U, got, os.path.basename(src), sha(rbytes(src)), extra
+
+
+def do_patch(src, dry):
+    from PIL import Image
+    U, got, src_name, src_sha, extra = read_patch_source(src)
+    F = U.get("files") or {}
+    name = str(U.get("version") or "")
+    probs = []
+    if not re.match(r"^R41-Patch-[A-Za-z0-9-]+$", name):
+        probs.append("묶음 이름(version)이 R41-Patch-… 가 아님: %r" % name)
+    if U.get("totalFiles") != len(F) or not F:
+        probs.append("totalFiles %s ≠ 표의 항목 %d" % (U.get("totalFiles"), len(F)))
+    for x in extra:
+        probs.append("표에 없는 항목(받지 않는다): " + x)
+    m, pack = load_manifest(), load_pack()
+    old = r40_files()
+    items = []
+    for rel, e in F.items():
+        parts = rel.split("/")
+        if not PATCH_PATH.match(rel) or parts[1] != e.get("category"):
+            probs.append("경로 형식 / 분류: " + rel)
+            continue
+        b = got.get(rel)
+        if b is None:
+            probs.append("없음: " + rel)
+            continue
+        im = Image.open(io.BytesIO(b))
+        if im.format != "WEBP":
+            probs.append("WebP 아님: " + rel)
+        if list(im.size) != list(e["size"]):
+            probs.append("크기 %s ≠ 표 %s: %s" % (im.size, e["size"], rel))
+        if len(b) != e["bytes"]:
+            probs.append("bytes %d ≠ 표 %d: %s" % (len(b), e["bytes"], rel))
+        if e["category"] not in ("bg", "cine"):
+            a = im.convert("RGBA").getchannel("A")
+            box = a.point(lambda v: 255 if v > 24 else 0).getbbox()
+            if a.getextrema()[0] > 8 or not box:
+                probs.append("투명 바탕이 아님 / 빈 그림: " + rel)
+            elif e.get("bottomOpaqueY") is not None and abs(box[3] - 1 - e["bottomOpaqueY"]) > 3:
+                probs.append("아래 끝 y %d ≠ 표 %d: %s" % (box[3] - 1, e["bottomOpaqueY"], rel))
+            elif e["category"] in ("hero", "mob", "boss") and e.get("groundY") is not None and abs(box[3] - e["groundY"]) > 3:
+                probs.append("접지선: 발끝 %d ≠ groundY %d: %s" % (box[3], e["groundY"], rel))
+        have = rel in m["files"]
+        if have and rel not in pack["files"]:
+            probs.append("R41 이 들여온 파일이 아님(R40 원화 · 승인 목록 밖) — 덮어쓰지 않는다: " + rel)
+        if rel in old and not (pack["files"].get(rel) or {}).get("retouch"):
+            probs.append("R40 원화를 덮어쓰는 패치는 승인 목록에 없다: " + rel)
+        meta = dict(e)
+        meta["size"] = "%dx%d" % tuple(e["size"])  # 집 안 표기(문자열)
+        meta["kind"] = e["category"]
+        if e["category"] not in ("bg", "cine"):
+            meta["alpha"] = True
+        if have and m["files"][rel].get("horizonY") is not None:
+            meta["horizonY"] = m["files"][rel]["horizonY"]
+        meta["r41"] = name
+        if have:
+            was_pack = m["files"][rel].get("replaces") if m["files"][rel].get("r41") == name else m["files"][rel].get("r41")
+            if was_pack:
+                meta["replaces"] = was_pack
+        items.append((rel, b, meta, have))
+    rep = sorted(rel for rel, _, _, have in items if have)
+    new = sorted(rel for rel, _, _, have in items if not have)
+    cats = {}
+    for rel in F:
+        cats[rel.split("/")[1]] = cats.get(rel.split("/")[1], 0) + 1
+    print("패치 묶음 %s — %d장(%s) · 출처 %s%s" % (name, len(F), " · ".join("%s %d" % (k, cats[k]) for k in sorted(cats)), src_name, " · sha256 " + src_sha[:16] + "…" if src_sha else ""))
+    print("  R41 원화 교체 %d · 새 파일 %d" % (len(rep), len(new)))
+    for r in rep:
+        print("    교체 " + r)
+    for r in new:
+        print("    추가 " + r)
+    for p in probs:
+        print("  ✗ " + p)
+    if probs:
+        sys.exit("규격 문제 %d건 — 아무것도 쓰지 않았다" % len(probs))
+    if dry:
+        print("(--dry: 아무것도 쓰지 않았다)")
+        return
+    for rel, b, meta, have in items:
+        dst = os.path.join(ROOT, rel.replace("/", os.sep))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        prev_ent = pack["files"].get(rel) or {}
+        ent = {"sha256": sha(b), "bytes": len(b), "size": meta["size"], "patch": name}
+        if prev_ent.get("retouch"):
+            ent["retouch"] = prev_ent["retouch"]
+        if have:
+            if prev_ent.get("patch") == name and prev_ent.get("was"):
+                ent["was"] = prev_ent["was"]  # 같은 패치를 다시 얹음 — 처음 기록을 지킨다
+            else:
+                prev = rbytes(dst)
+                ent["was"] = {"sha256": sha(prev), "bytes": len(prev), "pack": meta.get("replaces") or PACK_NAME}
+        wbytes(dst, b)
+        m["files"][rel] = meta
+        pack["files"][rel] = ent
+    rec = {"name": name, "files": len(items), "replaced": len(rep), "added": len(new), "source": src_name}
+    if src_sha:
+        rec["sha256"] = src_sha
+    pack["patches"] = [p for p in pack.get("patches") or [] if p.get("name") != name] + [rec]
+    commit(m, pack)
+    print("얹음 %d장(교체 %d · 추가 %d) → MANIFEST files %d · pack41 %d" % (len(items), len(rep), len(new), len(m["files"]), len(pack["files"])))
+    print("  다음: measure41.py <shinsi-R41> → apply_pack41.py --derive → --verify-patch <패치 원본>")
+
+
+def do_verify_patch(src):
+    """패치로 들어온 파일: 디스크 sha256 = pack41.json = 패치 원본. 겸해서 pack41 전체(아트 + BGM)가 디스크 · MANIFEST 와 맞는지도 다시 본다."""
+    U, got, src_name, src_sha, extra = read_patch_source(src)
+    name = str(U.get("version") or "")
+    P = load_pack()
+    pack, M = P["files"], load_manifest()
+    m = M["files"]
+    res = {"patch": name, "source": src_name, "sourceSha256": src_sha, "files": 0, "replaced": 0, "added": 0, "diskOk": 0, "sourceOk": 0, "manifestOk": 0, "packFiles": len(pack), "packDiskOk": 0, "packManifestOk": 0, "bad": [], "list": {}}
+    for rel, e in pack.items():
+        p = os.path.join(ROOT, rel.replace("/", os.sep))
+        b = rbytes(p) if os.path.isfile(p) else None
+        if b is not None and sha(b) == e["sha256"] and len(b) == e["bytes"]:
+            res["packDiskOk"] += 1
+        else:
+            res["bad"].append("디스크 ≠ pack41 " + rel)
+        if b is not None and rel in m and m[rel].get("bytes") == len(b):
+            res["packManifestOk"] += 1
+        else:
+            res["bad"].append("MANIFEST 항목 없음 / bytes 다름 " + rel)
+        if e.get("patch") != name:
+            continue
+        res["files"] += 1
+        res["replaced" if e.get("was") else "added"] += 1
+        if b is not None and sha(b) == e["sha256"]:
+            res["diskOk"] += 1
+        if got.get(rel) is not None and sha(got[rel]) == e["sha256"]:
+            res["sourceOk"] += 1
+        else:
+            res["bad"].append("패치 원본과 다름 " + rel)
+        if (m.get(rel) or {}).get("r41") == name and (m.get(rel) or {}).get("bytes") == e["bytes"]:
+            res["manifestOk"] += 1
+        else:
+            res["bad"].append("MANIFEST r41 표식 / bytes 다름 " + rel)
+        res["list"][rel] = {"sha256": e["sha256"], "bytes": e["bytes"], "was": (e.get("was") or {}).get("sha256")}
+    for rel in U.get("files") or {}:
+        if (pack.get(rel) or {}).get("patch") != name:
+            res["bad"].append("패치 표에 있는데 pack41 에 없음 " + rel)
+    for x in extra:
+        res["bad"].append("패치 원본에 표 밖 항목 " + x)
+    if res["files"] != len(U.get("files") or {}) or res["files"] != U.get("totalFiles"):
+        res["bad"].append("장수 %d ≠ 패치 표 %s" % (res["files"], U.get("totalFiles")))
+    R = M.get("r41") or {}
+    res["manifest"] = {"art": R.get("art"), "bgm": R.get("bgm"), "totalFiles": R.get("totalFiles"), "patch": R.get("patch"), "fix": len(R.get("fix") or {}), "erase": len(R.get("erase") or {})}
+    ev = os.path.join(HERE, "evidence")
+    os.makedirs(ev, exist_ok=True)
+    wjson(os.path.join(ev, "patch24_verify.json"), res)
+    print("패치 %s %d장(교체 %d · 추가 %d) — 디스크 sha256 일치 %d · 패치 원본 일치 %d · MANIFEST 일치 %d / pack41 전체 %d개: 디스크 %d · MANIFEST %d%s" % (name, res["files"], res["replaced"], res["added"], res["diskOk"], res["sourceOk"], res["manifestOk"], res["packFiles"], res["packDiskOk"], res["packManifestOk"], "" if not res["bad"] else " · 문제 %d" % len(res["bad"])))
+    for x in res["bad"][:20]:
+        print("  ✗ " + x)
+    return 1 if res["bad"] else 0
 
 
 # ───────────────────────── BGM ─────────────────────────
@@ -416,11 +625,17 @@ def do_list():
         by[k.split("/")[1]] = by.get(k.split("/")[1], 0) + 1
     print("pack41 %d개 — " % len(pack) + " · ".join("%s %d" % (k, by[k]) for k in sorted(by)))
     print("리터치 %d장: " % sum(1 for e in pack.values() if e.get("retouch")) + ", ".join(os.path.basename(k) for k, e in pack.items() if e.get("retouch")))
+    for p in load_pack().get("patches") or []:
+        print("패치 %s %d장 — 교체 %d: %s / 추가 %d: %s" % (p["name"], p["files"], p["replaced"], ", ".join(os.path.basename(k)[:-5] for k, e in pack.items() if e.get("patch") == p["name"] and e.get("was")), p["added"], ", ".join(os.path.basename(k)[:-5] for k, e in pack.items() if e.get("patch") == p["name"] and not e.get("was"))))
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if "--install" in a:
+    if "--patch" in a:
+        do_patch(a[a.index("--patch") + 1], "--dry" in a)
+    elif "--verify-patch" in a:
+        sys.exit(do_verify_patch(a[a.index("--verify-patch") + 1]))
+    elif "--install" in a:
         do_install(a[a.index("--install") + 1], "--dry" in a)
     elif "--bgm" in a:
         do_bgm(a[a.index("--bgm") + 1], "--dry" in a)

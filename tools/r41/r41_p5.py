@@ -561,3 +561,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_b(B)
+    # P5-C(왕건 · 척준경 전용 FX — R41-Patch-24) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5c.py
+    spec = importlib.util.spec_from_file_location("r41_p5c", os.path.join(HERE, "r41_p5c.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_c(B)

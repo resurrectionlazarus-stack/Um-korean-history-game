@@ -7787,14 +7787,15 @@
    "groundY": 470,
    "bottomOpaqueY": 469,
    "facing": "right",
-   "gx": 269,
-   "gy": 197,
    "weaponless": true,
-   "bytes": 27214,
+   "gx": 271,
+   "gy": 194,
+   "bytes": 29822,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Patch-24-DokkaebiBlue",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st08_yangheonsu_atk2.webp": {
    "category": "hero",
@@ -8187,14 +8188,15 @@
    "groundY": 470,
    "bottomOpaqueY": 469,
    "facing": "right",
-   "gx": 264,
-   "gy": 256,
    "weaponless": true,
-   "bytes": 37554,
+   "gx": 254,
+   "gy": 223,
+   "bytes": 39482,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Patch-24-DokkaebiBlue",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st10_hongbeomdo_run.webp": {
    "category": "hero",
@@ -9430,11 +9432,12 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "weaponless": false,
-   "bytes": 46736,
+   "bytes": 46722,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Patch-24-DokkaebiBlue",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/era3_hero_atk4_heavy.webp": {
    "category": "hero",
@@ -9444,11 +9447,12 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "weaponless": false,
-   "bytes": 55276,
+   "bytes": 55312,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Patch-24-DokkaebiBlue",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/era3_hero_atk5_fin.webp": {
    "category": "hero",
@@ -9458,25 +9462,27 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "weaponless": false,
-   "bytes": 53574,
+   "bytes": 43544,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Patch-24-DokkaebiBlue",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/era3_hero_air_atk.webp": {
    "category": "hero",
    "pose": "air_atk",
    "size": "512x512",
    "groundY": null,
-   "bottomOpaqueY": 440,
+   "bottomOpaqueY": 461,
    "facing": "right",
    "weaponless": false,
-   "bytes": 41664,
+   "bytes": 45216,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Patch-24-DokkaebiBlue",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/era3_hero_ult_cast.webp": {
    "category": "hero",
@@ -9486,11 +9492,12 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "weaponless": false,
-   "bytes": 45116,
+   "bytes": 37542,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Patch-24-DokkaebiBlue",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st04_hero_atk_prep.webp": {
    "category": "hero",
@@ -9584,11 +9591,12 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "weaponless": false,
-   "bytes": 43030,
+   "bytes": 46126,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Patch-24-DokkaebiBlue",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st05_hero_atk4_heavy.webp": {
    "category": "hero",
@@ -9598,25 +9606,27 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "weaponless": false,
-   "bytes": 63146,
+   "bytes": 50232,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Patch-24-DokkaebiBlue",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st05_hero_air_atk.webp": {
    "category": "hero",
    "pose": "air_atk",
    "size": "512x512",
    "groundY": null,
-   "bottomOpaqueY": 445,
+   "bottomOpaqueY": 457,
    "facing": "right",
    "weaponless": false,
-   "bytes": 50910,
+   "bytes": 45208,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Patch-24-DokkaebiBlue",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st05_hero_ult_cast.webp": {
    "category": "hero",
@@ -9626,11 +9636,12 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "weaponless": false,
-   "bytes": 40564,
+   "bytes": 32566,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Patch-24-DokkaebiBlue",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/era5_hero_atk_prep.webp": {
    "category": "hero",
@@ -10256,11 +10267,12 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "weaponless": false,
-   "bytes": 44086,
+   "bytes": 48504,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Patch-24-DokkaebiBlue",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st05_hero_atk3.webp": {
    "category": "hero",
@@ -10270,11 +10282,12 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "weaponless": false,
-   "bytes": 38398,
+   "bytes": 43450,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Patch-24-DokkaebiBlue",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st05_hero_atk5_fin.webp": {
    "category": "hero",
@@ -10284,11 +10297,12 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "weaponless": false,
-   "bytes": 38660,
+   "bytes": 41594,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Patch-24-DokkaebiBlue",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st08_hero_atk3.webp": {
    "category": "hero",
@@ -11380,6 +11394,136 @@
    "title": "엔딩",
    "stage": [],
    "bgmKey": 40
+  },
+  "assets/fx/r41_fx_wanggeon_combo3.webp": {
+   "category": "fx",
+   "pose": "wanggeon_combo3",
+   "size": "512x512",
+   "groundY": null,
+   "bottomOpaqueY": 392,
+   "facing": "right",
+   "bytes": 36638,
+   "tone": "fx_sumie_drybrush",
+   "kind": "fx",
+   "alpha": true,
+   "r41": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_fx_wanggeon_combo5.webp": {
+   "category": "fx",
+   "pose": "wanggeon_combo5",
+   "size": "512x512",
+   "groundY": null,
+   "bottomOpaqueY": 413,
+   "facing": "right",
+   "bytes": 49994,
+   "tone": "fx_sumie_drybrush",
+   "kind": "fx",
+   "alpha": true,
+   "r41": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_fx_wanggeon_shock.webp": {
+   "category": "fx",
+   "pose": "wanggeon_shock",
+   "size": "512x512",
+   "groundY": null,
+   "bottomOpaqueY": 361,
+   "facing": "right",
+   "bytes": 47724,
+   "tone": "fx_sumie_drybrush",
+   "kind": "fx",
+   "alpha": true,
+   "r41": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_fx_wanggeon_slash_arc.webp": {
+   "category": "fx",
+   "pose": "wanggeon_slash_arc",
+   "size": "512x512",
+   "groundY": null,
+   "bottomOpaqueY": 363,
+   "facing": "right",
+   "bytes": 41424,
+   "tone": "fx_sumie_drybrush",
+   "kind": "fx",
+   "alpha": true,
+   "r41": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_fx_cheok_combo3.webp": {
+   "category": "fx",
+   "pose": "cheok_combo3",
+   "size": "512x512",
+   "groundY": null,
+   "bottomOpaqueY": 392,
+   "facing": "right",
+   "bytes": 42290,
+   "tone": "fx_dokkaebi_blue",
+   "kind": "fx",
+   "alpha": true,
+   "r41": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_fx_cheok_charge.webp": {
+   "category": "fx",
+   "pose": "cheok_charge",
+   "size": "512x512",
+   "groundY": null,
+   "bottomOpaqueY": 338,
+   "facing": "right",
+   "bytes": 36698,
+   "tone": "fx_dokkaebi_blue",
+   "kind": "fx",
+   "alpha": true,
+   "r41": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_fx_cheok_cleave.webp": {
+   "category": "fx",
+   "pose": "cheok_cleave",
+   "size": "512x512",
+   "groundY": null,
+   "bottomOpaqueY": 425,
+   "facing": "right",
+   "bytes": 49106,
+   "tone": "fx_dokkaebi_blue",
+   "kind": "fx",
+   "alpha": true,
+   "r41": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_fx_cheok_spark.webp": {
+   "category": "fx",
+   "pose": "cheok_spark",
+   "size": "512x512",
+   "groundY": null,
+   "bottomOpaqueY": 446,
+   "facing": "right",
+   "bytes": 75066,
+   "tone": "fx_dokkaebi_blue",
+   "kind": "fx",
+   "alpha": true,
+   "r41": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_ultfx_wanggeon_dragon.webp": {
+   "category": "fx",
+   "pose": "ultfx",
+   "size": "768x512",
+   "groundY": null,
+   "bottomOpaqueY": 501,
+   "facing": "right",
+   "bytes": 123822,
+   "tone": "fx_ult",
+   "kind": "fx",
+   "alpha": true,
+   "r41": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_ultfx_cheok_dragonfang.webp": {
+   "category": "fx",
+   "pose": "ultfx",
+   "size": "768x512",
+   "groundY": null,
+   "bottomOpaqueY": 465,
+   "facing": "right",
+   "bytes": 135220,
+   "tone": "fx_dokkaebi_blue_ult",
+   "kind": "fx",
+   "alpha": true,
+   "r41": "R41-Patch-24-DokkaebiBlue"
   }
  },
  "r24HeroFileCount": 14,
@@ -11566,21 +11710,21 @@
   "naming": "st{NN}_ = 스테이지 전용(tools/r40 R40_STAGE_ART 가 읽는다) · r40_ = 공통 컷신/이펙트 · era5_hero_run* = 권율 달리기"
  },
  "r41": {
-  "note": "R41 AAA — 미술팀 R41 마스터 아트 289장(새 파일 274 + R40 리터치 15) + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json",
+  "note": "R41 AAA — 미술팀 R41 마스터 아트 289장(새 파일 274 + R40 리터치 15) + 패치 R41-Patch-24-DokkaebiBlue 24장(R41 원화 교체 14 + 새 파일 10) = 아트 299장 + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json",
   "pack": "R41-Ultimate-289",
   "bgm": 12,
-  "art": 289,
-  "totalFiles": 1018,
-  "artNew": 274,
+  "art": 299,
+  "totalFiles": 1028,
+  "artNew": 284,
   "retouched": 15,
   "poseDX": {
    "era3_hero": {
-    "atk_prep": 12,
-    "atk3": 73,
-    "atk4_heavy": 49,
-    "atk5_fin": 18,
-    "air_atk": 20,
-    "ult_cast": -5
+    "atk_prep": 1,
+    "atk3": 44,
+    "atk4_heavy": 39,
+    "atk5_fin": 62,
+    "air_atk": -60,
+    "ult_cast": 12
    },
    "st04_hero": {
     "atk_prep": 9,
@@ -11599,11 +11743,11 @@
     "run8": 3
    },
    "st05_hero": {
-    "atk_prep": 5,
-    "atk3": 26,
-    "atk4_heavy": 0,
-    "atk5_fin": 25,
-    "air_atk": -9,
+    "atk_prep": 12,
+    "atk3": 14,
+    "atk4_heavy": 28,
+    "atk5_fin": 11,
+    "air_atk": -78,
     "ult_cast": 14
    },
    "era5_hero": {
@@ -11623,7 +11767,7 @@
     "ult_cast": 3
    },
    "st08_yangheonsu": {
-    "atk1": -12,
+    "atk1": -2,
     "atk2": 8,
     "hit": -15,
     "atk_prep": 25,
@@ -11663,7 +11807,7 @@
    "st10_hongbeomdo": {
     "atk1": 69,
     "atk2": -111,
-    "hit": -11,
+    "hit": 15,
     "atk_prep": 24,
     "atk3": -11,
     "atk4_heavy": -66,
@@ -11783,40 +11927,7 @@
     ]
    ]
   },
-  "fix": {
-   "assets/hero/st10_hongbeomdo_hit.webp": [
-    {
-     "from": "assets/hero/st10_hongbeomdo_atk1.webp",
-     "src": [
-      345,
-      386,
-      120,
-      87
-     ],
-     "dst": [
-      189,
-      22
-     ],
-     "under": true
-    }
-   ],
-   "assets/hero/st08_yangheonsu_atk1.webp": [
-    {
-     "from": "assets/hero/st08_yangheonsu_atk2.webp",
-     "src": [
-      112,
-      43,
-      91,
-      77
-     ],
-     "dst": [
-      324,
-      127
-     ],
-     "under": false
-    }
-   ]
-  },
+  "fix": {},
   "spec": {
    "st08_yangheonsu": {
     "anchorX": 230,
@@ -11943,8 +12054,8 @@
       0
      ],
      "atk1": [
-      252,
-      146,
+      242,
+      143,
       0,
       0
      ],
@@ -12263,8 +12374,8 @@
       0
      ],
      "hit": [
-      264,
-      256,
+      254,
+      223,
       24,
       0
      ],
@@ -12487,6 +12598,13 @@
      "ult_cast": "hand"
     }
    }
+  },
+  "patch": {
+   "name": "R41-Patch-24-DokkaebiBlue",
+   "files": 24,
+   "replaced": 14,
+   "added": 10,
+   "base": 289
   }
  }
 }

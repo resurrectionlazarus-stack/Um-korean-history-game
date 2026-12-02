@@ -5,20 +5,22 @@
  "virtualClock": true,
  "browser": "Chrome/158.0.8127.37",
  "result": {
-  "pass": 92,
-  "total": 92,
+  "pass": 114,
+  "total": 114,
   "fails": [],
   "checks": [
    {
-    "name": "MANIFEST: R41 마스터 아트 289장(새 274 + 리터치 15) · BGM 12곡 · 전체 1018",
+    "name": "MANIFEST: R41 아트 299장(마스터 289 = 새 274 + 리터치 15 · 패치 24장 = 교체 14 + 새 FX 10) · BGM 12곡 · 전체 1028",
     "ok": true,
     "detail": {
-     "art": 289,
+     "art": 299,
+     "base": 275,
+     "patch": 24,
      "bgm": 12,
-     "total": 1018,
+     "total": 1028,
      "cat": {
       "boss": 13,
-      "fx": 31,
+      "fx": 41,
       "hero": 112,
       "mob": 30,
       "cine": 13,
@@ -27,15 +29,49 @@
       "prop": 13,
       "relic": 42,
       "ui": 14
+     },
+     "r41patch": {
+      "name": "R41-Patch-24-DokkaebiBlue",
+      "files": 24,
+      "replaced": 14,
+      "added": 10,
+      "base": 289
      }
     }
    },
    {
-    "name": "289장 전부: 요청 200 · 바이트 = MANIFEST · 디코딩 성공 · 크기 = MANIFEST",
+    "name": "패치 24장의 이름: 교체 = 김유신 6 · 왕건 6 · 양헌수 atk1 · 홍범도 hit / 추가 = 왕건 FX 5 · 척준경 FX 5",
     "ok": true,
     "detail": {
-     "ok": 289,
-     "mb": 22.17,
+     "replaced": 14,
+     "added": [
+      "r41_fx_cheok_charge.webp",
+      "r41_fx_cheok_cleave.webp",
+      "r41_fx_cheok_combo3.webp",
+      "r41_fx_cheok_spark.webp",
+      "r41_fx_wanggeon_combo3.webp",
+      "r41_fx_wanggeon_combo5.webp",
+      "r41_fx_wanggeon_shock.webp",
+      "r41_fx_wanggeon_slash_arc.webp",
+      "r41_ultfx_cheok_dragonfang.webp",
+      "r41_ultfx_wanggeon_dragon.webp"
+     ]
+    }
+   },
+   {
+    "name": "299장 전부: 요청 200 · 바이트 = MANIFEST · 디코딩 성공 · 크기 = MANIFEST",
+    "ok": true,
+    "detail": {
+     "ok": 299,
+     "mb": 22.75,
+     "bad": []
+    }
+   },
+   {
+    "name": "패치 24장: 투명 바탕(알파) · 아래 끝 = 메타데이터(영웅 12장은 접지선 469 / 470)",
+    "ok": true,
+    "detail": {
+     "checked": 24,
      "bad": []
     }
    },
@@ -61,7 +97,7 @@
     }
    },
    {
-    "name": "총기 리그 4인 · 실측 poseDX 9 · 굽기 보정(erase 8 · fix 2) · 보폭 동기",
+    "name": "총기 리그 4인 · 실측 poseDX 9 · 굽기 보정(erase 8 · fix 0 — 패치가 온전한 그림을 보냈다) · 보폭 동기",
     "ok": true,
     "detail": {
      "gun": [
@@ -69,6 +105,55 @@
       "st09_eojaeyeon_h",
       "st10_hongbeomdo",
       "st11_kimwonbong"
+     ],
+     "fix": []
+    }
+   },
+   {
+    "name": "교체된 14장의 파생 수치: poseDX(김유신 · 왕건 · 양헌수 atk1 · 홍범도 hit) = 다시 읽은 몸통 축",
+    "ok": true,
+    "detail": {
+     "era3": {
+      "atk_prep": 1,
+      "atk3": 44,
+      "atk4_heavy": 39,
+      "atk5_fin": 62,
+      "air_atk": -60,
+      "ult_cast": 12
+     },
+     "st05": {
+      "atk_prep": 12,
+      "atk3": 14,
+      "atk4_heavy": 28,
+      "atk5_fin": 11,
+      "air_atk": -78,
+      "ult_cast": 14
+     },
+     "yang": -2,
+     "hong": 15
+    }
+   },
+   {
+    "name": "총기 gx / gy 정합: 홍범도 hit = 패치 메타(254, 223) 그대로 · 양헌수 atk1 = 다시 잰 방아쇠 손(242, 143 — 몸이 10px 옮겨졌다)",
+    "ok": true,
+    "detail": {
+     "yang": [
+      242,
+      143,
+      0,
+      0
+     ],
+     "hong": [
+      254,
+      223,
+      24,
+      0
+     ],
+     "meta": [
+      271,
+      194,
+      254,
+      223
      ]
     }
    },
@@ -100,7 +185,7 @@
     ]
    },
    {
-    "name": "ST.3 주인공: 새 자세 6장 포함 18자세 · 안무 · 실측 poseDX",
+    "name": "ST.3 주인공(김유신): 새 자세 6장 포함 18자세 · 안무 · 실측 poseDX(패치로 다시 그린 6장 = 다시 읽은 값)",
     "ok": true,
     "detail": {
      "name": "hero",
@@ -110,12 +195,12 @@
      "tiers": 0,
      "anchorX": 282,
      "poseDX": {
-      "atk_prep": 12,
-      "atk3": 73,
-      "atk4_heavy": 49,
-      "atk5_fin": 18,
-      "air_atk": 20,
-      "ult_cast": -5
+      "atk_prep": 1,
+      "atk3": 44,
+      "atk4_heavy": 39,
+      "atk5_fin": 62,
+      "air_atk": -60,
+      "ult_cast": 12
      }
     }
    },
@@ -177,17 +262,17 @@
     }
    },
    {
-    "name": "ST.10 홍범도: 총기 리그(18자세 · 분리 총기 3등급) · 총구 원점 · 고친 원화",
+    "name": "ST.10 홍범도: 총기 리그(18자세 · 분리 총기 3등급) · 총구 원점 · 굽기 보정(atk1 파편 지우기 · hit 는 온전한 새 원화라 붙이기 없음)",
     "ok": true,
     "detail": {
      "hero": "st10_hongbeomdo",
-     "gun": 276,
+     "gun": 278,
      "muz": {
       "x": 89,
       "up": 78,
       "rig": true,
       "pose": "atk4_heavy",
-      "tick": 3214,
+      "tick": 3209,
       "dir": 1
      },
      "frames": [
@@ -200,7 +285,39 @@
       "atk_prep",
       "atk4_heavy",
       "idle"
-     ]
+     ],
+     "fixed": {
+      "assets/mob/st04_khitan_cav_walk.webp": "erase",
+      "assets/mob/st04_khitan_cav_atk.webp": "erase",
+      "assets/mob/st07_ming_ally_atk.webp": "erase",
+      "assets/hero/st08_yangheonsu_atk2.webp": "erase",
+      "assets/hero/st09_eojaeyeon_atk1.webp": "erase",
+      "assets/mob/st08_nongmin_b_run2.webp": "erase",
+      "assets/hero/st10_hongbeomdo_atk1.webp": "erase",
+      "assets/hero/st10_hongbeomdo_atk2.webp": "erase"
+     }
+    }
+   },
+   {
+    "name": "ST.10 홍범도 hit(새 원화): 그려짐 · poseDX +15 · 총 = MANIFEST gx / gy(254, 223) · 24°",
+    "ok": true,
+    "detail": {
+     "frame": "hit",
+     "dx": 15,
+     "last": {
+      "pose": "hit",
+      "tier": 2,
+      "hidden": false,
+      "layer": 0,
+      "src": "manifest",
+      "actor": "st10_hongbeomdo",
+      "file": "assets/weapon/st10_hongbeomdo_t2.webp",
+      "at": [
+       254,
+       223,
+       24
+      ]
+     }
     }
    },
    {
@@ -262,10 +379,352 @@
     }
    },
    {
+    "name": "ST.8 2부 양헌수 atk1(새 원화): 그려짐 · poseDX −2 · 총 = 다시 잰 방아쇠 손(242, 143) · 앞팔 붙이기 없음",
+    "ok": true,
+    "detail": {
+     "seen": {
+      "pose": "atk1",
+      "tier": 1,
+      "hidden": false,
+      "layer": 0,
+      "src": "hand",
+      "actor": "st08_yangheonsu",
+      "file": "assets/weapon/st08_yangheonsu_t1.webp",
+      "at": [
+       242,
+       143,
+       0
+      ]
+     },
+     "dx": -2,
+     "fixed": {
+      "assets/mob/st04_khitan_cav_walk.webp": "erase",
+      "assets/mob/st04_khitan_cav_atk.webp": "erase",
+      "assets/mob/st07_ming_ally_atk.webp": "erase",
+      "assets/hero/st08_yangheonsu_atk2.webp": "erase",
+      "assets/hero/st09_eojaeyeon_atk1.webp": "erase",
+      "assets/mob/st08_nongmin_b_run2.webp": "erase",
+      "assets/hero/st10_hongbeomdo_atk1.webp": "erase",
+      "assets/hero/st10_hongbeomdo_atk2.webp": "erase"
+     }
+    }
+   },
+   {
+    "name": "ST.5 왕건: 전용 FX 5장이 스테이지 묶음에 구워짐(표 · 크기) · 빌려 쓰던 4시대 FX 는 바꿔 끼움(swap)",
+    "ok": true,
+    "detail": {
+     "loaded": [
+      "arc",
+      "heavy",
+      "fin",
+      "shock",
+      "ult"
+     ],
+     "fx": [
+      "r41_fx_combo3_arc",
+      "r41_fx_combo4_spin",
+      "r41_fx_combo4_cross",
+      "r41_fx_combo5_crater",
+      "r41_ultfx_gyeonhwon_tiger",
+      "r41_fx_wanggeon_combo3",
+      "r41_fx_wanggeon_slash_arc",
+      "r41_fx_wanggeon_combo5",
+      "r41_fx_wanggeon_shock",
+      "r41_ultfx_wanggeon_dragon"
+     ],
+     "view": {
+      "r41_fx_wanggeon_combo3": 0.66,
+      "r41_fx_wanggeon_slash_arc": 0.7,
+      "r41_fx_wanggeon_combo5": 0.9,
+      "r41_fx_wanggeon_shock": 0.78,
+      "r41_fx_cheok_combo3": 0.66,
+      "r41_fx_cheok_charge": 0.72,
+      "r41_fx_cheok_cleave": 0.74,
+      "r41_fx_cheok_spark": 0.5,
+      "r41_ultfx_wanggeon_dragon": 1,
+      "r41_ultfx_cheok_dragonfang": 1
+     }
+    }
+   },
+   {
+    "name": "ST.5 왕건: 패치로 다시 그린 6자세의 poseDX = 다시 읽은 값(18자세 · 안무)",
+    "ok": true,
+    "detail": {
+     "run": 0,
+     "run2": -10,
+     "run3": 12,
+     "run4": 2,
+     "run5": 4,
+     "run6": -14,
+     "run7": 14,
+     "run8": -4,
+     "atk_prep": 12,
+     "atk3": 14,
+     "atk4_heavy": 28,
+     "atk5_fin": 11,
+     "air_atk": -78,
+     "ult_cast": 14
+    }
+   },
+   {
+    "name": "ST.5 3단: 전용 초승달 호(wanggeon_combo3)가 그려진다 · 공통 호 · 갑옷 쪼개기 원화는 나오지 않는다",
+    "ok": true,
+    "detail": {
+     "put": {
+      "arc": 1
+     },
+     "drawn": {
+      "r41_fx_wanggeon_combo3": 14
+     },
+     "swapped": {
+      "cleave": 1
+     },
+     "frames": [
+      "idle",
+      "atk1",
+      "atk2",
+      "atk_prep",
+      "atk3"
+     ]
+    }
+   },
+   {
+    "name": "ST.5 4단 = 대참격: 겹 참격(slash_arc)은 몸 앞쪽에 · 발밑 충격 고리(shock) · 공통 회전 고리 없음",
+    "ok": true,
+    "detail": {
+     "put": {
+      "arc": 1,
+      "heavy": 1,
+      "shock": 1
+     },
+     "drawn": {
+      "r41_fx_wanggeon_combo3": 14,
+      "r41_fx_wanggeon_shock": 22,
+      "r41_fx_wanggeon_slash_arc": 20
+     }
+    }
+   },
+   {
+    "name": "ST.5 5단 마무리: 땅을 가르는 호(wanggeon_combo5 — 갈라진 땅을 바닥에 맞춤 ay 0.74) · 공통 크레이터 없음 · atk5_fin 자세",
+    "ok": true,
+    "detail": {
+     "put": {
+      "arc": 1,
+      "heavy": 2,
+      "shock": 3,
+      "fin": 1
+     },
+     "live": {
+      "name": "r41_fx_wanggeon_combo5",
+      "x": 875,
+      "y": 6,
+      "fol": false,
+      "ay": 0.74,
+      "mode": 2,
+      "sc": 0.76,
+      "sc1": 1.1960000000000002
+     },
+     "frames": [
+      "idle",
+      "atk1",
+      "atk2",
+      "atk_prep",
+      "atk3",
+      "atk4_heavy",
+      "atk5_fin",
+      "air_atk"
+     ]
+    }
+   },
+   {
+    "name": "ST.5 질풍연참의 시작: 칼날 폭풍(4시대 원화) 대신 겹 참격 + 충격 고리",
+    "ok": true,
+    "detail": {
+     "swapped": {
+      "cleave": 1,
+      "storm": 1
+     },
+     "artFx": 0
+    }
+   },
+   {
+    "name": "ST.5 돌진: 겹 참격이 몸을 따라가고(간격 유지) 닿는 자리에 충격 고리 · 충차(4시대 원화) 없음",
+    "ok": true,
+    "detail": {
+     "put": {
+      "heavy": 1,
+      "shock": 1
+     },
+     "gap": [
+      128.4734635846305,
+      128.22426358463053
+     ],
+     "moved": 182,
+     "swapped": {
+      "ram": 1
+     }
+    }
+   },
+   {
+    "name": "ST.5 필살: 대형 FX = 금룡(wanggeon_dragon · 몸 뒤 층에 그려짐) · 청룡 원화 없음 · ult_cast 자세 · 견훤이 없으면 맹호 없음",
+    "ok": true,
+    "detail": {
+     "ultName": "r41_ultfx_wanggeon_dragon",
+     "put": {
+      "ult": 1,
+      "shock": 1
+     },
+     "ult": [
+      "r41_ultfx_wanggeon_dragon"
+     ],
+     "drawn": 69,
+     "frames": [
+      "idle",
+      "atk1",
+      "atk2",
+      "atk_prep",
+      "atk3",
+      "atk4_heavy",
+      "atk5_fin",
+      "air_atk",
+      "ult_cast"
+     ]
+    }
+   },
+   {
+    "name": "ST.5 최종막: 견훤이 곁에 있으면 금룡 뒤에 맹호(gyeonhwon_tiger)가 잇는다(둘째 칸)",
+    "ok": true,
+    "detail": {
+     "ally": "gyeon",
+     "two": "r41_ultfx_gyeonhwon_tiger",
+     "put": {
+      "ult": 1,
+      "ult2": 1,
+      "shock": 1
+     },
+     "drawn": {
+      "r41_ultfx_wanggeon_dragon": 69,
+      "r41_fx_wanggeon_shock": 25,
+      "r41_ultfx_gyeonhwon_tiger": 54
+     }
+    }
+   },
+   {
+    "name": "ST.6 척준경: 전용 FX 5장이 스테이지 묶음에 구워짐 · 4시대 원화 FX 는 그대로 함께 쓴다(swap 아님)",
+    "ok": true,
+    "detail": {
+     "loaded": [
+      "arc",
+      "charge",
+      "cleave",
+      "spark",
+      "ult"
+     ],
+     "fx": [
+      "r41_fx_combo3_arc",
+      "r41_fx_combo4_spin",
+      "r41_fx_combo4_cross",
+      "r41_fx_combo5_crater",
+      "r41_fx_cheok_combo3",
+      "r41_fx_cheok_charge",
+      "r41_fx_cheok_cleave",
+      "r41_fx_cheok_spark",
+      "r41_ultfx_cheok_dragonfang"
+     ]
+    }
+   },
+   {
+    "name": "ST.6 3단: 전용 호(cheok_combo3) + 연속 베기마다 도깨비불 대참격(cheok_cleave ×2 · 올려 ↔ 내려) · 갑옷 쪼개기 원화도 그대로",
+    "ok": true,
+    "detail": {
+     "put": {
+      "hit": 5,
+      "arc": 1,
+      "cleave": 2,
+      "spark": 2
+     },
+     "artFx": 1,
+     "frames": [
+      "atk_prep",
+      "atk1",
+      "atk1_2",
+      "atk1_3",
+      "idle",
+      "atk2_prep",
+      "atk2",
+      "atk2_2",
+      "atk2_3",
+      "cleave_prep",
+      "cleave_hit"
+     ]
+    }
+   },
+   {
+    "name": "ST.6 강타 섬광: 전용 섬광(cheok_spark · 가산)이 공통 섬광(r40_hit_spark)을 대신한다",
+    "ok": true,
+    "detail": {
+     "hit": 5,
+     "common": 0
+    }
+   },
+   {
+    "name": "ST.6 4단 = 대참격: 큰 도깨비불 대참격(몸 앞쪽) + 섬광",
+    "ok": true,
+    "detail": {
+     "put": {
+      "hit": 7,
+      "arc": 1,
+      "cleave": 3,
+      "spark": 3
+     }
+    }
+   },
+   {
+    "name": "ST.6 돌진: 관통(cheok_charge)이 몸을 따라가고 2격에 한 번 더(+ 적중 섬광) · 충차 원화도 그대로",
+    "ok": true,
+    "detail": {
+     "put": {
+      "charge": 2,
+      "hit": 4,
+      "spark": 1
+     },
+     "gap": [
+      131.53811706506087,
+      132.40904506506092
+     ],
+     "moved": 211,
+     "ramHits": 1
+    }
+   },
+   {
+    "name": "ST.6 필살: 대형 FX = 용아(cheok_dragonfang · 몸 뒤 층) · 청룡 원화 겹침 없음 · 파동마다 섬광 · dragon_stance",
+    "ok": true,
+    "detail": {
+     "ultK": "r41_ultfx_cheok_dragonfang",
+     "put": {
+      "ult": 1,
+      "hit": 8,
+      "spark": 4
+     },
+     "drawn": 69,
+     "pulses": 3,
+     "artFx": 0
+    }
+   },
+   {
+    "name": "대조(ST.3): 전용 FX 표 없음 → 공통 호(r41_fx_combo3_arc)를 그대로 쓴다",
+    "ok": true,
+    "detail": {
+     "who": null,
+     "common": 1,
+     "put": {}
+    }
+   },
+   {
     "name": "ST.7 3막 행주: 백성이 돌을 던진다(포물선 투사체 · atk 자세)",
     "ok": true,
     "detail": {
-     "thrown": 5,
+     "thrown": 3,
      "maxAir": 3,
      "seen": {
       "idle": 1,
@@ -278,8 +737,8 @@
     "name": "투석이 닿는 순간 피해 · 그려짐",
     "ok": true,
     "detail": {
-     "hits": 1,
-     "drawn": 95
+     "hits": 2,
+     "drawn": 57
     }
    },
    {
@@ -288,12 +747,12 @@
     "detail": {
      "poses": {
       "point": 115,
-      "shoot": 87,
-      "idle": 60,
-      "walk": 158
+      "shoot": 123,
+      "idle": 84,
+      "walk": 98
      },
-     "walk": 158,
-     "shots": 7
+     "walk": 98,
+     "shots": 6
     }
    },
    {
@@ -302,9 +761,9 @@
     "detail": {
      "poses": {
       "point": 115,
-      "shoot": 87,
-      "idle": 60,
-      "walk": 158
+      "shoot": 123,
+      "idle": 84,
+      "walk": 98
      },
      "volleys": 1
     }
@@ -437,7 +896,7 @@
     "ok": true,
     "detail": {
      "started": true,
-     "n": 89,
+     "n": 90,
      "last": "aim"
     }
    },
@@ -445,8 +904,8 @@
     "name": "화살의 출발점 = 원화의 활(옛 실루엣 자리 300, 330 아님)",
     "ok": true,
     "detail": {
-     "x": 340.39781846999995,
-     "y": 293.449811441743
+     "x": 340.3896516400006,
+     "y": 292.23564816108325
     }
    },
    {
@@ -649,15 +1108,15 @@
     "ok": true,
     "detail": {
      "cut": [
-      7,
-      21,
-      6
+      0,
+      12,
+      8
      ],
-     "held": 18,
+     "held": 38,
      "have": [
-      "melee:1:1",
+      "melee:0:0",
       "special:0:0",
-      "ranged:0:1",
+      "ranged:0:0",
       "melee:0:0",
       "special:0:0",
       "ranged:0:0"
@@ -677,9 +1136,9 @@
     "ok": true,
     "detail": {
      "maxAlive": 28,
-     "avgAlive": 7.98,
-     "avgAtk": 0.63,
-     "maxAtk": 5
+     "avgAlive": 9.48,
+     "avgAtk": 0.87,
+     "maxAtk": 8
     }
    },
    {
@@ -689,25 +1148,25 @@
      "siege": 1,
      "log": [
       {
-       "tick": 8448,
-       "beat": 0,
-       "role": "ranged",
+       "tick": 10208,
+       "beat": 1,
+       "role": "melee",
        "n": 0,
        "held": 0,
        "have": 0
       },
       {
-       "tick": 8486,
+       "tick": 10249,
        "siege": 1,
-       "n": 6
+       "n": 7
       },
       {
-       "tick": 8492,
-       "beat": 1,
-       "role": "melee",
+       "tick": 10252,
+       "beat": 2,
+       "role": "special",
        "n": 5,
-       "held": 7,
-       "have": 12
+       "held": 6,
+       "have": 10
       }
      ]
     }
@@ -958,8 +1417,8 @@
     "name": "실제 처치로 K.O. 가 오른다(봇 전투) · 엠블럼 숫자 = 누계(HUD 갱신 주기 6틱 안에 반영)",
     "ok": true,
     "detail": {
-     "ko": 67,
-     "dom": "67",
+     "ko": 64,
+     "dom": "64",
      "ticks": 22,
      "state": "PLAYING"
     }
@@ -1003,7 +1462,7 @@
      "title": "남북국 시대 — 발해",
      "sub": "696 영주 탈출 → 698 천문령 → 발해 건국 → 해동성국",
      "year": "696 ~ 698 ~ 926",
-     "tick": 12194
+     "tick": 13960
     }
    },
    {
@@ -1051,7 +1510,7 @@
      "title": "2막 · 당의 추격",
      "sub": "걸사비우가 쓰러졌다 — 흩어진 무리를 모아 천문령으로",
      "year": "697",
-     "tick": 12667
+     "tick": 14439
     }
    },
    {
@@ -1064,7 +1523,7 @@
      "title": "2막 · 1593. 1 평양성 탈환",
      "sub": "조선 · 명 연합군과 함께 성문을 넘어라",
      "year": "1593. 1",
-     "tick": 12999
+     "tick": 14759
     }
    },
    {
@@ -1077,7 +1536,7 @@
      "title": "호란과 양요",
      "sub": "정묘 · 병자호란 → 230년 뒤 병인 · 신미양요",
      "year": "1866. 9 ~ 1871. 4",
-     "tick": 13008
+     "tick": 14768
     }
    },
    {
@@ -1090,7 +1549,7 @@
      "title": "후삼국 통일",
      "sub": "[공-고-훤-신-일] 918 고려 건국에서 936 통일까지",
      "year": "927 ~ 936",
-     "tick": 13209
+     "tick": 14965
     }
    },
    {
@@ -1136,8 +1595,8 @@
      "open": true,
      "cards": [
       1,
-      2,
       3,
+      2,
       0
      ],
      "state": "SEAL_TRIAL"
@@ -1183,9 +1642,9 @@
     "name": "서희 담판: 답 카드 3장이 DOM 버튼으로도 표시(글자 = 캔버스 카드와 같음)",
     "ok": true,
     "detail": [
-     "1. 땅을 드릴 테니 그만 돌아가 주세요.",
-     "2. 우리는 고구려를 이은 나라다!",
-     "3. 신라 땅만 있어도 충분합니다."
+     "1. 신라 땅만 있어도 충분합니다.",
+     "2. 땅을 드릴 테니 그만 돌아가 주세요.",
+     "3. 우리는 고구려를 이은 나라다!"
     ]
    },
    {
@@ -1194,22 +1653,22 @@
     "detail": {
      "round": 0,
      "phase": "right",
-     "okAt": 1,
+     "okAt": 2,
      "wrong": 0,
      "cards": [
+      "신라 땅만 있어도 충분합니다.",
       "땅을 드릴 테니 그만 돌아가 주세요.",
-      "우리는 고구려를 이은 나라다!",
-      "신라 땅만 있어도 충분합니다."
+      "우리는 고구려를 이은 나라다!"
      ],
-     "frames": 72,
+     "frames": 73,
      "key": "mini_seohui"
     }
    },
    {
-    "name": "이 실행 동안 R41 원화 289장이 10개 분류 모두에서 요청됨(검사 A 의 전수 요청 포함)",
+    "name": "이 실행 동안 R41 원화 299장(마스터 289 + 패치의 새 FX 10)이 10개 분류 모두에서 요청됨(검사 A 의 전수 요청 포함)",
     "ok": true,
     "detail": {
-     "used": 289,
+     "used": 299,
      "cats": [
       "boss",
       "fx",
@@ -1238,6 +1697,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 3547,
- "sec": 531.7
+ "responses": 3890,
+ "sec": 411.8
 }

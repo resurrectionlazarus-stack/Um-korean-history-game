@@ -1,6 +1,6 @@
 {
  "pack": "R41-Ultimate-289",
- "count": 301,
+ "count": 311,
  "files": {
   "assets/bg/st04_bg_cheonmun.webp": {
    "sha256": "ff1b3ba7547bcf0b79eb646860976489cf0f4118f12e9d10a08c4387283820ac",
@@ -317,6 +317,30 @@
    "bytes": 144540,
    "size": "1280x260"
   },
+  "assets/fx/r41_fx_cheok_charge.webp": {
+   "sha256": "010110b9fc0af8fbfbb5ebecd7a9348f85e30f2e77c1025c826e2966ef912cbd",
+   "bytes": 36698,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_fx_cheok_cleave.webp": {
+   "sha256": "f6833b60eebd5769be0e64a7acc9b0e0d02cd533b68f109d07fd118b7a5812ed",
+   "bytes": 49106,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_fx_cheok_combo3.webp": {
+   "sha256": "7dc0db0fbeb3ccb36f8ede249614f1fd2d5cad1e686ef32f7a6d7d12205786f0",
+   "bytes": 42290,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_fx_cheok_spark.webp": {
+   "sha256": "b3548cb7bbf83490491b1ffcfafc5c11b11dc3cd20c13a2f7efee021105ef161",
+   "bytes": 75066,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue"
+  },
   "assets/fx/r41_fx_combo3_arc.webp": {
    "sha256": "43368b2d4f234cf6beb1db76a93d831086fe6f8a9a7b84ca57501f8e3a23ea3f",
    "bytes": 24226,
@@ -347,6 +371,30 @@
    "bytes": 58660,
    "size": "512x512"
   },
+  "assets/fx/r41_fx_wanggeon_combo3.webp": {
+   "sha256": "dfa462d43b4dcc276aceadf98f6978a7e0c5405a921e555038b975b72e602935",
+   "bytes": 36638,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_fx_wanggeon_combo5.webp": {
+   "sha256": "a5a3d95d24ec51a936220f5d55e52f728f2402b3c7e56e325058ca13534b1829",
+   "bytes": 49994,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_fx_wanggeon_shock.webp": {
+   "sha256": "2836c34731e0d6059c5c973351e41ea1f56b82d859d5b7d97befb1a18dbd4117",
+   "bytes": 47724,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/fx/r41_fx_wanggeon_slash_arc.webp": {
+   "sha256": "90a068bbe77dc10afc2faab1ad190ec0a945d7cb9be7cc05db377245dd3202d6",
+   "bytes": 41424,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue"
+  },
   "assets/fx/r41_snipe_ysg_aim.webp": {
    "sha256": "a9c8b0081fdc782881c2f200a436b2a01c71d47c258aad54b6c1e833f08e6997",
    "bytes": 48250,
@@ -361,6 +409,12 @@
    "sha256": "e2090f0505472a3b3b8bb8b7e570389f3634f92129a6bea219d7b7da2e53ed74",
    "bytes": 132314,
    "size": "768x512"
+  },
+  "assets/fx/r41_ultfx_cheok_dragonfang.webp": {
+   "sha256": "44cf79066eab3aceb6753e569fd75104fbacc915e4a7856ec30db32d08698d8b",
+   "bytes": 135220,
+   "size": "768x512",
+   "patch": "R41-Patch-24-DokkaebiBlue"
   },
   "assets/fx/r41_ultfx_gunner_sonic.webp": {
    "sha256": "3bf3e29aab0c29cfa3a398fec79da43bbb17d202888d9a4617a0102c2aa38def",
@@ -397,6 +451,12 @@
    "bytes": 119458,
    "size": "768x512"
   },
+  "assets/fx/r41_ultfx_wanggeon_dragon.webp": {
+   "sha256": "e54eb3e43d79b61f311e64f1e4ac9027afad4bc536db55b46c1971960832fe63",
+   "bytes": 123822,
+   "size": "768x512",
+   "patch": "R41-Patch-24-DokkaebiBlue"
+  },
   "assets/fx/st08_gatling_idle.webp": {
    "sha256": "97939ca4c7f62d3f8a8000d9974fd755b7021b67f203efc6646dde6f20b0cee3",
    "bytes": 39204,
@@ -407,34 +467,70 @@
    }
   },
   "assets/hero/era3_hero_air_atk.webp": {
-   "sha256": "ae014435cf68fc191cf324e98f02b310a9026dc5e6756358efe6c46793514373",
-   "bytes": 41664,
-   "size": "512x512"
+   "sha256": "d3897cccb1761d0eb3a3a4907e5cf3067191eaa685e92a2c2ebebf330d99e5c6",
+   "bytes": 45216,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue",
+   "was": {
+    "sha256": "ae014435cf68fc191cf324e98f02b310a9026dc5e6756358efe6c46793514373",
+    "bytes": 41664,
+    "pack": "R41-Ultimate-289"
+   }
   },
   "assets/hero/era3_hero_atk3.webp": {
-   "sha256": "0f5088010ad9f7a3a6feaaf9b89b3675bc4ff978e0bf3fa54e09c2db1f5d7894",
-   "bytes": 44086,
-   "size": "512x512"
+   "sha256": "5f6bb013c5a89446c8d71e1844a3b79ba55343c535091652cce7307fa46feec9",
+   "bytes": 48504,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue",
+   "was": {
+    "sha256": "0f5088010ad9f7a3a6feaaf9b89b3675bc4ff978e0bf3fa54e09c2db1f5d7894",
+    "bytes": 44086,
+    "pack": "R41-Ultimate-289"
+   }
   },
   "assets/hero/era3_hero_atk4_heavy.webp": {
-   "sha256": "a817836ae180dc5036edc0f0b770c806541e2b0e396ac73e208f51a7e9b0e667",
-   "bytes": 55276,
-   "size": "512x512"
+   "sha256": "7c2b0ce857e6033abc84935c32784cd530913ba506fe3766bae2d5eedb35cadc",
+   "bytes": 55312,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue",
+   "was": {
+    "sha256": "a817836ae180dc5036edc0f0b770c806541e2b0e396ac73e208f51a7e9b0e667",
+    "bytes": 55276,
+    "pack": "R41-Ultimate-289"
+   }
   },
   "assets/hero/era3_hero_atk5_fin.webp": {
-   "sha256": "a973680e9d09a5a42250731381669ff1627c07de6166228f0b9acb80e20c0ae1",
-   "bytes": 53574,
-   "size": "512x512"
+   "sha256": "5c7bd5468dfb21341d3aef0b19e708a043e2966625298e84c2873454b17491a7",
+   "bytes": 43544,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue",
+   "was": {
+    "sha256": "a973680e9d09a5a42250731381669ff1627c07de6166228f0b9acb80e20c0ae1",
+    "bytes": 53574,
+    "pack": "R41-Ultimate-289"
+   }
   },
   "assets/hero/era3_hero_atk_prep.webp": {
-   "sha256": "7ad8fdbc839c2967be2b4a2b681170ae31c78113bbc01598dad4ab2575a66a9f",
-   "bytes": 46736,
-   "size": "512x512"
+   "sha256": "67637c165612abda87ff28cdf69351265a5e701a41eca646dad575ef94e9e6a4",
+   "bytes": 46722,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue",
+   "was": {
+    "sha256": "7ad8fdbc839c2967be2b4a2b681170ae31c78113bbc01598dad4ab2575a66a9f",
+    "bytes": 46736,
+    "pack": "R41-Ultimate-289"
+   }
   },
   "assets/hero/era3_hero_ult_cast.webp": {
-   "sha256": "5bcb89b26f58e80a4efcabb310026f7db170f8219286ae916d3aa51d3dfe6995",
-   "bytes": 45116,
-   "size": "512x512"
+   "sha256": "0772ced46b4705475f75f20304939e6407705e9dd01fa60acc54f0b49cf92ae5",
+   "bytes": 37542,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue",
+   "was": {
+    "sha256": "5bcb89b26f58e80a4efcabb310026f7db170f8219286ae916d3aa51d3dfe6995",
+    "bytes": 45116,
+    "pack": "R41-Ultimate-289"
+   }
   },
   "assets/hero/era5_hero_air_atk.webp": {
    "sha256": "433b62b335aee2a223d9574fdae20264fddd9d9bd1b5bcc67ac153967c567e3d",
@@ -569,34 +665,70 @@
    "size": "512x512"
   },
   "assets/hero/st05_hero_air_atk.webp": {
-   "sha256": "fdbeb7b6d80683c087d0d68850467d0751bc8f47164f76b25a096c1e80fd4a0b",
-   "bytes": 50910,
-   "size": "512x512"
+   "sha256": "af662fbf5feaf0a8323bfa219ebaf489e81ec7c3f9a07340db5f60d4e1a68e6e",
+   "bytes": 45208,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue",
+   "was": {
+    "sha256": "fdbeb7b6d80683c087d0d68850467d0751bc8f47164f76b25a096c1e80fd4a0b",
+    "bytes": 50910,
+    "pack": "R41-Ultimate-289"
+   }
   },
   "assets/hero/st05_hero_atk3.webp": {
-   "sha256": "0ba9a06348e473f5cdb0b246abc7ccd2174772b216e80b6ece53d29bc808a6d8",
-   "bytes": 38398,
-   "size": "512x512"
+   "sha256": "1c74cc95157e906cecf3dd095dc73fd5839b0c64bb7a51637fb0836a2b160218",
+   "bytes": 43450,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue",
+   "was": {
+    "sha256": "0ba9a06348e473f5cdb0b246abc7ccd2174772b216e80b6ece53d29bc808a6d8",
+    "bytes": 38398,
+    "pack": "R41-Ultimate-289"
+   }
   },
   "assets/hero/st05_hero_atk4_heavy.webp": {
-   "sha256": "942761f13f064676926f92d0f646adcf388b725d604694443063caa5b58820c6",
-   "bytes": 63146,
-   "size": "512x512"
+   "sha256": "c3b3664c03cdaf87d90cc5d41017b4aa04269a80755d1064df69e681f51f5011",
+   "bytes": 50232,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue",
+   "was": {
+    "sha256": "942761f13f064676926f92d0f646adcf388b725d604694443063caa5b58820c6",
+    "bytes": 63146,
+    "pack": "R41-Ultimate-289"
+   }
   },
   "assets/hero/st05_hero_atk5_fin.webp": {
-   "sha256": "db74783c9edfa5ff2854c78a60a77c3eb5432a3327d9fdac3fb053c7451b5725",
-   "bytes": 38660,
-   "size": "512x512"
+   "sha256": "650f0d0635362c3c721dc891b07eef65140f803a621276eb251eaaea29c4cabc",
+   "bytes": 41594,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue",
+   "was": {
+    "sha256": "db74783c9edfa5ff2854c78a60a77c3eb5432a3327d9fdac3fb053c7451b5725",
+    "bytes": 38660,
+    "pack": "R41-Ultimate-289"
+   }
   },
   "assets/hero/st05_hero_atk_prep.webp": {
-   "sha256": "e12ad784fc29f11f5118e8adf0e699bbd991fed0783a0fa9d55896b0881fb14d",
-   "bytes": 43030,
-   "size": "512x512"
+   "sha256": "f0894e9693f9a9f805fb3a3c79c200e9df42be3ad32cfb3a6988f079e4c71b8a",
+   "bytes": 46126,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue",
+   "was": {
+    "sha256": "e12ad784fc29f11f5118e8adf0e699bbd991fed0783a0fa9d55896b0881fb14d",
+    "bytes": 43030,
+    "pack": "R41-Ultimate-289"
+   }
   },
   "assets/hero/st05_hero_ult_cast.webp": {
-   "sha256": "90fd3f1525125203a61b587c52bce218fa6f485f3878dd402c2aaca456ba6def",
-   "bytes": 40564,
-   "size": "512x512"
+   "sha256": "e23054fa4da0137ce2452ed68a9d4b37e4fbc2991afc4befb6ee0acd39f0ded8",
+   "bytes": 32566,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue",
+   "was": {
+    "sha256": "90fd3f1525125203a61b587c52bce218fa6f485f3878dd402c2aaca456ba6def",
+    "bytes": 40564,
+    "pack": "R41-Ultimate-289"
+   }
   },
   "assets/hero/st08_hero_air_atk.webp": {
    "sha256": "93bf1d0ea71546ec9a3f0c24efa6509c587c7b77463d645fbf3ba116e7059c7b",
@@ -634,9 +766,15 @@
    "size": "512x512"
   },
   "assets/hero/st08_yangheonsu_atk1.webp": {
-   "sha256": "b9038604fdb612d2a0a81e225da837b6d659fcd73ccc8eacd53e153edc4f2413",
-   "bytes": 27214,
-   "size": "512x512"
+   "sha256": "67b72e1c21721af9f46543b826de1c5d859ec34b6a34f5ed407fa6745bee435b",
+   "bytes": 29822,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue",
+   "was": {
+    "sha256": "b9038604fdb612d2a0a81e225da837b6d659fcd73ccc8eacd53e153edc4f2413",
+    "bytes": 27214,
+    "pack": "R41-Ultimate-289"
+   }
   },
   "assets/hero/st08_yangheonsu_atk2.webp": {
    "sha256": "46108646aea334486d7d5e9c5c06364dcce28b167a4a32b7bfc1083283261cfb",
@@ -858,9 +996,15 @@
    "size": "512x512"
   },
   "assets/hero/st10_hongbeomdo_hit.webp": {
-   "sha256": "d747898e92bf4e85be2ec45fb7d88085621be176d51269a1f92f71bb49fc1314",
-   "bytes": 37554,
-   "size": "512x512"
+   "sha256": "0728016ecf78f246bd445ca8d53e321465df34381a8724c0708bcc5a9e0a32e8",
+   "bytes": 39482,
+   "size": "512x512",
+   "patch": "R41-Patch-24-DokkaebiBlue",
+   "was": {
+    "sha256": "d747898e92bf4e85be2ec45fb7d88085621be176d51269a1f92f71bb49fc1314",
+    "bytes": 37554,
+    "pack": "R41-Ultimate-289"
+   }
   },
   "assets/hero/st10_hongbeomdo_idle.webp": {
    "sha256": "93ef485166aeeee4f89ff11049ce18354336be8a47da1478b783d13654650039",
@@ -1565,5 +1709,15 @@
    "bytes": 13740,
    "size": "320x120"
   }
- }
+ },
+ "patches": [
+  {
+   "name": "R41-Patch-24-DokkaebiBlue",
+   "files": 24,
+   "replaced": 14,
+   "added": 10,
+   "source": "SHINSI_R41_PATCH_24 (1).zip",
+   "sha256": "7e1c84c8715b4c32a1ab4fc265f18adf0298f01ee1e66d91e1456affb7e36d8b"
+  }
+ ]
 }

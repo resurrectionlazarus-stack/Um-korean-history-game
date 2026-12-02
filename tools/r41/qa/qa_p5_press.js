@@ -25,7 +25,10 @@ const controlled = async (st, zi, on, n) => {
   const E = edges(g); X.samplers.push(E.samp);
   let ticks = 0, sumAtk = 0, maxAtk = 0, last = -1;
   // tokens = enemies holding an attack token right now (the cap the engine enforces); stray spawns (mid-boss intro etc.) are removed
-  while (ticks < n) { await X.pump(1); if (g.tick === last) continue; last = g.tick; ticks++; if (g.waves.length) g.waves = []; for (let i = g.enemies.length - 1; i >= 0; i--) if (!mine.includes(g.enemies[i])) g.enemies.splice(i, 1); let a = 0; for (const e of g.enemies) if (e.token) a++; sumAtk += a; if (a > maxAtk) maxAtk = a; }
+  // P5-C: the ten are topped up every tick. An ally strike takes a share of the target's MAX hp (r40AllyStrike: maxHp x 0.07), so the
+  //  Ming allies of ST.7 act 2 could wear a 9e8-hp enemy down in about 15 strikes: one run ended with 8 of 10 (the earlier one with 9),
+  //  which thins the "off" side and inflates the on / off ratio. Unkillable now means unkillable.
+  while (ticks < n) { await X.pump(1); if (g.tick === last) continue; last = g.tick; ticks++; if (g.waves.length) g.waves = []; for (let i = g.enemies.length - 1; i >= 0; i--) { if (!mine.includes(g.enemies[i])) g.enemies.splice(i, 1); else g.enemies[i].hp = g.enemies[i].maxHp; } let a = 0; for (const e of g.enemies) if (e.token) a++; sumAtk += a; if (a > maxAtk) maxAtk = a; }
   X.samplers.splice(X.samplers.indexOf(E.samp), 1);
   const alive = T.alive();
   T.clearEnemies();
@@ -54,7 +57,7 @@ out.battle.st6_off = await battle(6, 1, false, 1200);
 out.battle.st6_on = await battle(6, 1, true, 1200);
 D.r41press(true);
 const C = out.controlled, k = (a, b) => +(a / Math.max(1, b)).toFixed(2);
-ck("통제 실측 구성: 죽지 않는 적 10명(9명 이상)이 끝까지 남고, 압박 on 일 때만 재공격 배율이 붙는다", C.st7_off.alive >= 9 && C.st7_on.alive >= 9 && C.st6_off.alive >= 9 && C.st6_on.alive >= 9 && C.st7_off.cdK === 1 && C.st7_on.cdK === 0.74 && C.st6_off.cdK === 1 && C.st6_on.cdK === 0.72, { alive: [C.st7_off.alive, C.st7_on.alive, C.st6_off.alive, C.st6_on.alive], cdK: [C.st7_off.cdK, C.st7_on.cdK, C.st6_off.cdK, C.st6_on.cdK] });
+ck("통제 실측 구성: 죽지 않는 적 10명이 끝까지 남고, 압박 on 일 때만 재공격 배율이 붙는다", C.st7_off.alive === 10 && C.st7_on.alive === 10 && C.st6_off.alive === 10 && C.st6_on.alive === 10 && C.st7_off.cdK === 1 && C.st7_on.cdK === 0.74 && C.st6_off.cdK === 1 && C.st6_on.cdK === 0.72, { alive: [C.st7_off.alive, C.st7_on.alive, C.st6_off.alive, C.st6_on.alive], cdK: [C.st7_off.cdK, C.st7_on.cdK, C.st6_off.cdK, C.st6_on.cdK] });
 ck("ST.7 임진왜란: 적 공격 시작(분당)이 압박 off 대비 1.1배 이상", C.st7_on.startsPerMin >= C.st7_off.startsPerMin * 1.1, { off: C.st7_off.startsPerMin, on: C.st7_on.startsPerMin, x: k(C.st7_on.startsPerMin, C.st7_off.startsPerMin) });
 ck("ST.7: 동시 공격 상한 7 → 8 · 공격 토큰 평균이 늘고, 순간 최대는 상한 + 1(같은 틱에 둘이 집는 경우) 안", C.st7_off.cap === 7 && C.st7_on.cap === 8 && C.st7_off.maxTokens <= 8 && C.st7_on.maxTokens <= 9 && C.st7_on.avgTokens >= C.st7_off.avgTokens, { cap: [C.st7_off.cap, C.st7_on.cap], max: [C.st7_off.maxTokens, C.st7_on.maxTokens], avg: [C.st7_off.avgTokens, C.st7_on.avgTokens] });
 ck("ST.6 척준경: 적 공격 시작(분당)이 압박 off 대비 1.1배 이상", C.st6_on.startsPerMin >= C.st6_off.startsPerMin * 1.1, { off: C.st6_off.startsPerMin, on: C.st6_on.startsPerMin, x: k(C.st6_on.startsPerMin, C.st6_off.startsPerMin) });

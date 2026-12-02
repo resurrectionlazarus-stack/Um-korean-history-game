@@ -86,7 +86,7 @@
      "lvl": 0.689,
      "dur": 160.26,
      "period": 159.66,
-     "pos": 5.04,
+     "pos": 5.03,
      "starts": 1,
      "loops": 0,
      "keep41": 0,
@@ -112,8 +112,8 @@
     "name": "ST.1 곡이 실제로 흐른다(재생 위치 전진)",
     "ok": true,
     "detail": {
-     "p0": 5.04,
-     "p1": 5.77,
+     "p0": 5.03,
+     "p1": 5.74,
      "ok": true
     }
    },
@@ -130,7 +130,7 @@
     "detail": {
      "before": {
       "starts": 1,
-      "pos": 5.77
+      "pos": 5.75
      },
      "now": {
       "key": 21,
@@ -143,7 +143,7 @@
       "lvl": 0.758,
       "dur": 160.26,
       "period": 159.66,
-      "pos": 6.89,
+      "pos": 6.99,
       "starts": 1,
       "loops": 0,
       "keep41": 1,
@@ -173,7 +173,7 @@
      "lvl": 0.689,
      "dur": 160.26,
      "period": 159.66,
-     "pos": 7.05,
+     "pos": 7.14,
      "starts": 1,
      "loops": 0,
      "keep41": 2,
@@ -195,7 +195,7 @@
       0,
       1
      ],
-     "pos": 1.35,
+     "pos": 1.37,
      "liveAtOverlap": 2,
      "live": 1
     }
@@ -214,7 +214,7 @@
      "lvl": 0.62,
      "dur": 174.89,
      "period": 174.29,
-     "pos": 2.9,
+     "pos": 2.22,
      "starts": 3,
      "loops": 1,
      "keep41": 2,
@@ -353,7 +353,7 @@
      "lvl": 1,
      "dur": 66.89,
      "period": 41.74,
-     "pos": 5.77,
+     "pos": 7.42,
      "starts": 11,
      "loops": 1,
      "keep41": 2,
@@ -381,7 +381,7 @@
      "lvl": 1,
      "dur": 66.89,
      "period": 20.87,
-     "pos": 0.08,
+     "pos": 0.11,
      "starts": 12,
      "loops": 1,
      "keep41": 2,
@@ -409,7 +409,7 @@
      "lvl": 1,
      "dur": 64.26,
      "period": 40,
-     "pos": 5.67,
+     "pos": 4.64,
      "starts": 13,
      "loops": 1,
      "keep41": 2,
@@ -429,8 +429,8 @@
     "detail": {
      "state": "CINEMA",
      "pos": [
-      3.61,
-      4.36
+      3.91,
+      4.66
      ]
     }
    },
@@ -455,7 +455,7 @@
      "lvl": 0.717,
      "dur": 179.38,
      "period": 178.78,
-     "pos": 4.14,
+     "pos": 4.57,
      "starts": 15,
      "loops": 1,
      "keep41": 3,
@@ -486,7 +486,7 @@
       "lvl": 0.568,
       "dur": 164.88,
       "period": 164.28,
-      "pos": 0.29,
+      "pos": 0.39,
       "starts": 17,
       "loops": 1,
       "keep41": 4,
@@ -506,8 +506,8 @@
     "name": "엔딩곡이 실제로 흐른다(예전: PLAYING 이 아니면 무음)",
     "ok": true,
     "detail": {
-     "p0": 0.29,
-     "p1": 1.02,
+     "p0": 0.39,
+     "p1": 1.2,
      "ok": true
     }
    },
@@ -553,6 +553,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1390,
- "sec": 130.5
+ "responses": 1404,
+ "sec": 153.0
 }

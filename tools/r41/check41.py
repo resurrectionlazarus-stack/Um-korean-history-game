@@ -194,7 +194,7 @@ NEED = {
         ("콤보 FX · 필살 컷인 / 대형 FX(몸 뒤 층) · 보스 배너(시계 시간으로 지움 · 입력 잠금 없음)", [r"r41ComboFx\(g, p, step\);", r"r41FinFx\(g2, pp\);", r"if \(drawR41Cutin\(g\)\) return;", r"r41BackFx\(g, R41_RO\.v, visL, visR\);", r"var R41_BANNER = \{ ms: 1500, slide: 600, guard: 2600 \};", r"drawR41Banner\(g, c\)"]),
         ("ST.11 최종 사령관(alignWalk) · 새 배경 · 병종 갈래 · 개틀링 통째 스왑", [r'st11_boss_final1945: \{ role: "boss", kind: "mech", poses: \["idle", "slash", "gun", "burst", "hit"\], extra: \["walk"\],[^\n]*alignWalk: true', r"BOSS_POSE\.mech = r41FinalPose\(BOSS_POSE\.mech\);", r'"st04_bg_cheonmun"', r'"st05_bg_geumsansa"', r'"st08_bg_jeongmyo"', r'"st09_bg_jeonju"', r'var R41_MOB_ACT = \{ 4: \{ 3: "khitan" \} \};', r"const f41 = R41_GAT\.full && firing"]),
         ("타이틀 키아트 · HUD 초상화 · 프롭 원화 · 성물 13 / 유물 webp · 무기 보상 12", [r"bg/title_keyart_r41\.webp", r'"data-testid": "hud-face"', r'"data-testid": "hud-danbi"', r"var R41_PROP = \{", r'\{ id: "uibomb", n: 13,', r'relicIconUrl = \(id\) => ASSET_BASE \+ "relic/" \+ id \+ \(r41Has\(', r'var R41_WEAPON_REWARD = \{ 4: \["st04_w_t2_cheonmun", "st04_w_t3_jujak"\]']),
-        ("289장 + BGM 12곡: pack41 = 디스크 = MANIFEST · 리터치 15 · 고아 파일 0 · 파생 수치(r41)", lambda: _p5_assets_ok()),
+        ("아트 299장(마스터 289 + 패치 24장: 교체 14 · 새 FX 10) + BGM 12곡: pack41 = 디스크 = MANIFEST · 리터치 15 · 고아 파일 0 · 파생 수치(r41)", lambda: _p5_assets_ok()),
         # ── P5-B(최종 통합 마감 · tools/r41/r41_p5b.py)
         ("P5-B 레벨 기반 콤보 단수(3단 → Lv.6 4단 → Lv.12 5단) · 무기 등급 선행 해금(TI.2 / TI.3) · 공명 ×1.12", [r"var R41_COMBO = \{ lv4: 6, lv5: 12, tier4: 2, tier5: 3, resoK: 1\.12 \};", r"r41Lv = \(g\) => \{ const m = r41ComboSt\(g\)\.max;", r"dmgRatio = r9\.ratio \* r41ResoK\(g\);", r"SKILL_UNLOCKS\[R41_COMBO\.lv4\] = \{", r"SKILL_UNLOCKS\[R41_COMBO\.lv5\] = \{", r"delete SKILL_UNLOCKS\[4\];", r"const r41ComboWatch = \(g\) => \{"]),
         ("P5-B 콤보 3 · 4 · 5단 타격 계층(히트스톱 5.4 / 7.2 / 9f = 90 / 120 / 150ms · 셰이크 · 킥 · 줌 · 수묵 굵기 / 겹)", [r"3: \{ stop: 5\.4, trauma: 0\.62, kick: 6,", r"4: \{ stop: 7\.2, trauma: 0\.9, kick: 9,", r"5: \{ stop: 9, trauma: 1, kick: 12,", r"r41StepPunch\(g, p, p\.facing, finHit, heavyHit\);", r"r41StepFeel\(g, p, step, hitAny\);", r"const SK41 = r41StepInk\(g, p\);", r"r41InkEcho\(g, p, o, e, SK41, now\);", r"p\._r41fin5 = last;"]),
@@ -204,6 +204,13 @@ NEED = {
         ("P5-B 최종 사령관 문구: 전용 예고 7종 · 기갑 대장군의 낱말(장갑 · 동력로 · 광선 · 해머) 없음", lambda: _f45_text_ok()),
         ("P5-B UI: 스킨 범위 · K.O. 우측 상단 엠블럼 · 누적 구간 7단 · 화면 중앙 콜아웃 · 콤보 단수 표시 · 옛 시작 토스트 대체", [r'<style id="r41-ui">', r'"data-r41ui": "1"', r"r41KoEl\(hud\), ", r"r41ComboEl\(hud\), ", r"r41PadPips\(hud\),", r"r41CallEl\(r41Call, gameState\),", r"r41OnEngageP5b\(g, zi\);", r"var R41_KO_DOM = true;", r"R41_KO_MILE\.push\(500, 750, 1000\);", r"if \(!R41_CALL\.on\) setStageToast\(", r"var R41_CALL = \{ on: true, ms: 1900,"]),
         ("P5-B UI 스킨 CSS(tools/r41/r41_css.css)가 빌드에 그대로 들어감 · 콜아웃은 pointer-events: none", lambda: _css41_ok()),
+        # ── P5-C(R41-Patch-24: 영웅 14장 교체 + 왕건 · 척준경 전용 FX 10장 · tools/r41/r41_p5c.py)
+        ("P5-C 전용 FX 표(왕건 ST.5 · 척준경 ST.6) · 크기 · 스테이지 묶음 목록(MANIFEST 에 있을 때만 받는다)", [r'5: \{ who: "wanggeon", swap: true, glow: 0, arc: "r41_fx_wanggeon_combo3", heavy: "r41_fx_wanggeon_slash_arc", fin: "r41_fx_wanggeon_combo5", shock: "r41_fx_wanggeon_shock", ult: "r41_ultfx_wanggeon_dragon", ult2: "r41_ultfx_gyeonhwon_tiger" \}', r'6: \{ who: "cheok", swap: false, glow: 1, arc: "r41_fx_cheok_combo3", charge: "r41_fx_cheok_charge", cleave: "r41_fx_cheok_cleave", spark: "r41_fx_cheok_spark", ult: "r41_ultfx_cheok_dragonfang" \}', r"r41_fx_wanggeon_combo3: 0\.66,", r"r41_ultfx_cheok_dragonfang: 1 \}\);", r"const fx0 = r41StageFx;\s*r41StageFx = \(stage\) => \{"]),
+        ("P5-C 콤보 3 · 4 · 5단 · 강타 섬광: 전용 FX 우선(없으면 공통 FX 로 돌아간다)", [r"const e = r41HfxCombo\(g, p, step, k\) \|\| \(step === 3 \? r40Fx\(\"r41_fx_combo3_arc\"", r"if \(r41HfxFin\(g, p\) \|\| r40Fx\(\"r41_fx_combo5_crater\"", r"\(r41HfxSpark\(x, z, y, F\) \|\| r40Fx\(\"r40_hit_spark\"", r"const r41Hfx = \(key\) => \{", r"return SA && SA\.fx\[H\[key\]\] \? H\[key\] : null;"]),
+        ("P5-C 돌진 · 대참격: 왕건 겹 참격(몸을 따라감) + 충격 고리 / 척준경 관통(charge) · 2격 · 연속 베기(cleave) · 파동 섬광", [r"r41HfxDash\(g, p\); // \[R41 P5\] P5-C", r"r41HfxDashHit\(gameRef\.current\); // \[R41 P5\] P5-C", r"r41HfxRam\(gg, pp, hit\); // \[R41 P5\] P5-C", r"r41HfxCleave\(gg, pp, k, hit\); // \[R41 P5\] P5-C", r"r41HfxPulse\(gg, cx, pp\.z, i\); // \[R41 P5\] P5-C", r"if \(f\.fol\) \{ f\.x = f\.fol\.x \+ f\.fdx; f\.z = f\.fol\.z; \}", r"S\.translate\(f\.fol \? f\.fol\.x \+ f\.fdx : f\.x, \(f\.fol \? f\.fol\.z : f\.z\) - f\.y\);", r"S\.drawImage\(FX\.img, -FX\.w \* f\.ax, -FX\.h \* f\.ay, FX\.w, FX\.h\);"]),
+        ("P5-C 필살: 전용 대형 FX 우선(왕건 금룡 · 척준경 용아) · 둘째 칸(견훤의 맹호 — 용호 합격) · 4시대 원화 FX 4종 바꿔 끼우기", [r'const own41 = r41Hfx\("ult"\);', r"const nm = own41 \? own41\.slice\(10\) : R41_ULTFX\[R39_CUR_STAGE\];", r"r41HfxUlt\(g, p, trueUlt, own41, SA\);", r'const key41 = s41 \? "r41ultArt2" : "r41ultArt";', r'if \(!r41HfxSwap\("cleave", "arc"\)\) pushArtFx\("fx_armor_break"', r'if \(!r41HfxSwap\("ram", "heavy"\)\) pushArtFx\("fx_fortress_ram"', r'if \(r41HfxSwap\("dragon", ult \? "ult" : "heavy"\)\)', r'else if \(!\(ult && r41Hfx\("ult"\)\)\) pushArtFx\("fx_azure_dragon"', r'if \(r41HfxSwap\("storm", "heavy"\)\) r41HfxBurst\(g, p, false\); else pushArtFx\("fx_blade_storm"']),
+        ("P5-C 교체된 영웅 14장의 파생 수치: poseDX(김유신 · 왕건 12자세 · 양헌수 atk1 · 홍범도 hit) · 총기 리그(양헌수 atk1 손 · 홍범도 hit gx / gy) · 조각 붙이기 0건", lambda: _p5c_derive_ok()),
+        ("P5-C DEV 훅 r41p5c · r41hfxReset", [r"r41p5c: \(\) => \{ const g = gameRef\.current, H = R41_HFX\[R39_CUR_STAGE\] \|\| null,", r"r41hfxReset: \(\) => \{"]),
     ],
 }
 
@@ -246,15 +253,51 @@ def _p5_assets_ok():
         man, R = M["files"], M.get("r41") or {}
         pack = json.load(open(os.path.join(here, "pack41.json"), encoding="utf-8"))["files"]
         art = [k for k in pack if not k.startswith("assets/bgm/")]
-        if len(pack) != 301 or len(art) != 289 or R.get("art") != 289 or R.get("bgm") != 12 or R.get("retouched") != 15 or sum(1 for e in pack.values() if e.get("retouch")) != 15:
+        # [R41 P5-C] R41-Patch-24: 아트 289 → 299(새 FX 10) · pack41 301 → 311. 교체 14장은 pack41 의 patch · was 로, MANIFEST 의 r41 표식으로 추적한다
+        if len(pack) != 311 or len(art) != 299 or R.get("art") != 299 or R.get("bgm") != 12 or R.get("retouched") != 15 or sum(1 for e in pack.values() if e.get("retouch")) != 15:
+            return False
+        pt = [k for k in pack if pack[k].get("patch")]
+        rep = [k for k in pt if pack[k].get("was")]
+        P = R.get("patch") or {}
+        if len(pt) != 24 or len(rep) != 14 or P.get("files") != 24 or P.get("replaced") != 14 or P.get("added") != 10 or P.get("base") != 289:
+            return False
+        if any(pack[k]["was"].get("sha256") == pack[k]["sha256"] for k in rep) or any(man[k].get("r41") != pack[k]["patch"] for k in pt):
+            return False
+        if sum(1 for k in man if man[k].get("r41") == "R41-Ultimate-289") != 275 or len(man) != R.get("totalFiles") or len(man) != 1028:
             return False
         for f, e in pack.items():
             b = open(os.path.join(root, f.replace("/", os.sep)), "rb").read()
             if f not in man or man[f].get("bytes") != len(b) or e.get("sha256") != hashlib.sha256(b).hexdigest():
                 return False
-        if any("_h_idle" in k for k in man) or os.path.exists(os.path.join(root, "_incoming_r41")) or os.path.exists(os.path.join(root, "_incoming_bgm")):
+        if any("_h_idle" in k for k in man) or any(os.path.exists(os.path.join(root, d)) for d in ("_incoming_r41", "_incoming_bgm", "_incoming_patch24")):
             return False
-        return len(R.get("gun") or {}) == 4 and len(R.get("poseDX") or {}) == 9 and len(R.get("erase") or {}) == 8 and len(R.get("fix") or {}) == 2 and max(R["sync"]["st04_hero"]["slidePx"]) <= 8
+        return len(R.get("gun") or {}) == 4 and len(R.get("poseDX") or {}) == 9 and len(R.get("erase") or {}) == 8 and len(R.get("fix") or {}) == 0 and max(R["sync"]["st04_hero"]["slidePx"]) <= 8
+    except Exception:
+        return False
+
+
+def _p5c_derive_ok():
+    """교체된 14장: MANIFEST r41 의 파생 수치가 손 판독표(pose_center41.json) · 리그 표(rig41.json) · 패치 메타(gx / gy)와 맞는가"""
+    try:
+        M = json.load(open(os.path.join(root, "assets", "MANIFEST.json"), encoding="utf-8"))
+        man, R = M["files"], M.get("r41") or {}
+        PC = json.load(open(os.path.join(here, "pose_center41.json"), encoding="utf-8"))
+        RG = json.load(open(os.path.join(here, "rig41.json"), encoding="utf-8"))
+        six = ["atk_prep", "atk3", "atk4_heavy", "atk5_fin", "air_atk", "ult_cast"]
+        for actor, poses in (("era3_hero", six), ("st05_hero", six), ("st08_yangheonsu", ["atk1"]), ("st10_hongbeomdo", ["hit"])):
+            for p in poses:
+                if R["poseDX"][actor][p] != PC["axis"][actor] - PC["center"][actor][p] or abs(R["poseDX"][actor][p]) > 90:
+                    return False
+        if [k for k in PC["fix"] if k != "note"] or R.get("fix"):
+            return False
+        ya, hb = man["assets/hero/st08_yangheonsu_atk1.webp"], man["assets/hero/st10_hongbeomdo_hit.webp"]
+        G = R["gun"]
+        # 양헌수 atk1 = 손 실측(리그 표 그대로) · 홍범도 hit = 패치 메타의 gx / gy 그대로
+        if G["st08_yangheonsu"]["frames"]["atk1"] != RG["heroes"]["st08_yangheonsu"]["frames"]["atk1"] or G["st08_yangheonsu"]["src"]["atk1"] != "hand":
+            return False
+        if G["st10_hongbeomdo"]["frames"]["hit"][:2] != [hb["gx"], hb["gy"]] or G["st10_hongbeomdo"]["src"]["hit"] != "manifest":
+            return False
+        return (ya["gx"], ya["gy"], hb["gx"], hb["gy"]) == (271, 194, 254, 223) and ya.get("replaces") == "R41-Ultimate-289" and hb.get("replaces") == "R41-Ultimate-289"
     except Exception:
         return False
 
@@ -275,7 +318,7 @@ for ph in range(1, phase + 1):
 
 # ── ③ 정적 CSS(Tailwind JIT 없음 — 새 클래스는 tools/r40/r40_css.css · tools/r41/r41_css.css 에 직접)
 print("== ③ 정적 CSS 클래스 점검 ==")
-srcs = sorted(os.path.join(here, f) for f in os.listdir(here) if re.match(r"r41_(app|mod|draw)_p\d+b?\.js$|r41_p\d+b?\.py$", f))
+srcs = sorted(os.path.join(here, f) for f in os.listdir(here) if re.match(r"r41_(app|mod|draw)_p\d+[a-z]?\.js$|r41_p\d+[a-z]?\.py$", f))
 r2 = run([os.path.join(here, "..", "r40", "css_audit.py"), os.path.join(root, "index.html")] + srcs)
 miss = [ln for ln in r2.stdout.splitlines() if ln.startswith("MISSING")]
 chk("css_audit(R41 UI 클래스가 모두 정적 CSS 에 있음)", r2.returncode == 0, (r2.stdout.strip().splitlines() or [""])[0] + ("" if not miss else " · " + " / ".join(m.split()[1] for m in miss[:8])))
