@@ -584,3 +584,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_g(B)
+    # P5-H(최종 엔딩 「시공의 보고(1945 → 2026)」 전면 교체 — R41-Ending-8 · 몽타주 / 호명 크레딧 삭제 · 백범 편입) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5h.py
+    spec = importlib.util.spec_from_file_location("r41_p5h", os.path.join(HERE, "r41_p5h.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_h(B)

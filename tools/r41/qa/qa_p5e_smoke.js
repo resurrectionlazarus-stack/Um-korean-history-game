@@ -1,4 +1,4 @@
-// R41 PHASE 5-E target smoke (about 3 min) — 30-art links · backgrounds · 19 cutscene arts · ending / tribute (P5-G: 42.2 + 27 = 69.2 s) · bow · gatling · quiz.
+// R41 PHASE 5-E target smoke (about 3 min) — 30-art links · backgrounds · cutscene arts (16 + P5-H new ending 8 shots) · ending / tribute (P5-H: 19.0 + 20.5 = 39.5 s) · bow · gatling · quiz.
 //   python -I -X utf8 tools/r41/qa/h41.py --base http://127.0.0.1:8051/ --js tools/r41/qa/qa_p5e_smoke.js --out tools/r41/evidence/qa_p5e_smoke_final.json --timeout 900
 const Q = X.Q;
 const R = [];
@@ -170,7 +170,7 @@ await sec("컷씬 원화", async () => {
   cineOn(false);
 });
 
-// ── ⑦ 최종 엔딩 · 감사 69.2초(P5-G 재연출 · 퀴즈 건너뛰기 켠 일반 플레이) · 엔딩곡 · 감사 첫 3초 건너뛰기 막기 · VICTORY 문구
+// ── ⑦ 최종 엔딩 · 감사 39.5초(P5-H 「시공의 보고」 · 퀴즈 건너뛰기 켠 일반 플레이) · 엔딩곡 · 감사 첫 3초 건너뛰기 막기 · VICTORY 문구
 await sec("최종 엔딩", async () => {
   await Q.stage(10); Q.deployHero(3); T.safe(true, true);
   D.r40noCine(false); D.r31autoQuiz(true); await T.sleep(150); await T.frames(4);
@@ -194,13 +194,14 @@ await sec("최종 엔딩", async () => {
   const vic = [...document.querySelectorAll("p,div")].map((e) => e.innerText || "").join("\n");
   ck("마지막 보스 격파 → 최종 엔딩이 퀴즈 건너뛰기를 켠 채로도 나온다", ok, { ok, state: T.state() });
   ck("엔딩 · 감사 컷씬 동안 엔딩곡(shinsi_ending)", bg1, { track: b.track, want: b.want });
-  ck("[P5-G] 컷씬 10샷 순서: 광복 1945(원화 2 · 영웅 몽타주 4 · 필름 띠 1) → 감사(헌사 · 호명 · 태극기)", seen.join() === "liberation1945:0,liberation1945:1,liberation1945:2,liberation1945:3,liberation1945:4,liberation1945:5,liberation1945:6,tribute:0,tribute:1,tribute:2", seen);
-  ck("[P5-G] 총 길이 ≈ 69.2초(엔딩 42.2 + 감사 27 · 원화 기다림 포함 75초 이내)", D.r41p5g().secs === 69.2 && (t1 - t0) >= 68000 && (t1 - t0) <= 75000, { ms: Math.round(t1 - t0), secs: D.r41p5g().secs });
+  ck("[P5-H] 컷씬 8샷 순서: 엔딩(수호자 · 투사들 · 미소 · 시공 반전 와이프) → 감사(항만 · 남산 야경 · 백범 풀프레임 · 태극기)", seen.join() === "liberation1945:0,liberation1945:1,liberation1945:2,liberation1945:3,tribute:0,tribute:1,tribute:2,tribute:3", seen);
+  ck("[P5-H] 총 길이 ≈ 39.5초(엔딩 19.0 + 감사 20.5 · 원화 기다림 포함 45초 이내)", D.r41p5h().secs === 39.5 && (t1 - t0) >= 38500 && (t1 - t0) <= 45000, { ms: Math.round(t1 - t0), secs: D.r41p5h().secs });
   ck("감사 컷씬 첫 3초는 건너뛰기를 받지 않는다", held && held.before === held.after && held.before === "tribute:0", held);
   ck("결과 팝업 = 11스테이지 여정 문구('여섯 시대' 없음)", T.state() === "VICTORY" && /열한 개의 전장/.test(vic) && !/여섯 시대를 건너/.test(vic), T.state());
 });
 
 const S2 = SEEN();
-const want19 = ["open_st01:0", "open_st07:0", "open_st11:0", "open_st12:0", "open_st08:0", "open_st09:0", "open_st10:0", "end_st01:0", "end_st02:0", "end_st03:0", "gongsan_sacrifice:0", "gochang:0", "gwibu:0", "seohui_win:0", "seohui_end:0", "bridge230:0", "liberation1945:0", "liberation1945:1", "tribute:2"];
-ck("컷씬 원화 19장이 모두 화면에 그려졌다(샷별 원화 프레임 > 0)", want19.every((k) => (S2[k] || 0) > 0), want19.map((k) => k + "=" + (S2[k] || 0)));
+// [P5-H] 최종 엔딩 = 새 원화 8샷(엔딩 4 · 감사 4) — 옛 liberation_01 / 02 는 은퇴
+const want19 = ["open_st01:0", "open_st07:0", "open_st11:0", "open_st12:0", "open_st08:0", "open_st09:0", "open_st10:0", "end_st01:0", "end_st02:0", "end_st03:0", "gongsan_sacrifice:0", "gochang:0", "gwibu:0", "seohui_win:0", "seohui_end:0", "bridge230:0", "liberation1945:0", "liberation1945:1", "liberation1945:2", "liberation1945:3", "tribute:0", "tribute:1", "tribute:2", "tribute:3"];
+ck("컷씬 원화(P5-E 16장 + P5-H 새 엔딩 8샷)가 모두 화면에 그려졌다(샷별 원화 프레임 > 0)", want19.every((k) => (S2[k] || 0) > 0), want19.map((k) => k + "=" + (S2[k] || 0)));
 return { suite: "qa_p5e_smoke", pass: R.filter((r) => r.ok).length, total: R.length, fails: R.filter((r) => !r.ok), checks: R };

@@ -368,6 +368,8 @@
   @media (prefers-reduced-motion:reduce){.r41-call,.r41-call-ink,.r41-ko-flag{animation:none}}
   /* [R41 P5] P5-F 컷씬 자막 가독성 — 낱말 중간에서 끊지 않고(keep-all) 줄 길이를 고르게(balance) · 문장 끝 줄바꿈(pre-line · r41fCap) · 줄 간격 1.6 */
   .r40-cap[data-testid="cinema-cap"],[data-r41ui] .r40-cap[data-testid="cinema-cap"]{word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;white-space:pre-line;line-height:1.6}
+  /* [R41 P5] P5-H 최종 엔딩 · 감사(fin41) — 자막 상자를 숨기고 캔버스 하단 세이프존의 명조 타이포만(줄은 띄어쓰기에서만 = keep-all) */
+  [data-testid="cinema"][data-fin41="1"] [data-testid="cinema-cap"]{display:none}
 </style>
 <script id="ios-zoom-v2">
   ["gesturestart", "gesturechange", "gestureend"].forEach(function (ev) {
@@ -6753,37 +6755,7 @@
     if (sub) c40Title(S, sub, 290, 22, "#e2e8f0", c40U(t, 0.9, 1.9));
   };
   var c41Shot = (d, art, cap, sfx, tag, sub) => ({ d, art41: c41Art(art), cap, sfx: sfx || [], over: tag ? c40Tag(tag, sub) : null, draw: (S, t, u) => c41Ink(S, t, tag, sub) });
-  // 최종 엔딩 3샷: 11스테이지 주인공 초상이 차례로 겹쳐 지나가고 단비로 끝난다(HUD 초상화 그대로 · MANIFEST 에 있을 때만)
-  var R41_FIN_FACES = ["st01", "st02", "st03", "st04", "st05", "st06", "st07", "st08_yangheonsu", "st09", "st10", "st11", "danbi_idle"].map((k) => "assets/ui/portrait_" + k + ".webp");
-  var c41Faces = (S, t) => {
-    c40Sky(S, "#04060b", "#141a26");
-    const L = R41_FIN_FACES.filter((p) => r41Has(p)), n = L.length || 1, per = 3.7 / n;
-    for (let i = 0; i < L.length; i++) {
-      const a = Math.max(0, Math.min(1, 1 - Math.abs((t - 0.15 - i * per - per / 2) / (per * 0.9))));
-      const im = a > 0 ? r41Img(L[i]) : null;
-      if (!im) continue;
-      const sz = 300 + (i === L.length - 1 ? 40 : 0), x = C40_W / 2 - sz / 2 + (i % 2 ? 26 : -26) * (1 - a), y = 70;
-      S.save(); S.globalAlpha = a; S.drawImage(im, x, y, sz, sz); S.restore();
-    }
-    c40Title(S, "주먹도끼의 그날부터 광복의 새벽까지", 430, 26, "#fde68a", c40U(t, 0.3, 1.2));
-  };
-  // 감사 컷씬: 검은 먹 바탕 · 섬광 · 흔들림 없음 · 김구 언급 없음
-  var R41_TRIBUTE_NAMES = ["안중근", "윤봉길", "홍범도", "김좌진", "김원봉과 의열단", "한국광복군", "전봉준과 동학 농민군", "이순신", "권율과 행주산성의 백성", "김윤후와 처인성의 백성", "강감찬", "서희", "어재연", "양헌수"];
-  var c41Black = (S) => { S.fillStyle = "#030303"; S.fillRect(0, 0, C40_W, C40_H); c40Disc(S, C40_W / 2, C40_H / 2, 420, "#1c1917", 0.35); };
-  var c41Scroll = (S, t) => {
-    c41Black(S);
-    const L = R41_TRIBUTE_NAMES.concat(["", "그리고 이름 없이 스러져 간", "수많은 의병과 백성들"]), lh = 44, y0 = C40_H + 10 - t * ((L.length * lh + C40_H * 0.55) / 4.6);
-    S.save(); S.font = "800 28px 'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif"; S.textAlign = "center"; S.textBaseline = "middle";
-    for (let i = 0; i < L.length; i++) {
-      const y = y0 + i * lh;
-      if (y < -30 || y > C40_H + 30) continue;
-      const edge = Math.min(1, Math.min(y, C40_H - y) / 120);
-      S.globalAlpha = Math.max(0, edge);
-      S.fillStyle = i >= R41_TRIBUTE_NAMES.length ? "#fde68a" : "#e7e5e4";
-      S.fillText(L[i], C40_W / 2, y);
-    }
-    S.restore();
-  };
+  // [R41 P5] P5-H: 옛 최종 엔딩의 초상 몽타주(c41Faces) · 호명 크레딧(c41Scroll) · 감사 문구는 지웠다 — 새 엔딩 「시공의 보고」 = P5-H
   Object.assign(R40_CINE, {
     // 오프닝(스테이지 첫 장면) — 화면 1 · 7 · 8-1 · 8-2 · 9 · 10 · 11
     open_st01: { shots: [c41Shot(7000, "open_st01", "약 3만 년 전, 금강 가 석장리 — 사람들은 돌을 깨뜨려 만든 주먹도끼를 들고 큰 짐승을 사냥했다. 시공의 첫 장이 열린다.", [[0.3, "warHorn", { v: 0.6, r: 0.8 }]], "구석기 · 석장리", "주먹도끼의 사냥꾼들")] },
@@ -6799,17 +6771,9 @@
     end_st03: { shots: [c41Shot(6000, "end_st03", "675년 매소성, 676년 기벌포 — 신라는 당나라 군대를 몰아내고 대동강 남쪽의 땅을 지켜 냈다. 마침내 삼국 통일을 이루었다.", [[0.3, "warHorn", { v: 0.8, r: 1.05 }]], "676 · 삼국 통일", "매소성 · 기벌포의 승리")] },
     // ST.5 1막 뒤 — 927 공산 전투: 신숭겸의 최후(왕의 옷을 대신 입고 포위망을 막아선다) → 2막 고창 전투로
     gongsan_sacrifice: { shots: [c41Shot(7000, "cine_gongsan_sacrifice", "927년 공산 — 견훤의 대군에 포위된 왕건. 신숭겸은 왕의 옷을 대신 입고 왕의 자리에 올라 적을 끌어냈다. 왕건은 몸을 피했고, 신숭겸은 그 자리에서 끝까지 싸우다 목숨을 바쳤다.", [[0.3, "buddhaBell", { v: 0.75, r: 0.8 }]], "927 · 공산 전투", "신숭겸의 마지막 싸움")] },
-    // 최종 엔딩 · 감사(R41_ENDING[10]) — 합계 26초
-    liberation1945: { fin41: true, shots: [
-      Object.assign(c41Shot(4000, "liberation_01", "1945년 8월 15일 — 마침내 어둠이 걷히고 광복의 새벽이 열렸다.", [[0.2, "buddhaBell", { v: 0.85 }]], "1945 · 8 · 15", "광복의 새벽")),
-      Object.assign(c41Shot(4000, "liberation_02", "빼앗겼던 이름과 말, 그리고 우리의 하늘이 돌아왔다.", [[0.3, "warCry", { v: 0.45, r: 0.85 }]], null, null)),
-      { d: 4000, cap: "주먹도끼의 그날부터 광복의 새벽까지 — 이 땅의 시간은 단 한 순간도 멈추지 않았다.", sfx: [], draw: (S, t, u) => c41Faces(S, t) }
-    ] },
-    tribute: { fin41: true, tribute41: true, shots: [
-      { d: 4000, cap: "이 땅을 지켜 내신 모든 조상님과 독립투사들께.", sfx: [], draw: (S, t, u) => { c41Black(S); c40Title(S, "이 땅을 지켜 내신 모든 조상님과 독립투사들께", C40_H / 2, 30, "#f5f5f4", c40U(t, 0.4, 1.6)); } },
-      { d: 5000, cap: R41_TRIBUTE_NAMES.join(" · ") + " — 그리고 이름 없이 스러져 간 수많은 의병과 백성들.", sfx: [], draw: (S, t, u) => c41Scroll(S, t) },
-      { d: 5000, art41: c41Art("tribute_taegeuk"), cap: "그분들의 피와 눈물 덕분에 오늘 우리가 이토록 눈부시게 발전한 대한민국에서 웃으며 살아가고 있습니다. 결코 잊지 않겠습니다. 진심으로 감사합니다.", sfx: [], draw: (S, t, u) => { c41Black(S); c40Title(S, "결코 잊지 않겠습니다", C40_H / 2 - 20, 34, "#fde68a", c40U(t, 0.5, 1.8)); c40Title(S, "진심으로 감사합니다", C40_H / 2 + 34, 26, "#e7e5e4", c40U(t, 1.2, 2.4)); } }
-    ] }
+    // 최종 엔딩 · 감사(R41_ENDING[10]) — 샷은 P5-H(r41_mod_p5h.js)가 채운다
+    liberation1945: { fin41: true, shots: [] },
+    tribute: { fin41: true, tribute41: true, shots: [] }
   });
   // 코드 그림 1샷 컷씬 5편에 원화 연결 · 견훤 귀부는 '스스로 말에서 내려 몸을 낮추는' 장면으로
   R40_CINE.gochang.shots[0].art41 = c41Art("cine_gochang");
@@ -6837,7 +6801,7 @@
       let n = w0(stage);
       const st = [].concat(R41_OPENING[stage] || [], R41_ENDING[stage] || []);
       for (const s of st) { const C = s.cine && R40_CINE[s.cine]; if (C) for (const sh of C.shots) if (sh.art41) { r41Img(sh.art41); n++; } }
-      if (stage === R41_FIN.stage) for (const p of R41_FIN_FACES) { r41Img(p); n++; }
+      if (stage === R41_FIN.stage) for (const p of R41H_WARM) { r41Img(p); n++; } // [R41 P5] P5-H 새 엔딩 원화 9장(2026 한강 · 백범 풀프레임 포함) 미리 받기
       return n;
     };
   }
@@ -7146,18 +7110,9 @@
     R41G_STAT.caseMax = Math.max(R41G_STAT.caseMax, live);
   };
 
-  // ── ② 최종 엔딩(광복 1945) · 감사 — 정지 슬라이드 · 0.3초 초상 번쩍임 · 고속 호명 스크롤을 걷어 내고
-  //    모든 원화에 Ken Burns(천천히 당기거나 물리며 흐르기) · 샷 사이 0.9초 크로스페이드(검은 화면 없음 · 컷씬의 처음과 끝만 먹빛 페이드)
-  //    영웅 몽타주 = 2 ~ 3명씩 수묵 액자 · 필름 띠 구도 + 이름(명조) · 시대 라벨 — 화면 1 ~ 11 의 12명(화면 8 = 양헌수 · 어재연)
-  //    감사 = 먹빛 어둠 · 명조 · 금빛 불티 · 13초 호명 스크롤(전보다 절반 이하 속도) · 어둠에서 서서히 밝아지는 태극기 원화 — 김구 언급 없음 · 첫 3초 건너뛰기 잠금은 P5-E 그대로
+  // ── ② 최종 엔딩 · 감사 그리기 엔진 — Ken Burns(r41gKB) · 명조(r41gText) · 먹빛(r41gInk) · 금빛 불티(r41gEmbers) · 크로스페이드(r41gFrame)
+  //    (영웅 몽타주 · 필름 띠 · 호명 스크롤 · 감사 문구는 P5-H 에서 지웠다 — 샷 구성 = r41_mod_p5h.js)
   var R41G_SERIF = "'Nanum Myeongjo','Noto Serif KR','Batang','AppleMyungjo','Gungsuh',serif";
-  var R41G_HEROES = [
-    ["st01", "석장리 대사냥꾼", "구석기 · 석장리"], ["st02", "해모수", "고조선 시대"], ["st03", "김유신", "삼국 통일"],
-    ["st04", "대조영", "698 · 발해 건국"], ["st05", "왕건", "918 · 고려 건국"], ["st06", "척준경", "고려 · 대외 항쟁"],
-    ["st07", "권율", "1592 · 임진왜란"], ["st08_yangheonsu", "양헌수", "1866 · 병인양요"], ["st08_eojaeyeon", "어재연", "1871 · 신미양요"],
-    ["st09", "전봉준", "1894 · 동학 농민 운동"], ["st10", "홍범도", "1920 · 봉오동 전투"], ["st11", "김원봉", "1919 · 의열단"]
-  ].map((h) => ({ path: "assets/ui/portrait_" + h[0] + ".webp", key: h[0], name: h[1], era: h[2] }));
-  R41_FIN_FACES.push("assets/ui/portrait_st08_eojaeyeon.webp"); // 마지막 스테이지에 들어설 때 미리 받는 초상에 어재연을 더한다
   var R41G_END = { xf: 0.9, inS: 1.1, outS: 1.6, sprocket: 18, emberN: 46, scrollS: 13, lh: 54 };
   var r41gE = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
   var r41gText = (S, txt, x, y, px, col, a, wt, sp) => {
@@ -7211,132 +7166,180 @@
     S.restore();
     R41G_STAT.ember++;
   };
-  var r41gFilm = (S, t) => { // 필름 띠(위 · 아래) — 구멍이 천천히 흐른다
-    S.save();
-    S.fillStyle = "rgba(4,4,6,0.92)"; S.fillRect(0, 0, C40_W, 40); S.fillRect(0, C40_H - 40, C40_W, 40);
-    S.fillStyle = "rgba(214,199,161,0.16)";
-    const off = (t * R41G_END.sprocket) % 36;
-    for (let x = -36 + off; x < C40_W + 36; x += 36) { S.fillRect(x, 13, 18, 12); S.fillRect(x, C40_H - 25, 18, 12); }
-    S.fillStyle = "rgba(214,199,161,0.35)"; S.fillRect(0, 40, C40_W, 1); S.fillRect(0, C40_H - 41, C40_W, 1);
+  // ═══════════ [R41 P5] P5-H 최종 엔딩 「시공의 보고(1945 → 2026)」(모듈 범위) ═══════════
+  //  옛 몽타주(c41Faces · 수묵 액자) · 호명 크레딧(c41Scroll) · 감사 문구를 걷어 내고 원화 8샷(어두운 수묵 그래픽 노블 · 1920x1080 불투명)으로 다시 짠다
+  //  (엔딩 4.0 + 4.0 + 4.5 + 6.5 = 19.0초 · 감사 4.5 + 5.0 + 5.5 + 5.5 = 20.5초 · 합 39.5초)
+  //  · 모든 샷 = Ken Burns(r41gKB · 1.04배 오버스캔) + 0.8초 크로스페이드(r41gFrame · 엔딩 → 감사 사이도 검은 화면 없이 이어진다)
+  //  · 자막 상자(cinema-cap)는 이 두 컷씬에서 숨긴다 — 화면 하단 25% 세이프존(어두운 비네트 위)에 명조 타이포만(띄어쓰기에서만 줄을 나눈다 = keep-all)
+  //  · 백범 김구 선생 정식 편입(P5-E / P5-G 의 '김구 언급 0' 규칙 해제): 감사 6샷 남산 뒷모습 · 7샷 수묵 백범 단독 풀프레임 + 「나의 소원」 문구(합성 오버레이 없음)
+  //  · 원화 우하단 생성기 표식(✦) 자리: 오버스캔 + 그 자리를 따라가는 먹빛 모서리 비네트(r41hMark)로 화면에 드러나지 않게 덮는다
+  //  · 엔딩곡(shinsi_ending) 연속 재생 · 감사 첫 3초 건너뛰기 잠금(P5-E)은 그대로
+  var R41H = { xf: 0.8, capY: 0.865, px: 30, lh: 46, col: "#f3ead7", gold: "#fde68a", vig: 0.58, os: 1.04 };
+  var R41H_STAT = { type: 0, wipe: 0, wipeMid: 0, year: "", years: {}, taeguk: 0, vig: 0, xin: 0, kb: 0, mark: 0, kimgu: 0 };
+  R41G_END.xf = R41H.xf; // paint41 샷 사이 크로스페이드 0.9 → 0.8초
+  var R41H_ART = ["end_joseon_guardians", "end_martyrs_gaze", "end_martyr_smile", "end_ruins_1950", "end_seoul_day", "end_korea_port", "end_seoul_night", "end_kimgu_smile"];
+  var R41H_WARM = R41H_ART.map((a) => c41Art(a)).concat([c41Art("tribute_taegeuk")]); // r41WarmStage(10) 에서 미리 받는다(9장)
+  // ✦ 자리(원화 비율 ux · uy · 짙은 반지름 · 옅어지는 반지름 = 원화 px · 짙은 쪽 알파): v2 8장은 지운 자국(1720 ~ 1790 · 900 ~ 975) · 태극기는 ✦ 그대로(1719 ~ 1785 · 878 ~ 944)
+  var R41H_MARK = { def: [0.914, 0.868, 62, 150, 0.9], tribute_taegeuk: [0.9125, 0.8435, 56, 140, 1] };
+  var r41hMark = (S, im, x, y, w, art, alpha) => {
+    const M = R41H_MARK[art] || R41H_MARK.def, s = w / im.width, cx = x + M[0] * w, cy = y + M[1] * im.height * s, r1 = M[3] * s;
+    if (cx - r1 > C40_W || cy - r1 > C40_H) return;
+    const a = M[4] * (alpha == null ? 1 : Math.max(0, Math.min(1, alpha)));
+    const G = S.createRadialGradient(cx, cy, 0, cx, cy, r1);
+    G.addColorStop(0, "rgba(5,5,7," + a.toFixed(3) + ")"); G.addColorStop(M[2] / M[3], "rgba(5,5,7," + a.toFixed(3) + ")"); G.addColorStop(1, "rgba(5,5,7,0)");
+    S.save(); S.fillStyle = G; S.fillRect(cx - r1, cy - r1, r1 * 2, r1 * 2); S.restore();
+    R41H_STAT.mark++;
+  };
+  // Ken Burns(r41gKB) 를 1.04배 오버스캔으로 그리고, 같은 틀 계산으로 ✦ 자리를 따라가 덮는다
+  var r41hKB = (S, im, t, d, kb, alpha, art) => {
+    const o = R41H.os, K = [kb[0] * o, kb[1] * o, kb[2], kb[3], kb[4], kb[5]];
+    r41gKB(S, im, t, d, K, alpha);
+    const v = Math.min(1.15, t / (d / 1000)), e = v * 0.8 + 0.2 * r41gE(v);
+    const z = K[0] + (K[1] - K[0]) * e, px = K[2] + (K[3] - K[2]) * e, py = K[4] + (K[5] - K[4]) * e;
+    const k = Math.max(C40_W / im.width, C40_H / im.height) * z, w = im.width * k, h = im.height * k;
+    r41hMark(S, im, (C40_W - w) / 2 + px * (w - C40_W) / 2, (C40_H - h) / 2 + py * (h - C40_H) / 2, w, art, alpha);
+    R41H_STAT.kb++;
+  };
+  // 띄어쓰기에서만 줄을 나눈다(낱말 중간에서 끊지 않는다 = CSS word-break: keep-all 과 같은 규칙)
+  var r41hLines = (S, txt, px, maxW) => {
+    S.save(); S.font = "700 " + px + "px " + R41G_SERIF;
+    const out = []; let cur = "";
+    for (const w of String(txt).split(" ")) { const nx = cur ? cur + " " + w : w; if (cur && S.measureText(nx).width > maxW) { out.push(cur); cur = w; } else cur = nx; }
+    if (cur) out.push(cur);
     S.restore();
+    return out;
   };
-  // 수묵 액자 한 칸: 초상(액자 안에서 천천히 당김) · 금 실선 · 먹 테 · 낙관(이름 첫 글자) · 이름 · 시대
-  var r41gFrame1 = (S, A, h, cx, cy, sz, a, t) => {
-    if (!(a > 0.01)) return false;
-    const im = A(h.path), y = cy - (1 - a) * 16;
-    S.save();
-    S.globalAlpha = a;
-    S.fillStyle = "rgba(0,0,0,0.55)"; S.fillRect(cx - sz / 2 - 16 + 6, y - sz / 2 - 16 + 8, sz + 32, sz + 32); // 그림자
-    S.fillStyle = "#16130f"; S.fillRect(cx - sz / 2 - 16, y - sz / 2 - 16, sz + 32, sz + 32); // 먹 테
-    S.fillStyle = "#e8dfc8"; S.fillRect(cx - sz / 2 - 6, y - sz / 2 - 6, sz + 12, sz + 12); // 한지 바탕
-    let ok = false;
-    if (im) {
-      S.save(); S.beginPath(); S.rect(cx - sz / 2, y - sz / 2, sz, sz); S.clip();
-      const z = 1.02 + 0.07 * Math.min(1, t / 6), w = sz * z;
-      S.drawImage(im, cx - w / 2, y - w / 2 - 4 * Math.min(1, t / 6), w, w);
-      const V = S.createLinearGradient(0, y - sz / 2, 0, y + sz / 2); V.addColorStop(0.6, "rgba(10,8,6,0)"); V.addColorStop(1, "rgba(10,8,6,0.45)");
-      S.fillStyle = V; S.fillRect(cx - sz / 2, y - sz / 2, sz, sz);
-      S.restore();
-      ok = true; R41G_STAT.face++;
-    } else { S.fillStyle = "#1c1917"; S.fillRect(cx - sz / 2, y - sz / 2, sz, sz); }
-    S.strokeStyle = "rgba(212,180,106,0.9)"; S.lineWidth = 1.4; S.strokeRect(cx - sz / 2 - 2.5, y - sz / 2 - 2.5, sz + 5, sz + 5);
-    S.fillStyle = "#9f1239"; S.fillRect(cx + sz / 2 - 12, y + sz / 2 - 30, 22, 22); // 낙관
-    S.font = "700 14px " + R41G_SERIF; S.textAlign = "center"; S.textBaseline = "middle"; S.fillStyle = "#fde7e7"; S.fillText(h.name.charAt(0), cx + sz / 2 - 1, y + sz / 2 - 19);
-    S.restore();
-    r41gText(S, h.name, cx, y + sz / 2 + 44, 27, "#f5efe0", a, 800, 2);
-    r41gText(S, h.era, cx, y + sz / 2 + 74, 15, "#d4b46a", a * 0.95, 700, 3);
-    return ok;
+  // 하단 세이프존 타이포: t0 부터 1.1초 동안 떠오르고(6px 위로) · end 0.75초 전부터 스러진다(크로스페이드 때 앞 샷 글자가 겹쳐 남지 않게)
+  var r41hType = (S, txt, t, t0, end, o) => {
+    o = o || {};
+    const a = r41gE((t - t0) / 1.1) * (end == null ? 1 : 1 - r41gE((t - (end - 0.75)) / 0.65));
+    if (!(a > 0.01) || !txt) return;
+    const px = o.px || R41H.px, L = r41hLines(S, txt, px, C40_W * 0.84);
+    const y0 = (o.y || C40_H * R41H.capY) - (L.length - 1) * R41H.lh / 2 + (1 - a) * 6;
+    for (let i = 0; i < L.length; i++) r41gText(S, L[i], C40_W / 2, y0 + i * R41H.lh, px, o.col || R41H.col, a * (o.a == null ? 1 : o.a), o.wt || 700, o.sp == null ? 2 : o.sp);
+    R41H_STAT.type++;
   };
-  var r41gMontage = (S, t, A, L, title) => {
-    r41gInk(S, t);
-    r41gEmbers(S, t, 0.35);
-    r41gFilm(S, t);
-    const n = L.length, sz = n > 2 ? 196 : 230, gap = n > 2 ? 290 : 340;
-    let ok = false;
-    for (let i = 0; i < n; i++) ok = r41gFrame1(S, A, L[i], C40_W / 2 + (i - (n - 1) / 2) * gap, 212, sz, r41gE((t - 0.35 - i * 0.7) / 1.0), t) || ok;
-    if (title) r41gText(S, title, C40_W / 2, 74, 15, "#a8946a", r41gE((t - 0.2) / 1.2) * 0.9, 700, 6);
-    R41G_STAT.mont++;
-    return ok;
+  // 어두운 비네트: 아래 42%(타이포 바탕) + 가장자리 어둠
+  var r41hVig = (S, k) => {
+    k = k == null ? 1 : k;
+    const y = C40_H * R41H.vig, V = S.createLinearGradient(0, y, 0, C40_H);
+    V.addColorStop(0, "rgba(4,3,2,0)"); V.addColorStop(0.5, "rgba(4,3,2," + (0.42 * k).toFixed(3) + ")"); V.addColorStop(1, "rgba(4,3,2," + (0.8 * k).toFixed(3) + ")");
+    S.fillStyle = V; S.fillRect(0, y, C40_W, C40_H - y);
+    const G = S.createRadialGradient(C40_W / 2, C40_H * 0.45, C40_H * 0.42, C40_W / 2, C40_H * 0.45, C40_W * 0.68);
+    G.addColorStop(0, "rgba(0,0,0,0)"); G.addColorStop(1, "rgba(0,0,0," + (0.5 * k).toFixed(3) + ")");
+    S.fillStyle = G; S.fillRect(0, 0, C40_W, C40_H);
+    R41H_STAT.vig++;
   };
-  var r41gStrip = (S, t, A) => { // 마무리: 12명이 필름 띠로 천천히 흘러가고 명조 제목
-    r41gInk(S, t);
-    const bg = A(c41Art("liberation_01"));
-    if (bg) r41gKB(S, bg, t, 6000, [1.12, 1.04, 0.1, -0.1, -0.2, 0], 0.22);
-    r41gEmbers(S, t, 0.5);
-    const sz = 112, step = 136, w = R41G_HEROES.length * step, x0 = C40_W / 2 - w / 2 + 60 - t * 16;
-    S.save(); S.fillStyle = "rgba(4,4,6,0.85)"; S.fillRect(0, 172, C40_W, sz + 44);
-    S.fillStyle = "rgba(214,199,161,0.18)"; for (let x = (x0 % 30) - 30; x < C40_W; x += 30) { S.fillRect(x, 178, 14, 8); S.fillRect(x, 172 + sz + 30, 14, 8); }
-    S.restore();
-    let ok = !!bg;
-    for (let i = 0; i < R41G_HEROES.length; i++) {
-      const h = R41G_HEROES[i], x = x0 + i * step, im = A(h.path), a = r41gE((t - 0.2 - i * 0.12) / 0.8);
-      if (!im || x < -sz || x > C40_W + sz) continue;
-      S.save(); S.globalAlpha = a; S.drawImage(im, x - sz / 2, 194, sz, sz); S.strokeStyle = "rgba(212,180,106,0.7)"; S.strokeRect(x - sz / 2, 194, sz, sz); S.restore();
-      ok = true;
-    }
-    r41gText(S, "주먹도끼의 그날부터 광복의 새벽까지", C40_W / 2, 98, 34, "#fde68a", r41gE((t - 0.8) / 1.6), 800, 3);
-    return ok;
-  };
-  var r41gArt = (d, art, kb, cap, sfx, tag, sub) => ({
-    d, art41: c41Art(art), cap, sfx: sfx || [],
+  // 원화 한 장 샷: Ken Burns + 비네트 + 하단 명조 한 줄(+ extra: 그 위에 얹는 글)
+  var r41hShot = (d, art, kb, line, extra) => ({
+    d, art41: c41Art(art), cap: line || "", sfx: [],
     paint41: (S, t, u, A) => {
       const im = A(c41Art(art));
-      if (!im) { c41Ink(S, t, tag, sub); return false; }
-      r41gKB(S, im, t, d, kb);
-      const V = S.createLinearGradient(0, C40_H * 0.55, 0, C40_H); V.addColorStop(0, "rgba(0,0,0,0)"); V.addColorStop(1, "rgba(0,0,0,0.55)");
-      S.fillStyle = V; S.fillRect(0, C40_H * 0.55, C40_W, C40_H * 0.45);
-      if (tag) { r41gText(S, tag, C40_W / 2, 86, 44, "#fde68a", r41gE((t - 0.6) / 1.4), 800, 4); if (sub) r41gText(S, sub, C40_W / 2, 134, 22, "#e7e5e4", r41gE((t - 1.2) / 1.4) * 0.95, 700, 6); }
-      return true;
+      if (im) r41hKB(S, im, t, d, kb, null, art); else c41Ink(S, t, null, null);
+      r41hVig(S, 1);
+      if (extra) extra(S, t, A);
+      if (line) r41hType(S, line, t, 0.6, d / 1000);
+      return !!im;
     }
   });
-  var r41gMont = (d, idx, cap, title) => ({ d, cap, sfx: [], mont41: idx.length, paint41: (S, t, u, A) => r41gMontage(S, t, A, idx.map((i) => R41G_HEROES[i]), title) });
-  var R41G_TRIB = R41_TRIBUTE_NAMES.concat(["", "그리고 이름 없이 스러져 간", "수많은 의병과 백성들"]);
-  var r41gScroll = (S, t) => {
-    r41gInk(S, t);
-    r41gEmbers(S, t, 0.8);
-    const L = R41G_TRIB, lh = R41G_END.lh, span = L.length * lh + C40_H * 0.62, y0 = C40_H + 24 - t * (span / R41G_END.scrollS);
-    for (let i = 0; i < L.length; i++) {
-      const y = y0 + i * lh;
-      if (y < -30 || y > C40_H + 30) continue;
-      const edge = Math.max(0, Math.min(1, Math.min(y - 30, C40_H - 30 - y) / 150));
-      const last = i >= R41_TRIBUTE_NAMES.length;
-      r41gText(S, L[i], C40_W / 2, y, last ? 28 : 31, last ? "#fde68a" : "#ece6d6", edge, last ? 700 : 800, 4);
-    }
-    R41G_STAT.scroll++;
+
+  // ── 4샷: 시공 반전 와이프(6.5초 · 자막 없음) — 흑백 폐허(1950) 위로 왼쪽 → 오른쪽 따뜻한 여명 빛의 붓질이 쓸고 지나가며 2026 한강으로 뒤집힌다
+  //    두 원화는 같은 구도(한강 · 철교)라 같은 틀(배율)로 겹친다: 0 ~ 1.2초 정지 · 1.2 ~ 4.8초 와이프 · 4.8 ~ 6.5초 풀프레임 느린 줌아웃
+  var R41H_WIPE = { hold: 1.2, end: 4.8, z: 1.07, slant: 0.24, glow: 170, bands: 44, years: [1945, 1953, 1970, 1988, 2002, 2026] };
+  var r41hBristle = (i) => { const h = Math.abs(Math.sin(i * 78.233) * 43758.5453) % 1; return (h - 0.5) * 2; }; // 붓털 한 올의 들쭉날쭉(-1 ~ 1 · 고정)
+  var r41hEdge = (x, y, t) => { // 붓 끝(위가 조금 앞선 사선 + 큰 붓결 물결)
+    const k = y / C40_H;
+    return x + (0.5 - k) * C40_H * R41H_WIPE.slant + Math.sin(k * 9.3 + 1.1) * 22 + Math.sin(k * 23.7 + t * 0.9) * 9;
   };
-  var r41gTaeguk = (S, t, A) => {
-    S.fillStyle = "#030304"; S.fillRect(0, 0, C40_W, C40_H);
-    const im = A(c41Art("tribute_taegeuk")), e = r41gE((t - 0.5) / 5.0);
-    if (im) {
-      r41gKB(S, im, t, 9000, [1.14, 1.0, 0, 0, -0.25, 0.05], e);
-      S.save(); S.globalAlpha = (1 - e) * 0.6; S.fillStyle = "#030304"; S.fillRect(0, 0, C40_W, C40_H); S.restore();
-      R41G_STAT.taeguk++;
+  var r41hWipeClip = (S, ex, t, off) => { // 붓털: 가는 띠마다 길이가 다르다(마른 붓 끝) · 바깥 층일수록 더 앞서고 더 들쭉날쭉
+    const N = R41H_WIPE.bands, amp = 10 + off * 0.5;
+    S.beginPath(); S.moveTo(-20, -20);
+    for (let i = 0; i < N; i++) {
+      const y0 = (i / N) * C40_H, y1 = ((i + 1) / N) * C40_H, x = r41hEdge(ex + off, (y0 + y1) / 2, t) + r41hBristle(i + off) * amp;
+      S.lineTo(x, y0); S.lineTo(x + 4, (y0 + y1) / 2); S.lineTo(x, y1);
     }
-    const G = S.createRadialGradient(C40_W / 2, C40_H / 2, 160, C40_W / 2, C40_H / 2, 640);
-    G.addColorStop(0, "rgba(0,0,0,0)"); G.addColorStop(1, "rgba(0,0,0,0.7)");
-    S.fillStyle = G; S.fillRect(0, 0, C40_W, C40_H);
-    r41gEmbers(S, t, 1);
-    r41gText(S, "결코 잊지 않겠습니다", C40_W / 2, C40_H / 2 - 26, 40, "#fde68a", r41gE((t - 3.2) / 1.8), 800, 6);
-    r41gText(S, "진심으로 감사합니다", C40_W / 2, C40_H / 2 + 34, 28, "#f5efe0", r41gE((t - 4.6) / 1.8), 700, 6);
+    S.lineTo(-20, C40_H + 20); S.closePath(); S.clip();
+  };
+  var r41hYear = (S, t) => { // 상단 가운데 명조 연도 카운터(차가운 회백 → 따뜻한 금빛)
+    const W = R41H_WIPE, Y = W.years, q = Math.max(0, Math.min(1, (t - W.hold) / (W.end - W.hold)));
+    const idx = Math.min(Y.length - 1, Math.floor(q * Y.length)), f = q >= 1 ? 1 : (q * Y.length) % 1;
+    const all = r41gE((t - 0.15) / 0.6) * (1 - r41gE((t - 5.4) / 0.9));
+    if (!(all > 0.01)) return;
+    const col = (i) => { const k = i / (Y.length - 1), c0 = [214, 211, 209], c1 = [253, 230, 138]; return "rgb(" + c0.map((v, j) => Math.round(v + (c1[j] - v) * k)).join(",") + ")"; };
+    const e = idx === 0 || q >= 1 ? 1 : r41gE(f / 0.28);
+    if (e < 1 && idx > 0) r41gText(S, String(Y[idx - 1]), C40_W / 2, 70 - e * 16, 54, col(idx - 1), all * (1 - e), 800, 10);
+    r41gText(S, String(Y[idx]), C40_W / 2, 70 + (1 - e) * 16, 54, col(idx), all * e, 800, 10);
+    R41H_STAT.year = String(Y[idx]); R41H_STAT.years[Y[idx]] = (R41H_STAT.years[Y[idx]] || 0) + 1;
+  };
+  var r41hWipe = (S, t, A) => {
+    const W = R41H_WIPE, ru = A(c41Art("end_ruins_1950")), dy = A(c41Art("end_seoul_day"));
+    if (!ru && !dy) { c41Ink(S, t, null, null); r41hYear(S, t); return false; }
+    const p = r41gE((t - W.hold) / (W.end - W.hold));
+    const z = t < W.end ? W.z : W.z - (W.z - 1) * r41gE((t - W.end) / (6.5 - W.end)), kb = [z, z, 0, 0, 0.04, 0.04];
+    if (p < 1 && ru) r41hKB(S, ru, 0, 1000, kb, null, "end_ruins_1950");
+    if (p > 0 && dy) {
+      if (p >= 1) r41hKB(S, dy, 0, 1000, kb, null, "end_seoul_day");
+      else {
+        const ex = -W.glow + p * (C40_W + W.glow * 2.2);
+        for (const L of [[64, 0.2], [38, 0.36], [16, 0.6], [0, 1]]) { S.save(); r41hWipeClip(S, ex, t, L[0]); r41hKB(S, dy, 0, 1000, kb, L[1], "end_seoul_day"); S.restore(); }
+        // 여명 빛: 붓 끝을 따라 기울어진 따뜻한 빛 띠(좌표계를 붓 사선만큼 기울여 가로 그라데이션을 붓 끝과 나란히 — 띠의 가장자리가 생기지 않게)
+        const k = Math.sin(Math.PI * Math.min(1, p * 1.04));
+        S.save(); S.globalCompositeOperation = "lighter";
+        S.transform(1, 0, -W.slant, 1, W.slant * C40_H / 2, 0);
+        const G = S.createLinearGradient(ex - W.glow, 0, ex + W.glow * 0.5, 0);
+        G.addColorStop(0, "rgba(255,150,70,0)"); G.addColorStop(0.55, "rgba(255,176,96," + (0.2 * k).toFixed(3) + ")"); G.addColorStop(0.84, "rgba(255,226,170," + (0.42 * k).toFixed(3) + ")"); G.addColorStop(1, "rgba(255,190,110,0)");
+        S.fillStyle = G; S.fillRect(ex - W.glow, -20, W.glow * 1.5, C40_H + 40);
+        S.restore();
+        // 금빛 붓결: 붓 끝 바로 뒤에 짧고 가는 빛 올(끝으로 갈수록 가늘어짐)
+        S.save(); S.globalCompositeOperation = "lighter"; S.lineCap = "round";
+        for (let i = 0; i < 30; i++) {
+          const h1 = Math.abs(Math.sin(i * 91.7) * 4375.5) % 1, h2 = Math.abs(Math.sin(i * 13.1) * 997.3) % 1;
+          const y = h1 * C40_H, len = 22 + h2 * 58, x1 = r41hEdge(ex, y, t) + r41hBristle(Math.floor(h1 * W.bands)) * 10, x0 = x1 - len;
+          const L = S.createLinearGradient(x0, 0, x1, 0);
+          L.addColorStop(0, "rgba(255,200,120,0)"); L.addColorStop(1, "rgba(255,236,190," + (k * (0.12 + 0.22 * h2)).toFixed(3) + ")");
+          S.strokeStyle = L; S.lineWidth = 0.8 + h2 * 1.4;
+          S.beginPath(); S.moveTo(x0, y); S.lineTo(x1, y + (h2 - 0.5) * 3); S.stroke();
+        }
+        S.restore();
+        R41H_STAT.wipeMid++;
+      }
+    }
+    r41hVig(S, 0.55);
+    r41hYear(S, t);
+    R41H_STAT.wipe++;
+    return true;
+  };
+
+  // ── 8샷: 먹빛에서 태극기가 서서히 밝아지며 금빛 불티 상승 → 「신시(神市) : 시공의 수호자들」만 남았다가 먹빛으로
+  var r41hTaeguk = (S, t, A) => {
+    r41gInk(S, t);
+    const im = A(c41Art("tribute_taegeuk")), e = r41gE((t - 0.2) / 2.8);
+    if (im) { r41hKB(S, im, t, 5500, [1.1, 1.0, 0, 0, -0.2, 0.05], e, "tribute_taegeuk"); R41H_STAT.taeguk++; }
+    r41hVig(S, 0.9);
+    r41gEmbers(S, t, 0.9);
+    r41hType(S, "신시(神市) : 시공의 수호자들", t, 1.7, null, { px: 34, col: R41H.gold, sp: 6, wt: 800 });
+    const k = r41gE((t - 3.9) / 1.5); // 먹빛 페이드아웃
+    if (k > 0) { S.save(); S.globalAlpha = k; S.fillStyle = "#050507"; S.fillRect(0, 0, C40_W, C40_H); S.restore(); }
     return !!im;
   };
-  // 광복 1945: 원화 2(Ken Burns) → 영웅 몽타주 4(3명씩) → 필름 띠 마무리 = 6.5 + 6.5 + 5.8 × 4 + 6 = 42.2초
+
+  // 최종 엔딩(광복 1945): 4.0 + 4.0 + 4.5 + 6.5 = 19.0초 — 마지막 샷은 먹빛으로 닫지 않고 감사 첫 샷으로 크로스페이드(carry41)
   R40_CINE.liberation1945.shots = [
-    r41gArt(6500, "liberation_01", [1.04, 1.16, -0.1, 0.18, 0.35, -0.2], "1945년 8월 15일 — 마침내 어둠이 걷히고 광복의 새벽이 열렸다.", [[0.2, "buddhaBell", { v: 0.85 }]], "1945 · 8 · 15", "광복의 새벽"),
-    r41gArt(6500, "liberation_02", [1.18, 1.05, -0.45, 0.3, 0.1, -0.05], "빼앗겼던 이름과 말, 그리고 우리의 하늘이 돌아왔다.", [[0.3, "warCry", { v: 0.45, r: 0.85 }]], null, null),
-    r41gMont(5800, [0, 1, 2], "돌을 깨뜨려 사냥하던 석장리 사람들, 하늘의 아들 해모수, 삼국을 하나로 이은 김유신.", "수만 년의 시간을 지켜 온 사람들"),
-    r41gMont(5800, [3, 4, 5], "발해를 세운 대조영, 고려를 연 왕건, 거란과 여진에 맞선 척준경.", "나라를 세우고 지킨 사람들"),
-    r41gMont(5800, [6, 7, 8], "임진왜란의 권율, 정족산성의 양헌수, 광성보에서 끝까지 싸운 어재연.", "외적에 맞선 사람들"),
-    r41gMont(5800, [9, 10, 11], "녹두장군 전봉준, 봉오동의 홍범도, 의열단의 김원봉.", "빼앗긴 나라를 되찾으려 한 사람들"),
-    { d: 6000, cap: "주먹도끼의 그날부터 광복의 새벽까지 — 이 땅의 시간은 단 한 순간도 멈추지 않았다.", sfx: [], art41: c41Art("liberation_01"), paint41: (S, t, u, A) => r41gStrip(S, t, A) }
+    r41hShot(4000, "end_joseon_guardians", [1.02, 1.12, 0, -0.06, 0.05, -0.12], "수백 년의 어둠 앞에서도, 흔들리지 않은 눈빛."),
+    r41hShot(4000, "end_martyrs_gaze", [1.12, 1.12, -0.75, 0.6, -0.1, -0.1], "이름과 청춘을 다 바쳐 버텨 낸 밤."),
+    r41hShot(4500, "end_martyr_smile", [1.03, 1.15, 0.05, 0.1, 0.05, -0.2], "그날, 당신들이 끝내 보지 못한 내일을—"),
+    { d: 6500, art41: c41Art("end_ruins_1950"), cap: "", sfx: [], carry41: true, wipe41: true, paint41: (S, t, u, A) => r41hWipe(S, t, A) }
   ];
-  // 감사: 먹빛 헌사 5초 → 호명 스크롤 13초 → 어둠에서 밝아지는 태극기 9초 = 27초
+  // 감사: 4.5 + 5.0 + 5.5 + 5.5 = 20.5초 — 첫 샷은 엔딩 마지막 장면(2026 한강) 위로 크로스페이드(xin41) · 첫 3초 건너뛰기 잠금(P5-E) 그대로
+  //  5 항구(느린 줌인 · 「나의 소원」) → 6 남산 뒷모습 야경(느린 줌인) → 7 수묵 백범 단독 풀프레임(느린 줌아웃) → 8 태극기 · 표제 → 먹빛
   R40_CINE.tribute.shots = [
-    { d: 5000, cap: "이 땅을 지켜 내신 모든 조상님과 독립투사들께.", sfx: [], paint41: (S, t) => { r41gInk(S, t); r41gEmbers(S, t, 0.55); r41gText(S, "이 땅을 지켜 내신", C40_W / 2, C40_H / 2 - 26, 32, "#ece6d6", r41gE((t - 0.6) / 2.0), 800, 6); r41gText(S, "모든 조상님과 독립투사들께", C40_W / 2, C40_H / 2 + 28, 32, "#fde68a", r41gE((t - 1.6) / 2.0), 800, 6); return false; } },
-    { d: 13000, cap: R41_TRIBUTE_NAMES.join(" · ") + " — 그리고 이름 없이 스러져 간 수많은 의병과 백성들.", sfx: [], paint41: (S, t) => { r41gScroll(S, t); return false; } },
-    { d: 9000, art41: c41Art("tribute_taegeuk"), cap: "그분들의 피와 눈물 덕분에 오늘 우리가 이토록 눈부시게 발전한 대한민국에서 웃으며 살아가고 있습니다. 결코 잊지 않겠습니다. 진심으로 감사합니다.", sfx: [], out41: 2200, paint41: (S, t, u, A) => r41gTaeguk(S, t, A) }
+    Object.assign(r41hShot(4500, "end_korea_port", [1.02, 1.12, 0.1, 0.1, -0.15, 0.05], "“오직 한없이 가지고 싶은 것은, 높은 문화의 힘이다.”",
+      (S, t) => r41hType(S, "백범 김구 · 「나의 소원」", t, 1.7, 4.5, { y: C40_H * R41H.capY + 40, px: 16, col: "#d4b46a", sp: 4, a: 0.9 })), { xin41: true }),
+    r41hShot(5000, "end_seoul_night", [1.02, 1.11, 0.05, 0.25, 0.05, 0.12], "보고 계십니까."),
+    Object.assign(r41hShot(5500, "end_kimgu_smile", [1.14, 1.03, 0, 0, 0.3, 0.1], "우리가, 이렇게 지켜 냈습니다.", () => { R41H_STAT.kimgu++; }), { kimgu41: true }),
+    { d: 5500, art41: c41Art("tribute_taegeuk"), cap: "신시(神市) : 시공의 수호자들", sfx: [], out41: 400, paint41: (S, t, u, A) => r41hTaeguk(S, t, A) }
   ];
-  R41_FIN.secs = Math.round([].concat(R40_CINE.liberation1945.shots, R40_CINE.tribute.shots).reduce((s, x) => s + x.d, 0) / 100) / 10; // 69.2
+  R41_FIN.secs = Math.round([].concat(R40_CINE.liberation1945.shots, R40_CINE.tribute.shots).reduce((s, x) => s + x.d, 0) / 100) / 10; // 39.5
 
   // src/painters.js
   var _lightenCache = /* @__PURE__ */ new Map();
@@ -20595,7 +20598,7 @@
     const r40CineCanvasRef = useRef(null);
     const r40CineRef = useRef(null); // { steps, si, done, key, shots, i, t0, fired, snipe }
     const r40CineOk = (g) => !g.r40rush && !g.r40noCine && !syncRef.current.autoPassQuiz;
-    const r40CineCap = (R) => ({ key: R.key, i: R.i, n: R.shots.length, cap: R.shots[R.i].cap, mode: "cine", si: R.si, steps: R.steps.length });
+    const r40CineCap = (R) => ({ key: R.key, i: R.i, n: R.shots.length, cap: R.shots[R.i].cap, mode: "cine", si: R.si, steps: R.steps.length, fin41: !!(R40_CINE[R.key] && R40_CINE[R.key].fin41) }); // [R41 P5] P5-H fin41 = 자막 상자 숨김
     const r40SeqEnd = () => {
       const R = r40CineRef.current;
       r40CineRef.current = null;
@@ -20807,7 +20810,7 @@
     const r40CineView = () => {
       const V = r40Cine;
       const sn = V.mode === "snipe";
-      return H40("div", { className: "fixed inset-0 z-50 bg-black flex flex-col items-center justify-center", style: { pointerEvents: "auto" }, "data-testid": "cinema", "data-cine": V.key, "data-shot": V.i, onPointerDown: (e) => { e.preventDefault(); if (V.mode === "mini") r41MiniPointer(e); else if (sn) r40SnipePress(); else r40ShotNext(); } },
+      return H40("div", { className: "fixed inset-0 z-50 bg-black flex flex-col items-center justify-center", style: { pointerEvents: "auto" }, "data-testid": "cinema", "data-cine": V.key, "data-shot": V.i, "data-fin41": V.fin41 ? "1" : "0", onPointerDown: (e) => { e.preventDefault(); if (V.mode === "mini") r41MiniPointer(e); else if (sn) r40SnipePress(); else r40ShotNext(); } },
         H40("canvas", { ref: r40CineCanvasRef, width: 960, height: 540, "data-testid": "cinema-canvas", style: { width: "min(100vw, 177.78dvh)", maxHeight: "100dvh", aspectRatio: "16 / 9", display: "block" } }),
         H40("div", { className: "r40-cap bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-2 text-[13px] font-bold leading-snug text-slate-100 text-center", "data-testid": "cinema-cap" }, r41fCap(V.cap),
           H40("div", { className: "text-[9px] font-bold text-slate-400 mt-1" }, V.mode === "mini" ? "카드를 터치하거나 숫자 1 · 2 · 3" : sn ? "화면 어디든 터치 · 스페이스 · Enter" : "터치 · Enter = 다음" + (V.n > 1 ? " (" + (V.i + 1) + "/" + V.n + ")" : ""))),
@@ -24163,7 +24166,7 @@
     const r41gFrame = (S, R, sh, t, now) => {
       const A = (p) => p ? r40CineArt(p) || r41Img(p) || null : null;
       const u = Math.min(1, t * 1000 / sh.d), XF = R41G_END.xf;
-      const prev = R.i > 0 ? R.shots[R.i - 1] : null;
+      const L41 = R40_CINE.liberation1945 && R40_CINE.liberation1945.shots, prev = R.i > 0 ? R.shots[R.i - 1] : sh.xin41 && L41 && L41.length ? L41[L41.length - 1] : null; // [R41 P5] P5-H 엔딩 → 감사 크로스페이드
       let drew;
       if (prev && prev.paint41 && t < XF) {
         prev.paint41(S, prev.d / 1000 + t, 1, A);
@@ -24178,8 +24181,8 @@
         R41G_STAT.xf++;
       } else drew = sh.paint41(S, t, u, A);
       if (drew) { R.artFrames = (R.artFrames || 0) + 1; R41_CINE_SEEN[R.key + ":" + R.i] = (R41_CINE_SEEN[R.key + ":" + R.i] || 0) + 1; }
-      if (R.i === 0) c40Fade(S, 1 - t / R41G_END.inS, "#000");
-      if (R.i === R.shots.length - 1) { const o = (sh.out41 || R41G_END.outS * 1000); c40Fade(S, (t * 1000 - (sh.d - o)) / o, "#000"); }
+      if (R.i === 0 && !sh.xin41) c40Fade(S, 1 - t / R41G_END.inS, "#000"); else if (R.i === 0 && t < R41G_END.xf) R41H_STAT.xin++;
+      if (R.i === R.shots.length - 1 && !sh.carry41) { const o = (sh.out41 || R41G_END.outS * 1000); c40Fade(S, (t * 1000 - (sh.d - o)) / o, "#000"); }
     };
     const advanceToNextEraImmediate = () => {
       const g = gameRef.current;
@@ -29495,7 +29498,8 @@
           r41p5: () => { const g = gameRef.current; const HA = r41HA(g); const R = r41Rig(); return { stage: R39_CUR_STAGE, rig: !!R, fixed: Object.assign({}, R41_FIXED), hero: HA ? { name: HA.name, poses: Object.keys(HA.frames).length, choreo: !!HA.choreo41, gun: !!(HA.weapon && HA.weapon.gun41), tiers: HA.weapons ? Object.keys(HA.weapons).length : 0, anchorX: HA.anchorX, poseDX: Object.assign({}, HA.poseDX) } : null, gun: Object.assign({}, R41_GUNDRAW), muz: g.r41muz || null, frame: g.player._assetFrame || null, prop: Object.assign({}, R41_PROPDRAW), img: r41ImgState(), fx: Object.keys((r40SA() || { fx: {} }).fx).filter((k) => k.indexOf("r41_") === 0), cfx: g.r41cfx || 0, cutins: g.r41cutins || 0, ults: g.r41ults || 0, ultDrawn: g.r41ultDrawn || 0, banners: (g.r41banners || []).slice(), bannerDrawn: g.r41bannerDrawn || 0, face: r41FaceKey(r41Hero2(g)), danbiAlert: r41DanbiAlert(g), sync: R41_SYNC.st04_hero, gat: Object.assign({}, R41_GAT), relics: R40_RELICS.length, reward: (r39MidQuizList(g.era) || []).map((q) => q.upgradeReward ? q.upgradeReward.relic : null) }; },
           r41banner: (slot) => r41BossIn(gameRef.current, slot || "boss"),
           // [R41 P5] P5-G 검증(김원봉 잔상 · 최종 엔딩)
-          r41p5g: () => { const g = gameRef.current, R = r40CineRef.current, sh = (k) => (R40_CINE[k] ? R40_CINE[k].shots : []).map((s) => ({ d: s.d, paint: !!s.paint41, art: s.art41 || null, mont: s.mont41 || 0, cap: s.cap })); return { stage: R39_CUR_STAGE, stat: JSON.parse(JSON.stringify(R41G_STAT)), kw: { on: R41G_KW.on, ghosts: g.player.ghosts.filter((x) => x.k41g).length, cases: R41G_CASE.filter((c) => c.on).length }, secs: R41_FIN.secs, faces: R41_FIN_FACES.slice(), heroes: R41G_HEROES.map((h) => h.name + "|" + h.era + "|" + h.path), lib: sh("liberation1945"), trib: sh("tribute"), names: R41_TRIBUTE_NAMES.slice(), cine: R ? { key: R.key, i: R.i } : null }; },
+          r41p5g: () => { const g = gameRef.current, R = r40CineRef.current, sh = (k) => (R40_CINE[k] ? R40_CINE[k].shots : []).map((s) => ({ d: s.d, paint: !!s.paint41, art: s.art41 || null, mont: s.mont41 || 0, cap: s.cap })); return { stage: R39_CUR_STAGE, stat: JSON.parse(JSON.stringify(R41G_STAT)), kw: { on: R41G_KW.on, ghosts: g.player.ghosts.filter((x) => x.k41g).length, cases: R41G_CASE.filter((c) => c.on).length }, secs: R41_FIN.secs, lib: sh("liberation1945"), trib: sh("tribute"), cine: R ? { key: R.key, i: R.i } : null }; },
+          r41p5h: () => { const R = r40CineRef.current, sh = (k) => (R40_CINE[k] ? R40_CINE[k].shots : []).map((s) => ({ d: s.d, paint: !!s.paint41, art: s.art41 || null, cap: s.cap, xin: !!s.xin41, carry: !!s.carry41, wipe: !!s.wipe41, kimgu: !!s.kimgu41, out: s.out41 || 0 })); const capEl = document.querySelector('[data-testid="cinema-cap"]'); return { secs: R41_FIN.secs, holdMs: R41_FIN.holdMs, xf: R41G_END.xf, warm: R41H_WARM.slice(), img: R41H_WARM.map((p) => p.split("/").pop() + ":" + (R41_IMG[p] ? R41_IMG[p].st : "none")), stat: JSON.parse(JSON.stringify(R41H_STAT)), lib: sh("liberation1945"), trib: sh("tribute"), cine: R ? { key: R.key, i: R.i } : null, capShown: capEl ? getComputedStyle(capEl).display !== "none" : null, fin41: capEl ? capEl.closest('[data-testid="cinema"]').getAttribute("data-fin41") : null, gone: ["c41Faces", "c41Scroll", "R41_FIN_FACES", "R41_TRIBUTE_NAMES", "R41G_HEROES", "r41gMontage", "r41gScroll", "c41Black"].filter((k) => { try { return typeof eval(k) !== "undefined"; } catch (e) { return false; } }) }; }, // [R41 P5] P5-H 검증(새 엔딩)
           r41gCineAt: (i, sec) => { const R = r40CineRef.current; if (!R || !R.shots || !R.shots[i]) return false; R.i = i; R.t0 = performance.now() - (sec || 0) * 1000; R.fired = 99; setR40Cine(r40CineCap(R)); return true; },
           // [R41 P5] P5-F 검증(알림 벨 · 5단 녹음 · 졸라맨 · 자막 · 콤보 해금 · 동래성)
           r41p5f: () => { const g = gameRef.current, C = r41ComboSt(g); return { stage: R39_CUR_STAGE, stat: JSON.parse(JSON.stringify(R41F_STAT)), snd: { r37snd: Object.assign({}, g.r37snd || {}), r35snd: Object.assign({}, g.r35snd || {}) }, combo: C, gate: Object.assign({}, R41F_GATE), healK: R41_LV.healK, siege: { on: r41fSiegeOn(g), pressOn: R41F_SIEGE_ON.v, press: r41Press() ? r41Press().name : null, maxAtk: r41MaxAtk(g), cfg: Object.assign({}, R41F_SIEGE, { press: null }) }, hp: g.stats.hp, maxHp: g.stats.maxHp }; },

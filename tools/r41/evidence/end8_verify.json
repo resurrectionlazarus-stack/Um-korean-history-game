@@ -1,0 +1,109 @@
+{
+ "name": "R41-Ending-8",
+ "cine": "R41-Ending-8-v2",
+ "files": 10,
+ "diskOk": 10,
+ "manifestOk": 10,
+ "cineSpecOk": 8,
+ "retouch": 2,
+ "bad": [],
+ "coat": {
+  "atk1": {
+   "navy": 0.542,
+   "yellow": 0.0,
+   "green": 0.0,
+   "px": 46781
+  },
+  "point": {
+   "navy": 0.328,
+   "yellow": 0.011,
+   "green": 0.0,
+   "px": 41314
+  },
+  "idle": {
+   "navy": 0.588,
+   "yellow": 0.004,
+   "green": 0.0,
+   "px": 30605
+  },
+  "walk": {
+   "navy": 0.557,
+   "yellow": 0.002,
+   "green": 0.0,
+   "px": 34069
+  },
+  "shoot": {
+   "navy": 0.585,
+   "yellow": 0.0,
+   "green": 0.0,
+   "px": 35575
+  },
+  "r40_atk1": {
+   "navy": 0.0,
+   "yellow": 0.474,
+   "green": 0.0,
+   "px": 46781
+  },
+  "r40_point": {
+   "navy": 0.179,
+   "yellow": 0.015,
+   "green": 0.0,
+   "px": 41314
+  }
+ },
+ "list": {
+  "assets/cine/r41_end_joseon_guardians.webp": {
+   "sha256": "b804e8d0eaf7df0f0c97c86a5a9427710708474a27c138089d8d4100b0545653",
+   "bytes": 262956,
+   "was": null
+  },
+  "assets/cine/r41_end_kimgu_smile.webp": {
+   "sha256": "ffb00b92db8602fc33b89a9130aa56f9807ee1675cd9fbe32219df2ccfce0b2b",
+   "bytes": 162746,
+   "was": null
+  },
+  "assets/cine/r41_end_korea_port.webp": {
+   "sha256": "a62de6a126e6de028bffadf44c6229557ca44dbfcea9ed796d8749aef2faf65b",
+   "bytes": 405126,
+   "was": null
+  },
+  "assets/cine/r41_end_martyr_smile.webp": {
+   "sha256": "3a9f2f67dab128b684b3e3ea0d4f6490837c186f4008fd35aad2ff5396cb9e75",
+   "bytes": 229304,
+   "was": null
+  },
+  "assets/cine/r41_end_martyrs_gaze.webp": {
+   "sha256": "6312b47ffa7be4b99752724a55c5c2481a853affa7d411cf7bdd4308d51cf669",
+   "bytes": 316798,
+   "was": null
+  },
+  "assets/cine/r41_end_ruins_1950.webp": {
+   "sha256": "e4504b25402bb9a624cfd15c0e332c1cda795c280b1f43e1c2842a3b10e6c190",
+   "bytes": 407230,
+   "was": null
+  },
+  "assets/cine/r41_end_seoul_day.webp": {
+   "sha256": "9cec89e66e8cf4cde0289f422abb0aace97d93a250feba255185e17a4d709f74",
+   "bytes": 503948,
+   "was": null
+  },
+  "assets/cine/r41_end_seoul_night.webp": {
+   "sha256": "7ccb76b8b1e34cedf35f9c99f1fbef306975e3bd53a28304932b259d7181dd49",
+   "bytes": 316296,
+   "was": null
+  },
+  "assets/hero/st09_kimjwajin_atk1.webp": {
+   "sha256": "12e200e57de3addfa4742563cfab23cdc26f37281591b6552b9a3ac2516775ae",
+   "bytes": 41246,
+   "was": "2be522460a4fae59d26503b751325cc27aceeb6035d06c6d25ee1fdaaabd70e5"
+  },
+  "assets/hero/st09_kimjwajin_point.webp": {
+   "sha256": "8d6a58fa25fe974171db8cda054a7d775434f851fc6b3dd5fca4fcf8d2eb1eac",
+   "bytes": 38428,
+   "was": "ad0cb6cf6842fb566a7484c35ca035eb185f1996bf7296d060bbd58101a3179f"
+  }
+ },
+ "art": 338,
+ "pack": 350,
+ "manifestFiles": 1064
+}

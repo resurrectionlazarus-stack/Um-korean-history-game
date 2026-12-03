@@ -6816,16 +6816,19 @@
    "r40": "R40-Final-Master-220"
   },
   "assets/hero/st09_kimjwajin_atk1.webp": {
+   "category": "hero",
+   "purpose": "ST.9 김좌진 atk1 — 남색 코트 통일(idle · walk · shoot 와 같은 의상)",
    "size": "512x512",
-   "bytes": 42092,
-   "kind": "hero",
-   "pose": "atk1",
-   "alpha": true,
    "groundY": 470,
    "bottomOpaqueY": 469,
-   "facing": "right",
+   "bytes": 41246,
+   "kind": "hero",
+   "alpha": true,
+   "pose": "atk1",
    "tone": "hero_bright",
-   "r40": "R40-Final-Master-220"
+   "facing": "right",
+   "replaces": "R40-Final-Master-220",
+   "r41": "R41-Ending-8"
   },
   "assets/hero/st09_kimjwajin_idle.webp": {
    "category": "hero",
@@ -6846,16 +6849,19 @@
    "replaces": "R40-Final-Master-220"
   },
   "assets/hero/st09_kimjwajin_point.webp": {
+   "category": "hero",
+   "purpose": "ST.9 김좌진 point — 남색 코트 통일(idle · walk · shoot 와 같은 의상)",
    "size": "512x512",
-   "bytes": 34848,
-   "kind": "hero",
-   "pose": "point",
-   "alpha": true,
    "groundY": 470,
    "bottomOpaqueY": 469,
-   "facing": "right",
+   "bytes": 38428,
+   "kind": "hero",
+   "alpha": true,
+   "pose": "point",
    "tone": "hero_vivid",
-   "r40": "R40-Final-Master-220"
+   "facing": "right",
+   "replaces": "R40-Final-Master-220",
+   "r41": "R41-Ending-8"
   },
   "assets/mob/era5_gunner_demon_atk.webp": {
    "size": "512x512",
@@ -11892,6 +11898,94 @@
    "kind": "mob",
    "alpha": true,
    "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_end_joseon_guardians.webp": {
+   "category": "cine",
+   "purpose": "엔딩 1 — 세종 · 이순신: 수백 년의 어둠 앞 흔들리지 않은 눈빛(수묵 그래픽노블)",
+   "size": "1920x1080",
+   "facing": "scene",
+   "bytes": 262956,
+   "kind": "cine",
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-Ending-8-v2",
+   "r41": "R41-Ending-8"
+  },
+  "assets/cine/r41_end_kimgu_smile.webp": {
+   "category": "cine",
+   "purpose": "감사 7 — 환하게 웃으시는 수묵 백범 김구 단독 풀프레임",
+   "size": "1920x1080",
+   "facing": "scene",
+   "bytes": 162746,
+   "kind": "cine",
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-Ending-8-v2",
+   "r41": "R41-Ending-8"
+  },
+  "assets/cine/r41_end_korea_port.webp": {
+   "category": "cine",
+   "purpose": "감사 5 — 새벽 항만 항공샷(높은 문화의 힘)",
+   "size": "1920x1080",
+   "facing": "scene",
+   "bytes": 405126,
+   "kind": "cine",
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-Ending-8-v2",
+   "r41": "R41-Ending-8"
+  },
+  "assets/cine/r41_end_martyr_smile.webp": {
+   "category": "cine",
+   "purpose": "엔딩 3 — 이봉창의 미소: 끝내 보지 못한 내일(수묵)",
+   "size": "1920x1080",
+   "facing": "scene",
+   "bytes": 229304,
+   "kind": "cine",
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-Ending-8-v2",
+   "r41": "R41-Ending-8"
+  },
+  "assets/cine/r41_end_martyrs_gaze.webp": {
+   "category": "cine",
+   "purpose": "엔딩 2 — 유관순 · 윤봉길: 이름과 청춘을 바쳐 버텨 낸 밤(수묵)",
+   "size": "1920x1080",
+   "facing": "scene",
+   "bytes": 316798,
+   "kind": "cine",
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-Ending-8-v2",
+   "r41": "R41-Ending-8"
+  },
+  "assets/cine/r41_end_ruins_1950.webp": {
+   "category": "cine",
+   "purpose": "엔딩 4 — 시공 반전 와이프 전: 흑백 수묵 폐허",
+   "size": "1920x1080",
+   "facing": "scene",
+   "bytes": 407230,
+   "kind": "cine",
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-Ending-8-v2",
+   "r41": "R41-Ending-8"
+  },
+  "assets/cine/r41_end_seoul_day.webp": {
+   "category": "cine",
+   "purpose": "엔딩 4 — 시공 반전 와이프 후: 2026 서울 한강(낮 · 수묵 채색)",
+   "size": "1920x1080",
+   "facing": "scene",
+   "bytes": 503948,
+   "kind": "cine",
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-Ending-8-v2",
+   "r41": "R41-Ending-8"
+  },
+  "assets/cine/r41_end_seoul_night.webp": {
+   "category": "cine",
+   "purpose": "감사 6 — 남산에서 수묵 서울 야경을 바라보는 뒷모습",
+   "size": "1920x1080",
+   "facing": "scene",
+   "bytes": 316296,
+   "kind": "cine",
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-Ending-8-v2",
+   "r41": "R41-Ending-8"
   }
  },
  "r24HeroFileCount": 14,
@@ -12078,13 +12172,13 @@
   "naming": "st{NN}_ = 스테이지 전용(tools/r40 R40_STAGE_ART 가 읽는다) · r40_ = 공통 컷신/이펙트 · era5_hero_run* = 권율 달리기"
  },
  "r41": {
-  "note": "R41 AAA — 미술팀 R41 마스터 아트 289장(새 파일 274 + R40 리터치 15) + 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 53장(원화 교체 15 + 새 파일 38) = 아트 328장 + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json · 최종 아트 R41-Final-Art-30 30장(교체 1 · 추가 29) · 대체되어 지운 원화 1장",
+  "note": "R41 AAA — 미술팀 R41 마스터 아트 289장(새 파일 274 + R40 리터치 15) + 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 63장(원화 교체 17 + 새 파일 46) = 아트 338장 + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json · 최종 아트 R41-Final-Art-30 30장(교체 1 · 추가 29) · 대체되어 지운 원화 1장 · 엔딩 아트 R41-Ending-8 10장(새 엔딩 원화 8 = v2 수묵 그래픽노블 · 김좌진 R40 리터치 2)",
   "pack": "R41-Ultimate-289",
   "bgm": 12,
-  "art": 328,
-  "totalFiles": 1056,
-  "artNew": 312,
-  "retouched": 16,
+  "art": 338,
+  "totalFiles": 1064,
+  "artNew": 320,
+  "retouched": 18,
   "poseDX": {
    "era3_hero": {
     "atk_prep": 1,
@@ -12974,10 +13068,10 @@
    }
   },
   "patch": {
-   "name": "R41-Patch-24-DokkaebiBlue · R41-Final-Art-30",
-   "files": 53,
-   "replaced": 15,
-   "added": 38,
+   "name": "R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8",
+   "files": 63,
+   "replaced": 17,
+   "added": 46,
    "base": 289
   },
   "final": {
@@ -12991,6 +13085,17 @@
    "remap": {
     "assets/hero/st10_kimjwajin_idle.webp": "assets/hero/st09_kimjwajin_idle.webp"
    }
+  },
+  "ending": {
+   "name": "R41-Ending-8",
+   "files": 10,
+   "replaced": 2,
+   "added": 8,
+   "cine": "R41-Ending-8-v2",
+   "retouch": [
+    "assets/hero/st09_kimjwajin_atk1.webp",
+    "assets/hero/st09_kimjwajin_point.webp"
+   ]
   }
  }
 }

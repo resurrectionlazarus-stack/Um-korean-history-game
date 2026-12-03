@@ -1,5 +1,5 @@
 {
- "note": "R41 PHASE 5 [FINAL CONSOLIDATION ORDER]로 명시 승인된 변경만 통과시킨다: 미술팀 R41 마스터 아트 289장(새 파일 + 아래 retouched 의 R40 원화 리터치 15장) · 풀트랙 BGM 10곡 · PHASE 4 합성 BGM 2곡 · 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30(R41 이 들여온 원화 15장 교체 + 새 파일 38장 — R40 원화는 건드리지 않는다). 그 밖의 보존 구간 · 에셋 · 상수는 shinsi-R40 과 그대로 비교한다.",
+ "note": "R41 PHASE 5 [FINAL CONSOLIDATION ORDER]로 명시 승인된 변경만 통과시킨다: 미술팀 R41 마스터 아트 289장(새 파일 + 아래 retouched 의 R40 원화 리터치 15장) · 풀트랙 BGM 10곡 · PHASE 4 합성 BGM 2곡 · 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8(R41 이 들여온 원화 17장 교체 + 새 파일 46장). 그 밖의 보존 구간 · 에셋 · 상수는 shinsi-R40 과 그대로 비교한다. · [P5-H 오너 승인] 김좌진 R40 원화 리터치 3장(idle = R41-Final-Art-30 · atk1 / point = R41-Ending-8 — 남색 코트 통일 · 접지선 470)은 retouched 로 통과시킨다.",
  "manifest": {
   "removed": [],
   "retouched": [
@@ -16,12 +16,14 @@
    "assets/hero/st04_hero_run7.webp",
    "assets/hero/st04_hero_run8.webp",
    "assets/hero/st09_eojaeyeon_idle.webp",
+   "assets/hero/st09_kimjwajin_atk1.webp",
    "assets/hero/st09_kimjwajin_idle.webp",
+   "assets/hero/st09_kimjwajin_point.webp",
    "assets/mob/st08_gatling_fire1.webp",
    "assets/mob/st08_gatling_fire2.webp"
   ],
   "pack": "tools/r41/pack41.json",
-  "why": "PHASE 5 STEP 1: 289장 + BGM 12곡 병합. retouched = 대조영 달리기 8장 · 보스 하단선 제거 3장(신검 · 우키타 · 용골대) · 개틀링 진지 3장 · 어재연 idle(빈손 포수) — 정식 개선본으로 덮어씀 / P5-C: 패치 53장(교체 15 · 추가 38)은 pack41.json 의 patch · was 로 추적"
+  "why": "PHASE 5 STEP 1: 289장 + BGM 12곡 병합. retouched = 대조영 달리기 8장 · 보스 하단선 제거 3장(신검 · 우키타 · 용골대) · 개틀링 진지 3장 · 어재연 idle(빈손 포수) — 정식 개선본으로 덮어씀 / P5-C: 패치 63장(교체 17 · 추가 46)은 pack41.json 의 patch · was 로 추적 / P5-H: 김좌진 atk1 · point(R41-Ending-8)를 retouched 에 더함(R40 원화 리터치 18장)"
  },
  "heroSprites": {
   "keep": [

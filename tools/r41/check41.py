@@ -69,7 +69,7 @@ if phase >= 4:
         rr = run([os.path.join(here, "..", "r38", "guard38.py"), os.path.join(repo, "shinsi-R40"), root, "--allow", allow41])
         a = json.load(open(allow41, encoding="utf-8"))
         # [R41 P5] 승인 목록: 추가 + 발주로 승인된 리터치 15장(옛 원화 덮어쓰기) + 권율 새 자세 6장. 삭제는 여전히 0
-        return rr.returncode == 0 and a.get("manifest", {}).get("removed") == [] and len(a.get("manifest", {}).get("retouched", [])) in (0, 16) and set(a.keys()) <= {"note", "manifest", "heroSprites"}
+        return rr.returncode == 0 and a.get("manifest", {}).get("removed") == [] and len(a.get("manifest", {}).get("retouched", [])) in (0, 18) and set(a.keys()) <= {"note", "manifest", "heroSprites"}  # [P5-H] 김좌진 atk1 / point 리터치 2장 승인 → 18
 
     SUPERSEDED.update({
         "P8 guard38(오너 승인 목록 기준": ("R41 P4 — MANIFEST 에 R41 파일 추가(BGM 2곡 · 아트팩). R40 ↔ R41 guard38 + R41 승인 목록(추가만 · 삭제 0 · 구간 변경 0)으로 대체", _guard41_ok),
@@ -93,11 +93,11 @@ if phase >= 5:
                 same += 1
             elif p41.get(f, {}).get("retouch") and h == p41[f]["sha256"]:
                 ret += 1
-        return len(p220) == 220 and ret == 16 and same == 204  # [P5-E] 김좌진 idle 교체(R41-Final-Art-30) = 리터치 16
+        return len(p220) == 220 and ret == 18 and same == 202  # [P5-E] 김좌진 idle 교체(R41-Final-Art-30) = 리터치 16 · [P5-H] 김좌진 atk1 / point(R41-Ending-8) = 18
 
     SUPERSEDED.update({
         "P4 성물 아이콘 12종이 발주서에 있음": ("R41 P5 — 성물 13종(옛 12종 그대로 + 「의열단 폭탄」 신설) · 13종 모두 R41 아트팩의 r41_holy_* 원화", _relic13_ok),
-        "P5 220장 규격 감사": ("R41 P5 — R40 220장 가운데 204장은 바이트 그대로 · 16장은 발주로 승인된 리터치(pack41 sha256 과 일치 · P5-E 김좌진 idle 포함)", _audit220_ok),
+        "P5 220장 규격 감사": ("R41 P5 — R40 220장 가운데 202장은 바이트 그대로 · 18장은 발주로 승인된 리터치(pack41 sha256 과 일치 · P5-E 김좌진 idle · P5-H 김좌진 atk1 / point 포함)", _audit220_ok),
     })
 r40 = run([os.path.join(here, "..", "r40", "check40.py"), root, "8"])
 lines40 = [ln for ln in r40.stdout.splitlines() if ln.startswith(("PASS", "FAIL"))]
@@ -195,7 +195,7 @@ NEED = {
         ("콤보 FX · 필살 컷인 / 대형 FX(몸 뒤 층) · 보스 배너(시계 시간으로 지움 · 입력 잠금 없음)", [r"r41ComboFx\(g, p, step\);", r"r41FinFx\(g2, pp\);", r"if \(drawR41Cutin\(g\)\) return;", r"r41BackFx\(g, R41_RO\.v, visL, visR\);", r"var R41_BANNER = \{ ms: 1500, slide: 600, guard: 2600 \};", r"drawR41Banner\(g, c\)"]),
         ("ST.11 최종 사령관(alignWalk) · 새 배경 · 병종 갈래 · 개틀링 통째 스왑", [r'st11_boss_final1945: \{ role: "boss", kind: "mech", poses: \["idle", "slash", "gun", "burst", "hit"\], extra: \["walk"\],[^\n]*alignWalk: true', r"BOSS_POSE\.mech = r41FinalPose\(BOSS_POSE\.mech\);", r'"st04_bg_cheonmun"', r'"st05_bg_geumsansa"', r'"st08_bg_jeongmyo"', r'"st09_bg_jeonju"', r'var R41_MOB_ACT = \{ 4: \{ 3: "khitan" \} \};', r"const f41 = mv41 \? [^\n]*R41_GAT\.full && firing"]),
         ("타이틀 키아트 · HUD 초상화 · 프롭 원화 · 성물 13 / 유물 webp · 무기 보상 12", [r"bg/title_keyart_r41\.webp", r'"data-testid": "hud-face"', r'"data-testid": "hud-danbi"', r"var R41_PROP = \{", r'\{ id: "uibomb", n: 13,', r'relicIconUrl = \(id\) => ASSET_BASE \+ "relic/" \+ id \+ \(r41Has\(', r'var R41_WEAPON_REWARD = \{ 4: \["st04_w_t2_cheonmun", "st04_w_t3_jujak"\]']),
-        ("아트 328장(마스터 289 + 패치 24장 + 최종 30장 − 대체 1) + BGM 12곡: pack41 = 디스크 = MANIFEST · 리터치 16 · 고아 파일 0 · 원본 정리 · 파생 수치(r41)", lambda: _p5_assets_ok()),
+        ("아트 338장(마스터 289 + 패치 24장 + 최종 30장 − 대체 1 + 엔딩 10장) + BGM 12곡: pack41 = 디스크 = MANIFEST · 리터치 18 · 고아 파일 0 · 원본 정리 · 파생 수치(r41)", lambda: _p5_assets_ok()),
         # ── P5-B(최종 통합 마감 · tools/r41/r41_p5b.py)
         ("P5-B 레벨 기반 콤보 단수(3단 → Lv.6 4단 → Lv.10 5단 — P5-D 에서 12 → 10) · 무기 등급 선행 해금(TI.2 / TI.3) · 공명 ×1.12", [r"var R41_COMBO = \{ lv4: 6, lv5: 10, tier4: 2, tier5: 3, resoK: 1\.12 \};", r"r41Lv = \(g\) => \{ const m = r41ComboSt\(g\)\.max;", r"dmgRatio = r9\.ratio \* r41ResoK\(g\);", r"SKILL_UNLOCKS\[R41_COMBO\.lv4\] = \{", r"SKILL_UNLOCKS\[R41_COMBO\.lv5\] = \{", r"delete SKILL_UNLOCKS\[4\];", r"const r41ComboWatch = \(g\) => \{"]),
         ("P5-B 콤보 3 · 4 · 5단 타격 계층(히트스톱 5.4 / 7.2 / 9f = 90 / 120 / 150ms · 셰이크 · 킥 · 줌 · 수묵 굵기 / 겹)", [r"3: \{ stop: 5\.4, trauma: 0\.62, kick: 6,", r"4: \{ stop: 7\.2, trauma: 0\.9, kick: 9,", r"5: \{ stop: 9, trauma: 1, kick: 12,", r"r41StepPunch\(g, p, p\.facing, finHit, heavyHit\);", r"r41StepFeel\(g, p, step, hitAny\);", r"const SK41 = r41StepInk\(g, p\);", r"r41InkEcho\(g, p, o, e, SK41, now\);", r"p\._r41fin5 = last;"]),
@@ -230,8 +230,8 @@ NEED = {
         ("P5-E 왕건: 천명 · 고려 개국 대참격 · 대사 앞머리 교체 · 금청 팔레트 · 전용 대형 FX(unify) · 일섬 스테이지 덮어쓰기 · 나팔 + 내려찍기 · 맹호 연계", [r'ultName: "천명 · 고려 개국 대참격"', r'ultQuote: "“하늘의 명이 고려에 있다', r"R41_PAL\.cheonmyeong = \{", r'R41_STAGE\[5\] = Object\.assign\(\{\}, R41_STAGE\[5\], \{ theme: "cheonmyeong" \}\);', r'R41_HFX\[5\] = Object\.assign\(\{\}, R41_HFX\[5\], \{ ult: "r41_ultfx_wanggeon_unify" \}\);', r'R41_ULTFX\[5\] = "wanggeon_unify";', r"const nm = r41SpecialName\(\) \|\|", r"else if \(r41Wg\(\)\) r41WgRoar\(ult\);", r'sfx\("thudCrush"', r'"천명 · 맹호 합격!"']),
         ("P5-E 척준경 컷인 · 김원봉 slide(짧은 먹 잔상) · crossfire(4 · 5타 교차 연사 킥백) · 그림 총구(muz41) · 총구 FX", [r'R41_CUTIN\[6\] = "cheok";', r'r41Pose\(g, p, \["slide", "atk_prep"', r'name: "slide" \}\); \} // 짧은 먹 잔상', r'r41Pose\(g, p, \["crossfire", "atk4_heavy"', r"noRecoil: !\(cf41 && d === f0\)", r'if \(r41Pose\(g, p, \["crossfire"\], 6, 0\)\)', r"const M41 = HA \? r41Muz41\(HA, name, dir !== p\.facing \? 1 : 0\) : null;", r"if \(pistol\) r41KwbShotFx\(g, p, dir, r41MuzPt\(g, p, dir, o\.y\)\);"]),
         ("P5-E 새 전장 배경: 내부 12 구역 0 · 1 병인양요 / 2 · 3 신미양요 · 내부 9 간도 협곡 · 'bg_' 이름 규칙(스테이지 묶음 = 원화 관문)", [r'plates: \["bg_st12_byeongin", "bg_st12_byeongin", "bg_st12_shinmi", "bg_st12_shinmi"\]', r'plates: \["bg_st09_gando", "bg_st09_gando", "bg_st09_gando", "bg_st09_gando", "bg_st09_gando"\]', r"const k = typeof r41PlatePath === \"function\" \? r41PlatePath\(nm, stage\)"]),
-        ("P5-E 컷씬 19장 연결: 오프닝 7(1 · 7 · 8-1 · 8-2 · 9 · 10 · 11) · 엔딩 3(1 · 2 · 3) · 중간 6(공산 → 고창 → 귀부 · 서희 2 · 230년) · 최종 3장", lambda: _p5e_cine_ok()),
-        ("P5-E 최종 엔딩 · 감사 26초(12 + 14) · 김구 언급 0 · 엔딩곡 갈래(CINEMA) · 퀴즈 건너뛰기와 무관 · 감사 첫 3초 건너뛰기 막기 · VICTORY 문구", lambda: _p5e_fin_ok()),
+        ("P5-E 컷씬 19장 연결: 오프닝 7(1 · 7 · 8-1 · 8-2 · 9 · 10 · 11) · 엔딩 3(1 · 2 · 3) · 중간 6(공산 → 고창 → 귀부 · 서희 2 · 230년) · 최종 = 태극기(liberation_01 / 02 는 P5-H 에서 은퇴 · 참조 0)", lambda: _p5e_cine_ok()),
+        ("P5-E 최종 엔딩 골격(샷은 P5-H): 엔딩곡 갈래(CINEMA) · 퀴즈 건너뛰기와 무관 · 감사 첫 3초 건너뛰기 막기 · VICTORY 문구 · 옛 26초 샷 비움(김구 금지 규칙은 P5-H 에서 해제)", lambda: _p5e_fin_ok()),
         ("P5-E 개틀링 G1 ~ G6: 부채꼴 쓸어 쏘기 15 ~ 18발 · 엇박자(R41_PRESS 8 · r41cdK) · 진지 증설 · MG 동시 2 · 일렬 소사 · 지휘 패턴 · aggroMg 0.55 · 이동식 포대", [r"var R41_MG = \{ stages: \{ 8: 1, 9: 1, 10: 1 \}, t: \[60, 72\], n: \[15, 18\]", r"if \(tl\.fan41\) r41FanTele\(ctx, tl\);", r"o\.mgFire = r41MgFireOf\(g, o, tl\) \|\|", r"if \(F\.sw41 \? r41MgSweep\(g, en, F\) : F\.t % 4 === 0\)", r"R41_PRESS\[8\] = \{", r"\* \(en\.r41cdK \|\| 1\)\); // \[R41 P5\] P5-E G2", r"R39_CUR_STAGE === 9 \|\| R39_CUR_STAGE === 10 \? 2 : 1", r"if \(r41GatHazard\(g, p, push\)\) return;", r'R40_BOSS_PAT\[8\] = \["slash", "bombard", "gatcmd", "charge", "slash", "stomp"\];', r"aggroMg: st === 8 \? 0\.55 : 0\.3", r'move1: "assets/mob/st08_gatling_move1\.webp"', r"const f41 = mv41 \?"]),
         ("P5-E 활시위 B1 ~ B5: 'sfx_' 큐 = 녹음 엔진(무음 폴백) · ajibaldo 1.0초 당김 · 저격 ready → run 당김 · 판정 = 쏘기 · 명중 / 회피 컷씬 = 활 · 저격의 alarm · bad · shot 0", lambda: _p5e_bow_ok()),
         ("P5-E 퀴즈 Q1 ~ Q6: 2지선다 셔플 · 스테이지 4문항 풀(12스테이지 × 2 추가) · 스테이지 꼬리표 우선 · 선후 / OX 섞기 · 전설 시험 최근 제외 + 오답 노트", [r"const q = r41ShuffleMid\(list\[idx\]\);", r"var R41_MIDQ_EXTRA = \{", r"r41StageFirst\(shuffle\(pool\.filter", r"return typeof r41MixExam === \"function\" \? r41MixExam\(out41, era, bank, rnd\) : out41;", r"const qs = r41LegendDraw\(g, 3\);", r"g\.r41hardRecent = qs\.map", r"sv\.cracks\.wrongQuiz"]),
@@ -250,12 +250,23 @@ NEED = {
         ("P5-G 김원봉 이동 잔상: 달리기 · 점프 · 회피 · 교차 연사 = 어두운 코트 잔상(shadow) · 은빛 / 혈홍 기류 띠(고정 링 버퍼 16) · 황금 탄피(고정 풀 24) · drawHeroEnt(보존 구간) 밖에서 그림",
          [r"r41gKwbTick\(g\); // \[R41 P5\] P5-G", r'if \(R41G_KW\.on\) r41gTrailDraw\(ctx, g, g\.player\); drawHeroEnt\(g, eObj, qt\); \}', r"r41gCasing\(g, p, dir, Z\); // \[R41 P5\] P5-G",
           r"every: \{ run: 3, air: 2, dash: 2, cross: 3 \}", r"caseN: 24, caseLife: 46", r'shadow: true, k41g: 1 \}']),
-        ("P5-G 최종 엔딩 재연출: Ken Burns · 크로스페이드(paint41) · 영웅 12명 3명씩 수묵 액자(어재연 포함) · 필름 띠 · c41Faces / c41Scroll 미사용",
-         [r"if \(sh\.paint41\) \{ r41gFrame\(S, R, sh, t, now\);", r"R40_CINE\.liberation1945\.shots = \[", r'\["st08_eojaeyeon", "어재연", "1871 · 신미양요"\]', r'R41_FIN_FACES\.push\("assets/ui/portrait_st08_eojaeyeon\.webp"\)',
-          r"r41gMont\(5800, \[0, 1, 2\]", r"r41gMont\(5800, \[9, 10, 11\]", r"var R41G_END = \{ xf: 0\.9,"]),
-        ("P5-G 감사 재연출: 명조 · 금빛 불티 · 호명 스크롤 13초 · 어둠에서 밝아지는 태극기 · 총 69.2초 · 김구 언급 없음 · 첫 3초 잠금(P5-E) 유지",
-         lambda: (lambda a: "{ d: 13000, cap: R41_TRIBUTE_NAMES.join" in a and "scrollS: 13, lh: 54" in a and "r41gTaeguk(S, t, A)" in a and "김구" not in a and "R41_FIN.secs = Math.round(" in a and "R40_CINE.tribute.shots = [" in a)(t[t.index("var R41G_SERIF = "):t.index("R41_FIN.secs = Math.round(") + 200]) and "if (C && C.tribute41 && performance.now() - (R.trib41 || 0) < R41_FIN.holdMs)" in t),
+        ("P5-G 엔딩 그리기 엔진(P5-H 가 씀): Ken Burns(r41gKB) · 크로스페이드(paint41 · r41gFrame) · 명조 · 먹빛 · 금빛 불티 — 영웅 몽타주 · 필름 띠 · 호명 스크롤은 P5-H 에서 삭제",
+         [r"if \(sh\.paint41\) \{ r41gFrame\(S, R, sh, t, now\);", r"var R41G_END = \{ xf: 0\.9,", r"var r41gKB = \(S, img, t, d, kb, alpha\) =>", r"var r41gText = \(S, txt, x, y, px, col, a, wt, sp\) =>", r"var r41gInk = \(S, t\) =>", r"var r41gEmbers = \(S, t, k\) =>"]),
         ("P5-G DEV 훅 r41p5g · r41gCineAt", [r"r41p5g: \(\) => \{", r"r41gCineAt: \(i, sec\) =>"]),
+        # ── P5-H(최종 엔딩 「시공의 보고(1945 → 2026)」 · tools/r41/r41_p5h.py · 아트 R41-Ending-8)
+        ("P5-H 엔딩 아트 10장: 디스크 = pack41 = MANIFEST(R41-Ending-8) · 새 원화 8장(v2 · 어두운 수묵 그래픽 노블 · 8장 모두 1920×1080 불투명) · 김좌진 atk1 / point R40 리터치(접지선 470 · guard 승인)", lambda: _p5h_art_ok()),
+        ("P5-H 새 8샷 = 엔딩 4(4.0 · 4.0 · 4.5 · 6.5) + 감사 4(4.5 · 5.0 · 5.5 · 5.5) = 39.5초 · 원화 연결 · 하단 명조 문구 · 백범 단독 풀프레임(합성 오버레이 0) · 태극기 「신시(神市) : 시공의 수호자들」", lambda: _p5h_shots_ok()),
+        ("P5-H 옛 엔딩 삭제: c41Faces · c41Scroll · 초상 / 영웅 표 · 호명 명단 · 감사 문구(결코 잊지 · 진심으로 감사 · 피와 눈물) · 몽타주 / 필름 띠 / 호명 스크롤 그리기 0", lambda: _p5h_gone_ok()),
+        ("P5-H 연출: 크로스페이드 0.8초 · 엔딩 → 감사 크로스페이드(carry41 / xin41) · 시공 반전 와이프(1945 → 2026 연도 6단) · 자막 상자 숨김(data-fin41 · CSS) · keep-all 줄나눔 · r41WarmStage(10) 새 원화 미리 받기",
+         [r"R41G_END\.xf = R41H\.xf;", r"var R41H = \{ xf: 0\.8,", r"!sh\.carry41\) \{ const o = ", r"prev = R\.i > 0 \? R\.shots\[R\.i - 1\] : sh\.xin41 && L41", r"if \(R\.i === 0 && !sh\.xin41\) c40Fade", r"years: \[1945, 1953, 1970, 1988, 2002, 2026\]",
+          r'fin41: !!\(R40_CINE\[R\.key\] && R40_CINE\[R\.key\]\.fin41\) \}\);', r'"data-fin41": V\.fin41 \? "1" : "0",', r'\[data-testid="cinema"\]\[data-fin41="1"\] \[data-testid="cinema-cap"\]\{display:none\}',
+          r'for \(const w of String\(txt\)\.split\(" "\)\)', r"for \(const p of R41H_WARM\) \{ r41Img\(p\); n\+\+; \}"]),
+        ("P5-H ✦ 가림: Ken Burns 1.04배 오버스캔(r41hKB) · ✦ 자리를 따라가는 먹빛 모서리 비네트(r41hMark · v2 8장 + 태극기) · 모든 원화 샷이 r41hKB 로만 그린다",
+         [r"var R41H = \{ xf: 0\.8, capY: 0\.865, px: 30, lh: 46, col: \"#f3ead7\", gold: \"#fde68a\", vig: 0\.58, os: 1\.04 \};", r"var R41H_MARK = \{ def: \[0\.914, 0\.868, 62, 150, 0\.9\], tribute_taegeuk: \[0\.9125, 0\.8435, 56, 140, 1\] \};",
+          r"const o = R41H\.os, K = \[kb\[0\] \* o, kb\[1\] \* o, kb\[2\], kb\[3\], kb\[4\], kb\[5\]\];", r"r41hMark\(S, im, \(C40_W - w\) / 2 \+ px \* \(w - C40_W\) / 2, \(C40_H - h\) / 2 \+ py \* \(h - C40_H\) / 2, w, art, alpha\);",
+          r"if \(im\) r41hKB\(S, im, t, d, kb, null, art\);", r'r41hKB\(S, dy, 0, 1000, kb, L\[1\], "end_seoul_day"\)', r'r41hKB\(S, im, t, 5500, \[1\.1, 1\.0, 0, 0, -0\.2, 0\.05\], e, "tribute_taegeuk"\)']),
+        ("P5-H 그대로: 엔딩곡 갈래 · 감사 첫 3초 잠금(holdMs 3000) · 엔딩 건너뛰기 → 감사 · DEV 훅 r41p5h",
+         [r'if \(state2 === "CINEMA" && last41 && g\.r41finCine\) want = "ending";', r"if \(C && C\.tribute41 && performance\.now\(\) - \(R\.trib41 \|\| 0\) < R41_FIN\.holdMs\)", r"if \(r41FinSkip\(R\)\) return;", r"r41p5h: \(\) => \{"]),
     ],
 }
 
@@ -316,11 +327,14 @@ P5E_CINE_ART = ["open_st01", "open_st07", "open_st11", "open_st12", "open_st08",
                 "cine_gongsan_sacrifice", "cine_gochang", "cine_gwibu", "cine_seohui_win", "cine_seohui_end", "cine_bridge230", "liberation_01", "liberation_02", "tribute_taegeuk"]
 
 
+P5H_RETIRED = {"liberation_01", "liberation_02"}  # [P5-H] 새 엔딩에서 쓰지 않는다(디스크 · MANIFEST 에는 남김 · 코드 참조 0)
+
+
 def _p5e_cine_ok():
     try:
         man = json.load(open(os.path.join(root, "assets", "MANIFEST.json"), encoding="utf-8"))["files"]
         for a in P5E_CINE_ART:
-            if ("assets/cine/r41_%s.webp" % a) not in man or not ('"%s"' % a in t):
+            if ("assets/cine/r41_%s.webp" % a) not in man or (('"%s"' % a in t) == (a in P5H_RETIRED)):
                 return False
         need = ['Object.assign(R41_OPENING, { 1: [{ cine: "open_st01" }], 7: [{ cine: "open_st07" }], 11: [{ cine: "open_st11" }], 12: [{ cine: "open_st12" }], 8: [{ cine: "open_st08" }], 9: [{ cine: "open_st09" }], 10: [{ cine: "open_st10" }] });',
                 'Object.assign(R41_ENDING, { 1: [{ cine: "end_st01" }], 2: [{ cine: "end_st02" }], 3: [{ cine: "end_st03" }], 10: [{ cine: "liberation1945" }, { cine: "tribute" }] });',
@@ -337,18 +351,82 @@ def _p5e_fin_ok():
         b = t.index("    tribute: { fin41: true, tribute41: true, shots: [", a)
         c = t.index("\n  });", b)
         L, T = t[a:b], t[b:c]
-        dur = lambda s: sum(int(x) for x in re.findall(r"c41Shot\((\d+),", s)) + sum(int(x) for x in re.findall(r"\{ d: (\d+),", s))
+        # [P5-H] 옛 26초 샷(초상 몽타주 · 호명 크레딧 · 감사 문구)은 비웠다 — 샷은 r41_mod_p5h.js 가 채운다 · '김구 언급 0' 규칙 해제
         need = ['if (state2 === "CINEMA" && last41 && g.r41finCine) want = "ending";', "if (!steps || !(r40CineOk(g) || r41FinCineOk(g))) return false;",
-                "var R41_FIN = { stage: 10, holdMs: 3000, secs: 26,", "if (r41FinHold(R)) return;", "if (r41FinSkip(R)) return;", "var r41FinCineOk = (g) => R39_CUR_STAGE === R41_FIN.stage && r41IsFinal() && !g.r40rush && !g.r40noCine;",
-                "1945년 8월 15일 — 마침내 어둠이 걷히고 광복의 새벽이 열렸다.", "빼앗겼던 이름과 말, 그리고 우리의 하늘이 돌아왔다.", "주먹도끼의 그날부터 광복의 새벽까지 — 이 땅의 시간은 단 한 순간도 멈추지 않았다.",
-                "이 땅을 지켜 내신 모든 조상님과 독립투사들께.", "결코 잊지 않겠습니다. 진심으로 감사합니다."]
+                "var R41_FIN = { stage: 10, holdMs: 3000, secs: 26,", "if (r41FinHold(R)) return;", "if (r41FinSkip(R)) return;", "var r41FinCineOk = (g) => R39_CUR_STAGE === R41_FIN.stage && r41IsFinal() && !g.r40rush && !g.r40noCine;"]
         esc = lambda s: "".join(ch if ord(ch) < 0x80 else ("\\x%02X" % ord(ch) if ord(ch) < 0x100 else "\\u%04X" % ord(ch)) for ch in s)
-        names = re.search(r"var R41_TRIBUTE_NAMES = \[([^\]]*)\]", t).group(1)
-        return (dur(L) == 12000 and dur(T) == 14000 and len(re.findall(r"c41Shot\(", L)) + len(re.findall(r"\{ d: \d+,", L)) == 3 and len(re.findall(r"\{ d: \d+,", T)) == 3
-                and all(k in t for k in need) and "김구" not in L + T + names and "shake" not in T and "flash" not in T.lower()
+        return (L.strip() == "liberation1945: { fin41: true, shots: [] },".strip() and T.strip() == "tribute: { fin41: true, tribute41: true, shots: [] }"
+                and all(k in t for k in need) and "shake" not in T and "flash" not in T.lower()
                 and esc("열한 개의 전장, 수만 년의 시간을 건너 광복의 새벽에 닿았다!") in t and esc("여섯 시대를 건너") not in t)
     except Exception:
         return False
+
+
+P5H_ART = ["end_joseon_guardians", "end_martyrs_gaze", "end_martyr_smile", "end_ruins_1950", "end_seoul_day", "end_korea_port", "end_seoul_night", "end_kimgu_smile"]
+
+
+def _p5h_art_ok():
+    """R41-Ending-8: 디스크 sha256 = pack41 = MANIFEST · 새 원화 8장 해상도 / 알파 · 김좌진 2장 = R40 리터치(guard 승인 · 접지선 470)"""
+    import hashlib
+    try:
+        M = json.load(open(os.path.join(root, "assets", "MANIFEST.json"), encoding="utf-8"))
+        man = M["files"]
+        pack = json.load(open(os.path.join(here, "pack41.json"), encoding="utf-8"))
+        allow = json.load(open(os.path.join(here, "guard_allow41.json"), encoding="utf-8"))["manifest"]["retouched"]
+        F = {k: e for k, e in pack["files"].items() if e.get("patch") == "R41-Ending-8"}
+        cine = ["assets/cine/r41_%s.webp" % a for a in P5H_ART]
+        hero = ["assets/hero/st09_kimjwajin_atk1.webp", "assets/hero/st09_kimjwajin_point.webp"]
+        if sorted(F) != sorted(cine + hero) or (M["r41"].get("ending") or {}).get("files") != 10:
+            return False
+        for k, e in F.items():
+            b = open(os.path.join(root, k.replace("/", os.sep)), "rb").read()
+            if hashlib.sha256(b).hexdigest() != e["sha256"] or man[k].get("r41") != "R41-Ending-8" or man[k].get("bytes") != len(b):
+                return False
+        sizes = [man[k]["size"] for k in cine]
+        return (sizes.count("1920x1080") == 8 and all(not man[k].get("alpha") and man[k].get("src") == "R41-Ending-8-v2" and man[k].get("style") == "shinsi-dark-sumie-graphic-novel" for k in cine)
+                and all(F[k].get("retouch") and F[k]["retouch"]["was"] != F[k]["sha256"] and k in allow and man[k].get("groundY") == 470 and man[k].get("alpha") for k in hero)
+                and all(not F[k].get("was") for k in cine))
+    except Exception:
+        return False
+
+
+def _p5h_shots_ok():
+    try:
+        a = t.index("  R40_CINE.liberation1945.shots = [\n    r41hShot(")
+        b = t.index("  R41_FIN.secs = Math.round(", a)
+        S = t[a:b]
+        L, T = S[:S.index("  R40_CINE.tribute.shots = [")], S[S.index("  R40_CINE.tribute.shots = ["):]
+        durs = lambda s: [int(x) for x in re.findall(r"(?:r41hShot\(|\{ d: )(\d+),", s)]
+        lines = ["수백 년의 어둠 앞에서도, 흔들리지 않은 눈빛.", "이름과 청춘을 다 바쳐 버텨 낸 밤.", "그날, 당신들이 끝내 보지 못한 내일을—", "“오직 한없이 가지고 싶은 것은, 높은 문화의 힘이다.”",
+                 "보고 계십니까.", "우리가, 이렇게 지켜 냈습니다.", "신시(神市) : 시공의 수호자들"]
+        arts = ['r41hShot(4000, "end_joseon_guardians"', 'r41hShot(4000, "end_martyrs_gaze"', 'r41hShot(4500, "end_martyr_smile"', 'art41: c41Art("end_ruins_1950")', 'A(c41Art("end_seoul_day"))',
+                'r41hShot(4500, "end_korea_port"', 'r41hShot(5000, "end_seoul_night"', 'r41hShot(5500, "end_kimgu_smile"', 'art41: c41Art("tribute_taegeuk")']
+        man = json.load(open(os.path.join(root, "assets", "MANIFEST.json"), encoding="utf-8"))["files"]
+        return (durs(L) == [4000, 4000, 4500, 6500] and durs(T) == [4500, 5000, 5500, 5500] and all(x in S for x in lines) and all(x in t for x in arts)
+                and "carry41: true, wipe41: true" in L and "{ xin41: true })" in T and '"우리가, 이렇게 지켜 냈습니다.", () => { R41H_STAT.kimgu++; }), { kimgu41: true })' in T
+                and not any(k in t for k in ("r41hKimgu", "R41H_KIMGU", "kimguA", "kimguFade", "globalAlpha = lit"))
+                and all(("assets/cine/r41_%s.webp" % x) in man for x in P5H_ART) and "김구" in S)
+    except Exception:
+        return False
+
+
+def _p5h_gone_ok():
+    gone_defs = ["var c41Faces", "var c41Scroll", "var R41_FIN_FACES", "var R41_TRIBUTE_NAMES", "var c41Black", "var R41G_HEROES", "var r41gFrame1", "var r41gMontage", "var r41gStrip", "var r41gMont ", "var R41G_TRIB", "var r41gScroll", "var r41gTaeguk", "var r41gFilm", "var r41gArt "]
+    gone_txt = ["결코 잊지 않겠습니다", "진심으로 감사합니다", "그분들의 피와 눈물", "이 땅을 지켜 내신", "주먹도끼의 그날부터 광복의 새벽까지", "R41_FIN_FACES.push(", "portrait_st08_eojaeyeon.webp\");"]
+    esc = lambda s: "".join(ch if ord(ch) < 0x80 else ("\\u%04X" % ord(ch)) for ch in s)
+    return not any(k in t for k in gone_defs) and not any(k in t or esc(k) in t for k in gone_txt) and not re.search(r"(?<!// )\bc41Faces\(|\bc41Scroll\(|r41gMontage\(|r41gScroll\(", t)
+
+
+def _p5h_cut_frag(frag):
+    import importlib.util
+    mods = {}
+    for n in ("build41", "r41_p5h"):
+        sp = importlib.util.spec_from_file_location(n, os.path.join(here, n + ".py"))
+        mods[n] = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(mods[n])
+    Bd = mods["build41"].Build(frag)
+    mods["r41_p5h"].p5h_strip_p5e(Bd)
+    return Bd.s
 
 
 def _p5e_bow_ok():
@@ -358,6 +436,7 @@ def _p5e_bow_ok():
         gone = ['sfx(N.res === "miss" ? "bad" : "shot");', 'setStateNow("SNIPE");\n      sfx("alarm");', '[2.6, "guardUp"', '[0.05, "shot", { v: 1 }]', '[1.6, "shot", { v: 1 }]']
         # 새 컷씬 큐는 녹음만(비프 이름 0)
         frag = open(os.path.join(here, "r41_mod_p5e.js"), encoding="utf-8").read()
+        frag = _p5h_cut_frag(frag)  # [P5-H] 옛 엔딩 몽타주 · 크레딧 · 샷을 빌드에서 걷어 낸 것과 같게
         cues = set(re.findall(r'\[\d+(?:\.\d+)?, "([A-Za-z_0-9]+)"', frag))
         ok_cues = {"buddhaBell", "warHorn", "warCry", "missionGong", "buddhaChime", "relicAwaken", "gunRifle", "bombBlast", "thudCrush"}
         retry = re.search(r'N\.t0 = now \+ R40_SNIPE\.ready; r40SnipeCap\("[^"\n]*", N\); \}', t)
@@ -415,16 +494,18 @@ def _p5_assets_ok():
         art = [k for k in pack if not k.startswith("assets/bgm/")]
         # [R41 P5-C] R41-Patch-24: 아트 289 → 299(새 FX 10) · pack41 301 → 311. 교체 14장은 pack41 의 patch · was 로, MANIFEST 의 r41 표식으로 추적한다
         # [R41 P5-E] R41-Final-Art-30: 아트 299 → 328(새 29 + 김좌진 idle 교체 1 − 대체된 왕건 용 FX 1) · pack41 311 → 340 · 리터치 16(김좌진 idle = R40 원화 교체)
-        if len(pack) != 340 or len(art) != 328 or R.get("art") != 328 or R.get("bgm") != 12 or R.get("retouched") != 16 or sum(1 for e in pack.values() if e.get("retouch")) != 16:
+        # [R41 P5-H] R41-Ending-8: 아트 328 → 338(새 엔딩 원화 8 + 김좌진 atk1 / point R40 리터치 2) · pack41 340 → 350 · 리터치 16 → 18 · MANIFEST 1056 → 1064
+        if len(pack) != 350 or len(art) != 338 or R.get("art") != 338 or R.get("bgm") != 12 or R.get("retouched") != 18 or sum(1 for e in pack.values() if e.get("retouch")) != 18:
             return False
         pt = [k for k in pack if pack[k].get("patch")]
         rep = [k for k in pt if pack[k].get("was")]
         P = R.get("patch") or {}
-        if len(pt) != 53 or len(rep) != 15 or P.get("files") != 53 or P.get("replaced") != 15 or P.get("added") != 38 or P.get("base") != 289 or sum(1 for k in pt if pack[k]["patch"] == "R41-Final-Art-30") != 30:
+        if (len(pt) != 63 or len(rep) != 17 or P.get("files") != 63 or P.get("replaced") != 17 or P.get("added") != 46 or P.get("base") != 289
+                or sum(1 for k in pt if pack[k]["patch"] == "R41-Final-Art-30") != 30 or sum(1 for k in pt if pack[k]["patch"] == "R41-Ending-8") != 10):
             return False
         if any(pack[k]["was"].get("sha256") == pack[k]["sha256"] for k in rep) or any(man[k].get("r41") != pack[k]["patch"] for k in pt):
             return False
-        if sum(1 for k in man if man[k].get("r41") == "R41-Ultimate-289") != 275 or len(man) != R.get("totalFiles") or len(man) != 1056:
+        if sum(1 for k in man if man[k].get("r41") == "R41-Ultimate-289") != 275 or len(man) != R.get("totalFiles") or len(man) != 1064:
             return False
         for f, e in pack.items():
             b = open(os.path.join(root, f.replace("/", os.sep)), "rb").read()

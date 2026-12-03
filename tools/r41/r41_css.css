@@ -172,3 +172,5 @@
   @media (prefers-reduced-motion:reduce){.r41-call,.r41-call-ink,.r41-ko-flag{animation:none}}
   /* [R41 P5] P5-F 컷씬 자막 가독성 — 낱말 중간에서 끊지 않고(keep-all) 줄 길이를 고르게(balance) · 문장 끝 줄바꿈(pre-line · r41fCap) · 줄 간격 1.6 */
   .r40-cap[data-testid="cinema-cap"],[data-r41ui] .r40-cap[data-testid="cinema-cap"]{word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;white-space:pre-line;line-height:1.6}
+  /* [R41 P5] P5-H 최종 엔딩 · 감사(fin41) — 자막 상자를 숨기고 캔버스 하단 세이프존의 명조 타이포만(줄은 띄어쓰기에서만 = keep-all) */
+  [data-testid="cinema"][data-fin41="1"] [data-testid="cinema-cap"]{display:none}

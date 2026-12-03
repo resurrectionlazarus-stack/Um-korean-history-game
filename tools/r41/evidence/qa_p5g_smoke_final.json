@@ -6,8 +6,8 @@
  "browser": "Chrome/158.0.8127.89",
  "result": {
   "suite": "qa_p5g_smoke",
-  "pass": 13,
-  "total": 13,
+  "pass": 19,
+  "total": 19,
   "fails": [],
   "checks": [
    {
@@ -76,169 +76,448 @@
     }
    },
    {
-    "name": "광복 1945 = 원화 2 + 영웅 몽타주 4(3명씩) + 필름 띠 1 = 42.2초 · 전부 P5-G 그리기(Ken Burns · 크로스페이드)",
+    "name": "[P5-H] 엔딩 = 4.0 · 4.0 · 4.5 · 6.5초(와이프 · 마지막은 먹빛으로 닫지 않고 감사로 이어짐) · 전부 Ken Burns 그리기(paint41)",
     "ok": true,
     "detail": {
      "lib": [
-      6500,
-      6500,
-      5800,
-      5800,
-      5800,
-      5800,
-      6000
+      4000,
+      4000,
+      4500,
+      6500
      ],
      "trib": [
+      4500,
       5000,
-      13000,
-      9000
+      5500,
+      5500
      ],
-     "libMs": 42200,
-     "tribMs": 27000,
-     "secs": 69.2,
-     "mont": [
-      0,
-      0,
-      3,
-      3,
-      3,
-      3,
-      0
-     ]
+     "libMs": 19000,
+     "tribMs": 20500,
+     "secs": 39.5,
+     "xf": 0.8,
+     "holdMs": 3000,
+     "arts": [
+      "r41_end_joseon_guardians.webp",
+      "r41_end_martyrs_gaze.webp",
+      "r41_end_martyr_smile.webp",
+      "r41_end_ruins_1950.webp",
+      "r41_end_korea_port.webp",
+      "r41_end_seoul_night.webp",
+      "r41_end_kimgu_smile.webp",
+      "r41_tribute_taegeuk.webp"
+     ],
+     "warm": [
+      "r41_end_joseon_guardians.webp",
+      "r41_end_martyrs_gaze.webp",
+      "r41_end_martyr_smile.webp",
+      "r41_end_ruins_1950.webp",
+      "r41_end_seoul_day.webp",
+      "r41_end_korea_port.webp",
+      "r41_end_seoul_night.webp",
+      "r41_end_kimgu_smile.webp",
+      "r41_tribute_taegeuk.webp"
+     ],
+     "gone": []
     }
    },
    {
-    "name": "감사 = 헌사 5 + 호명 스크롤 13 + 태극기 9 = 27초 · 총 69.2초",
+    "name": "[P5-H] 감사 = 4.5 · 5.0 · 5.5 · 5.5초 · 첫 샷은 엔딩 마지막 장면 위로 크로스페이드(xin) · 둘째 = 남산 뒷모습 야경 · 셋째 = 수묵 백범 단독 풀프레임 · 넷째 = 태극기 · 총 39.5초",
     "ok": true,
     "detail": {
      "lib": [
-      6500,
-      6500,
-      5800,
-      5800,
-      5800,
-      5800,
-      6000
+      4000,
+      4000,
+      4500,
+      6500
      ],
      "trib": [
+      4500,
       5000,
-      13000,
-      9000
+      5500,
+      5500
      ],
-     "libMs": 42200,
-     "tribMs": 27000,
-     "secs": 69.2,
-     "mont": [
-      0,
-      0,
-      3,
-      3,
-      3,
-      3,
-      0
-     ]
-    }
-   },
-   {
-    "name": "영웅 몽타주 12명에 어재연(portrait_st08_eojaeyeon) · 미리 받는 초상에도",
-    "ok": true,
-    "detail": {
-     "heroes": [
-      "석장리 대사냥꾼|구석기 · 석장리|assets/ui/portrait_st01.webp",
-      "해모수|고조선 시대|assets/ui/portrait_st02.webp",
-      "김유신|삼국 통일|assets/ui/portrait_st03.webp",
-      "대조영|698 · 발해 건국|assets/ui/portrait_st04.webp",
-      "왕건|918 · 고려 건국|assets/ui/portrait_st05.webp",
-      "척준경|고려 · 대외 항쟁|assets/ui/portrait_st06.webp",
-      "권율|1592 · 임진왜란|assets/ui/portrait_st07.webp",
-      "양헌수|1866 · 병인양요|assets/ui/portrait_st08_yangheonsu.webp",
-      "어재연|1871 · 신미양요|assets/ui/portrait_st08_eojaeyeon.webp",
-      "전봉준|1894 · 동학 농민 운동|assets/ui/portrait_st09.webp",
-      "홍범도|1920 · 봉오동 전투|assets/ui/portrait_st10.webp",
-      "김원봉|1919 · 의열단|assets/ui/portrait_st11.webp"
+     "libMs": 19000,
+     "tribMs": 20500,
+     "secs": 39.5,
+     "xf": 0.8,
+     "holdMs": 3000,
+     "arts": [
+      "r41_end_joseon_guardians.webp",
+      "r41_end_martyrs_gaze.webp",
+      "r41_end_martyr_smile.webp",
+      "r41_end_ruins_1950.webp",
+      "r41_end_korea_port.webp",
+      "r41_end_seoul_night.webp",
+      "r41_end_kimgu_smile.webp",
+      "r41_tribute_taegeuk.webp"
      ],
-     "cap4": "임진왜란의 권율, 정족산성의 양헌수, 광성보에서 끝까지 싸운 어재연."
+     "warm": [
+      "r41_end_joseon_guardians.webp",
+      "r41_end_martyrs_gaze.webp",
+      "r41_end_martyr_smile.webp",
+      "r41_end_ruins_1950.webp",
+      "r41_end_seoul_day.webp",
+      "r41_end_korea_port.webp",
+      "r41_end_seoul_night.webp",
+      "r41_end_kimgu_smile.webp",
+      "r41_tribute_taegeuk.webp"
+     ],
+     "gone": []
     }
    },
    {
-    "name": "호명 스크롤 13초(10 ~ 12초 이상) · 속도 전의 절반 이하",
+    "name": "[P5-H] 크로스페이드 0.8초 · 감사 첫 3초 건너뛰기 잠금(3000ms) 유지",
     "ok": true,
     "detail": {
-     "d": 13000,
-     "oldPx": 227.2,
-     "newPx": 96.4,
-     "ratio": 0.42
+     "xf": 0.8,
+     "holdMs": 3000
     }
    },
    {
-    "name": "김구 언급 없음(자막 · 호명 · 몽타주)",
-    "ok": true,
-    "detail": null
-   },
-   {
-    "name": "원화 샷: Ken Burns 로 매 프레임 다시 그림 · 샷 사이 크로스페이드(검은 화면 없이)",
+    "name": "[P5-H] 새 엔딩 원화 8장(+ 태극기)을 r41WarmStage(10)이 미리 받는 목록에 · 샷 원화 연결",
     "ok": true,
     "detail": {
-     "kbGrow": 47,
-     "xf": 163,
-     "xfFirst": 4,
-     "mont": 358,
-     "face": 695,
-     "ember": 649,
-     "scroll": 50,
-     "taeguk": 59,
+     "lib": [
+      4000,
+      4000,
+      4500,
+      6500
+     ],
+     "trib": [
+      4500,
+      5000,
+      5500,
+      5500
+     ],
+     "libMs": 19000,
+     "tribMs": 20500,
+     "secs": 39.5,
+     "xf": 0.8,
+     "holdMs": 3000,
+     "arts": [
+      "r41_end_joseon_guardians.webp",
+      "r41_end_martyrs_gaze.webp",
+      "r41_end_martyr_smile.webp",
+      "r41_end_ruins_1950.webp",
+      "r41_end_korea_port.webp",
+      "r41_end_seoul_night.webp",
+      "r41_end_kimgu_smile.webp",
+      "r41_tribute_taegeuk.webp"
+     ],
+     "warm": [
+      "r41_end_joseon_guardians.webp",
+      "r41_end_martyrs_gaze.webp",
+      "r41_end_martyr_smile.webp",
+      "r41_end_ruins_1950.webp",
+      "r41_end_seoul_day.webp",
+      "r41_end_korea_port.webp",
+      "r41_end_seoul_night.webp",
+      "r41_end_kimgu_smile.webp",
+      "r41_tribute_taegeuk.webp"
+     ],
+     "gone": []
+    }
+   },
+   {
+    "name": "[P5-H] 옛 엔딩 삭제: 초상 몽타주 · 호명 크레딧 · 영웅 표 · 호명 명단이 빌드에 없다",
+    "ok": true,
+    "detail": []
+   },
+   {
+    "name": "[P5-H] 백범 김구 선생 편입: 감사 셋째 샷 = r41_end_kimgu_smile 풀프레임(합성 오버레이 없음) · 「나의 소원」 문구 · 문구 3줄(옛 '김구 언급 0' 규칙 해제)",
+    "ok": true,
+    "detail": {
+     "cap0": "“오직 한없이 가지고 싶은 것은, 높은 문화의 힘이다.”",
+     "cap1": "보고 계십니까.",
+     "cap2": "우리가, 이렇게 지켜 냈습니다."
+    }
+   },
+   {
+    "name": "[P5-H] 마지막 스테이지 진입 때 새 엔딩 원화 9장을 미리 받아 둔다(r41WarmStage · 모두 ready)",
+    "ok": true,
+    "detail": [
+     "r41_end_joseon_guardians.webp:ready",
+     "r41_end_martyrs_gaze.webp:ready",
+     "r41_end_martyr_smile.webp:ready",
+     "r41_end_ruins_1950.webp:ready",
+     "r41_end_seoul_day.webp:ready",
+     "r41_end_korea_port.webp:ready",
+     "r41_end_seoul_night.webp:ready",
+     "r41_end_kimgu_smile.webp:ready",
+     "r41_tribute_taegeuk.webp:ready"
+    ]
+   },
+   {
+    "name": "[P5-H] 원화 샷: Ken Burns 로 매 프레임 다시 그림 · 샷 사이 크로스페이드(검은 화면 없이)",
+    "ok": true,
+    "detail": {
+     "kbGrow": 51,
+     "xf": 65,
+     "xfFirst": 29,
+     "type": 39,
+     "capShown": false,
+     "fin41": "1",
+     "wipeMid": 216,
+     "years": [
+      "1945",
+      "1953",
+      "1970",
+      "1988",
+      "2002",
+      "2026"
+     ],
+     "yearEnd": "2026",
+     "wipeMidAfter": 0,
+     "xin": 36,
+     "night": 36,
+     "kimgu": 37,
+     "taeguk": 54,
+     "ember": 54,
+     "mark": 1483,
+     "kb41h": 1483,
      "seen": {
-      "l0": 53,
-      "l1": 4,
-      "l4": 137,
-      "t2": 59
+      "l0": 56,
+      "l3": 284,
+      "t0": 36,
+      "t1": 36,
+      "t2": 37,
+      "t3": 54
      },
-     "capM": "돌을 깨뜨려 사냥하던 석장리 사람들, 하늘의 아들 해모수, 삼국을 하나로 이은 김유신.\n터치 · Enter = 다음 (3/7)",
-     "cap4": "임진왜란의 권율, 정족산성의 양헌수, 광성보에서 끝까지 싸운 어재연.\n터치 · Enter = 다음 (5/7)"
+     "state": "PLAYING"
     }
    },
    {
-    "name": "영웅 몽타주: 수묵 액자 초상이 그려지고 자막에 이름(어재연 포함)",
+    "name": "[P5-H] 자막 상자 숨김(data-fin41 = 1) · 글은 캔버스 하단 명조 타이포만",
     "ok": true,
     "detail": {
-     "kbGrow": 47,
-     "xf": 163,
-     "xfFirst": 4,
-     "mont": 358,
-     "face": 695,
-     "ember": 649,
-     "scroll": 50,
-     "taeguk": 59,
+     "kbGrow": 51,
+     "xf": 65,
+     "xfFirst": 29,
+     "type": 39,
+     "capShown": false,
+     "fin41": "1",
+     "wipeMid": 216,
+     "years": [
+      "1945",
+      "1953",
+      "1970",
+      "1988",
+      "2002",
+      "2026"
+     ],
+     "yearEnd": "2026",
+     "wipeMidAfter": 0,
+     "xin": 36,
+     "night": 36,
+     "kimgu": 37,
+     "taeguk": 54,
+     "ember": 54,
+     "mark": 1483,
+     "kb41h": 1483,
      "seen": {
-      "l0": 53,
-      "l1": 4,
-      "l4": 137,
-      "t2": 59
+      "l0": 56,
+      "l3": 284,
+      "t0": 36,
+      "t1": 36,
+      "t2": 37,
+      "t3": 54
      },
-     "capM": "돌을 깨뜨려 사냥하던 석장리 사람들, 하늘의 아들 해모수, 삼국을 하나로 이은 김유신.\n터치 · Enter = 다음 (3/7)",
-     "cap4": "임진왜란의 권율, 정족산성의 양헌수, 광성보에서 끝까지 싸운 어재연.\n터치 · Enter = 다음 (5/7)"
+     "state": "PLAYING"
     }
    },
    {
-    "name": "감사: 금빛 불티 · 명조 호명 스크롤 · 어둠에서 밝아지는 태극기 원화(원화 프레임 기록)",
+    "name": "[P5-H] 시공 반전 와이프: 붓질 반전이 실제로 그려지고 연도 1945 → 1953 → 1970 → 1988 → 2002 → 2026 · 4.8초 뒤엔 2026 한강 풀프레임(와이프 끝)",
     "ok": true,
     "detail": {
-     "kbGrow": 47,
-     "xf": 163,
-     "xfFirst": 4,
-     "mont": 358,
-     "face": 695,
-     "ember": 649,
-     "scroll": 50,
-     "taeguk": 59,
+     "kbGrow": 51,
+     "xf": 65,
+     "xfFirst": 29,
+     "type": 39,
+     "capShown": false,
+     "fin41": "1",
+     "wipeMid": 216,
+     "years": [
+      "1945",
+      "1953",
+      "1970",
+      "1988",
+      "2002",
+      "2026"
+     ],
+     "yearEnd": "2026",
+     "wipeMidAfter": 0,
+     "xin": 36,
+     "night": 36,
+     "kimgu": 37,
+     "taeguk": 54,
+     "ember": 54,
+     "mark": 1483,
+     "kb41h": 1483,
      "seen": {
-      "l0": 53,
-      "l1": 4,
-      "l4": 137,
-      "t2": 59
+      "l0": 56,
+      "l3": 284,
+      "t0": 36,
+      "t1": 36,
+      "t2": 37,
+      "t3": 54
      },
-     "capM": "돌을 깨뜨려 사냥하던 석장리 사람들, 하늘의 아들 해모수, 삼국을 하나로 이은 김유신.\n터치 · Enter = 다음 (3/7)",
-     "cap4": "임진왜란의 권율, 정족산성의 양헌수, 광성보에서 끝까지 싸운 어재연.\n터치 · Enter = 다음 (5/7)"
+     "state": "PLAYING"
+    }
+   },
+   {
+    "name": "[P5-H] 엔딩 → 감사: 검은 화면 없이 크로스페이드(xin)",
+    "ok": true,
+    "detail": {
+     "kbGrow": 51,
+     "xf": 65,
+     "xfFirst": 29,
+     "type": 39,
+     "capShown": false,
+     "fin41": "1",
+     "wipeMid": 216,
+     "years": [
+      "1945",
+      "1953",
+      "1970",
+      "1988",
+      "2002",
+      "2026"
+     ],
+     "yearEnd": "2026",
+     "wipeMidAfter": 0,
+     "xin": 36,
+     "night": 36,
+     "kimgu": 37,
+     "taeguk": 54,
+     "ember": 54,
+     "mark": 1483,
+     "kb41h": 1483,
+     "seen": {
+      "l0": 56,
+      "l3": 284,
+      "t0": 36,
+      "t1": 36,
+      "t2": 37,
+      "t3": 54
+     },
+     "state": "PLAYING"
+    }
+   },
+   {
+    "name": "[P5-H] 남산 뒷모습 야경(6) → 수묵 백범 단독 풀프레임(7)이 원화로 그려진다(합성 오버레이 없음)",
+    "ok": true,
+    "detail": {
+     "kbGrow": 51,
+     "xf": 65,
+     "xfFirst": 29,
+     "type": 39,
+     "capShown": false,
+     "fin41": "1",
+     "wipeMid": 216,
+     "years": [
+      "1945",
+      "1953",
+      "1970",
+      "1988",
+      "2002",
+      "2026"
+     ],
+     "yearEnd": "2026",
+     "wipeMidAfter": 0,
+     "xin": 36,
+     "night": 36,
+     "kimgu": 37,
+     "taeguk": 54,
+     "ember": 54,
+     "mark": 1483,
+     "kb41h": 1483,
+     "seen": {
+      "l0": 56,
+      "l3": 284,
+      "t0": 36,
+      "t1": 36,
+      "t2": 37,
+      "t3": 54
+     },
+     "state": "PLAYING"
+    }
+   },
+   {
+    "name": "[P5-H] 태극기(8): 먹빛에서 밝아지는 원화 · 금빛 불티",
+    "ok": true,
+    "detail": {
+     "kbGrow": 51,
+     "xf": 65,
+     "xfFirst": 29,
+     "type": 39,
+     "capShown": false,
+     "fin41": "1",
+     "wipeMid": 216,
+     "years": [
+      "1945",
+      "1953",
+      "1970",
+      "1988",
+      "2002",
+      "2026"
+     ],
+     "yearEnd": "2026",
+     "wipeMidAfter": 0,
+     "xin": 36,
+     "night": 36,
+     "kimgu": 37,
+     "taeguk": 54,
+     "ember": 54,
+     "mark": 1483,
+     "kb41h": 1483,
+     "seen": {
+      "l0": 56,
+      "l3": 284,
+      "t0": 36,
+      "t1": 36,
+      "t2": 37,
+      "t3": 54
+     },
+     "state": "PLAYING"
+    }
+   },
+   {
+    "name": "[P5-H] ✦ 가림: 원화를 그릴 때마다 오버스캔 Ken Burns(r41hKB) 와 함께 모서리 먹빛(r41hMark)이 따라간다",
+    "ok": true,
+    "detail": {
+     "kbGrow": 51,
+     "xf": 65,
+     "xfFirst": 29,
+     "type": 39,
+     "capShown": false,
+     "fin41": "1",
+     "wipeMid": 216,
+     "years": [
+      "1945",
+      "1953",
+      "1970",
+      "1988",
+      "2002",
+      "2026"
+     ],
+     "yearEnd": "2026",
+     "wipeMidAfter": 0,
+     "xin": 36,
+     "night": 36,
+     "kimgu": 37,
+     "taeguk": 54,
+     "ember": 54,
+     "mark": 1483,
+     "kb41h": 1483,
+     "seen": {
+      "l0": 56,
+      "l3": 284,
+      "t0": 36,
+      "t1": 36,
+      "t2": 37,
+      "t3": 54
+     },
+     "state": "PLAYING"
     }
    }
   ],
@@ -258,49 +537,90 @@
    },
    "end": {
     "lib": [
-     6500,
-     6500,
-     5800,
-     5800,
-     5800,
-     5800,
-     6000
+     4000,
+     4000,
+     4500,
+     6500
     ],
     "trib": [
+     4500,
      5000,
-     13000,
-     9000
+     5500,
+     5500
     ],
-    "libMs": 42200,
-    "tribMs": 27000,
-    "secs": 69.2,
-    "mont": [
-     0,
-     0,
-     3,
-     3,
-     3,
-     3,
-     0
-    ]
+    "libMs": 19000,
+    "tribMs": 20500,
+    "secs": 39.5,
+    "xf": 0.8,
+    "holdMs": 3000,
+    "arts": [
+     "r41_end_joseon_guardians.webp",
+     "r41_end_martyrs_gaze.webp",
+     "r41_end_martyr_smile.webp",
+     "r41_end_ruins_1950.webp",
+     "r41_end_korea_port.webp",
+     "r41_end_seoul_night.webp",
+     "r41_end_kimgu_smile.webp",
+     "r41_tribute_taegeuk.webp"
+    ],
+    "warm": [
+     "r41_end_joseon_guardians.webp",
+     "r41_end_martyrs_gaze.webp",
+     "r41_end_martyr_smile.webp",
+     "r41_end_ruins_1950.webp",
+     "r41_end_seoul_day.webp",
+     "r41_end_korea_port.webp",
+     "r41_end_seoul_night.webp",
+     "r41_end_kimgu_smile.webp",
+     "r41_tribute_taegeuk.webp"
+    ],
+    "gone": []
    },
+   "img": [
+    "r41_end_joseon_guardians.webp:ready",
+    "r41_end_martyrs_gaze.webp:ready",
+    "r41_end_martyr_smile.webp:ready",
+    "r41_end_ruins_1950.webp:ready",
+    "r41_end_seoul_day.webp:ready",
+    "r41_end_korea_port.webp:ready",
+    "r41_end_seoul_night.webp:ready",
+    "r41_end_kimgu_smile.webp:ready",
+    "r41_tribute_taegeuk.webp:ready"
+   ],
    "play": {
-    "kbGrow": 47,
-    "xf": 163,
-    "xfFirst": 4,
-    "mont": 358,
-    "face": 695,
-    "ember": 649,
-    "scroll": 50,
-    "taeguk": 59,
+    "kbGrow": 51,
+    "xf": 65,
+    "xfFirst": 29,
+    "type": 39,
+    "capShown": false,
+    "fin41": "1",
+    "wipeMid": 216,
+    "years": [
+     "1945",
+     "1953",
+     "1970",
+     "1988",
+     "2002",
+     "2026"
+    ],
+    "yearEnd": "2026",
+    "wipeMidAfter": 0,
+    "xin": 36,
+    "night": 36,
+    "kimgu": 37,
+    "taeguk": 54,
+    "ember": 54,
+    "mark": 1483,
+    "kb41h": 1483,
     "seen": {
-     "l0": 53,
-     "l1": 4,
-     "l4": 137,
-     "t2": 59
+     "l0": 56,
+     "l3": 284,
+     "t0": 36,
+     "t1": 36,
+     "t2": 37,
+     "t3": 54
     },
-    "capM": "돌을 깨뜨려 사냥하던 석장리 사람들, 하늘의 아들 해모수, 삼국을 하나로 이은 김유신.\n터치 · Enter = 다음 (3/7)",
-    "cap4": "임진왜란의 권율, 정족산성의 양헌수, 광성보에서 끝까지 싸운 어재연.\n터치 · Enter = 다음 (5/7)"
+    "state": "PLAYING"
    }
   }
  },
@@ -309,6 +629,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 379,
- "sec": 56.1
+ "responses": 376,
+ "sec": 36.8
 }
