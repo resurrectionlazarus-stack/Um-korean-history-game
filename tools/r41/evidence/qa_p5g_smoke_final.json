@@ -1,0 +1,314 @@
+{
+ "script": "qa_p5g_smoke.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.89",
+ "result": {
+  "suite": "qa_p5g_smoke",
+  "pass": 13,
+  "total": 13,
+  "fails": [],
+  "checks": [
+   {
+    "name": "달리기 · 점프 · 회피(대시) · 교차 연사 모두에서 어두운 코트 잔상(그 순간 동작의 어두운 실루엣)",
+    "ok": true,
+    "detail": {
+     "run": 14,
+     "air": 18,
+     "dash": 8,
+     "cross": 9,
+     "trailPts": 191,
+     "trailDraws": 243,
+     "cases": 20,
+     "caseDraw": 933,
+     "maxCasesLive": 15,
+     "maxGhosts": 2,
+     "casesAfter": 0
+    }
+   },
+   {
+    "name": "은빛 · 혈홍 기류 띠가 실제로 그려진다(링 버퍼 점 · 그린 프레임)",
+    "ok": true,
+    "detail": {
+     "run": 14,
+     "air": 18,
+     "dash": 8,
+     "cross": 9,
+     "trailPts": 191,
+     "trailDraws": 243,
+     "cases": 20,
+     "caseDraw": 933,
+     "maxCasesLive": 15,
+     "maxGhosts": 2,
+     "casesAfter": 0
+    }
+   },
+   {
+    "name": "사격마다 황금 탄피(고정 풀 24 · 그려진 뒤 46틱 안에 모두 사라짐)",
+    "ok": true,
+    "detail": {
+     "run": 14,
+     "air": 18,
+     "dash": 8,
+     "cross": 9,
+     "trailPts": 191,
+     "trailDraws": 243,
+     "cases": 20,
+     "caseDraw": 933,
+     "maxCasesLive": 15,
+     "maxGhosts": 2,
+     "casesAfter": 0
+    }
+   },
+   {
+    "name": "잔상 상한 12(기존 그리기 상한) 안에서만",
+    "ok": true,
+    "detail": 2
+   },
+   {
+    "name": "다른 스테이지(내부 9 홍범도)에서는 꺼짐",
+    "ok": true,
+    "detail": {
+     "on": false,
+     "ghosts": 0,
+     "cases": 0
+    }
+   },
+   {
+    "name": "광복 1945 = 원화 2 + 영웅 몽타주 4(3명씩) + 필름 띠 1 = 42.2초 · 전부 P5-G 그리기(Ken Burns · 크로스페이드)",
+    "ok": true,
+    "detail": {
+     "lib": [
+      6500,
+      6500,
+      5800,
+      5800,
+      5800,
+      5800,
+      6000
+     ],
+     "trib": [
+      5000,
+      13000,
+      9000
+     ],
+     "libMs": 42200,
+     "tribMs": 27000,
+     "secs": 69.2,
+     "mont": [
+      0,
+      0,
+      3,
+      3,
+      3,
+      3,
+      0
+     ]
+    }
+   },
+   {
+    "name": "감사 = 헌사 5 + 호명 스크롤 13 + 태극기 9 = 27초 · 총 69.2초",
+    "ok": true,
+    "detail": {
+     "lib": [
+      6500,
+      6500,
+      5800,
+      5800,
+      5800,
+      5800,
+      6000
+     ],
+     "trib": [
+      5000,
+      13000,
+      9000
+     ],
+     "libMs": 42200,
+     "tribMs": 27000,
+     "secs": 69.2,
+     "mont": [
+      0,
+      0,
+      3,
+      3,
+      3,
+      3,
+      0
+     ]
+    }
+   },
+   {
+    "name": "영웅 몽타주 12명에 어재연(portrait_st08_eojaeyeon) · 미리 받는 초상에도",
+    "ok": true,
+    "detail": {
+     "heroes": [
+      "석장리 대사냥꾼|구석기 · 석장리|assets/ui/portrait_st01.webp",
+      "해모수|고조선 시대|assets/ui/portrait_st02.webp",
+      "김유신|삼국 통일|assets/ui/portrait_st03.webp",
+      "대조영|698 · 발해 건국|assets/ui/portrait_st04.webp",
+      "왕건|918 · 고려 건국|assets/ui/portrait_st05.webp",
+      "척준경|고려 · 대외 항쟁|assets/ui/portrait_st06.webp",
+      "권율|1592 · 임진왜란|assets/ui/portrait_st07.webp",
+      "양헌수|1866 · 병인양요|assets/ui/portrait_st08_yangheonsu.webp",
+      "어재연|1871 · 신미양요|assets/ui/portrait_st08_eojaeyeon.webp",
+      "전봉준|1894 · 동학 농민 운동|assets/ui/portrait_st09.webp",
+      "홍범도|1920 · 봉오동 전투|assets/ui/portrait_st10.webp",
+      "김원봉|1919 · 의열단|assets/ui/portrait_st11.webp"
+     ],
+     "cap4": "임진왜란의 권율, 정족산성의 양헌수, 광성보에서 끝까지 싸운 어재연."
+    }
+   },
+   {
+    "name": "호명 스크롤 13초(10 ~ 12초 이상) · 속도 전의 절반 이하",
+    "ok": true,
+    "detail": {
+     "d": 13000,
+     "oldPx": 227.2,
+     "newPx": 96.4,
+     "ratio": 0.42
+    }
+   },
+   {
+    "name": "김구 언급 없음(자막 · 호명 · 몽타주)",
+    "ok": true,
+    "detail": null
+   },
+   {
+    "name": "원화 샷: Ken Burns 로 매 프레임 다시 그림 · 샷 사이 크로스페이드(검은 화면 없이)",
+    "ok": true,
+    "detail": {
+     "kbGrow": 47,
+     "xf": 163,
+     "xfFirst": 4,
+     "mont": 358,
+     "face": 695,
+     "ember": 649,
+     "scroll": 50,
+     "taeguk": 59,
+     "seen": {
+      "l0": 53,
+      "l1": 4,
+      "l4": 137,
+      "t2": 59
+     },
+     "capM": "돌을 깨뜨려 사냥하던 석장리 사람들, 하늘의 아들 해모수, 삼국을 하나로 이은 김유신.\n터치 · Enter = 다음 (3/7)",
+     "cap4": "임진왜란의 권율, 정족산성의 양헌수, 광성보에서 끝까지 싸운 어재연.\n터치 · Enter = 다음 (5/7)"
+    }
+   },
+   {
+    "name": "영웅 몽타주: 수묵 액자 초상이 그려지고 자막에 이름(어재연 포함)",
+    "ok": true,
+    "detail": {
+     "kbGrow": 47,
+     "xf": 163,
+     "xfFirst": 4,
+     "mont": 358,
+     "face": 695,
+     "ember": 649,
+     "scroll": 50,
+     "taeguk": 59,
+     "seen": {
+      "l0": 53,
+      "l1": 4,
+      "l4": 137,
+      "t2": 59
+     },
+     "capM": "돌을 깨뜨려 사냥하던 석장리 사람들, 하늘의 아들 해모수, 삼국을 하나로 이은 김유신.\n터치 · Enter = 다음 (3/7)",
+     "cap4": "임진왜란의 권율, 정족산성의 양헌수, 광성보에서 끝까지 싸운 어재연.\n터치 · Enter = 다음 (5/7)"
+    }
+   },
+   {
+    "name": "감사: 금빛 불티 · 명조 호명 스크롤 · 어둠에서 밝아지는 태극기 원화(원화 프레임 기록)",
+    "ok": true,
+    "detail": {
+     "kbGrow": 47,
+     "xf": 163,
+     "xfFirst": 4,
+     "mont": 358,
+     "face": 695,
+     "ember": 649,
+     "scroll": 50,
+     "taeguk": 59,
+     "seen": {
+      "l0": 53,
+      "l1": 4,
+      "l4": 137,
+      "t2": 59
+     },
+     "capM": "돌을 깨뜨려 사냥하던 석장리 사람들, 하늘의 아들 해모수, 삼국을 하나로 이은 김유신.\n터치 · Enter = 다음 (3/7)",
+     "cap4": "임진왜란의 권율, 정족산성의 양헌수, 광성보에서 끝까지 싸운 어재연.\n터치 · Enter = 다음 (5/7)"
+    }
+   }
+  ],
+  "numbers": {
+   "kwb": {
+    "run": 14,
+    "air": 18,
+    "dash": 8,
+    "cross": 9,
+    "trailPts": 191,
+    "trailDraws": 243,
+    "cases": 20,
+    "caseDraw": 933,
+    "maxCasesLive": 15,
+    "maxGhosts": 2,
+    "casesAfter": 0
+   },
+   "end": {
+    "lib": [
+     6500,
+     6500,
+     5800,
+     5800,
+     5800,
+     5800,
+     6000
+    ],
+    "trib": [
+     5000,
+     13000,
+     9000
+    ],
+    "libMs": 42200,
+    "tribMs": 27000,
+    "secs": 69.2,
+    "mont": [
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     0
+    ]
+   },
+   "play": {
+    "kbGrow": 47,
+    "xf": 163,
+    "xfFirst": 4,
+    "mont": 358,
+    "face": 695,
+    "ember": 649,
+    "scroll": 50,
+    "taeguk": 59,
+    "seen": {
+     "l0": 53,
+     "l1": 4,
+     "l4": 137,
+     "t2": 59
+    },
+    "capM": "돌을 깨뜨려 사냥하던 석장리 사람들, 하늘의 아들 해모수, 삼국을 하나로 이은 김유신.\n터치 · Enter = 다음 (3/7)",
+    "cap4": "임진왜란의 권율, 정족산성의 양헌수, 광성보에서 끝까지 싸운 어재연.\n터치 · Enter = 다음 (5/7)"
+   }
+  }
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 379,
+ "sec": 56.1
+}

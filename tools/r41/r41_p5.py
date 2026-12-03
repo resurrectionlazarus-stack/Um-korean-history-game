@@ -579,3 +579,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_f(B)
+    # P5-G(연출 2건 — 김원봉 이동 잔상 · 기류 · 탄피 / 최종 엔딩 · 감사 재연출) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5g.py
+    spec = importlib.util.spec_from_file_location("r41_p5g", os.path.join(HERE, "r41_p5g.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_g(B)

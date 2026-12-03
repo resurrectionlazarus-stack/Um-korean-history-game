@@ -1,4 +1,4 @@
-// R41 PHASE 5-E target smoke (about 2 min) — 30-art links · backgrounds · 19 cutscene arts · 26 s ending / tribute · bow · gatling · quiz.
+// R41 PHASE 5-E target smoke (about 3 min) — 30-art links · backgrounds · 19 cutscene arts · ending / tribute (P5-G: 42.2 + 27 = 69.2 s) · bow · gatling · quiz.
 //   python -I -X utf8 tools/r41/qa/h41.py --base http://127.0.0.1:8051/ --js tools/r41/qa/qa_p5e_smoke.js --out tools/r41/evidence/qa_p5e_smoke_final.json --timeout 900
 const Q = X.Q;
 const R = [];
@@ -170,7 +170,7 @@ await sec("컷씬 원화", async () => {
   cineOn(false);
 });
 
-// ── ⑦ 최종 엔딩 · 감사 26초(퀴즈 건너뛰기 켠 일반 플레이) · 엔딩곡 · 감사 첫 3초 건너뛰기 막기 · VICTORY 문구
+// ── ⑦ 최종 엔딩 · 감사 69.2초(P5-G 재연출 · 퀴즈 건너뛰기 켠 일반 플레이) · 엔딩곡 · 감사 첫 3초 건너뛰기 막기 · VICTORY 문구
 await sec("최종 엔딩", async () => {
   await Q.stage(10); Q.deployHero(3); T.safe(true, true);
   D.r40noCine(false); D.r31autoQuiz(true); await T.sleep(150); await T.frames(4);
@@ -183,7 +183,7 @@ await sec("최종 엔딩", async () => {
   const b = D.r41bgm();
   const seen = [];
   let held = null, trib0 = 0;
-  while (T.state() === "CINEMA" && performance.now() - t0 < 60000) {
+  while (T.state() === "CINEMA" && performance.now() - t0 < 110000) {
     const c = CS();
     const k = c.key + ":" + c.i;
     if (!seen.includes(k)) { seen.push(k); if (c.key === "tribute" && c.i === 0) { trib0 = performance.now(); await T.sleep(500); held = D.r41cineTry("skip"); } }
@@ -194,8 +194,8 @@ await sec("최종 엔딩", async () => {
   const vic = [...document.querySelectorAll("p,div")].map((e) => e.innerText || "").join("\n");
   ck("마지막 보스 격파 → 최종 엔딩이 퀴즈 건너뛰기를 켠 채로도 나온다", ok, { ok, state: T.state() });
   ck("엔딩 · 감사 컷씬 동안 엔딩곡(shinsi_ending)", bg1, { track: b.track, want: b.want });
-  ck("컷씬 6샷 순서: 광복 1945(3) → 감사(3) · 원화 3장 + 초상 교차", seen.join() === "liberation1945:0,liberation1945:1,liberation1945:2,tribute:0,tribute:1,tribute:2", seen);
-  ck("총 길이 ≈ 26초(엔딩 12 + 감사 14 · 원화 기다림 포함 30초 이내)", (t1 - t0) >= 25000 && (t1 - t0) <= 30500, Math.round(t1 - t0));
+  ck("[P5-G] 컷씬 10샷 순서: 광복 1945(원화 2 · 영웅 몽타주 4 · 필름 띠 1) → 감사(헌사 · 호명 · 태극기)", seen.join() === "liberation1945:0,liberation1945:1,liberation1945:2,liberation1945:3,liberation1945:4,liberation1945:5,liberation1945:6,tribute:0,tribute:1,tribute:2", seen);
+  ck("[P5-G] 총 길이 ≈ 69.2초(엔딩 42.2 + 감사 27 · 원화 기다림 포함 75초 이내)", D.r41p5g().secs === 69.2 && (t1 - t0) >= 68000 && (t1 - t0) <= 75000, { ms: Math.round(t1 - t0), secs: D.r41p5g().secs });
   ck("감사 컷씬 첫 3초는 건너뛰기를 받지 않는다", held && held.before === held.after && held.before === "tribute:0", held);
   ck("결과 팝업 = 11스테이지 여정 문구('여섯 시대' 없음)", T.state() === "VICTORY" && /열한 개의 전장/.test(vic) && !/여섯 시대를 건너/.test(vic), T.state());
 });

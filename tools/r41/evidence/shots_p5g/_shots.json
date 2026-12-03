@@ -1,0 +1,113 @@
+{
+ "shots": {
+  "g01_kwb_run": {
+   "bytes": 187274,
+   "ret": {
+    "on": true,
+    "ghosts": 2,
+    "cases": 0
+   }
+  },
+  "g02_kwb_jump": {
+   "bytes": 193478,
+   "ret": {
+    "on": true,
+    "ghosts": 3,
+    "cases": 0
+   }
+  },
+  "g03_kwb_crossfire": {
+   "bytes": 182718,
+   "ret": {
+    "on": true,
+    "ghosts": 2,
+    "cases": 8
+   }
+  },
+  "g04_kwb_dash": {
+   "bytes": 190974,
+   "ret": {
+    "on": true,
+    "ghosts": 2,
+    "cases": 7
+   }
+  },
+  "g05_lib01_kenburns": {
+   "bytes": 160141,
+   "ret": {
+    "on": true,
+    "ghosts": 2,
+    "cases": 7
+   }
+  },
+  "g06_crossfade_to_montage": {
+   "bytes": 133189,
+   "ret": {
+    "on": true,
+    "ghosts": 2,
+    "cases": 7
+   }
+  },
+  "g07_montage_eojaeyeon": {
+   "bytes": 92280,
+   "ret": {
+    "on": true,
+    "ghosts": 2,
+    "cases": 7
+   }
+  },
+  "g08_montage_last": {
+   "bytes": 91754,
+   "ret": {
+    "on": true,
+    "ghosts": 2,
+    "cases": 7
+   }
+  },
+  "g09_film_strip": {
+   "bytes": 134323,
+   "ret": {
+    "on": true,
+    "ghosts": 2,
+    "cases": 7
+   }
+  },
+  "g10_tribute_dedication": {
+   "bytes": 34009,
+   "ret": {
+    "on": true,
+    "ghosts": 2,
+    "cases": 7
+   }
+  },
+  "g11_tribute_scroll": {
+   "bytes": 60038,
+   "ret": {
+    "on": true,
+    "ghosts": 2,
+    "cases": 7
+   }
+  },
+  "g12_taeguk_emerging": {
+   "bytes": 36452,
+   "ret": {
+    "on": true,
+    "ghosts": 2,
+    "cases": 7
+   }
+  },
+  "g13_taeguk_thanks": {
+   "bytes": 96436,
+   "ret": {
+    "on": true,
+    "ghosts": 2,
+    "cases": 7
+   }
+  }
+ },
+ "errors": {},
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "http4xx": []
+}

@@ -246,6 +246,16 @@ NEED = {
         ("P5-F 퀴즈 감사: OX = r41QuizPool → r41StageFirst · 9[1] 간도 참변 · 10[1] 국내 진공 작전(OSS) · 4[1] 해요체 · 꼬리표 = 정답 보기만 · 연월 비교", lambda: all(k in t for k in ["const pool = r41StageFirst(pool0);", "r41QuizPool(base, era, 3)", '"간도 참변", "삼둔자 전투")', '"국내 진공 작전", "윤봉길 의거")', "말갈 사람들이었나요?", "(q.opts || [])[q.a], q.exp].join", "var r41PairCmp = (a, b) =>"]) and "북로군정서를 이끈 장군은?\", \"김좌진\", \"권율\"" not in t and "말갈 사람이었을까?" not in t),
         ("P5-F releaseEraAssets: 4시대 전선 배경(D.bg.fronts)의 sky / ground 도 width = 0", lambda: "if (D.bg.fronts) for (const f of Object.values(D.bg.fronts)) if (f) { zero(f.sky); zero(f.ground); }" in t),
         ("P5-F DEV 훅 r41p5f · r41fCap · r41fRushTest", [r"r41p5f: \(\) => \{", r"r41fCap: \(s\) =>", r"r41fRushTest: \(\) =>"]),
+        # ── P5-G(연출 2건 · tools/r41/r41_p5g.py)
+        ("P5-G 김원봉 이동 잔상: 달리기 · 점프 · 회피 · 교차 연사 = 어두운 코트 잔상(shadow) · 은빛 / 혈홍 기류 띠(고정 링 버퍼 16) · 황금 탄피(고정 풀 24) · drawHeroEnt(보존 구간) 밖에서 그림",
+         [r"r41gKwbTick\(g\); // \[R41 P5\] P5-G", r'if \(R41G_KW\.on\) r41gTrailDraw\(ctx, g, g\.player\); drawHeroEnt\(g, eObj, qt\); \}', r"r41gCasing\(g, p, dir, Z\); // \[R41 P5\] P5-G",
+          r"every: \{ run: 3, air: 2, dash: 2, cross: 3 \}", r"caseN: 24, caseLife: 46", r'shadow: true, k41g: 1 \}']),
+        ("P5-G 최종 엔딩 재연출: Ken Burns · 크로스페이드(paint41) · 영웅 12명 3명씩 수묵 액자(어재연 포함) · 필름 띠 · c41Faces / c41Scroll 미사용",
+         [r"if \(sh\.paint41\) \{ r41gFrame\(S, R, sh, t, now\);", r"R40_CINE\.liberation1945\.shots = \[", r'\["st08_eojaeyeon", "어재연", "1871 · 신미양요"\]', r'R41_FIN_FACES\.push\("assets/ui/portrait_st08_eojaeyeon\.webp"\)',
+          r"r41gMont\(5800, \[0, 1, 2\]", r"r41gMont\(5800, \[9, 10, 11\]", r"var R41G_END = \{ xf: 0\.9,"]),
+        ("P5-G 감사 재연출: 명조 · 금빛 불티 · 호명 스크롤 13초 · 어둠에서 밝아지는 태극기 · 총 69.2초 · 김구 언급 없음 · 첫 3초 잠금(P5-E) 유지",
+         lambda: (lambda a: "{ d: 13000, cap: R41_TRIBUTE_NAMES.join" in a and "scrollS: 13, lh: 54" in a and "r41gTaeguk(S, t, A)" in a and "김구" not in a and "R41_FIN.secs = Math.round(" in a and "R40_CINE.tribute.shots = [" in a)(t[t.index("var R41G_SERIF = "):t.index("R41_FIN.secs = Math.round(") + 200]) and "if (C && C.tribute41 && performance.now() - (R.trib41 || 0) < R41_FIN.holdMs)" in t),
+        ("P5-G DEV 훅 r41p5g · r41gCineAt", [r"r41p5g: \(\) => \{", r"r41gCineAt: \(i, sec\) =>"]),
     ],
 }
 

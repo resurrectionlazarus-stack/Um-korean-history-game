@@ -68,7 +68,7 @@
     "detail": {
      "gongsan": 6,
      "gochang": 5,
-     "gwibu": 6
+     "gwibu": 5
     }
    },
    {
@@ -130,10 +130,12 @@
     "detail": {
      "asked0": {
       "coin": 1,
+      "relicAwaken": 5,
       "ui": 3
      },
      "asked1": {
       "coin": 1,
+      "relicAwaken": 5,
       "ui": 5
      }
     }
@@ -202,7 +204,7 @@
        "z": 372,
        "mv": false,
        "set": -1,
-       "busy": 80,
+       "busy": 76,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -213,7 +215,7 @@
        "z": 468,
        "mv": false,
        "set": -1,
-       "busy": 84,
+       "busy": 80,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -228,14 +230,14 @@
     "detail": {
      "unit": "GATLING",
      "x": 9480,
-     "z": 360,
+     "z": 366,
      "mv": false,
      "set": -1,
      "busy": 41,
      "fire": {
       "n": 1,
-      "N": 17,
-      "T": 68,
+      "N": 16,
+      "T": 64,
       "sw": true
      },
      "frame": "idle",
@@ -286,14 +288,14 @@
       {
        "unit": "GATLING",
        "x": 9480,
-       "z": 360,
+       "z": 366,
        "mv": false,
        "set": -1,
        "busy": 24,
        "fire": {
         "n": 5,
-        "N": 16,
-        "T": 64,
+        "N": 17,
+        "T": 68,
         "sw": true
        },
        "frame": "fire",
@@ -302,14 +304,14 @@
       {
        "unit": "GATLING",
        "x": 9450,
-       "z": 473,
+       "z": 465,
        "mv": false,
        "set": -1,
        "busy": 28,
        "fire": {
         "n": 4,
-        "N": 16,
-        "T": 64,
+        "N": 18,
+        "T": 72,
         "sw": true
        },
        "frame": "fire",
@@ -356,9 +358,9 @@
     "ok": true,
     "detail": {
      "mg": {
-      "bursts": 9,
-      "shots": 146,
-      "stagger": 6,
+      "bursts": 11,
+      "shots": 181,
+      "stagger": 5,
       "hazard": 5,
       "nest3": 1,
       "mobile": 2,
@@ -389,9 +391,9 @@
     "detail": {
      "cmd": true,
      "mg": {
-      "bursts": 9,
-      "shots": 146,
-      "stagger": 6,
+      "bursts": 11,
+      "shots": 181,
+      "stagger": 5,
       "hazard": 6,
       "nest3": 1,
       "mobile": 2,
@@ -519,16 +521,6 @@
      [
       [
        "A",
-       false
-      ],
-      [
-       "B",
-       true
-      ]
-     ],
-     [
-      [
-       "A",
        true
       ],
       [
@@ -554,6 +546,16 @@
       [
        "B",
        false
+      ]
+     ],
+     [
+      [
+       "A",
+       false
+      ],
+      [
+       "B",
+       true
       ]
      ]
     ]
@@ -564,21 +566,21 @@
     "detail": {
      "m": [
       {
-       "id": "mid_6_1_s10_w1",
-       "question": "1940년 대한민국 임시정부가 충칭에서 창설한 군대는?",
+       "id": "mid_6_1_s10_x1",
+       "question": "1945년 한국광복군이 미국 전략 정보국(OSS)과 함께 준비한 작전은?",
        "ok": 0,
        "reward": "st11_w_t2_mauser"
       },
       {
-       "id": "mid_6_2_s10_w0",
-       "question": "1932년 상하이 훙커우 공원에서 일본군 수뇌부를 처단한 의사는?",
+       "id": "mid_6_2_s10_x0",
+       "question": "1919년 김원봉이 만주 길림에서 만든 항일 무장 단체는?",
        "ok": 0,
        "reward": "st11_w_t3_uibomb_dual"
       }
      ],
      "pick": [
-      1,
-      0
+      3,
+      2
      ]
     }
    },
@@ -586,19 +588,19 @@
     "name": "Q3 은행 꼬리표(스테이지) · 지금 스테이지 문항 먼저",
     "ok": true,
     "detail": {
-     "tagged": 69,
+     "tagged": 61,
      "total": 136,
      "by": {
-      "3": 6,
-      "4": 4,
-      "5": 13,
-      "6": 15,
+      "3": 5,
+      "4": 3,
+      "5": 15,
+      "6": 12,
       "7": 4,
-      "8": 7,
+      "8": 6,
       "9": 7,
-      "10": 8,
-      "11": 3,
-      "12": 2
+      "10": 7,
+      "11": 1,
+      "12": 1
      },
      "first": [
       10,
@@ -652,13 +654,13 @@
        "kind": "mcq"
       },
       {
-       "id": "H3-06",
+       "id": "H3-03",
        "n": 4,
        "retry": false,
        "kind": "mcq"
       },
       {
-       "id": "H3-03",
+       "id": "H3-02",
        "n": 4,
        "retry": false,
        "kind": "mcq"
@@ -666,19 +668,19 @@
      ],
      "L2": [
       {
-       "id": "H3-02",
-       "n": 4,
-       "retry": false,
-       "kind": "mcq"
-      },
-      {
        "id": "H3-04",
        "n": 4,
        "retry": false,
        "kind": "mcq"
       },
       {
-       "id": "R41-OX-H3-01-x",
+       "id": "H3-06",
+       "n": 4,
+       "retry": false,
+       "kind": "mcq"
+      },
+      {
+       "id": "R41-OX-H3-03-o",
        "n": 2,
        "retry": false,
        "kind": "ox"
@@ -691,8 +693,8 @@
     "ok": true,
     "detail": {
      "L2": [
-      "H3-02",
-      "H3-04"
+      "H3-04",
+      "H3-06"
      ],
      "L3": [
       "H3-05",
@@ -718,21 +720,28 @@
     }
    },
    {
-    "name": "컷씬 6샷 순서: 광복 1945(3) → 감사(3) · 원화 3장 + 초상 교차",
+    "name": "[P5-G] 컷씬 10샷 순서: 광복 1945(원화 2 · 영웅 몽타주 4 · 필름 띠 1) → 감사(헌사 · 호명 · 태극기)",
     "ok": true,
     "detail": [
      "liberation1945:0",
      "liberation1945:1",
      "liberation1945:2",
+     "liberation1945:3",
+     "liberation1945:4",
+     "liberation1945:5",
+     "liberation1945:6",
      "tribute:0",
      "tribute:1",
      "tribute:2"
     ]
    },
    {
-    "name": "총 길이 ≈ 26초(엔딩 12 + 감사 14 · 원화 기다림 포함 30초 이내)",
+    "name": "[P5-G] 총 길이 ≈ 69.2초(엔딩 42.2 + 감사 27 · 원화 기다림 포함 75초 이내)",
     "ok": true,
-    "detail": 26017
+    "detail": {
+     "ms": 69168,
+     "secs": 69.2
+    }
    },
    {
     "name": "감사 컷씬 첫 3초는 건너뛰기를 받지 않는다",
@@ -752,24 +761,24 @@
     "ok": true,
     "detail": [
      "open_st01:0=5",
-     "open_st07:0=6",
-     "open_st11:0=6",
+     "open_st07:0=7",
+     "open_st11:0=5",
      "open_st12:0=6",
      "open_st08:0=6",
      "open_st09:0=5",
      "open_st10:0=6",
-     "end_st01:0=3",
+     "end_st01:0=7",
      "end_st02:0=6",
      "end_st03:0=6",
      "gongsan_sacrifice:0=6",
      "gochang:0=5",
-     "gwibu:0=6",
-     "seohui_win:0=5",
-     "seohui_end:0=6",
-     "bridge230:0=6",
-     "liberation1945:0=240",
-     "liberation1945:1=240",
-     "tribute:2=300"
+     "gwibu:0=5",
+     "seohui_win:0=6",
+     "seohui_end:0=5",
+     "bridge230:0=5",
+     "liberation1945:0=390",
+     "liberation1945:1=390",
+     "tribute:2=540"
     ]
    }
   ]
@@ -779,6 +788,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1169,
- "sec": 167.6
+ "responses": 1162,
+ "sec": 242.0
 }
