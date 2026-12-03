@@ -3,7 +3,7 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": true,
- "browser": "Chrome/158.0.8127.37",
+ "browser": "Chrome/158.0.8127.89",
  "result": {
   "pass": 25,
   "total": 25,
@@ -86,7 +86,7 @@
      "lvl": 0.689,
      "dur": 160.26,
      "period": 159.66,
-     "pos": 5.03,
+     "pos": 2.95,
      "starts": 1,
      "loops": 0,
      "keep41": 0,
@@ -112,8 +112,8 @@
     "name": "ST.1 곡이 실제로 흐른다(재생 위치 전진)",
     "ok": true,
     "detail": {
-     "p0": 5.03,
-     "p1": 5.74,
+     "p0": 2.95,
+     "p1": 3.68,
      "ok": true
     }
    },
@@ -130,7 +130,7 @@
     "detail": {
      "before": {
       "starts": 1,
-      "pos": 5.75
+      "pos": 3.68
      },
      "now": {
       "key": 21,
@@ -143,7 +143,7 @@
       "lvl": 0.758,
       "dur": 160.26,
       "period": 159.66,
-      "pos": 6.99,
+      "pos": 4.96,
       "starts": 1,
       "loops": 0,
       "keep41": 1,
@@ -173,7 +173,7 @@
      "lvl": 0.689,
      "dur": 160.26,
      "period": 159.66,
-     "pos": 7.14,
+     "pos": 5.14,
      "starts": 1,
      "loops": 0,
      "keep41": 2,
@@ -195,7 +195,7 @@
       0,
       1
      ],
-     "pos": 1.37,
+     "pos": 1.36,
      "liveAtOverlap": 2,
      "live": 1
     }
@@ -214,7 +214,7 @@
      "lvl": 0.62,
      "dur": 174.89,
      "period": 174.29,
-     "pos": 2.22,
+     "pos": 0.05,
      "starts": 3,
      "loops": 1,
      "keep41": 2,
@@ -251,9 +251,9 @@
       "dur": 177.97,
       "lvl": 0.643,
       "gain": 0.643,
-      "bufs": 2,
+      "bufs": 1,
       "cached": [
-       "15:ready",
+       "15:loading",
        "24:ready"
       ]
      },
@@ -353,7 +353,7 @@
      "lvl": 1,
      "dur": 66.89,
      "period": 41.74,
-     "pos": 7.42,
+     "pos": 0.05,
      "starts": 11,
      "loops": 1,
      "keep41": 2,
@@ -381,7 +381,7 @@
      "lvl": 1,
      "dur": 66.89,
      "period": 20.87,
-     "pos": 0.11,
+     "pos": 0.09,
      "starts": 12,
      "loops": 1,
      "keep41": 2,
@@ -409,7 +409,7 @@
      "lvl": 1,
      "dur": 64.26,
      "period": 40,
-     "pos": 4.64,
+     "pos": 39.96,
      "starts": 13,
      "loops": 1,
      "keep41": 2,
@@ -429,8 +429,8 @@
     "detail": {
      "state": "CINEMA",
      "pos": [
-      3.91,
-      4.66
+      1.11,
+      1.86
      ]
     }
    },
@@ -455,7 +455,7 @@
      "lvl": 0.717,
      "dur": 179.38,
      "period": 178.78,
-     "pos": 4.57,
+     "pos": 2.41,
      "starts": 15,
      "loops": 1,
      "keep41": 3,
@@ -486,7 +486,7 @@
       "lvl": 0.568,
       "dur": 164.88,
       "period": 164.28,
-      "pos": 0.39,
+      "pos": 0.11,
       "starts": 17,
       "loops": 1,
       "keep41": 4,
@@ -506,8 +506,8 @@
     "name": "엔딩곡이 실제로 흐른다(예전: PLAYING 이 아니면 무음)",
     "ok": true,
     "detail": {
-     "p0": 0.39,
-     "p1": 1.2,
+     "p0": 0.11,
+     "p1": 0.83,
      "ok": true
     }
    },
@@ -553,6 +553,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1404,
- "sec": 153.0
+ "responses": 1439,
+ "sec": 131.4
 }

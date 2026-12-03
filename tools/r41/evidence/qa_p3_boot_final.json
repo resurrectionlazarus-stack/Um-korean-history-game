@@ -3,7 +3,7 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": true,
- "browser": "Chrome/158.0.8127.37",
+ "browser": "Chrome/158.0.8127.89",
  "result": {
   "stages": [
    {
@@ -18,8 +18,12 @@
     "zones": "[석] 석장리 구석기 / [주] 주먹도끼 사냥터 / [암] 암사동 신석기 / [빗] 빗살무늬 마을 결전",
     "gun": null,
     "branch": null,
-    "opening": [],
-    "ending": [],
+    "opening": [
+     "open_st01"
+    ],
+    "ending": [
+     "end_st01"
+    ],
     "next": 2,
     "art": "ready",
     "names": 8,
@@ -42,7 +46,9 @@
     "opening": [
      "samgukyusa"
     ],
-    "ending": [],
+    "ending": [
+     "end_st02"
+    ],
     "next": 3,
     "art": "ready",
     "names": 9,
@@ -66,7 +72,7 @@
      "daeyaseong"
     ],
     "ending": [
-     "cheonghaejin"
+     "end_st03"
     ],
     "next": 4,
     "art": "ready",
@@ -168,7 +174,9 @@
     "zones": "[부·동] 부산진 · 동래성 / [평] 평양성 탈환 / [행] 행주대첩 / [정] 정유재란 · 왜장 결전",
     "gun": null,
     "branch": "한산도/행주",
-    "opening": [],
+    "opening": [
+     "open_st07"
+    ],
     "ending": [
      "yisunsin"
     ],
@@ -185,13 +193,15 @@
     "id": 11,
     "leg": 1,
     "era": 5,
-    "hero": "조선 장수 임경업 (임시 원화: 권율)",
+    "hero": "조선 장수 임경업",
     "boss": "청 팔기군 대장 용골대",
     "field": "STAGE 08 · 호란과 양요 — 북쪽의 말발굽",
     "zones": "[정] 정묘호란 · 압록강 / [용] 용골산성의 의병 / [병] 병자호란 · 한양으로 / [남] 남한산성",
     "gun": null,
     "branch": null,
-    "opening": [],
+    "opening": [
+     "open_st11"
+    ],
     "ending": [
      "samjeondo",
      "bridge230"
@@ -215,7 +225,9 @@
     "zones": "[문] 병인양요 · 강화 상륙 / [정] 정족산성 / [초] 신미양요 · 초지진 / [광] 광성보",
     "gun": "posu",
     "branch": null,
-    "opening": [],
+    "opening": [
+     "open_st12"
+    ],
     "ending": [
      "sujagi"
     ],
@@ -238,7 +250,9 @@
     "zones": "[고·백] 고부 봉기 · 백산 집결 / [황·황] 황토현 · 황룡촌(장태) / [전·집] 전주성 · 전주화약 · 집강소 / [우] 우금치 전투",
     "gun": null,
     "branch": "전주화약/우금치",
-    "opening": [],
+    "opening": [
+     "open_st08"
+    ],
     "ending": [
      "gatling"
     ],
@@ -261,13 +275,15 @@
     "zones": "[삼] 삼둔자 · 봉오동으로 / [봉] 봉오동 전투 / [청] 청산리 대첩 / [간·자·삼·미] 간도 참변 · 자유시 · 3부 · 미쓰야",
     "gun": "posu",
     "branch": "봉오동/청산리",
-    "opening": [],
+    "opening": [
+     "open_st09"
+    ],
     "ending": [
      "gando"
     ],
     "next": 10,
     "art": "ready",
-    "names": 16,
+    "names": 14,
     "fails": [],
     "state": "PLAYING",
     "heroArt": "idle"
@@ -284,11 +300,16 @@
     "zones": "[의] 의열단 · 윤봉길 의거 / [한] 한중 연합 작전 / [광] 한국광복군 창설 / [해] 1945 경성 최종 결전",
     "gun": "ssang",
     "branch": null,
-    "opening": [],
-    "ending": [],
+    "opening": [
+     "open_st10"
+    ],
+    "ending": [
+     "liberation1945",
+     "tribute"
+    ],
     "next": 0,
     "art": "ready",
-    "names": 12,
+    "names": 13,
     "fails": [],
     "state": "PLAYING",
     "heroArt": "idle"
@@ -337,6 +358,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1081,
- "sec": 124.2
+ "responses": 1072,
+ "sec": 136.6
 }

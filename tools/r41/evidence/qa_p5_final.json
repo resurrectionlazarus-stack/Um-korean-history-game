@@ -3,44 +3,44 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": true,
- "browser": "Chrome/158.0.8127.37",
+ "browser": "Chrome/158.0.8127.89",
  "result": {
   "pass": 114,
   "total": 114,
   "fails": [],
   "checks": [
    {
-    "name": "MANIFEST: R41 아트 299장(마스터 289 = 새 274 + 리터치 15 · 패치 24장 = 교체 14 + 새 FX 10) · BGM 12곡 · 전체 1028",
+    "name": "MANIFEST: R41 아트 328장(마스터 289 · 패치 24장 중 23 · 최종 30장 = 교체 1 + 새 29) · 리터치 16 · BGM 12곡 · 전체 1056",
     "ok": true,
     "detail": {
-     "art": 299,
+     "art": 328,
      "base": 275,
-     "patch": 24,
+     "patch": 23,
      "bgm": 12,
-     "total": 1028,
+     "total": 1056,
      "cat": {
       "boss": 13,
-      "fx": 41,
-      "hero": 112,
-      "mob": 30,
-      "cine": 13,
-      "bg": 9,
+      "fx": 43,
+      "hero": 115,
+      "mob": 32,
+      "cine": 32,
+      "bg": 12,
       "weapon": 12,
       "prop": 13,
       "relic": 42,
       "ui": 14
      },
      "r41patch": {
-      "name": "R41-Patch-24-DokkaebiBlue",
-      "files": 24,
-      "replaced": 14,
-      "added": 10,
+      "name": "R41-Patch-24-DokkaebiBlue · R41-Final-Art-30",
+      "files": 53,
+      "replaced": 15,
+      "added": 38,
       "base": 289
      }
     }
    },
    {
-    "name": "패치 24장의 이름: 교체 = 김유신 6 · 왕건 6 · 양헌수 atk1 · 홍범도 hit / 추가 = 왕건 FX 5 · 척준경 FX 5",
+    "name": "패치 24장의 이름: 교체 = 김유신 6 · 왕건 6 · 양헌수 atk1 · 홍범도 hit / 추가 = 왕건 FX 4(용 FX 는 P5-E 에서 unify 로 대체) · 척준경 FX 5",
     "ok": true,
     "detail": {
      "replaced": 14,
@@ -53,17 +53,16 @@
       "r41_fx_wanggeon_combo5.webp",
       "r41_fx_wanggeon_shock.webp",
       "r41_fx_wanggeon_slash_arc.webp",
-      "r41_ultfx_cheok_dragonfang.webp",
-      "r41_ultfx_wanggeon_dragon.webp"
+      "r41_ultfx_cheok_dragonfang.webp"
      ]
     }
    },
    {
-    "name": "299장 전부: 요청 200 · 바이트 = MANIFEST · 디코딩 성공 · 크기 = MANIFEST",
+    "name": "328장 전부: 요청 200 · 바이트 = MANIFEST · 디코딩 성공 · 크기 = MANIFEST",
     "ok": true,
     "detail": {
-     "ok": 299,
-     "mb": 22.75,
+     "ok": 328,
+     "mb": 30.56,
      "bad": []
     }
    },
@@ -71,7 +70,7 @@
     "name": "패치 24장: 투명 바탕(알파) · 아래 끝 = 메타데이터(영웅 12장은 접지선 469 / 470)",
     "ok": true,
     "detail": {
-     "checked": 24,
+     "checked": 23,
      "bad": []
     }
    },
@@ -172,7 +171,7 @@
      "12:ready:st08_yangheonsu:18:st08_yangheonsu",
      "8:ready:st08_hero:18:st09",
      "9:ready:st10_hongbeomdo:18:st10",
-     "10:ready:st11_kimwonbong:18:st11"
+     "10:ready:st11_kimwonbong:20:st11"
     ]
    },
    {
@@ -266,13 +265,13 @@
     "ok": true,
     "detail": {
      "hero": "st10_hongbeomdo",
-     "gun": 278,
+     "gun": 280,
      "muz": {
       "x": 89,
       "up": 78,
       "rig": true,
       "pose": "atk4_heavy",
-      "tick": 3209,
+      "tick": 1307,
       "dir": 1
      },
      "frames": [
@@ -324,7 +323,7 @@
     "name": "ST.11 김원봉: 쌍권총(두 손) · 무기 보상 = 모젤 / 의열 폭탄 · 성물 13종",
     "ok": true,
     "detail": {
-     "dual": 117,
+     "dual": 94,
      "reward": [
       "st11_w_t2_mauser",
       "st11_w_t3_uibomb_dual"
@@ -338,35 +337,72 @@
     "detail": {
      "face": "st08_yangheonsu",
      "img": {
+      "prop_crate_wood.webp": "ready",
       "prop_crate_jar.webp": "ready",
       "prop_barrel_fire.webp": "ready",
-      "prop_crate_wood.webp": "ready",
       "prop_crate_comb.webp": "ready",
       "pickup_meat.webp": "ready",
       "pickup_gem.webp": "ready",
       "relic_obj_broken.webp": "ready",
       "relic_obj_era1_boulder.webp": "ready",
+      "r41_open_st01.webp": "ready",
+      "r41_end_st01.webp": "ready",
       "relic_obj_era2_dolmen.webp": "ready",
       "r41_cutin_haemosu.webp": "ready",
+      "r41_samgukyusa_01.webp": "ready",
+      "r41_samgukyusa_02.webp": "ready",
+      "r41_end_st02.webp": "ready",
       "relic_obj_era3_stele.webp": "ready",
       "r41_cutin_hwarang.webp": "ready",
+      "r41_daeyaseong_01.webp": "ready",
+      "r41_daeyaseong_02.webp": "ready",
+      "r41_end_st03.webp": "ready",
       "r41_cutin_daejoyeong.webp": "ready",
+      "r41_balhae_found_01.webp": "ready",
       "relic_obj_era4_pagoda.webp": "ready",
       "r41_cutin_wanggeon.webp": "ready",
       "r41_bossin_gyeonhwon.webp": "ready",
       "r41_bossin_singeom.webp": "ready",
+      "r41_cutin_cheok.webp": "ready",
       "r41_bossin_ajibaldo.webp": "ready",
       "r41_snipe_ysg_aim.webp": "ready",
       "r41_snipe_ysg_fire.webp": "ready",
+      "r41_seohui_01.webp": "ready",
+      "r41_seohui_02.webp": "ready",
       "relic_obj_era5_lantern.webp": "ready",
       "r41_cutin_gwonyul.webp": "ready",
+      "r41_open_st07.webp": "ready",
+      "r41_yisunsin_01.webp": "ready",
+      "r41_yisunsin_02.webp": "ready",
+      "r41_yisunsin_03.webp": "ready",
       "r41_bossin_yonggoldae.webp": "ready",
+      "r41_open_st11.webp": "ready",
+      "r41_cine_bridge230.webp": "ready",
       "relic_obj_era6_brick.webp": "ready",
+      "r41_open_st12.webp": "ready",
       "r41_cutin_jeonbongjun.webp": "ready",
       "r41_bossin_ugeumchi.webp": "ready",
+      "r41_open_st08.webp": "ready",
       "r41_cutin_hongbeomdo.webp": "ready",
+      "r41_open_st09.webp": "ready",
       "r41_cutin_kimwonbong.webp": "ready",
-      "r41_bossin_final1945.webp": "ready"
+      "r41_bossin_final1945.webp": "ready",
+      "r41_open_st10.webp": "ready",
+      "r41_liberation_01.webp": "ready",
+      "r41_liberation_02.webp": "ready",
+      "r41_tribute_taegeuk.webp": "ready",
+      "portrait_st01.webp": "ready",
+      "portrait_st02.webp": "ready",
+      "portrait_st03.webp": "ready",
+      "portrait_st04.webp": "ready",
+      "portrait_st05.webp": "ready",
+      "portrait_st06.webp": "ready",
+      "portrait_st07.webp": "ready",
+      "portrait_st08_yangheonsu.webp": "ready",
+      "portrait_st09.webp": "ready",
+      "portrait_st10.webp": "ready",
+      "portrait_st11.webp": "ready",
+      "portrait_danbi_idle.webp": "ready"
      }
     }
    },
@@ -425,12 +461,12 @@
       "r41_fx_combo4_spin",
       "r41_fx_combo4_cross",
       "r41_fx_combo5_crater",
-      "r41_ultfx_gyeonhwon_tiger",
+      "r41_ultfx_wanggeon_unify",
       "r41_fx_wanggeon_combo3",
       "r41_fx_wanggeon_slash_arc",
       "r41_fx_wanggeon_combo5",
       "r41_fx_wanggeon_shock",
-      "r41_ultfx_wanggeon_dragon"
+      "r41_ultfx_gyeonhwon_tiger"
      ],
      "view": {
       "r41_fx_wanggeon_combo3": 0.66,
@@ -442,7 +478,8 @@
       "r41_fx_cheok_cleave": 0.74,
       "r41_fx_cheok_spark": 0.5,
       "r41_ultfx_wanggeon_dragon": 1,
-      "r41_ultfx_cheok_dragonfang": 1
+      "r41_ultfx_cheok_dragonfang": 1,
+      "r41_ultfx_wanggeon_unify": 1
      }
     }
    },
@@ -499,8 +536,8 @@
      },
      "drawn": {
       "r41_fx_wanggeon_combo3": 14,
-      "r41_fx_wanggeon_shock": 22,
-      "r41_fx_wanggeon_slash_arc": 20
+      "r41_fx_wanggeon_slash_arc": 20,
+      "r41_fx_wanggeon_shock": 22
      }
     }
    },
@@ -566,16 +603,16 @@
     }
    },
    {
-    "name": "ST.5 필살: 대형 FX = 금룡(wanggeon_dragon · 몸 뒤 층에 그려짐) · 청룡 원화 없음 · ult_cast 자세 · 견훤이 없으면 맹호 없음",
+    "name": "ST.5 필살: 대형 FX = 천명(wanggeon_unify · 몸 뒤 층에 그려짐) · 청룡 원화 없음 · ult_cast 자세 · 견훤이 없으면 맹호 없음",
     "ok": true,
     "detail": {
-     "ultName": "r41_ultfx_wanggeon_dragon",
+     "ultName": "r41_ultfx_wanggeon_unify",
      "put": {
       "ult": 1,
       "shock": 1
      },
      "ult": [
-      "r41_ultfx_wanggeon_dragon"
+      "r41_ultfx_wanggeon_unify"
      ],
      "drawn": 69,
      "frames": [
@@ -592,7 +629,7 @@
     }
    },
    {
-    "name": "ST.5 최종막: 견훤이 곁에 있으면 금룡 뒤에 맹호(gyeonhwon_tiger)가 잇는다(둘째 칸)",
+    "name": "ST.5 최종막: 견훤이 곁에 있으면 천명 뒤에 맹호(gyeonhwon_tiger)가 잇는다(둘째 칸)",
     "ok": true,
     "detail": {
      "ally": "gyeon",
@@ -603,7 +640,7 @@
       "shock": 1
      },
      "drawn": {
-      "r41_ultfx_wanggeon_dragon": 69,
+      "r41_ultfx_wanggeon_unify": 69,
       "r41_fx_wanggeon_shock": 25,
       "r41_ultfx_gyeonhwon_tiger": 54
      }
@@ -634,16 +671,14 @@
     }
    },
    {
-    "name": "ST.6 3단: 전용 호(cheok_combo3) + 연속 베기마다 도깨비불 대참격(cheok_cleave ×2 · 올려 ↔ 내려) · 갑옷 쪼개기 원화도 그대로",
+    "name": "ST.6 3단(P5-D 절제): 전용 호(cheok_combo3) 한 장 · 연속 베기는 원화를 더 얹지 않음 · 갑옷 쪼개기(4시대 원화) 없음",
     "ok": true,
     "detail": {
      "put": {
       "hit": 5,
-      "arc": 1,
-      "cleave": 2,
-      "spark": 2
+      "arc": 1
      },
-     "artFx": 1,
+     "artFx": 0,
      "frames": [
       "atk_prep",
       "atk1",
@@ -668,25 +703,23 @@
     }
    },
    {
-    "name": "ST.6 4단 = 대참격: 큰 도깨비불 대참격(몸 앞쪽) + 섬광",
+    "name": "ST.6 4단 = 대참격(P5-D 절제): 도깨비불 대참격 한 장(몸 앞쪽)",
     "ok": true,
     "detail": {
      "put": {
       "hit": 7,
       "arc": 1,
-      "cleave": 3,
-      "spark": 3
+      "cleave": 1
      }
     }
    },
    {
-    "name": "ST.6 돌진: 관통(cheok_charge)이 몸을 따라가고 2격에 한 번 더(+ 적중 섬광) · 충차 원화도 그대로",
+    "name": "ST.6 돌진(P5-D 절제): 관통(cheok_charge) 한 장이 몸을 따라감 · 2격은 원화 없이 타격만 · 충차(4시대 원화) 없음",
     "ok": true,
     "detail": {
      "put": {
-      "charge": 2,
-      "hit": 4,
-      "spark": 1
+      "charge": 1,
+      "hit": 2
      },
      "gap": [
       131.53811706506087,
@@ -703,7 +736,7 @@
      "ultK": "r41_ultfx_cheok_dragonfang",
      "put": {
       "ult": 1,
-      "hit": 8,
+      "hit": 4,
       "spark": 4
      },
      "drawn": 69,
@@ -747,11 +780,11 @@
     "detail": {
      "poses": {
       "point": 115,
-      "shoot": 123,
+      "shoot": 101,
       "idle": 84,
-      "walk": 98
+      "walk": 120
      },
-     "walk": 98,
+     "walk": 120,
      "shots": 6
     }
    },
@@ -761,9 +794,9 @@
     "detail": {
      "poses": {
       "point": 115,
-      "shoot": 123,
+      "shoot": 101,
       "idle": 84,
-      "walk": 98
+      "walk": 120
      },
      "volleys": 1
     }
@@ -824,7 +857,7 @@
     "name": "전용 연출(f45slash · f45shot · f45burst) 실행 · 전용 자세(slash · gun · burst) 사용",
     "ok": true,
     "detail": {
-     "fx": 17,
+     "fx": 16,
      "seenFx": [
       "f45slash",
       "f45shot",
@@ -835,10 +868,10 @@
       "bullet"
      ],
      "pose": {
-      "idle": 398,
-      "hit": 15,
-      "slash": 198,
-      "gun": 213,
+      "idle": 353,
+      "hit": 13,
+      "slash": 160,
+      "gun": 298,
       "burst": 78
      }
     }
@@ -857,7 +890,7 @@
      "f45burst",
      "f45burst",
      "f45dash",
-     "f45dash",
+     "f45search",
      "f45search"
     ]
    },
@@ -905,7 +938,7 @@
     "ok": true,
     "detail": {
      "x": 340.3896516400006,
-     "y": 292.23564816108325
+     "y": 293.4141381496296
     }
    },
    {
@@ -1091,15 +1124,15 @@
     "detail": {
      "bars": 6,
      "beats": [
-      1,
-      2,
       0,
       1,
       2,
       0,
       1,
       2,
-      0
+      0,
+      1,
+      2
      ]
     }
    },
@@ -1108,18 +1141,18 @@
     "ok": true,
     "detail": {
      "cut": [
-      0,
-      12,
-      8
+      4,
+      13,
+      5
      ],
-     "held": 38,
+     "held": 26,
      "have": [
+      "ranged:0:0",
       "melee:0:0",
       "special:0:0",
       "ranged:0:0",
       "melee:0:0",
-      "special:0:0",
-      "ranged:0:0"
+      "special:0:0"
      ]
     }
    },
@@ -1128,7 +1161,7 @@
     "ok": true,
     "detail": {
      "surges": 1,
-     "surged": 28
+     "surged": 27
     }
    },
    {
@@ -1136,8 +1169,8 @@
     "ok": true,
     "detail": {
      "maxAlive": 28,
-     "avgAlive": 9.48,
-     "avgAtk": 0.87,
+     "avgAlive": 7.95,
+     "avgAtk": 1.31,
      "maxAtk": 8
     }
    },
@@ -1148,25 +1181,25 @@
      "siege": 1,
      "log": [
       {
-       "tick": 10208,
-       "beat": 1,
-       "role": "melee",
+       "tick": 6732,
+       "beat": 0,
+       "role": "ranged",
        "n": 0,
        "held": 0,
        "have": 0
       },
       {
-       "tick": 10249,
+       "tick": 6765,
        "siege": 1,
        "n": 7
       },
       {
-       "tick": 10252,
-       "beat": 2,
-       "role": "special",
+       "tick": 6776,
+       "beat": 1,
+       "role": "melee",
        "n": 5,
-       "held": 6,
-       "have": 10
+       "held": 8,
+       "have": 12
       }
      ]
     }
@@ -1193,11 +1226,11 @@
     }
    },
    {
-    "name": "해금 표: 4단 = Lv.6 / TI.2 · 5단 = Lv.12 / TI.3",
+    "name": "해금 표: 4단 = Lv.6 / TI.2 · 5단 = Lv.10 / TI.3(P5-D: 12 → 10)",
     "ok": true,
     "detail": {
      "lv4": 6,
-     "lv5": 12,
+     "lv5": 10,
      "tier4": 2,
      "tier5": 3,
      "resoK": 1.12
@@ -1227,10 +1260,10 @@
     }
    },
    {
-    "name": "HUD 단수 표시: 3단 열림 · 4단 🔒 LV.6 · TI.2 · 5단 🔒 LV.12 · TI.3",
+    "name": "HUD 단수 표시: 3단 열림 · 4단 🔒 LV.6 · TI.2 · 5단 🔒 LV.10 · TI.3",
     "ok": true,
     "detail": {
-     "steps": "연격 3단 4단 🔒 LV.6 · TI.2 5단 🔒 LV.12 · TI.3",
+     "steps": "연격 3단 4단 🔒 LV.6 · TI.2 5단 🔒 LV.10 · TI.3",
      "pips": "3"
     }
    },
@@ -1259,7 +1292,7 @@
    {
     "name": "HUD: 4단 = 해금 · 5단 = 잠김",
     "ok": true,
-    "detail": "연격 3단 4단 해금 5단 🔒 LV.12 · TI.3"
+    "detail": "연격 3단 4단 해금 5단 🔒 LV.10 · TI.3"
    },
    {
     "name": "Lv.6 + TI.2 = 공명: 4단 표시가 '공명' · 4단 타격 피해 ×1.12",
@@ -1273,18 +1306,18 @@
       "lv": 6,
       "tier": 2
      },
-     "steps": "연격 3단 4단 공명 5단 🔒 LV.12 · TI.3"
+     "steps": "연격 3단 4단 공명 5단 🔒 LV.10 · TI.3"
     }
    },
    {
-    "name": "Lv.12 도달: 「5단 콤보 해금」 배너",
+    "name": "Lv.10 도달: 「5단 콤보 해금」 배너",
     "ok": true,
     "detail": {
-     "bn5": "🔓 ✦ SKILL EVOLVE · 기술 진화 ✦ 5단 콤보 해금 · 질풍연참 피니시LV.12 조작 · J 5연타 4단 뒤 J 한 번 더 — 다섯 줄기 연참 끝에"
+     "bn5": "🔓 ✦ SKILL EVOLVE · 기술 진화 ✦ 5단 콤보 해금 · 질풍연참 피니시LV.10 조작 · J 5연타 4단 뒤 J 한 번 더 — 다섯 줄기 연참 끝에"
     }
    },
    {
-    "name": "Lv.12 = 5단: 4단 뒤 J 한 번 더 = 질풍연참 피니시(시그니처)",
+    "name": "Lv.10 = 5단: 4단 뒤 J 한 번 더 = 질풍연참 피니시(시그니처)",
     "ok": true,
     "detail": {
      "steps": [
@@ -1302,7 +1335,7 @@
     "ok": true,
     "detail": {
      "bt": "🔓 ✦ SKILL EVOLVE · 기술 진화 ✦ 4단 콤보 선행 해금 · 무기 TI.2TI.2 조작 · J 4연타 퀴즈로 강화한 무기가 4단을",
-     "steps": "연격 3단 4단 TI.2 선행 5단 🔒 LV.12 · TI.3"
+     "steps": "연격 3단 4단 TI.2 선행 5단 🔒 LV.10 · TI.3"
     }
    },
    {
@@ -1367,7 +1400,7 @@
     }
    },
    {
-    "name": "HUD 패널: 먹판 + 금장 실선(2px 둥근 상자 아님) · 모서리 꺾쇠",
+    "name": "HUD 패널: 먹판 + 금장 실선 한 겹(2px 둥근 상자 아님 · P5-D: 모서리 꺾쇠 없음)",
     "ok": true,
     "detail": {
      "border": "rgb(201, 162, 74)",
@@ -1398,7 +1431,7 @@
       1115,
       10,
       155,
-      50
+      48
      ],
      "frame": [
       0,
@@ -1417,8 +1450,8 @@
     "name": "실제 처치로 K.O. 가 오른다(봇 전투) · 엠블럼 숫자 = 누계(HUD 갱신 주기 6틱 안에 반영)",
     "ok": true,
     "detail": {
-     "ko": 64,
-     "dom": "64",
+     "ko": 81,
+     "dom": "81",
      "ticks": 22,
      "state": "PLAYING"
     }
@@ -1462,7 +1495,7 @@
      "title": "남북국 시대 — 발해",
      "sub": "696 영주 탈출 → 698 천문령 → 발해 건국 → 해동성국",
      "year": "696 ~ 698 ~ 926",
-     "tick": 13960
+     "tick": 9863
     }
    },
    {
@@ -1510,7 +1543,7 @@
      "title": "2막 · 당의 추격",
      "sub": "걸사비우가 쓰러졌다 — 흩어진 무리를 모아 천문령으로",
      "year": "697",
-     "tick": 14439
+     "tick": 10194
     }
    },
    {
@@ -1523,7 +1556,7 @@
      "title": "2막 · 1593. 1 평양성 탈환",
      "sub": "조선 · 명 연합군과 함께 성문을 넘어라",
      "year": "1593. 1",
-     "tick": 14759
+     "tick": 10366
     }
    },
    {
@@ -1536,7 +1569,7 @@
      "title": "호란과 양요",
      "sub": "정묘 · 병자호란 → 230년 뒤 병인 · 신미양요",
      "year": "1866. 9 ~ 1871. 4",
-     "tick": 14768
+     "tick": 10375
     }
    },
    {
@@ -1549,16 +1582,16 @@
      "title": "후삼국 통일",
      "sub": "[공-고-훤-신-일] 918 고려 건국에서 936 통일까지",
      "year": "927 ~ 936",
-     "tick": 14965
+     "tick": 10415
     }
    },
    {
-    "name": "팝업(일시정지): 금장 겹 테 먹판 — 둥근 3xl 상자 아님 · 해금 표가 새 규칙",
+    "name": "팝업(일시정지): 금장 테 한 겹 먹판(P5-D: 이중 outline 없음) — 둥근 3xl 상자 아님 · 해금 표 = Lv.6 4단 / Lv.10 5단",
     "ok": true,
     "detail": {
      "radius": "3px",
      "border": "rgb(201, 162, 74)",
-     "outline": "solid"
+     "outline": "none"
     }
    },
    {
@@ -1594,10 +1627,10 @@
     "detail": {
      "open": true,
      "cards": [
-      1,
       3,
-      2,
-      0
+      0,
+      1,
+      2
      ],
      "state": "SEAL_TRIAL"
     }
@@ -1665,10 +1698,10 @@
     }
    },
    {
-    "name": "이 실행 동안 R41 원화 299장(마스터 289 + 패치의 새 FX 10)이 10개 분류 모두에서 요청됨(검사 A 의 전수 요청 포함)",
+    "name": "이 실행 동안 R41 원화 328장(마스터 289 + 패치 23 + 최종 30 − 겹침)이 10개 분류 모두에서 요청됨(검사 A 의 전수 요청 포함)",
     "ok": true,
     "detail": {
-     "used": 299,
+     "used": 328,
      "cats": [
       "boss",
       "fx",
@@ -1697,6 +1730,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 3890,
- "sec": 411.8
+ "responses": 3885,
+ "sec": 448.3
 }

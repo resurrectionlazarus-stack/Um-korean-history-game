@@ -1,0 +1,192 @@
+{
+ "name": "R41-Final-Art-30",
+ "files": 30,
+ "diskOk": 30,
+ "manifestOk": 30,
+ "removedGone": 1,
+ "bad": [],
+ "list": {
+  "assets/bg/bg_st09_gando.webp": {
+   "sha256": "7b47d493122985d4075014821c3c0ff92ded813e80a14fe81e4f888ae7646a3d",
+   "bytes": 283764,
+   "was": null,
+   "from": null
+  },
+  "assets/bg/bg_st12_byeongin.webp": {
+   "sha256": "8cb801f13619af5e766e75e36ad546643717088efd1f69aba8a7058fdaa1572b",
+   "bytes": 310776,
+   "was": null,
+   "from": null
+  },
+  "assets/bg/bg_st12_shinmi.webp": {
+   "sha256": "75233f61d792cb6388c295d6000e7f258e1b7f13edeb458683ef603748b66959",
+   "bytes": 326018,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_cine_bridge230.webp": {
+   "sha256": "c7ade546a2a9f289cc9262c4801f3690b39edcdb3cee636520139b80b7680af0",
+   "bytes": 346258,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_cine_gochang.webp": {
+   "sha256": "9145b4a210b0a27102196ede09cdd4384051608c863c58e758be15aeb51c6678",
+   "bytes": 343288,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_cine_gongsan_sacrifice.webp": {
+   "sha256": "91fa48436a35aa31606b10e2bb204b5bf6efb192a8a9f6e2cdc10525be346072",
+   "bytes": 432126,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_cine_gwibu.webp": {
+   "sha256": "88dc874753b022bf45705e5b8d6fa9322dad3276ab46c3f1fb2a45f380338323",
+   "bytes": 275384,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_cine_seohui_end.webp": {
+   "sha256": "7539811f1fa55b7785c0ff06b161e25463a086f1875d4df265f72d5815c525f5",
+   "bytes": 364884,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_cine_seohui_win.webp": {
+   "sha256": "25d8af5d8ac21a2cd92465cb46a1556efc3ee338dcd24a785658096e81762ce3",
+   "bytes": 432794,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_end_st01.webp": {
+   "sha256": "b33e88d6a14dadd795d3b97ff7b27d60bb52dc86f558e6f075ccb2a2246aafca",
+   "bytes": 375026,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_end_st02.webp": {
+   "sha256": "5a65a65165ac53d5c0fc142d31e3191a74ea4775071671f2d8049795628e3878",
+   "bytes": 422534,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_end_st03.webp": {
+   "sha256": "897751e7bcdfacb7d7470ccb037c555d84f93ee024ce5d5e01afd5860d75f71f",
+   "bytes": 342186,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_liberation_01.webp": {
+   "sha256": "f7d356d0fb45599fedaf9bf58136c997f8c5a057924cba0fdeb29416fb02ebde",
+   "bytes": 391904,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_liberation_02.webp": {
+   "sha256": "eba3375082c3abccc936af0e574bafe8a7fd642fd0b35f2453864d47aaf7e141",
+   "bytes": 413146,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_open_st01.webp": {
+   "sha256": "443c56837262290303a764bccd4bcd09b27f4bde2306f137eda886676bab8e09",
+   "bytes": 272650,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_open_st07.webp": {
+   "sha256": "67f7fe332830a6614b92a8a3c22253221b1351ed7dd92990fc79a9f5334dd254",
+   "bytes": 418804,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_open_st08.webp": {
+   "sha256": "56330b086a6eebcf34366ed6abc3cb98441ff44a6cf0e67e07c2a918f0ae1358",
+   "bytes": 486586,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_open_st09.webp": {
+   "sha256": "a314a6a086b88fbd3a258e2216905bf70f7d9f4b47a68071156e52de0e443591",
+   "bytes": 396692,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_open_st10.webp": {
+   "sha256": "274ded2b9ff9b57f361574c3814885030468c6455ba61ae5888cf2281f2009a0",
+   "bytes": 213366,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_open_st11.webp": {
+   "sha256": "de1c6bea7c1e493e38ac90b1f03dbc4cb0637bdae72b87313583f5138c3ef4d5",
+   "bytes": 457712,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_open_st12.webp": {
+   "sha256": "0d5e7e0da847e51db58be19ad5db6968377758c36823a09addf67e672f727302",
+   "bytes": 403570,
+   "was": null,
+   "from": null
+  },
+  "assets/cine/r41_tribute_taegeuk.webp": {
+   "sha256": "e93307f39330508fd9cd16de8184c151ca0ca1868bf2cb2e818b623999120559",
+   "bytes": 130428,
+   "was": null,
+   "from": null
+  },
+  "assets/fx/r41_cutin_cheok.webp": {
+   "sha256": "1270d520b7664c87007cf11fd0400712f7221165ce15887808e54113df79eaef",
+   "bytes": 139626,
+   "was": null,
+   "from": null
+  },
+  "assets/fx/r41_fx_kimwonbong_shot.webp": {
+   "sha256": "50a1f321e924fae708369b09eee4c4ae7f8ae2a2d40fb6b49d34b8cb9f76053b",
+   "bytes": 48874,
+   "was": null,
+   "from": null
+  },
+  "assets/fx/r41_ultfx_wanggeon_unify.webp": {
+   "sha256": "e96d6cefa14cac5558749d0126757545cb1d9ab0399c83607238e1cc94c3f2e1",
+   "bytes": 118382,
+   "was": null,
+   "from": null
+  },
+  "assets/hero/st09_kimjwajin_idle.webp": {
+   "sha256": "11f53394171af2379ddfb4ef0819660cf7f72aca7e26cc98e52b8b7c4b08d82a",
+   "bytes": 24428,
+   "was": "8b703d73496d775118a993456f0b5b244ff9fef8e12ae4a2e9857693224decf6",
+   "from": "assets/hero/st10_kimjwajin_idle.webp"
+  },
+  "assets/hero/st11_kimwonbong_crossfire.webp": {
+   "sha256": "64f47bbd16ae4844cbfb434476630d2c6be944583dba183112f5628fe180eb41",
+   "bytes": 26608,
+   "was": null,
+   "from": null
+  },
+  "assets/hero/st11_kimwonbong_slide.webp": {
+   "sha256": "38a10e1dd50c03699bdee6a0f9833b1a9703da70dd51d20b43c3cc3a9e74e5d1",
+   "bytes": 29126,
+   "was": null,
+   "from": null
+  },
+  "assets/mob/st08_gatling_move1.webp": {
+   "sha256": "d432428ee1cab9c7ae2f71a1d4bb6e99a193e327ba93b1659aca398796866ed8",
+   "bytes": 44438,
+   "was": null,
+   "from": null
+  },
+  "assets/mob/st08_gatling_move2.webp": {
+   "sha256": "fe582b1bcb48815f45be4233c4f6a382271a77f099a58a0154030fa73b47d5e0",
+   "bytes": 42802,
+   "was": null,
+   "from": null
+  }
+ },
+ "art": 328,
+ "manifestFiles": 1056
+}

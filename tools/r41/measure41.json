@@ -201,6 +201,8 @@
    "atk5_fin": -17,
    "air_atk": -54,
    "ult_cast": -15,
+   "slide": 13,
+   "crossfire": -7,
    "run": 0,
    "run2": 5,
    "run3": 5,

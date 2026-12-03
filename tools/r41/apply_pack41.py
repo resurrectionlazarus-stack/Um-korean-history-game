@@ -117,12 +117,15 @@ def commit(m, pack):
     pt = [k for k, e in pack["files"].items() if e.get("patch")]
     pt_rep = [k for k in pt if pack["files"][k].get("was")]
     pt_new = len(pt) - len(pt_rep)
-    base = n_art - pt_new  # 마스터 아트 묶음의 장수(289)
+    # [P5-E] 패치가 R40 원화 자리에 넣은 교체(김좌진 idle)는 pack41 에는 새 항목이다 — 마스터 묶음 장수(289)에서 뺀다
+    pt_newpack = [k for k in pt if not pack["files"][k].get("was") or str(pack["files"][k]["was"].get("pack", "")).startswith("R40")]
+    base = n_art - len(pt_newpack)  # 마스터 아트 묶음의 장수(289)
+    ret_base = [k for k in ret if not pack["files"][k].get("patch")]
     pnames = [p["name"] for p in pack.get("patches") or []]
     R = m.get("r41") if isinstance(m.get("r41"), dict) else {}
-    note = "R41 AAA — 미술팀 R41 마스터 아트 %d장(새 파일 %d + R40 리터치 %d)" % (base, base - len(ret), len(ret))
+    note = "R41 AAA — 미술팀 R41 마스터 아트 %d장(새 파일 %d + R40 리터치 %d)" % (base, base - len(ret_base), len(ret_base))
     if pt:
-        note += " + 패치 %s %d장(R41 원화 교체 %d + 새 파일 %d) = 아트 %d장" % (" · ".join(pnames), len(pt), len(pt_rep), pt_new, n_art)
+        note += " + 패치 %s %d장(원화 교체 %d + 새 파일 %d) = 아트 %d장" % (" · ".join(pnames), len(pt), len(pt_rep), pt_new, n_art)
     note += " + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json"
     R.update({"note": note, "pack": PACK_NAME, "bgm": n_bgm, "art": n_art, "artNew": n_art - len(ret), "retouched": len(ret), "totalFiles": len(m["files"])})
     if pt:

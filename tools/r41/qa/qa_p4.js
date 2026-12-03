@@ -107,7 +107,8 @@ ck("마지막 보스 체력 45% 아래: 엔딩곡을 미리 받는다 · 디코�
 D.r31autoQuiz(true);
 const stE = bgm().file.starts;
 D.r41clearStage();
-const vic = await until(() => { if (T.state() === "R40_RESULT") T.tap("Enter"); return T.state() === "VICTORY"; }, 90000);
+// [P5-E] 최종 엔딩 · 감사 컷씬(26초)은 퀴즈 건너뛰기와 무관하게 튼다 — 이 검사는 곡 전환을 보는 것이라 컷씬은 강제로 넘긴다(감사 첫 3초 막기는 검증용 강제 건너뛰기 r41finSkip 이 비켜 간다)
+const vic = await until(() => { if (T.state() === "CINEMA") D.r41finSkip(); if (T.state() === "R40_RESULT") T.tap("Enter"); return T.state() === "VICTORY"; }, 90000);
 const okE = await until(() => playing(40, "a"), 20000);
 s = bgm();
 ck("ST.11 클리어 → VICTORY(광복 엔딩 · 크레딧): shinsi_ending 으로 전환 · 풀트랙 · 재생 중", vic && okE && s.track === "ending" && s.file.full && Math.abs(s.file.lvl - s.gains[40]) < 0.005, { state: T.state(), now: brief(), startsBefore: stE });

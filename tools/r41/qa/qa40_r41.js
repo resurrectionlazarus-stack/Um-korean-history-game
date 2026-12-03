@@ -1,4 +1,4 @@
-// 자동 생성: tools/r41/qa/make_qa40_r41.py — tools/r40/qa40_console.js 를 R41 스테이지 배치에 맞춘 판(치환 13곳 · 까닭은 생성 스크립트에)
+// 자동 생성: tools/r41/qa/make_qa40_r41.py — tools/r40/qa40_console.js 를 R41 스테이지 배치에 맞춘 판(치환 14곳 · 까닭은 생성 스크립트에)
 // R40 통합 QA — 브라우저 콘솔용(테스트 부팅 페이지 /tools/r40/shimboot.html#/shinsi-R40/index.html 에서 붙여 넣는다).
 // window.__QA40.a() ~ .e() 를 차례로 await 한다(built-in 브라우저의 javascript_tool 은 호출당 45초 제한이라 다섯 토막).
 //   a 세이브 · 서고 / b 성물 12종 · 갈림길 / c 컷신 9편 · 10.00초 저격 · 스테이지 전환 / d 전술 기믹 5종 / e 보스러시 3연승
@@ -14,7 +14,7 @@
   const safe = (on) => { clearInterval(window.__safeIv); if (on) window.__safeIv = setInterval(() => { const g = G(); if (g && g.player && g.stats) { g.player.invincibleTimer = Math.max(g.player.invincibleTimer, 600); if (g.stats.hp < g.stats.maxHp * 0.5) g.stats.hp = g.stats.maxHp; } }, 100); };
   const skipQuiz = async () => { const b = qa("button").find((x) => /스킵/.test(x.innerText)); if (b) { b.click(); await sleep(350); return true; } return false; };
   const done = (r) => { r.fails = Object.keys(r).filter((k) => r[k] === false); return r; };
-  const start = async () => { if (G() && G().player && D().r40fx().state === "PLAYING") return true; await waitFor(() => D() && D().r40give && q('[data-testid="library-btn"]'), 15000); await waitFor(() => D().assets.status(1) === "ready", 20000); key("Enter", "Enter", 13); const ok = await waitFor(() => G() && G().player && G().stats && G().tick > 30, 10000); safe(true); return ok; };
+  const start = async () => { if (G() && G().player && D().r40fx().state === "PLAYING") return true; await waitFor(() => D() && D().r40give && q('[data-testid="library-btn"]'), 15000); await waitFor(() => D().assets.status(1) === "ready", 20000); key("Enter", "Enter", 13); const ok = await waitFor(() => { if (D().r40cineState && D().r40cineState().state === "CINEMA") D().r40cineSkip(); return G() && G().player && G().stats && G().tick > 30; }, 10000); safe(true); return ok; };
   const shots = async () => { const Dv = D(); const seen = []; let n = 0; while (Dv.r40cineState().state === "CINEMA" && n++ < 14) { seen.push(Dv.r40cineState().key + ":" + Dv.r40cineState().i); Dv.r40cineNext(); await sleep(110); } return seen; };
   const pix = () => { const cv = q('[data-testid="cinema-canvas"]'); if (!cv) return 0; const c = cv.getContext("2d"); const set = new Set(); for (let y = 0.1; y < 1; y += 0.1) for (let x = 0.05; x < 1; x += 0.05) { const d = c.getImageData(Math.floor(cv.width * x), Math.floor(cv.height * y), 1, 1).data; set.add((d[0] >> 4) + "," + (d[1] >> 4) + "," + (d[2] >> 4)); } return set.size; };
   const clearZone = async (zi, ms = 12000) => { const Dv = D(), g = G(), m = Dv.r38(); if (g.zoneState !== "LOCKED" || g.zoneIdx !== zi) { g.zoneIdx = zi; g.zoneState = "ROAM"; g.player.x = m.zoneTrig[zi] + 30; await wt(6); } const t0 = performance.now(); while (performance.now() - t0 < ms && g.zoneIdx <= zi && !g.bossActive) { if (Dv.r40fx().state !== "PLAYING") { if (!(await skipQuiz())) break; continue; } g.enemies.forEach((e) => { if (e.state !== "DYING" && e.state !== "SPAWN") e.hp = 0; }); await sleep(200); } return g.zoneIdx; };
@@ -84,8 +84,8 @@
   QA.c = async () => {
     const r = {}; r.started = await start(); const Dv = D(), g = G();
     Dv.r40noCine(false); Dv.r40cineSkip(); await sleep(150);
-    r.cines23 = Dv.r40cines().length === 23; // [R40 final art] 9 + balhae / manbugyo / gando
-    let minPix = 99; for (const k of ["gungye", "goryeo", "ajibaldo", "snipe_hit", "snipe_dodge", "wihwado", "samjeondo", "gatling", "sujagi", "balhae", "manbugyo", "gando", "samgukyusa", "daeyaseong", "balhae_found", "gochang", "gwibu", "seohui", "seohui_win", "seohui_end", "imjin_despair", "yisunsin", "bridge230"]) { Dv.r40cine(k); await waitFor(() => q('[data-testid="cinema-canvas"]') && Dv.r40cineState().frames > 20, 3000); minPix = Math.min(minPix, pix()); Dv.r40cineSkip(); await sleep(120); }
+    r.cines36 = Dv.r40cines().length === 36; // [R40 final art] 9 + balhae / manbugyo / gando
+    let minPix = 99; for (const k of ["gungye", "goryeo", "ajibaldo", "snipe_hit", "snipe_dodge", "wihwado", "samjeondo", "gatling", "sujagi", "balhae", "manbugyo", "gando", "samgukyusa", "daeyaseong", "balhae_found", "gochang", "gwibu", "seohui", "seohui_win", "seohui_end", "imjin_despair", "yisunsin", "bridge230", "open_st01", "open_st07", "open_st11", "open_st12", "open_st08", "open_st09", "open_st10", "end_st01", "end_st02", "end_st03", "gongsan_sacrifice"]) { Dv.r40cine(k); await waitFor(() => q('[data-testid="cinema-canvas"]') && Dv.r40cineState().frames > 20, 3000); minPix = Math.min(minPix, pix()); Dv.r40cineSkip(); await sleep(120); }
     r.allDrawn = minPix >= 4; r.minColors = minPix;
     const n45 = (g.r40cineLog || []).length; Dv.r39stage(4); await ready(); Dv.advance(); await sleep(300);
     r.ending4 = (await waitFor(() => Dv.r40cineState().state === "CINEMA", 4000)) && Dv.r40cineState().key === "balhae"; await shots(); // [R40 final art] ST.4 ending = Balhae 926
@@ -154,6 +154,6 @@
     return out;
   };
   window.__QA40 = QA;
-  window.__QA40_R41 = 13;
+  window.__QA40_R41 = 14;
   return "QA40(R41 layout) ready — await __QA40.a() … __QA40.e(), __QA40.layout()";
 })();

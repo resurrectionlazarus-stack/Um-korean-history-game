@@ -1,0 +1,585 @@
+{
+ "script": "qa_p5d_smoke.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.89",
+ "result": {
+  "suite": "qa_p5d_smoke",
+  "pass": 31,
+  "total": 31,
+  "fails": [],
+  "checks": [
+   {
+    "name": "스테이지 진입 = Lv.1 · 공격력 = 시대 기준치 · powerAtEraStart = Lv.1 기준",
+    "ok": true,
+    "detail": {
+     "level": 1,
+     "exp": 0,
+     "maxExp": 100,
+     "atk": 430,
+     "base": 430,
+     "p0": 468,
+     "hp": 3200,
+     "maxHp": 3200
+    }
+   },
+   {
+    "name": "다음 스테이지에서도 Lv.1(레벨 9 · 공격력 +500 → 1 · 기준치 · 3단부터)",
+    "ok": true,
+    "detail": {
+     "level": 1,
+     "exp": 0,
+     "maxExp": 100,
+     "atk": 430,
+     "base": 430,
+     "p0": 468,
+     "hp": 3200,
+     "maxHp": 3200
+    }
+   },
+   {
+    "name": "레벨업 회복 = 최대 체력의 25%(전부 아님)",
+    "ok": true,
+    "detail": {
+     "hp0": 640,
+     "hp": 1440,
+     "maxHp": 3200,
+     "level": 2
+    }
+   },
+   {
+    "name": "26격파 = Lv.6 → 4단 해금: 화면 중앙 콜아웃 '4단 연격 해금' + 누르는 법",
+    "ok": true,
+    "detail": {
+     "level": 6,
+     "kills": 26,
+     "calls": [
+      {
+       "step": 4,
+       "how": "lv",
+       "lv": 6,
+       "kills": 26,
+       "tick": 76
+      }
+     ],
+     "dom": "4단 연격 해금\nJ\n×4\n공격(J) 네 번 — 넷째 타는 앞뒤를 쓸어 버리는 강타"
+    }
+   },
+   {
+    "name": "HUD '다음 단까지 N격파'(Lv.6 → Lv.10 = 50격파)",
+    "ok": true,
+    "detail": "다음 단까지 50격파"
+   },
+   {
+    "name": "해금 뒤 첫 4단 적중 한 번만: 슬로 12 + '4단 연격!'",
+    "ok": true,
+    "detail": {
+     "first": [
+      {
+       "step": 4,
+       "tick": 137,
+       "slow": 12
+      }
+     ],
+     "slowMax": 12,
+     "pending": {
+      "4": false
+     }
+    }
+   },
+   {
+    "name": "연격 수는 우측 상단 K.O. 엠블럼에(영문 콤보 등급 없음)",
+    "ok": true,
+    "detail": {
+     "comboDom": "9연격"
+    }
+   },
+   {
+    "name": "76격파 = Lv.10 → 5단 해금: 콜아웃 '5단 피니시 해금' · HUD 남은 격파 줄 사라짐",
+    "ok": true,
+    "detail": {
+     "level": 10,
+     "kills": 76,
+     "calls": [
+      {
+       "step": 4,
+       "how": "lv",
+       "lv": 6,
+       "kills": 26,
+       "tick": 76
+      },
+      {
+       "step": 5,
+       "how": "lv",
+       "lv": 10,
+       "kills": 76,
+       "tick": 257
+      }
+     ],
+     "dom": "5단 피니시 해금\nJ\n×5\n4단 뒤 공격(J) 한 번 더 — 연참 끝에 시대의 시그니처가 터진다",
+     "next": null
+    }
+   },
+   {
+    "name": "Q · 공격 + 점프 동시 입력: 체력 소모 없음 · MEGA CRASH 없음",
+    "ok": true,
+    "detail": {
+     "hpA": 3200,
+     "hp": 3200
+    }
+   },
+   {
+    "name": "아이템 줄 12칸 = 링 2 + 아이템 6 + 막기 4 · 크래시 버튼 없음",
+    "ok": true,
+    "detail": [
+     "span 2",
+     "span 6",
+     "span 4"
+    ]
+   },
+   {
+    "name": "조작 패드: 공격만 혈홍 · 나머지는 먹 단색(금 실선 1겹)",
+    "ok": true,
+    "detail": [
+     "rgb(127, 13, 22)",
+     "rgb(17, 14, 19)",
+     "rgb(17, 14, 19)",
+     "rgb(17, 14, 19)"
+    ]
+   },
+   {
+    "name": "전투 중(구역 잠김): data-r41fight 0 → 1 · 가로 화면에서 연표가 접힌다",
+    "ok": true,
+    "detail": {
+     "FIGHT0": {
+      "attr": "0",
+      "state": "ROAM"
+     },
+     "state": "LOCKED",
+     "attr": "1",
+     "display": "none"
+    }
+   },
+   {
+    "name": "캔버스 팝업 동시 상한: 글자 팝업 ≤ 3(넘치면 오래된 것부터) · 숫자 ≤ 10",
+    "ok": true,
+    "detail": {
+     "n": 5,
+     "num": 2,
+     "text": 3,
+     "skip": 0,
+     "drop": 31,
+     "cfg": {
+      "num": 10,
+      "numCrowd": 8,
+      "text": 3
+     }
+    }
+   },
+   {
+    "name": "팝업 틀 1겹(외곽선 · 꺾쇠 · 붉은 번짐 없음) · 조작표에 크래시 없음",
+    "ok": true,
+    "detail": {
+     "state": "PAUSED",
+     "outline": "none",
+     "shadow": "rgba(0, 0, 0, 0.7) 0px 18px 40px 0px",
+     "before": "none",
+     "border": "1px"
+    }
+   },
+   {
+    "name": "HUD 초상화: 금 실선 1겹(외곽선 · 번짐 없음)",
+    "ok": true,
+    "detail": {
+     "outline": "none",
+     "shadow": "rgb(201, 162, 74) 0px 0px 0px 1px inset"
+    }
+   },
+   {
+    "name": "레벨업 · 막기 · 일시정지: 사각파 발진기 0 · 비프 이름은 대체 표(녹음 / 무음)로",
+    "ok": true,
+    "detail": {
+     "squares": 0,
+     "osc": 0,
+     "snd": {
+      "asked": {
+       "coin": 1,
+       "levelup": 15,
+       "orb": 38,
+       "ui": 4,
+       "go": 1
+      },
+      "sent": {
+       "buddhaChime": 16,
+       "missionGong": 1
+      },
+      "mute": 42,
+      "horn": 0,
+      "t": {
+       "buddhaChime": 17776.749999976077,
+       "missionGong": 17860.084999976083
+      }
+     }
+    }
+   },
+   {
+    "name": "척준경 3 · 4 · 5단: 한 동작 = 원화 FX 한 장(3단 호 1 · 4단 대참격 1 · 5단 크레이터 1) · 4시대 원화 0장 · 십자 수묵 없음",
+    "ok": true,
+    "detail": {
+     "put": {
+      "arc": 1,
+      "hit": 11,
+      "cleave": 1
+     },
+     "seen": {
+      "r40_hit_spark": 13,
+      "r41_fx_combo3_arc": 3,
+      "r41_fx_combo4_spin": 3,
+      "r41_fx_cheok_combo3": 1,
+      "r41_fx_cheok_spark": 11,
+      "r41_fx_cheok_cleave": 1,
+      "r41_fx_combo5_crater": 1
+     },
+     "artFx": 0,
+     "dropped": {
+      "cleave": 1,
+      "cleave2": 1,
+      "storm": 1
+     },
+     "sparkCut": 4,
+     "texts": [
+      "LV.7 도달!",
+      "💎 시공 정수 흡수! (ATK+30)",
+      "정면 −75%",
+      "5단 피니시!",
+      "첫 적중",
+      "도깨비불 파동!",
+      "귀신 무장의 일격!"
+     ],
+     "cheok": {
+      "fast": 3,
+      "cleaves": 1,
+      "cleaveHits": 1,
+      "rams": 0,
+      "ramHits": 0,
+      "dragons": 1,
+      "pulses": 3,
+      "pulseHits": 3,
+      "dur": [
+       null,
+       null,
+       12,
+       12,
+       16
+      ],
+      "hit": [
+       null,
+       null,
+       3,
+       3,
+       4
+      ]
+     },
+     "cross": 0,
+     "crater": 1,
+     "note": "cleave = 4단 1장 + 일섬(별개 동작) 1장"
+    }
+   },
+   {
+    "name": "척준경 표기: 5단 시그니처 = 귀신 무장 톤(청룡 낱말 없음)",
+    "ok": true,
+    "detail": [
+     "LV.7 도달!",
+     "💎 시공 정수 흡수! (ATK+30)",
+     "정면 −75%",
+     "5단 피니시!",
+     "첫 적중",
+     "도깨비불 파동!",
+     "귀신 무장의 일격!"
+    ]
+   },
+   {
+    "name": "척준경 돌진: 관통(charge) 한 장 · 충차 원화 없음 · 2격의 원화 없음",
+    "ok": true,
+    "detail": {
+     "put": {
+      "charge": 1,
+      "hit": 2
+     },
+     "dropped": {
+      "cleave": 1,
+      "cleave2": 1,
+      "storm": 1,
+      "ram": 1,
+      "ram2": 1
+     },
+     "artFx": 0
+    }
+   },
+   {
+    "name": "척준경 필살(도깨비 용아): 풀 스케일 그대로(전용 대형 FX + 파동 섬광 3) · '도깨비불 3연파!'",
+    "ok": true,
+    "detail": {
+     "ult": [
+      "r41_ultfx_cheok_dragonfang"
+     ],
+     "put": {
+      "ult": 1,
+      "hit": 5,
+      "spark": 4
+     },
+     "texts": [
+      "증원 돌격!",
+      "외침의 파도",
+      "도깨비불 3연파!"
+     ]
+    }
+   },
+   {
+    "name": "ST.5 1막: 구역 압박(후백제의 포위 · 재공격 ×0.7 · 동시 공격 +2)",
+    "ok": true,
+    "detail": {
+     "state": "LOCKED",
+     "zi": 0,
+     "press": {
+      "cdK": 0.7,
+      "teleK": 0.9,
+      "spdK": 1.1,
+      "atk": 2,
+      "dmgK": 1.15,
+      "reinforce": 12,
+      "gap": 14,
+      "bar": 132,
+      "surge": 1.3,
+      "name": "후백제의 포위"
+     }
+    }
+   },
+   {
+    "name": "포위 물결: 양쪽에서 후백제 기병 한 쌍 + 방패 정예",
+    "ok": true,
+    "detail": {
+     "st": 5,
+     "t0": 934,
+     "next": 1774,
+     "rings": 1,
+     "spawned": 3,
+     "blocks": 0,
+     "lines": [],
+     "log": [
+      {
+       "tick": 1294,
+       "ring": 1,
+       "alive": 7
+      }
+     ]
+    }
+   },
+   {
+    "name": "신숭겸: 등 뒤에 서서 왕건 곁(260px 안)을 떠나지 않고 막아선다 · 새 대사 · 포위 10명",
+    "ok": true,
+    "detail": {
+     "say0": "폐하, 갑옷을 바꿔 입으소서 — 등 뒤는 이 신숭겸이 막겠습니다!",
+     "maxDx": 290,
+     "ssg": {
+      "hp": 4,
+      "x": 966,
+      "dx": -34,
+      "face": -1,
+      "pose": "hit",
+      "say": "폐하, 갑옷을 바꿔 입으소서 — 등 뒤는 이 신숭겸이 막겠습니다!",
+      "done": false
+     },
+     "gs": {
+      "st": 5,
+      "t0": 934,
+      "next": 1774,
+      "rings": 1,
+      "spawned": 13,
+      "blocks": 7,
+      "lines": [],
+      "log": [
+       {
+        "tick": 1294,
+        "ring": 1,
+        "alive": 7
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "전투 예고(alarm): 삐삐 대신 낮은 나팔(또는 무음)",
+    "ok": true,
+    "detail": {
+     "asked": {
+      "coin": 1,
+      "levelup": 20,
+      "orb": 40,
+      "ui": 4,
+      "go": 1,
+      "alarm": 3
+     },
+     "sent": {
+      "buddhaChime": 21,
+      "missionGong": 1
+     },
+     "mute": 45,
+     "horn": 2,
+     "t": {
+      "buddhaChime": 38810.50399997769,
+      "missionGong": 17860.084999976083,
+      "horn": 46994.00099997832
+     }
+    }
+   },
+   {
+    "name": "ST.11 heroTitle: '(임시 원화: 권율)' 꼬리표 없음",
+    "ok": true,
+    "detail": "조선 장수 임경업"
+   },
+   {
+    "name": "ST.12 heroTitle 꼬리표 없음 · 6시대에 들어와도 5시대 묶음을 남긴다(다음 스테이지 = 내부 8)",
+    "ok": true,
+    "detail": {
+     "hero": "천총 양헌수",
+     "keep": [
+      6,
+      7,
+      5
+     ],
+     "era5": "ready"
+    }
+   },
+   {
+    "name": "6시대(내부 12 · 마지막 스테이지 아님): 필살에 광복 색 복원 없음",
+    "ok": true,
+    "detail": {
+     "liberated": false,
+     "final": false
+    }
+   },
+   {
+    "name": "보스 격파(내부 12): 광복 연출 없이 다음 스테이지(내부 8)로 넘어간다",
+    "ok": true,
+    "detail": {
+     "ok8": true,
+     "toBoss": true,
+     "libSeen": false,
+     "stage": 8,
+     "state": "PLAYING"
+    }
+   },
+   {
+    "name": "내부 8 진입 순간 5시대 묶음이 이미 구워져 있다(전에는 여기서부터 다시 받았다) · 원화 없이 그린 전투 프레임 0 · Lv.1",
+    "ok": true,
+    "detail": {
+     "first8": {
+      "art": {
+       "era": true,
+       "eraStatus": "ready",
+       "stage": false,
+       "busy": true,
+       "keep": [
+        5,
+        6
+       ],
+       "eras": [
+        "5@1",
+        "6@1"
+       ]
+      },
+      "tick": 1952
+     },
+     "dots": 0,
+     "gate": {
+      "key": "8:5",
+      "open": true,
+      "n": 8,
+      "log": [
+       {
+        "key": "12:6",
+        "ms": 10200,
+        "timeout": false
+       },
+       {
+        "key": "8:5",
+        "ms": 1367,
+        "timeout": false
+       }
+      ]
+     },
+     "lv": {
+      "level": 1,
+      "exp": 0,
+      "maxExp": 100,
+      "atk": 650,
+      "base": 650,
+      "p0": 688,
+      "hp": 3200,
+      "maxHp": 3200
+     },
+     "tick": 2044
+    }
+   },
+   {
+    "name": "원화 관문: 덜 구워진 스테이지로 건너뛰면 닫히고(시뮬레이션 정지 · 수묵 가림막) 준비되면 열린다",
+    "ok": true,
+    "detail": {
+     "busy0": true,
+     "held": 68,
+     "heldTicks": 1,
+     "dots": 0,
+     "max": 20000,
+     "log": [
+      {
+       "key": "12:6",
+       "ms": 10200,
+       "timeout": false
+      },
+      {
+       "key": "8:5",
+       "ms": 1367,
+       "timeout": false
+      },
+      {
+       "key": "2:2",
+       "ms": 3667,
+       "timeout": false
+      }
+     ],
+     "art": {
+      "era": true,
+      "eraStatus": "ready",
+      "stage": true,
+      "busy": false,
+      "keep": [
+       2,
+       3
+      ],
+      "eras": [
+       "2@1"
+      ]
+     },
+     "tick": 2076
+    }
+   },
+   {
+    "name": "마지막 스테이지(내부 10): 필살의 색 복원(광복)은 그대로",
+    "ok": true,
+    "detail": {
+     "final": true,
+     "liberated": true
+    }
+   }
+  ]
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 1022,
+ "sec": 135.0
+}

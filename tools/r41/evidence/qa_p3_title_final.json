@@ -3,7 +3,7 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": true,
- "browser": "Chrome/158.0.8127.37",
+ "browser": "Chrome/158.0.8127.89",
  "result": {
   "pass": 4,
   "total": 4,
@@ -110,6 +110,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 36,
- "sec": 21.4
+ "responses": 111,
+ "sec": 12.9
 }

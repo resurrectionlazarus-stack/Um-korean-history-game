@@ -12,6 +12,8 @@ here = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(here, "..", "..", "r40", "qa40_console.js"), encoding="utf-8").read()
 
 R41_CINES = '"samgukyusa", "daeyaseong", "balhae_found", "gochang", "gwibu", "seohui", "seohui_win", "seohui_end", "imjin_despair", "yisunsin", "bridge230"'
+# [P5-E] 오프닝 7 · 엔딩 3 · 공산 전투(신숭겸) — 최종 엔딩 · 감사(liberation1945 · tribute)는 건너뛰기 규칙이 달라 이 반복에서 빼고 qa_p5e_smoke 가 본다
+R41_CINES_E = '"open_st01", "open_st07", "open_st11", "open_st12", "open_st08", "open_st09", "open_st10", "end_st01", "end_st02", "end_st03", "gongsan_sacrifice"'
 
 EDITS = [
     # (원문, 바꾼 글, 까닭)
@@ -27,9 +29,9 @@ EDITS = [
      'const want = { 6: ["seohui", "gwiju"], 7: ["hansan", "haengju"], 8: ["jeonju", "ugeumchi"], 9: ["bongo", "cheongsan"] };',
      "R41 P3: 서희의 담판 / 귀주대첩 갈림길은 5번(후삼국 통일)에서 6번(고려의 대외 항쟁)으로"),
     ('for (const st of [5, 7, 8, 9]) for (const i of [0, 1]) {', 'for (const st of [6, 7, 8, 9]) for (const i of [0, 1]) {', "위와 같음"),
-    ('r.cines12 = Dv.r40cines().length === 12;', 'r.cines23 = Dv.r40cines().length === 23;', "R41 P3: R40 컷신 12편 + R41 컷신 11편(P5-D: 청해진 컷씬 제거)"),
+    ('r.cines12 = Dv.r40cines().length === 12;', 'r.cines36 = Dv.r40cines().length === 36;', "R41 P3: R40 컷신 12편 + R41 컷신 11편(P5-D: 청해진 컷씬 제거) + P5-E 13편(오프닝 7 · 엔딩 3 · 공산 · 광복 1945 · 감사)"),
     ('for (const k of ["gungye", "goryeo", "ajibaldo", "snipe_hit", "snipe_dodge", "wihwado", "samjeondo", "gatling", "sujagi", "balhae", "manbugyo", "gando"]) {',
-     'for (const k of ["gungye", "goryeo", "ajibaldo", "snipe_hit", "snipe_dodge", "wihwado", "samjeondo", "gatling", "sujagi", "balhae", "manbugyo", "gando", ' + R41_CINES + ']) {',
+     'for (const k of ["gungye", "goryeo", "ajibaldo", "snipe_hit", "snipe_dodge", "wihwado", "samjeondo", "gatling", "sujagi", "balhae", "manbugyo", "gando", ' + R41_CINES + ', ' + R41_CINES_E + ']) {',
      "R41 컷신 12편도 모두 그려지는지(빈 화면이 아닌지) 함께 본다"),
     ('r.to6 = Dv.r39stage().stage === 6;', 'r.to6 = Dv.r39stage().stage === 6; await sleep(500); Dv.r40cineSkip(); await sleep(250); await ready();',
      "R41 P3: 6번은 서희 담판 오프닝(컷신 + 미니게임)으로 시작한다 → 건너뛰고 다음 단계로"),
@@ -51,6 +53,9 @@ EDITS = [
     ('Dv.r40refugee(); await wt(4);',
      'Dv.r40refugee(); await wt(4); { const keep = Dv.r39stage().stage; Dv.r39stage(12); await ready(); const R8 = Dv.r40p3(); r.yangyoMap = R8.roster.includes("FR_RIFLE") && Dv.r41info().gun === "posu"; Dv.r39stage(keep); await ready(); Dv.r40refugee(); await wt(4); }',
      "R41 P3: 프랑스군 병종 · 포수 주인공은 8번 2부(내부 12)에서 확인"),
+    ('key("Enter", "Enter", 13); const ok = await waitFor(() => G() && G().player && G().stats && G().tick > 30, 10000);',
+     'key("Enter", "Enter", 13); const ok = await waitFor(() => { if (D().r40cineState && D().r40cineState().state === "CINEMA") D().r40cineSkip(); return G() && G().player && G().stats && G().tick > 30; }, 10000);',
+     "R41 P5-E: 새 게임 = ST.1 오프닝 컷씬(석장리) — 이 회귀 검사는 시작 직후 플레이를 보므로 오프닝은 건너뛴다"),
     ('window.__QA40 = QA;\n  return "QA40 ready', 'window.__QA40 = QA;\n  window.__QA40_R41 = %d;\n  return "QA40(R41 layout) ready' % 0, "표식"),
 ]
 

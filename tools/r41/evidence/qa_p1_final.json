@@ -3,7 +3,7 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": true,
- "browser": "Chrome/158.0.8127.37",
+ "browser": "Chrome/158.0.8127.89",
  "result": {
   "checks": [
    {
@@ -44,22 +44,22 @@
    {
     "name": "ST.7 average alive in zone battles >= 10 (R40: 3.94)",
     "ok": true,
-    "info": 18.77
+    "info": 19.24
    },
    {
     "name": "K.O. counter increases with kills",
     "ok": true,
-    "info": 459
+    "info": 473
    },
    {
     "name": "K.O. HUD drawn (top-right emblem shows the count)",
     "ok": true,
     "info": {
-     "koDrawn": 2242,
-     "dom": "460",
-     "ko": 460,
-     "atSampleEnd": 459,
-     "ticks": 22,
+     "koDrawn": 2226,
+     "dom": "473",
+     "ko": 473,
+     "atSampleEnd": 473,
+     "ticks": 19,
      "state": "PLAYING"
     }
    },
@@ -67,8 +67,8 @@
     "name": "ink ribbons drawn",
     "ok": true,
     "info": {
-     "ink": 128,
-     "drawn": 4021
+     "ink": 130,
+     "drawn": 4120
     }
    },
    {
@@ -82,7 +82,7 @@
    {
     "name": "mobs die in 1~2 hits after growth",
     "ok": true,
-    "info": 1.91
+    "info": 1.51
    },
    {
     "name": "mobs take 2~3 basic hits at stage entry",
@@ -185,7 +185,7 @@
     "ok": true,
     "info": {
      "ok": true,
-     "ms": 825,
+     "ms": 806,
      "tried": 2,
      "recovered": 1,
      "giveUp": false,
@@ -221,7 +221,7 @@
      "rushes": 12,
      "sig": {
       "kind": "hwangryong",
-      "tick": 7172,
+      "tick": 4721,
       "stage": 3
      },
      "sigLog": [
@@ -240,7 +240,7 @@
      ],
      "punch": {
       "lvl": 3,
-      "tick": 7172
+      "tick": 4721
      },
      "poolDrawn": 780
     }
@@ -250,14 +250,14 @@
     "ok": true,
     "info": {
      "count": 1,
-     "drawn": 89
+     "drawn": 85
     }
    },
    {
     "name": "K.O. milestones 50 / 100 / 200 / 300",
     "ok": true,
     "info": {
-     "ko": 510,
+     "ko": 523,
      "mile": [
       50,
       100,
@@ -265,7 +265,7 @@
       300,
       500
      ],
-     "mileDrawn": 360
+     "mileDrawn": 343
     }
    }
   ],
@@ -295,34 +295,35 @@
    "p0": 1144
   },
   "st7": {
-   "ko": 459,
+   "ko": 473,
    "waves": [
-    11
+    12,
+    9
    ],
-   "hits": 1,
+   "hits": 0,
    "ticks": 1500,
    "samples": 1500,
    "maxAlive": 28,
-   "avgAlive": 18.77,
+   "avgAlive": 19.24,
    "maxAttackers": 8,
-   "avgAttackers": 2.03,
+   "avgAttackers": 1.4,
    "emptyPct": 2.1,
    "battleTicks": 1500,
-   "battleAvgAlive": 18.77,
-   "battleAvgAttackers": 2.03
+   "battleAvgAlive": 19.24,
+   "battleAvgAttackers": 1.4
   },
   "scaling": {
    "before": {
-    "JP_GUNNER": 20455,
-    "RONIN": 24546,
-    "SAMURAI": 39546,
-    "YARI": 28637
+    "JP_GUNNER": 3048,
+    "RONIN": 3657,
+    "SAMURAI": 5892,
+    "YARI": 4267
    },
    "afterSample": [
     {
      "unit": "YARI",
-     "hp": 28637,
-     "maxHp": 28637,
+     "hp": 4267,
+     "maxHp": 4267,
      "dmg": 1.126,
      "dmg0": 2.681,
      "tactic": "pike",
@@ -333,8 +334,8 @@
     },
     {
      "unit": "JP_GUNNER",
-     "hp": 20455,
-     "maxHp": 20455,
+     "hp": 3048,
+     "maxHp": 3048,
      "dmg": 1.024,
      "dmg0": 2.438,
      "tactic": "ranged",
@@ -345,8 +346,8 @@
     },
     {
      "unit": "RONIN",
-     "hp": 24546,
-     "maxHp": 24546,
+     "hp": 3657,
+     "maxHp": 3657,
      "dmg": 0.594,
      "dmg0": 1.414,
      "tactic": "rusher",
@@ -357,8 +358,8 @@
     },
     {
      "unit": "SAMURAI",
-     "hp": 39546,
-     "maxHp": 39546,
+     "hp": 5892,
+     "maxHp": 5892,
      "dmg": 1.638,
      "dmg0": 3.9,
      "tactic": "heavy",
@@ -368,10 +369,10 @@
      "powerF": 1
     }
    ],
-   "heroHitBefore": 9981,
-   "heroHitAfter": 10465,
+   "heroHitBefore": 1487,
+   "heroHitAfter": 1971,
    "hitsToKillBefore": 2.01,
-   "hitsToKillAfter": 1.91,
+   "hitsToKillAfter": 1.51,
    "powerF": [
     1,
     1,
@@ -387,7 +388,7 @@
      "k": 0,
      "x": 2330,
      "n": 0,
-     "tick": 2185,
+     "tick": 1739,
      "r41": "rest"
     },
     {
@@ -396,7 +397,7 @@
      "k": 1,
      "x": 2739,
      "n": 0,
-     "tick": 2193,
+     "tick": 1747,
      "r41": "rest"
     }
    ],
@@ -407,7 +408,7 @@
     "k": 1,
     "warn": null,
     "text": "📜 660년 황산벌 — 김유신의 신라군과 계백의 백제 결사대 5천이 맞섰어요. 화랑 관창의 용기가 신라군을 일으켰지요.",
-    "tick": 2193,
+    "tick": 1747,
     "r41": "rest"
    }
   },
@@ -500,7 +501,7 @@
   },
   "retry": {
    "ok": true,
-   "ms": 825,
+   "ms": 806,
    "tried": 2,
    "recovered": 1,
    "giveUp": false,
@@ -523,7 +524,7 @@
    "rushes": 12,
    "sig": {
     "kind": "hwangryong",
-    "tick": 7172,
+    "tick": 4721,
     "stage": 3
    },
    "sigLog": [
@@ -542,16 +543,16 @@
    ],
    "punch": {
     "lvl": 3,
-    "tick": 7172
+    "tick": 4721
    },
    "poolDrawn": 780
   },
   "ult": {
    "count": 1,
-   "drawn": 89
+   "drawn": 85
   },
   "ko": {
-   "ko": 510,
+   "ko": 523,
    "mile": [
     50,
     100,
@@ -559,7 +560,7 @@
     300,
     500
    ],
-   "mileDrawn": 360
+   "mileDrawn": 343
   },
   "pass": true,
   "failed": []
@@ -569,6 +570,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1450,
- "sec": 337.3
+ "responses": 1408,
+ "sec": 232.7
 }

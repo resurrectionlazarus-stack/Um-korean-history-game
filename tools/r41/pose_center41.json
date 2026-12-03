@@ -10,7 +10,7 @@
   "st08_yangheonsu": { "atk1": 232, "atk2": 222, "hit": 245, "atk_prep": 205, "atk3": 228, "atk4_heavy": 225, "atk5_fin": 262, "air_atk": 285, "ult_cast": 222 },
   "st09_eojaeyeon_h": { "atk1": 255, "atk2": 233, "hit": 233, "atk_prep": 224, "atk3": 225, "atk4_heavy": 255, "atk5_fin": 206, "air_atk": 268, "ult_cast": 237 },
   "st10_hongbeomdo": { "atk1": 175, "atk2": 355, "hit": 229, "atk_prep": 220, "atk3": 255, "atk4_heavy": 310, "atk5_fin": 210, "air_atk": 300, "ult_cast": 242 },
-  "st11_kimwonbong": { "atk1": 264, "atk2": 275, "hit": 235, "atk_prep": 256, "atk3": 252, "atk4_heavy": 242, "atk5_fin": 255, "air_atk": 292, "ult_cast": 253 }
+  "st11_kimwonbong": { "atk1": 264, "atk2": 275, "hit": 235, "atk_prep": 256, "atk3": 252, "atk4_heavy": 242, "atk5_fin": 255, "air_atk": 292, "ult_cast": 253, "slide": 225, "crossfire": 245 }
  },
  "fix": {
   "note": "원화 조각이 이웃 그림에 들어가 있을 때 굽는 순간 제자리에 붙이는 표(원본 파일은 그대로). src = 조각이 들어 있는 그림의 사각형 [x, y, w, h] · dst = 붙일 자리 [x, y] · under = 몸 그림 아래에 깐다. 289장 묶음의 2건(홍범도 hit 의 머리 · 양헌수 atk1 의 앞팔)은 R41-Patch-24 가 온전한 그림으로 바꿔 보내 지웠다(붙이면 머리 · 팔이 두 겹이 된다). 이웃 그림(홍범도 atk1 · 양헌수 atk2)에 남은 조각은 measure41.py 의 ERASE_FILES 가 계속 지운다."

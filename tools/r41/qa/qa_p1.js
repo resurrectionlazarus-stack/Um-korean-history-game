@@ -47,6 +47,8 @@ if (on(2)) {
     const t0 = Date.now(); while (Date.now() - t0 < 12000 && T.state() !== "PLAYING") { await T.frames(4); await T.sleep(50); }
     const tk = G().tick; await T.ticks(14); await T.frames(8);
     const el = document.querySelector('[data-testid="hud-ko"]');
+    // P5-E: a kill credited by a dying enemy in the last ticks lands after the HUD refresh — give it up to 6 more refresh periods
+    for (let i = 0; i < 6 && el && +el.dataset.ko !== G().stats.ko; i++) { await T.ticks(6); await T.frames(4); }
     chk("K.O. HUD drawn (top-right emblem shows the count)", r.koDrawn > 0 && !!el && G().tick - tk >= 6 && +el.dataset.ko === G().stats.ko && G().stats.ko >= r.ko, { koDrawn: r.koDrawn, dom: el && el.dataset.ko, ko: G().stats.ko, atSampleEnd: r.ko, ticks: G().tick - tk, state: T.state() }); }
   chk("ink ribbons drawn", r.inkDrawn > 0 && r.inkCount > 0, { ink: r.inkCount, drawn: r.inkDrawn });
 }

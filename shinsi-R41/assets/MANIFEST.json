@@ -6828,16 +6828,22 @@
    "r40": "R40-Final-Master-220"
   },
   "assets/hero/st09_kimjwajin_idle.webp": {
+   "category": "hero",
+   "purpose": "ST.10 김좌진 남색 코트 통일 대기 포즈 (권총 파지, 칼 배제)",
    "size": "512x512",
-   "bytes": 32690,
-   "kind": "hero",
-   "pose": "idle",
-   "alpha": true,
    "groundY": 470,
    "bottomOpaqueY": 469,
    "facing": "right",
+   "gx": 208,
+   "gy": 286,
+   "bytes": 24428,
+   "kind": "hero",
+   "alpha": true,
+   "pose": "idle",
    "tone": "hero_bright",
-   "r40": "R40-Final-Master-220"
+   "r41": "R41-Final-Art-30",
+   "from": "assets/hero/st10_kimjwajin_idle.webp",
+   "replaces": "R40-Final-Master-220"
   },
   "assets/hero/st09_kimjwajin_point.webp": {
    "size": "512x512",
@@ -11499,19 +11505,6 @@
    "alpha": true,
    "r41": "R41-Patch-24-DokkaebiBlue"
   },
-  "assets/fx/r41_ultfx_wanggeon_dragon.webp": {
-   "category": "fx",
-   "pose": "ultfx",
-   "size": "768x512",
-   "groundY": null,
-   "bottomOpaqueY": 501,
-   "facing": "right",
-   "bytes": 123822,
-   "tone": "fx_ult",
-   "kind": "fx",
-   "alpha": true,
-   "r41": "R41-Patch-24-DokkaebiBlue"
-  },
   "assets/fx/r41_ultfx_cheok_dragonfang.webp": {
    "category": "fx",
    "pose": "ultfx",
@@ -11524,6 +11517,381 @@
    "kind": "fx",
    "alpha": true,
    "r41": "R41-Patch-24-DokkaebiBlue"
+  },
+  "assets/bg/bg_st12_byeongin.webp": {
+   "category": "bg",
+   "purpose": "ST.12 1866 병인양요 정족산성 전장 배경",
+   "size": "1920x1080",
+   "groundY": 670,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 310776,
+   "kind": "bg",
+   "horizonY": 670,
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/bg/bg_st12_shinmi.webp": {
+   "category": "bg",
+   "purpose": "ST.12 1871 신미양요 초지진·광성보 해안 포대 배경",
+   "size": "1920x1080",
+   "groundY": 670,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 326018,
+   "kind": "bg",
+   "horizonY": 670,
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/bg/bg_st09_gando.webp": {
+   "category": "bg",
+   "purpose": "ST.09 1920 간도 봉오동·청산리 협곡 배경",
+   "size": "1920x1080",
+   "groundY": 670,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 283764,
+   "kind": "bg",
+   "horizonY": 670,
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_liberation_01.webp": {
+   "category": "cine",
+   "purpose": "1945.8.15 경성의 새벽 엔딩 컷신 1",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 391904,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_liberation_02.webp": {
+   "category": "cine",
+   "purpose": "1945.8.15 광복 민중과 태극기 엔딩 컷신 2",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 413146,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_tribute_taegeuk.webp": {
+   "category": "cine",
+   "purpose": "헌사 자막 배경용 어둠 속 태극기",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 130428,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_open_st01.webp": {
+   "category": "cine",
+   "purpose": "ST.01 석장리 구석기 대사냥 오프닝",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 272650,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_open_st07.webp": {
+   "category": "cine",
+   "purpose": "ST.07 1592 부산진·동래성 침략과 권율 출진 오프닝",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 418804,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_open_st11.webp": {
+   "category": "cine",
+   "purpose": "ST.11 호란 눈보라 속 남한산성과 임경업 오프닝",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 457712,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_open_st12.webp": {
+   "category": "cine",
+   "purpose": "ST.12 양요 안개 낀 강화 해협 조선 포수 오프닝",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 403570,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_open_st08.webp": {
+   "category": "cine",
+   "purpose": "ST.08 1894 고부·백산 동학 농민군과 전봉준 오프닝",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 486586,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_open_st09.webp": {
+   "category": "cine",
+   "purpose": "ST.09 1920 간도 숲속 매복 홍범도와 대한독립군 오프닝",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 396692,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_open_st10.webp": {
+   "category": "cine",
+   "purpose": "ST.10 의열단~광복군 어둠 속 경성의 김원봉 오프닝",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 213366,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_end_st01.webp": {
+   "category": "cine",
+   "purpose": "ST.01 빗살무늬 마을 위 청동기 새벽 엔딩",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 375026,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_end_st02.webp": {
+   "category": "cine",
+   "purpose": "ST.02 왕검성 항전 뒤 삼국 시대 여명 엔딩",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 422534,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_end_st03.webp": {
+   "category": "cine",
+   "purpose": "ST.03 676 매소성·기벌포 승리 후 삼국 통일 엔딩",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 342186,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_cine_gongsan_sacrifice.webp": {
+   "category": "cine",
+   "purpose": "927 공산전투 왕건 어의 대역 신숭겸 장군 최후",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 432126,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_cine_gochang.webp": {
+   "category": "cine",
+   "purpose": "930 고창전투 고려 왕건군 설욕 대승",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 343288,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_cine_gwibu.webp": {
+   "category": "cine",
+   "purpose": "935 금산사 탈출 견훤의 왕건 귀부",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 275384,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_cine_seohui_win.webp": {
+   "category": "cine",
+   "purpose": "993 서희 강동 6주 외교 담판 승리",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 432794,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_cine_seohui_end.webp": {
+   "category": "cine",
+   "purpose": "993 담판 위기 압록강 도하 거란 대군",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 364884,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_cine_bridge230.webp": {
+   "category": "cine",
+   "purpose": "1637 삼전도에서 1866 강화 해협 230년 시대 전환",
+   "size": "1920x1080",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 346258,
+   "kind": "cine",
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/fx/r41_ultfx_wanggeon_unify.webp": {
+   "category": "fx",
+   "purpose": "왕건 전용 필살 대형 FX (용 배제, 천명 금청 수묵 파동·군진 깃발)",
+   "size": "768x512",
+   "groundY": null,
+   "bottomOpaqueY": 452,
+   "facing": "right",
+   "bytes": 118382,
+   "kind": "fx",
+   "alpha": true,
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/fx/r41_cutin_cheok.webp": {
+   "category": "fx",
+   "purpose": "척준경 전용 필살 컷인 배너 (푸른 도깨비불 안광)",
+   "size": "1280x260",
+   "groundY": null,
+   "bottomOpaqueY": null,
+   "facing": "scene",
+   "bytes": 139626,
+   "kind": "fx",
+   "alpha": true,
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/hero/st11_kimwonbong_slide.webp": {
+   "category": "hero",
+   "purpose": "ST.11 김원봉 낮은 슬라이드 쌍권총 사격",
+   "size": "512x512",
+   "groundY": 470,
+   "bottomOpaqueY": 469,
+   "facing": "right",
+   "gx": 377,
+   "gy": 210,
+   "bytes": 29126,
+   "gxPack": 318,
+   "gyPack": 256,
+   "handSrc": "hand",
+   "hand2": [
+    310,
+    217
+   ],
+   "muz41": [
+    [
+     435,
+     189
+    ],
+    [
+     367,
+     193
+    ]
+   ],
+   "dir41": [
+    1,
+    1
+   ],
+   "kind": "hero",
+   "alpha": true,
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/hero/st11_kimwonbong_crossfire.webp": {
+   "category": "hero",
+   "purpose": "ST.11 김원봉 양팔 교차 쌍권총 연사",
+   "size": "512x512",
+   "groundY": 470,
+   "bottomOpaqueY": 469,
+   "facing": "right",
+   "gx": 335,
+   "gy": 119,
+   "bytes": 26608,
+   "gxPack": 315,
+   "gyPack": 178,
+   "handSrc": "hand",
+   "hand2": [
+    245,
+    166
+   ],
+   "muz41": [
+    [
+     388,
+     98
+    ],
+    [
+     191,
+     165
+    ]
+   ],
+   "dir41": [
+    1,
+    -1
+   ],
+   "kind": "hero",
+   "alpha": true,
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/fx/r41_fx_kimwonbong_shot.webp": {
+   "category": "fx",
+   "purpose": "김원봉 절제된 총구 섬광·은금 탄궤선·화약 연기 FX",
+   "size": "512x512",
+   "groundY": null,
+   "bottomOpaqueY": 411,
+   "facing": "right",
+   "bytes": 48874,
+   "kind": "fx",
+   "alpha": true,
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/mob/st08_gatling_move1.webp": {
+   "category": "mob",
+   "purpose": "우금치 이동식 개틀링 기관포 부대 전진 1",
+   "size": "512x512",
+   "groundY": 470,
+   "bottomOpaqueY": 469,
+   "facing": "right",
+   "bytes": 44438,
+   "kind": "mob",
+   "alpha": true,
+   "r41": "R41-Final-Art-30"
+  },
+  "assets/mob/st08_gatling_move2.webp": {
+   "category": "mob",
+   "purpose": "우금치 이동식 개틀링 기관포 부대 전진 2",
+   "size": "512x512",
+   "groundY": 470,
+   "bottomOpaqueY": 469,
+   "facing": "right",
+   "bytes": 42802,
+   "kind": "mob",
+   "alpha": true,
+   "r41": "R41-Final-Art-30"
   }
  },
  "r24HeroFileCount": 14,
@@ -11710,13 +12078,13 @@
   "naming": "st{NN}_ = 스테이지 전용(tools/r40 R40_STAGE_ART 가 읽는다) · r40_ = 공통 컷신/이펙트 · era5_hero_run* = 권율 달리기"
  },
  "r41": {
-  "note": "R41 AAA — 미술팀 R41 마스터 아트 289장(새 파일 274 + R40 리터치 15) + 패치 R41-Patch-24-DokkaebiBlue 24장(R41 원화 교체 14 + 새 파일 10) = 아트 299장 + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json",
+  "note": "R41 AAA — 미술팀 R41 마스터 아트 289장(새 파일 274 + R40 리터치 15) + 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 53장(원화 교체 15 + 새 파일 38) = 아트 328장 + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json · 최종 아트 R41-Final-Art-30 30장(교체 1 · 추가 29) · 대체되어 지운 원화 1장",
   "pack": "R41-Ultimate-289",
   "bgm": 12,
-  "art": 299,
-  "totalFiles": 1028,
-  "artNew": 284,
-  "retouched": 15,
+  "art": 328,
+  "totalFiles": 1056,
+  "artNew": 312,
+  "retouched": 16,
   "poseDX": {
    "era3_hero": {
     "atk_prep": 1,
@@ -11833,6 +12201,8 @@
     "atk5_fin": -17,
     "air_atk": -54,
     "ult_cast": -15,
+    "slide": 13,
+    "crossfire": -7,
     "run": 0,
     "run2": 5,
     "run3": 5,
@@ -12575,7 +12945,9 @@
       75,
       83,
       212
-     ]
+     ],
+     "slide": null,
+     "crossfire": null
     },
     "src": {
      "idle": "hand",
@@ -12595,16 +12967,30 @@
      "atk4_heavy": "hand",
      "atk5_fin": "hand",
      "air_atk": "hand",
-     "ult_cast": "hand"
+     "ult_cast": "hand",
+     "slide": "hidden",
+     "crossfire": "hidden"
     }
    }
   },
   "patch": {
-   "name": "R41-Patch-24-DokkaebiBlue",
-   "files": 24,
-   "replaced": 14,
-   "added": 10,
+   "name": "R41-Patch-24-DokkaebiBlue · R41-Final-Art-30",
+   "files": 53,
+   "replaced": 15,
+   "added": 38,
    "base": 289
+  },
+  "final": {
+   "name": "R41-Final-Art-30",
+   "files": 30,
+   "replaced": 1,
+   "added": 29,
+   "removed": [
+    "assets/fx/r41_ultfx_wanggeon_dragon.webp"
+   ],
+   "remap": {
+    "assets/hero/st10_kimjwajin_idle.webp": "assets/hero/st09_kimjwajin_idle.webp"
+   }
   }
  }
 }

@@ -1,7 +1,25 @@
 {
  "pack": "R41-Ultimate-289",
- "count": 311,
+ "count": 340,
  "files": {
+  "assets/bg/bg_st09_gando.webp": {
+   "sha256": "7b47d493122985d4075014821c3c0ff92ded813e80a14fe81e4f888ae7646a3d",
+   "bytes": 283764,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/bg/bg_st12_byeongin.webp": {
+   "sha256": "8cb801f13619af5e766e75e36ad546643717088efd1f69aba8a7058fdaa1572b",
+   "bytes": 310776,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/bg/bg_st12_shinmi.webp": {
+   "sha256": "75233f61d792cb6388c295d6000e7f258e1b7f13edeb458683ef603748b66959",
+   "bytes": 326018,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
   "assets/bg/st04_bg_cheonmun.webp": {
    "sha256": "ff1b3ba7547bcf0b79eb646860976489cf0f4118f12e9d10a08c4387283820ac",
    "bytes": 474102,
@@ -187,6 +205,42 @@
    "bytes": 609318,
    "size": "1920x1080"
   },
+  "assets/cine/r41_cine_bridge230.webp": {
+   "sha256": "c7ade546a2a9f289cc9262c4801f3690b39edcdb3cee636520139b80b7680af0",
+   "bytes": 346258,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_cine_gochang.webp": {
+   "sha256": "9145b4a210b0a27102196ede09cdd4384051608c863c58e758be15aeb51c6678",
+   "bytes": 343288,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_cine_gongsan_sacrifice.webp": {
+   "sha256": "91fa48436a35aa31606b10e2bb204b5bf6efb192a8a9f6e2cdc10525be346072",
+   "bytes": 432126,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_cine_gwibu.webp": {
+   "sha256": "88dc874753b022bf45705e5b8d6fa9322dad3276ab46c3f1fb2a45f380338323",
+   "bytes": 275384,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_cine_seohui_end.webp": {
+   "sha256": "7539811f1fa55b7785c0ff06b161e25463a086f1875d4df265f72d5815c525f5",
+   "bytes": 364884,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_cine_seohui_win.webp": {
+   "sha256": "25d8af5d8ac21a2cd92465cb46a1556efc3ee338dcd24a785658096e81762ce3",
+   "bytes": 432794,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
   "assets/cine/r41_daeyaseong_01.webp": {
    "sha256": "07bebb2cffe107250198bc8a95293aa4edeaf67a40ee03ea3697049d79abbc7a",
    "bytes": 670164,
@@ -196,6 +250,24 @@
    "sha256": "d6201014d5b83decabdd05a0f6f37a32088773019865d188a63e579dfbd14cca",
    "bytes": 517722,
    "size": "1920x1080"
+  },
+  "assets/cine/r41_end_st01.webp": {
+   "sha256": "b33e88d6a14dadd795d3b97ff7b27d60bb52dc86f558e6f075ccb2a2246aafca",
+   "bytes": 375026,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_end_st02.webp": {
+   "sha256": "5a65a65165ac53d5c0fc142d31e3191a74ea4775071671f2d8049795628e3878",
+   "bytes": 422534,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_end_st03.webp": {
+   "sha256": "897751e7bcdfacb7d7470ccb037c555d84f93ee024ce5d5e01afd5860d75f71f",
+   "bytes": 342186,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
   },
   "assets/cine/r41_imjin_despair_01.webp": {
    "sha256": "c98d640d312825f08d0e618e59a18428e3711b70de02f69abffa7322b755ee2e",
@@ -211,6 +283,60 @@
    "sha256": "d44c5b52556b7afcc13d7d5281b2aa2655f314c1b1c72a49a4fa29833d928179",
    "bytes": 612524,
    "size": "1920x1080"
+  },
+  "assets/cine/r41_liberation_01.webp": {
+   "sha256": "f7d356d0fb45599fedaf9bf58136c997f8c5a057924cba0fdeb29416fb02ebde",
+   "bytes": 391904,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_liberation_02.webp": {
+   "sha256": "eba3375082c3abccc936af0e574bafe8a7fd642fd0b35f2453864d47aaf7e141",
+   "bytes": 413146,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_open_st01.webp": {
+   "sha256": "443c56837262290303a764bccd4bcd09b27f4bde2306f137eda886676bab8e09",
+   "bytes": 272650,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_open_st07.webp": {
+   "sha256": "67f7fe332830a6614b92a8a3c22253221b1351ed7dd92990fc79a9f5334dd254",
+   "bytes": 418804,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_open_st08.webp": {
+   "sha256": "56330b086a6eebcf34366ed6abc3cb98441ff44a6cf0e67e07c2a918f0ae1358",
+   "bytes": 486586,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_open_st09.webp": {
+   "sha256": "a314a6a086b88fbd3a258e2216905bf70f7d9f4b47a68071156e52de0e443591",
+   "bytes": 396692,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_open_st10.webp": {
+   "sha256": "274ded2b9ff9b57f361574c3814885030468c6455ba61ae5888cf2281f2009a0",
+   "bytes": 213366,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_open_st11.webp": {
+   "sha256": "de1c6bea7c1e493e38ac90b1f03dbc4cb0637bdae72b87313583f5138c3ef4d5",
+   "bytes": 457712,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/cine/r41_open_st12.webp": {
+   "sha256": "0d5e7e0da847e51db58be19ad5db6968377758c36823a09addf67e672f727302",
+   "bytes": 403570,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
   },
   "assets/cine/r41_samgukyusa_01.webp": {
    "sha256": "93e4ee2dba887695b2b44e3e3b188363ddad70ff55277361451fc51627660757",
@@ -231,6 +357,12 @@
    "sha256": "3fafb5ef2ea7d98e91aa4438c84b5e9eb125b343a1f4c9caadf1c781b97a5450",
    "bytes": 625214,
    "size": "1920x1080"
+  },
+  "assets/cine/r41_tribute_taegeuk.webp": {
+   "sha256": "e93307f39330508fd9cd16de8184c151ca0ca1868bf2cb2e818b623999120559",
+   "bytes": 130428,
+   "size": "1920x1080",
+   "patch": "R41-Final-Art-30"
   },
   "assets/cine/r41_yisunsin_01.webp": {
    "sha256": "65e817f16ccb855cbcbefaa05cd7c19ad98cbd2004163e704a56d97f88ea8cca",
@@ -276,6 +408,12 @@
    "sha256": "1e6d8d7c4ad31443e31e643c602fcbccc8c79ef2d37c95324deb1659a553d85a",
    "bytes": 164144,
    "size": "1280x260"
+  },
+  "assets/fx/r41_cutin_cheok.webp": {
+   "sha256": "1270d520b7664c87007cf11fd0400712f7221165ce15887808e54113df79eaef",
+   "bytes": 139626,
+   "size": "1280x260",
+   "patch": "R41-Final-Art-30"
   },
   "assets/fx/r41_cutin_daejoyeong.webp": {
    "sha256": "efa75961b2be487a58529ad0e20c2ffc6c388e7f9e049cc606d77183ec203932",
@@ -371,6 +509,12 @@
    "bytes": 58660,
    "size": "512x512"
   },
+  "assets/fx/r41_fx_kimwonbong_shot.webp": {
+   "sha256": "50a1f321e924fae708369b09eee4c4ae7f8ae2a2d40fb6b49d34b8cb9f76053b",
+   "bytes": 48874,
+   "size": "512x512",
+   "patch": "R41-Final-Art-30"
+  },
   "assets/fx/r41_fx_wanggeon_combo3.webp": {
    "sha256": "dfa462d43b4dcc276aceadf98f6978a7e0c5405a921e555038b975b72e602935",
    "bytes": 36638,
@@ -451,11 +595,11 @@
    "bytes": 119458,
    "size": "768x512"
   },
-  "assets/fx/r41_ultfx_wanggeon_dragon.webp": {
-   "sha256": "e54eb3e43d79b61f311e64f1e4ac9027afad4bc536db55b46c1971960832fe63",
-   "bytes": 123822,
+  "assets/fx/r41_ultfx_wanggeon_unify.webp": {
+   "sha256": "e96d6cefa14cac5558749d0126757545cb1d9ab0399c83607238e1cc94c3f2e1",
+   "bytes": 118382,
    "size": "768x512",
-   "patch": "R41-Patch-24-DokkaebiBlue"
+   "patch": "R41-Final-Art-30"
   },
   "assets/fx/st08_gatling_idle.webp": {
    "sha256": "97939ca4c7f62d3f8a8000d9974fd755b7021b67f203efc6646dde6f20b0cee3",
@@ -950,6 +1094,22 @@
    "bytes": 52684,
    "size": "512x512"
   },
+  "assets/hero/st09_kimjwajin_idle.webp": {
+   "sha256": "11f53394171af2379ddfb4ef0819660cf7f72aca7e26cc98e52b8b7c4b08d82a",
+   "bytes": 24428,
+   "size": "512x512",
+   "patch": "R41-Final-Art-30",
+   "was": {
+    "sha256": "8b703d73496d775118a993456f0b5b244ff9fef8e12ae4a2e9857693224decf6",
+    "bytes": 32690,
+    "pack": "R40-Final-Master-220"
+   },
+   "retouch": {
+    "was": "8b703d73496d775118a993456f0b5b244ff9fef8e12ae4a2e9857693224decf6",
+    "wasBytes": 32690
+   },
+   "from": "assets/hero/st10_kimjwajin_idle.webp"
+  },
   "assets/hero/st09_kimjwajin_shoot.webp": {
    "sha256": "592eaa41a0538029e15bb41354e110986157e7b6f03bedfbf7d55680e4599013",
    "bytes": 27112,
@@ -1091,6 +1251,12 @@
    "bytes": 28336,
    "size": "512x512"
   },
+  "assets/hero/st11_kimwonbong_crossfire.webp": {
+   "sha256": "64f47bbd16ae4844cbfb434476630d2c6be944583dba183112f5628fe180eb41",
+   "bytes": 26608,
+   "size": "512x512",
+   "patch": "R41-Final-Art-30"
+  },
   "assets/hero/st11_kimwonbong_hit.webp": {
    "sha256": "e5f753b328428b99656af2404caf5708963a22448d2f03b518e8978d426c15c1",
    "bytes": 37350,
@@ -1140,6 +1306,12 @@
    "sha256": "3f9acde9bf83defd0a0a55a8eaeaac545ded3ac5e9cbef5325f73f2708dee82b",
    "bytes": 34516,
    "size": "512x512"
+  },
+  "assets/hero/st11_kimwonbong_slide.webp": {
+   "sha256": "38a10e1dd50c03699bdee6a0f9833b1a9703da70dd51d20b43c3cc3a9e74e5d1",
+   "bytes": 29126,
+   "size": "512x512",
+   "patch": "R41-Final-Art-30"
   },
   "assets/hero/st11_kimwonbong_ult_cast.webp": {
    "sha256": "fd40ddc9317d653fe04f4e41f28d159d48b8deecf89df2ba0c0e75433f08d1be",
@@ -1283,6 +1455,18 @@
     "was": "9fc4f7c8e0c3bc5e972a61901f71d2c65e4a2911328822d717c9bb8374dae8e3",
     "wasBytes": 55110
    }
+  },
+  "assets/mob/st08_gatling_move1.webp": {
+   "sha256": "d432428ee1cab9c7ae2f71a1d4bb6e99a193e327ba93b1659aca398796866ed8",
+   "bytes": 44438,
+   "size": "512x512",
+   "patch": "R41-Final-Art-30"
+  },
+  "assets/mob/st08_gatling_move2.webp": {
+   "sha256": "fe582b1bcb48815f45be4233c4f6a382271a77f099a58a0154030fa73b47d5e0",
+   "bytes": 42802,
+   "size": "512x512",
+   "patch": "R41-Final-Art-30"
   },
   "assets/mob/st08_nongmin_a_atk.webp": {
    "sha256": "7566004a43c695fe53eb8a305a582e0359b28f1d656a23357575a7b5d6e1f32d",
@@ -1718,6 +1902,19 @@
    "added": 10,
    "source": "SHINSI_R41_PATCH_24 (1).zip",
    "sha256": "7e1c84c8715b4c32a1ab4fc265f18adf0298f01ee1e66d91e1456affb7e36d8b"
+  },
+  {
+   "name": "R41-Final-Art-30",
+   "files": 30,
+   "replaced": 1,
+   "added": 29,
+   "removed": [
+    "assets/fx/r41_ultfx_wanggeon_dragon.webp"
+   ],
+   "remap": {
+    "assets/hero/st10_kimjwajin_idle.webp": "assets/hero/st09_kimjwajin_idle.webp"
+   },
+   "source": "_incoming_final30"
   }
  ]
 }

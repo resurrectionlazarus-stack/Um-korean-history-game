@@ -569,3 +569,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_d(B)
+    # P5-E(최종 통합 — 30장 풀팩 · 컷씬 / 엔딩 · 배경 · 퀴즈 · 개틀링 · 활시위) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5e.py
+    spec = importlib.util.spec_from_file_location("r41_p5e", os.path.join(HERE, "r41_p5e.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_e(B)
