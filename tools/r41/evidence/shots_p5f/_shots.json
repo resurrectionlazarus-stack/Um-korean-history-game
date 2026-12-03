@@ -1,0 +1,31 @@
+{
+ "shots": {
+  "f01_seohui_mini": {
+   "bytes": 181755,
+   "ret": {
+    "mini": {
+     "art": 50,
+     "ink": 0
+    },
+    "fig": 0
+   }
+  },
+  "f02_seohui_right": {
+   "bytes": 179402,
+   "ret": {
+    "phase": "right"
+   }
+  },
+  "f03_caption_two_lines": {
+   "bytes": 224575,
+   "ret": {
+    "cap": "1894년 1월 고부, 그리고 3월 백산 — 탐관오리의 횡포에 맞서 농민들이 일어섰다.\n'보국안민'의 깃발 아래 녹두장군 전봉준이 앞장선다.\n터치 · Enter = 다음"
+   }
+  }
+ },
+ "errors": {},
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "http4xx": []
+}

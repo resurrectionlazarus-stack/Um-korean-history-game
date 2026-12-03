@@ -1,0 +1,421 @@
+{
+ "script": "qa_p5f_smoke.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.89",
+ "result": {
+  "pass": 14,
+  "total": 14,
+  "fails": [],
+  "checks": [
+   {
+    "name": "레벨업 2회: 차임(buddhaChime) 송출 0 · 낮은 북(thudHeavy) 또는 무음으로",
+    "ok": true,
+    "detail": {
+     "asked": {
+      "coin": 1,
+      "levelup": 2,
+      "orb": 1
+     },
+     "sent": {
+      "whooshBlade": 1,
+      "thudHeavy": 2
+     },
+     "mute": 1
+    }
+   },
+   {
+    "name": "칼 시대(ST.3): 질풍연참 = sword_slash 연사 + 낮은 sword_cut_hit · 합성 R35 타격음(cut*) 0 · 합성 breath 차단",
+    "ok": true,
+    "detail": {
+     "r35same": true,
+     "before": {
+      "slash": 0,
+      "fin": 0,
+      "axe": 0,
+      "mute": 0,
+      "breathCut": 0
+     },
+     "after": {
+      "slash": 7,
+      "fin": 1,
+      "axe": 0,
+      "mute": 0,
+      "breathCut": 1
+     },
+     "eng": {
+      "state": "ready",
+      "loaded": 52,
+      "by": {
+       "sfx_sword_slash": 10,
+       "sfx_hero_effort_heavy": 1,
+       "sfx_sword_cut_hit": 1,
+       "sfx_enemy_katana_hurt": 1
+      }
+     }
+    }
+   },
+   {
+    "name": "1시대(ST.1): 질풍연참 = stone_axe_hit 연사 + stone_axe_heavy · 합성 R35 0",
+    "ok": true,
+    "detail": {
+     "before": {
+      "slash": 7,
+      "fin": 1,
+      "axe": 0,
+      "mute": 0,
+      "breathCut": 1
+     },
+     "after": {
+      "slash": 7,
+      "fin": 1,
+      "axe": 8,
+      "mute": 0,
+      "breathCut": 2
+     },
+     "r35same": true
+    }
+   },
+   {
+    "name": "서희 담판 미니게임: 원화(r41_seohui_02) 바탕으로 그림 · 졸라맨 그리기 0(호출 0회는 빈 함수)",
+    "ok": true,
+    "detail": {
+     "mini": {
+      "art": 40,
+      "ink": 0
+     },
+     "fig": 0,
+     "crowd": 0
+    }
+   },
+   {
+    "name": "자막 줄바꿈: 문장 끝(. · —)에서만 · 최대 두 줄 · '1920. 6' 은 안 끊음",
+    "ok": true,
+    "detail": {
+     "a": "빗살무늬 토기를 빚던 마을 위로 새벽이 밝는다.\n이제 사람들은 청동을 녹여 새로운 도구를 만들기 시작했다 — 청동기 시대가 다가온다.",
+     "b": "1894년 1월 고부, 그리고 3월 백산 — 탐관오리의 횡포에 맞서 농민들이 일어섰다.\n'보국안민'의 깃발 아래 녹두장군 전봉준이 앞장선다.",
+     "c": "1920. 6. 4 삼둔자를 지나 봉오동으로 가는 길이다."
+    }
+   },
+   {
+    "name": "자막 상자 CSS: white-space pre-line · word-break keep-all · line-height 1.6 · 줄바꿈 1개",
+    "ok": true,
+    "detail": {
+     "ws": "pre-line",
+     "wb": "keep-all",
+     "lh": "20.8px",
+     "fs": "13px",
+     "tw": "balance",
+     "text": "빗살무늬 토기를 빚던 마을 위로 새벽이 밝는다.\n이제 사람들은 청동을 녹여 새로운 도구를 만들기 시작했다 — 청동기 시대가 다가온다.\n터치 · Enter = 다음"
+    }
+   },
+   {
+    "name": "ST.1 · ST.2: 4단 = 격파 목표의 50% · 5단 = 80%(전에는 26 · 76격파)",
+    "ok": true,
+    "detail": {
+     "1": {
+      "goal": 132,
+      "k4": 66,
+      "k5": 106,
+      "t4": 53,
+      "t5": 85
+     },
+     "2": {
+      "goal": 182,
+      "k4": 91,
+      "k5": 146,
+      "t4": 73,
+      "t5": 117
+     }
+    }
+   },
+   {
+    "name": "레벨업 회복 계수 0.06",
+    "ok": true,
+    "detail": 0.06
+   },
+   {
+    "name": "수성 중 압박 표 바꿔 끼움(동시 공격 상한 +4) · 조총 일제 사격(빈 줄 두 칸 탄막 좌우 2회) · 창칼 일제 돌격이 되풀이",
+    "ok": true,
+    "detail": {
+     "maxHp": 3200,
+     "dmg30": 26587,
+     "x": 8.31,
+     "at15": [
+      {
+       "sec": 15,
+       "dmg": 7320
+      }
+     ],
+     "hitsCounted": 36,
+     "volley": 6,
+     "shots": 60,
+     "shotHit": 1,
+     "rush": 6,
+     "meat": 0,
+     "heal": 1,
+     "maxAlive": 24,
+     "maxAttacking": 11,
+     "avgAttacking": 8.38,
+     "press": "동래성 수성 — 왜군의 총공세",
+     "maxAtk": 11,
+     "siegeT": 1814
+    }
+   },
+   {
+    "name": "30초 동안 가만히 선 주인공이 받은 피해 ≥ 최대 체력 1배(방심하면 한 번은 쓰러진다)",
+    "ok": true,
+    "detail": {
+     "maxHp": 3200,
+     "dmg30": 26587,
+     "x": 8.31,
+     "at15": [
+      {
+       "sec": 15,
+       "dmg": 7320
+      }
+     ],
+     "hitsCounted": 36,
+     "volley": 6,
+     "shots": 60,
+     "shotHit": 1,
+     "rush": 6,
+     "meat": 0,
+     "heal": 1,
+     "maxAlive": 24,
+     "maxAttacking": 11,
+     "avgAttacking": 8.38,
+     "press": "동래성 수성 — 왜군의 총공세",
+     "maxAtk": 11,
+     "siegeT": 1814
+    }
+   },
+   {
+    "name": "수성 중 레벨업 회복 0 · 고기 드랍 막힘(블록 수 기록)",
+    "ok": true,
+    "detail": {
+     "healBlocked": true,
+     "heal": 1,
+     "meat": 0
+    }
+   },
+   {
+    "name": "OX(ST.9): 지금 스테이지 꼬리표 문항이 먼저 나온다",
+    "ok": true,
+    "detail": [
+     {
+      "id": "R41-OX-6-05-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-R39-6-01-o",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-6-04-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-6-05-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-6-04-o",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-R39-6-04-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-R39-6-01-o",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-R39-6-01-o",
+      "stage41": 9
+     }
+    ]
+   },
+   {
+    "name": "유물 각성 추가 문항: 9[1] 간도 참변 · 10[1] 국내 진공 작전 · 4[1] 해요체",
+    "ok": true,
+    "detail": {
+     "m9": [
+      "1920년 10월 독립군이 청산리 일대에서 일본군을 크게 무찌른 싸움은?",
+      "청산리 대첩 뒤 일본군이 보복으로 간도의 한인 마을을 불태우고 많은 사람을 해친 사건은?"
+     ],
+     "m10": [
+      "1919년 김원봉이 만주 길림에서 만든 항일 무장 단체는?",
+      "1945년 한국광복군이 미국 전략 정보국(OSS)과 함께 준비한 작전은?"
+     ],
+     "m4": [
+      "대조영이 발해를 세우기 직전, 쫓아온 당나라 군대를 크게 물리친 곳은?",
+      "발해를 세운 사람들은 어느 나라의 유민과 말갈 사람들이었나요?"
+     ]
+    }
+   },
+   {
+    "name": "선후 판별 연월: 1894. 1 < 1894. 11 · 1920. 10 > 1920. 6 · 같은 해에 월 없음 = 비교 안 함 · 기원전 < 서기",
+    "ok": true,
+    "detail": [
+     -1,
+     1,
+     null,
+     -1
+    ]
+   }
+  ],
+  "numbers": {
+   "snd": {
+    "asked": {
+     "coin": 1,
+     "levelup": 2,
+     "orb": 1
+    },
+    "sent": {
+     "whooshBlade": 1,
+     "thudHeavy": 2
+    },
+    "mute": 1
+   },
+   "rush2": {
+    "before": {
+     "slash": 0,
+     "fin": 0,
+     "axe": 0,
+     "mute": 0,
+     "breathCut": 0
+    },
+    "after": {
+     "slash": 7,
+     "fin": 1,
+     "axe": 0,
+     "mute": 0,
+     "breathCut": 1
+    },
+    "eng": {
+     "state": "ready",
+     "loaded": 52,
+     "by": {
+      "sfx_sword_slash": 10,
+      "sfx_hero_effort_heavy": 1,
+      "sfx_sword_cut_hit": 1,
+      "sfx_enemy_katana_hurt": 1
+     }
+    }
+   },
+   "mini": {
+    "art": 40,
+    "ink": 0
+   },
+   "cap": {
+    "ws": "pre-line",
+    "wb": "keep-all",
+    "lh": "20.8px",
+    "fs": "13px",
+    "tw": "balance",
+    "text": "빗살무늬 토기를 빚던 마을 위로 새벽이 밝는다.\n이제 사람들은 청동을 녹여 새로운 도구를 만들기 시작했다 — 청동기 시대가 다가온다.\n터치 · Enter = 다음"
+   },
+   "gate": {
+    "1": {
+     "goal": 132,
+     "k4": 66,
+     "k5": 106,
+     "t4": 53,
+     "t5": 85
+    },
+    "2": {
+     "goal": 182,
+     "k4": 91,
+     "k5": 146,
+     "t4": 73,
+     "t5": 117
+    }
+   },
+   "siege": {
+    "maxHp": 3200,
+    "dmg30": 26587,
+    "x": 8.31,
+    "at15": [
+     {
+      "sec": 15,
+      "dmg": 7320
+     }
+    ],
+    "hitsCounted": 36,
+    "volley": 6,
+    "shots": 60,
+    "shotHit": 1,
+    "rush": 6,
+    "meat": 0,
+    "heal": 1,
+    "maxAlive": 24,
+    "maxAttacking": 11,
+    "avgAttacking": 8.38,
+    "press": "동래성 수성 — 왜군의 총공세",
+    "maxAtk": 11,
+    "siegeT": 1814
+   },
+   "quiz": {
+    "ox": [
+     {
+      "id": "R41-OX-6-05-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-R39-6-01-o",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-6-04-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-6-05-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-6-04-o",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-R39-6-04-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-R39-6-01-o",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-R39-6-01-o",
+      "stage41": 9
+     }
+    ],
+    "oxN": 20,
+    "m9": [
+     "1920년 10월 독립군이 청산리 일대에서 일본군을 크게 무찌른 싸움은?",
+     "청산리 대첩 뒤 일본군이 보복으로 간도의 한인 마을을 불태우고 많은 사람을 해친 사건은?"
+    ],
+    "m10": [
+     "1919년 김원봉이 만주 길림에서 만든 항일 무장 단체는?",
+     "1945년 한국광복군이 미국 전략 정보국(OSS)과 함께 준비한 작전은?"
+    ],
+    "pr": [
+     -1,
+     1,
+     null,
+     -1
+    ]
+   }
+  }
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 832,
+ "sec": 118.7
+}

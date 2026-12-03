@@ -1,0 +1,781 @@
+{
+ "script": "qa_p5e_smoke.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.89",
+ "result": {
+  "suite": "qa_p5e_smoke",
+  "pass": 37,
+  "total": 37,
+  "fails": [],
+  "checks": [
+   {
+    "name": "ST.5 필살 이름 = 천명 · 고려 개국 대참격 · 대사 앞머리 교체(삼한을 하나로 없음)",
+    "ok": true,
+    "detail": {
+     "n": "천명 · 고려 개국 대참격",
+     "q": "“하늘의 명이 고려에 있다 — 천명의 깃발 아래 모여라, 이 왕건이 앞장선다!”"
+    }
+   },
+   {
+    "name": "ST.5 팔레트 = 금 · 청(cheonmyeong) · 전용 대형 FX = unify · 맹호(ult2) 묶음 유지 · 옛 용 FX 없음",
+    "ok": true,
+    "detail": {
+     "theme": "cheonmyeong",
+     "ult": "r41_ultfx_wanggeon_unify",
+     "ult2": "r41_ultfx_gyeonhwon_tiger",
+     "ultfx": "wanggeon_unify",
+     "special": [
+      "HEAVEN'S MANDATE!",
+      "👑 시공 일섬 — 천명의 금빛 물결!"
+     ],
+     "ultName": "천명 · 고려 개국 대참격",
+     "ultQuote": "“하늘의 명이 고려에 있다 — 천명의 깃발 아래 모여라, 이 왕건이 앞장선다!”",
+     "roar": 0,
+     "fx": [
+      "r41_ultfx_wanggeon_unify",
+      "r41_fx_wanggeon_combo3",
+      "r41_fx_wanggeon_slash_arc",
+      "r41_fx_wanggeon_combo5",
+      "r41_fx_wanggeon_shock",
+      "r41_ultfx_gyeonhwon_tiger"
+     ]
+    }
+   },
+   {
+    "name": "ST.5 일섬 이름 덮어쓰기(AZURE DRAGON! 차단)",
+    "ok": true,
+    "detail": [
+     "HEAVEN'S MANDATE!",
+     "👑 시공 일섬 — 천명의 금빛 물결!"
+    ]
+   },
+   {
+    "name": "ST.5 필살 소리 = 나팔 + 내려찍기(용 포효 대신) · 필살 FX = unify",
+    "ok": true,
+    "detail": {
+     "roar": [
+      0,
+      1
+     ],
+     "hfx": null
+    }
+   },
+   {
+    "name": "ST.5 중간 서사 원화: 공산(신숭겸) → 고창 → 귀부",
+    "ok": true,
+    "detail": {
+     "gongsan": 6,
+     "gochang": 5,
+     "gwibu": 6
+    }
+   },
+   {
+    "name": "ST.6 컷인 = 척준경 전용(r41_cutin_cheok)",
+    "ok": true,
+    "detail": "cheok"
+   },
+   {
+    "name": "B1 ajibaldo 2번 샷 1.0초 = 활시위 당김(sfx_bow_draw)",
+    "ok": true,
+    "detail": {
+     "b0": {
+      "mute": 0
+     },
+     "b1": {
+      "mute": 0,
+      "sfx_bow_draw": 1
+     }
+    }
+   },
+   {
+    "name": "B2 저격 ready → run = 활시위 당김",
+    "ok": true,
+    "detail": {
+     "b1": {
+      "mute": 0,
+      "sfx_bow_draw": 1
+     },
+     "b2": {
+      "mute": 0,
+      "sfx_bow_draw": 2
+     }
+    }
+   },
+   {
+    "name": "B3 발사(판정) = 활 쏘기(sfx_bow_shoot) · B4 명중 컷씬의 화살 = 활 쏘기",
+    "ok": true,
+    "detail": {
+     "res": "perfect",
+     "b2": {
+      "mute": 0,
+      "sfx_bow_draw": 2
+     },
+     "b3": {
+      "mute": 0,
+      "sfx_bow_draw": 2,
+      "sfx_bow_shoot": 1
+     },
+     "b4": {
+      "mute": 0,
+      "sfx_bow_draw": 2,
+      "sfx_bow_shoot": 2
+     }
+    }
+   },
+   {
+    "name": "저격 묶음에서 비프 이름(alarm · bad · guardUp) 요청 0",
+    "ok": true,
+    "detail": {
+     "asked0": {
+      "coin": 1,
+      "relicAwaken": 5,
+      "ui": 3
+     },
+     "asked1": {
+      "coin": 1,
+      "relicAwaken": 5,
+      "ui": 5
+     }
+    }
+   },
+   {
+    "name": "ST.12 스테이지 묶음에 새 배경 2장(병인 · 신미)",
+    "ok": true,
+    "detail": {
+     "fronts": [
+      "bg_st12_byeongin",
+      "bg_st12_shinmi"
+     ],
+     "plates": [
+      "bg_st12_byeongin",
+      "bg_st12_byeongin",
+      "bg_st12_shinmi",
+      "bg_st12_shinmi"
+     ]
+    }
+   },
+   {
+    "name": "ST.12 구역 0 = 병인양요(정족산성) · 구역 2 = 신미양요(초지진 · 광성보)",
+    "ok": true,
+    "detail": {
+     "z0": {
+      "cur": "bg_st12_byeongin",
+      "prev": null,
+      "a": 1
+     },
+     "z2": {
+      "cur": "bg_st12_shinmi",
+      "prev": null,
+      "a": 1
+     }
+    }
+   },
+   {
+    "name": "ST.9 배경 = 간도 봉오동 · 청산리 협곡(bg_st09_gando)",
+    "ok": true,
+    "detail": {
+     "bg": {
+      "cur": "bg_st09_gando",
+      "prev": null,
+      "a": 1
+     },
+     "fronts": [
+      "bg_st09_gando"
+     ]
+    }
+   },
+   {
+    "name": "ST.8 압박 = 우금치 기관포 엇박자 · 아군 피격 비율 0.55 · 보스 패턴에 gatcmd",
+    "ok": true,
+    "detail": {
+     "press": "우금치 기관포 엇박자"
+    }
+   },
+   {
+    "name": "ST.8 우금치 진지 2 · aggroMg 0.55",
+    "ok": true,
+    "detail": {
+     "gat": [
+      {
+       "unit": "GATLING",
+       "x": 9480,
+       "z": 372,
+       "mv": false,
+       "set": -1,
+       "busy": 80,
+       "fire": null,
+       "frame": "idle",
+       "dead": false
+      },
+      {
+       "unit": "GATLING",
+       "x": 9450,
+       "z": 468,
+       "mv": false,
+       "set": -1,
+       "busy": 84,
+       "fire": null,
+       "frame": "idle",
+       "dead": false
+      }
+     ],
+     "aggro": 0.55
+    }
+   },
+   {
+    "name": "G1 난사 = 60 ~ 72틱 쓸어 쏘기 15 ~ 18발(예고선 부채꼴)",
+    "ok": true,
+    "detail": {
+     "unit": "GATLING",
+     "x": 9480,
+     "z": 372,
+     "mv": false,
+     "set": -1,
+     "busy": 41,
+     "fire": {
+      "n": 1,
+      "N": 16,
+      "T": 64,
+      "sw": true
+     },
+     "frame": "idle",
+     "dead": false
+    }
+   },
+   {
+    "name": "G1 · G2 실제 발사 수 · 엇박자",
+    "ok": true,
+    "detail": {
+     "bursts": 3,
+     "shots": 34,
+     "stagger": 1,
+     "hazard": 1,
+     "nest3": 0,
+     "mobile": 0,
+     "set": 0,
+     "cmd": 0
+    }
+   },
+   {
+    "name": "G4 필드 위험물 = 기관포 일렬 소사(MG 6)",
+    "ok": true,
+    "detail": [
+     "MG",
+     "MG",
+     "MG",
+     "MG",
+     "MG",
+     "MG"
+    ]
+   },
+   {
+    "name": "G3 셋째 진지 · G6 이동식 포대 등장(끌고 오는 그림 move1 / move2)",
+    "ok": true,
+    "detail": {
+     "mg": {
+      "bursts": 3,
+      "shots": 37,
+      "stagger": 1,
+      "hazard": 2,
+      "nest3": 1,
+      "mobile": 2,
+      "set": 0,
+      "cmd": 0
+     },
+     "gat": [
+      {
+       "unit": "GATLING",
+       "x": 9480,
+       "z": 372,
+       "mv": false,
+       "set": -1,
+       "busy": 24,
+       "fire": {
+        "n": 5,
+        "N": 17,
+        "T": 68,
+        "sw": true
+       },
+       "frame": "fire",
+       "dead": false
+      },
+      {
+       "unit": "GATLING",
+       "x": 9450,
+       "z": 473,
+       "mv": false,
+       "set": -1,
+       "busy": 0,
+       "fire": null,
+       "frame": "idle",
+       "dead": false
+      },
+      {
+       "unit": "GATLING",
+       "x": 9390,
+       "z": 424,
+       "mv": false,
+       "set": -1,
+       "busy": 0,
+       "fire": null,
+       "frame": "idle",
+       "dead": false
+      },
+      {
+       "unit": "GATLING",
+       "x": 9527,
+       "z": 396,
+       "mv": true,
+       "set": 0,
+       "busy": 1,
+       "fire": null,
+       "frame": "move1",
+       "dead": false
+      },
+      {
+       "unit": "GATLING",
+       "x": 9529,
+       "z": 440,
+       "mv": true,
+       "set": 0,
+       "busy": 1,
+       "fire": null,
+       "frame": "move1",
+       "dead": false
+      }
+     ]
+    }
+   },
+   {
+    "name": "G6 이동식 포대: 밀고 온 뒤 거치(set)",
+    "ok": true,
+    "detail": {
+     "mg": {
+      "bursts": 11,
+      "shots": 169,
+      "stagger": 1,
+      "hazard": 5,
+      "nest3": 1,
+      "mobile": 2,
+      "set": 2,
+      "cmd": 0
+     },
+     "frames": [
+      "move1",
+      "move1"
+     ]
+    }
+   },
+   {
+    "name": "G5 보스 패턴 = 기관포 일제 사격 지휘 포함",
+    "ok": true,
+    "detail": [
+     "slash",
+     "bombard",
+     "gatcmd",
+     "charge",
+     "slash",
+     "stomp"
+    ]
+   },
+   {
+    "name": "G5 지휘 명령 → 진지가 토큰 없이 한꺼번에 사격",
+    "ok": true,
+    "detail": {
+     "cmd": true,
+     "mg": {
+      "bursts": 11,
+      "shots": 169,
+      "stagger": 1,
+      "hazard": 6,
+      "nest3": 1,
+      "mobile": 2,
+      "set": 2,
+      "cmd": 1
+     }
+    }
+   },
+   {
+    "name": "ST.10 김원봉 새 자세 2장(slide · crossfire) 구움 · muz41 · 총구 FX 묶음",
+    "ok": true,
+    "detail": {
+     "slide": 0,
+     "cross": 0,
+     "fx": 0,
+     "muz41": 0,
+     "poses": [
+      "slide",
+      "crossfire"
+     ],
+     "muzT": {
+      "slide": [
+       [
+        435,
+        189
+       ],
+       [
+        367,
+        193
+       ]
+      ],
+      "crossfire": [
+       [
+        388,
+        98
+       ],
+       [
+        191,
+        165
+       ]
+      ]
+     },
+     "fxOn": true,
+     "frame": "idle"
+    }
+   },
+   {
+    "name": "K = 낮은 슬라이드 사격(slide) · 4타 = 교차 연사(crossfire) · 그림 총구에서 발사 · 총구 FX",
+    "ok": true,
+    "detail": {
+     "k0": {
+      "slide": 0,
+      "cross": 0,
+      "fx": 0,
+      "muz41": 0,
+      "poses": [
+       "slide",
+       "crossfire"
+      ],
+      "muzT": {
+       "slide": [
+        [
+         435,
+         189
+        ],
+        [
+         367,
+         193
+        ]
+       ],
+       "crossfire": [
+        [
+         388,
+         98
+        ],
+        [
+         191,
+         165
+        ]
+       ]
+      },
+      "fxOn": true,
+      "frame": "idle"
+     },
+     "k1": {
+      "slide": 1,
+      "cross": 1,
+      "fx": 12,
+      "muz41": 36,
+      "poses": [
+       "slide",
+       "crossfire"
+      ],
+      "muzT": {
+       "slide": [
+        [
+         435,
+         189
+        ],
+        [
+         367,
+         193
+        ]
+       ],
+       "crossfire": [
+        [
+         388,
+         98
+        ],
+        [
+         191,
+         165
+        ]
+       ]
+      },
+      "fxOn": true,
+      "frame": "idle"
+     }
+    }
+   },
+   {
+    "name": "Q1 유물 각성 2지선다: 정답이 A · B 양쪽에 나온다 · 라벨 A / B",
+    "ok": true,
+    "detail": [
+     [
+      [
+       "A",
+       false
+      ],
+      [
+       "B",
+       true
+      ]
+     ],
+     [
+      [
+       "A",
+       false
+      ],
+      [
+       "B",
+       true
+      ]
+     ],
+     [
+      [
+       "A",
+       true
+      ],
+      [
+       "B",
+       false
+      ]
+     ],
+     [
+      [
+       "A",
+       true
+      ],
+      [
+       "B",
+       false
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "Q2 유물 각성 문항 = 스테이지 풀(4)에서 뽑은 2문항 · 보상 칸 그대로",
+    "ok": true,
+    "detail": {
+     "m": [
+      {
+       "id": "mid_6_1_s10_x0",
+       "question": "1919년 김원봉이 만주 길림에서 만든 항일 무장 단체는?",
+       "ok": 0,
+       "reward": "st11_w_t2_mauser"
+      },
+      {
+       "id": "mid_6_2_s10_w0",
+       "question": "1932년 상하이 훙커우 공원에서 일본군 수뇌부를 처단한 의사는?",
+       "ok": 0,
+       "reward": "st11_w_t3_uibomb_dual"
+      }
+     ],
+     "pick": [
+      2,
+      0
+     ]
+    }
+   },
+   {
+    "name": "Q3 은행 꼬리표(스테이지) · 지금 스테이지 문항 먼저",
+    "ok": true,
+    "detail": {
+     "tagged": 61,
+     "total": 136,
+     "by": {
+      "3": 5,
+      "4": 3,
+      "5": 15,
+      "6": 12,
+      "7": 4,
+      "8": 6,
+      "9": 7,
+      "10": 7,
+      "11": 1,
+      "12": 1
+     },
+     "first": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+     ]
+    }
+   },
+   {
+    "name": "Q4 3문항 시험에 선후 판별 · OX 가 섞인다(보기 2개 · 같은 모달)",
+    "ok": true,
+    "detail": {
+     "kinds": [
+      "mcq",
+      "mcq",
+      "pair",
+      "mcq",
+      "mcq",
+      "ox",
+      "mcq",
+      "mcq",
+      "pair",
+      "mcq",
+      "mcq",
+      "ox",
+      "mcq",
+      "mcq",
+      "pair",
+      "mcq",
+      "mcq",
+      "ox"
+     ],
+     "mixed": {
+      "pair": 3,
+      "ox": 3
+     }
+    }
+   },
+   {
+    "name": "Q6 전설 시험: 오답 노트 문항 1개를 먼저 다시 낸다(한 번만)",
+    "ok": true,
+    "detail": {
+     "L1": [
+      {
+       "id": "3-01",
+       "n": 4,
+       "retry": true,
+       "kind": "mcq"
+      },
+      {
+       "id": "H3-04",
+       "n": 4,
+       "retry": false,
+       "kind": "mcq"
+      },
+      {
+       "id": "H3-03",
+       "n": 4,
+       "retry": false,
+       "kind": "mcq"
+      }
+     ],
+     "L2": [
+      {
+       "id": "H3-02",
+       "n": 4,
+       "retry": false,
+       "kind": "mcq"
+      },
+      {
+       "id": "H3-06",
+       "n": 4,
+       "retry": false,
+       "kind": "mcq"
+      },
+      {
+       "id": "R41-OX-H3-04-o",
+       "n": 2,
+       "retry": false,
+       "kind": "ox"
+      }
+     ]
+    }
+   },
+   {
+    "name": "Q5 전설 시험: 최근 출제 제외(연속 두 번 겹침 최소)",
+    "ok": true,
+    "detail": {
+     "L2": [
+      "H3-02",
+      "H3-06"
+     ],
+     "L3": [
+      "H3-05",
+      "H3-01"
+     ],
+     "overlap": 0
+    }
+   },
+   {
+    "name": "마지막 보스 격파 → 최종 엔딩이 퀴즈 건너뛰기를 켠 채로도 나온다",
+    "ok": true,
+    "detail": {
+     "ok": true,
+     "state": "VICTORY"
+    }
+   },
+   {
+    "name": "엔딩 · 감사 컷씬 동안 엔딩곡(shinsi_ending)",
+    "ok": true,
+    "detail": {
+     "track": "ending",
+     "want": "ending"
+    }
+   },
+   {
+    "name": "컷씬 6샷 순서: 광복 1945(3) → 감사(3) · 원화 3장 + 초상 교차",
+    "ok": true,
+    "detail": [
+     "liberation1945:0",
+     "liberation1945:1",
+     "liberation1945:2",
+     "tribute:0",
+     "tribute:1",
+     "tribute:2"
+    ]
+   },
+   {
+    "name": "총 길이 ≈ 26초(엔딩 12 + 감사 14 · 원화 기다림 포함 30초 이내)",
+    "ok": true,
+    "detail": 26017
+   },
+   {
+    "name": "감사 컷씬 첫 3초는 건너뛰기를 받지 않는다",
+    "ok": true,
+    "detail": {
+     "before": "tribute:0",
+     "after": "tribute:0"
+    }
+   },
+   {
+    "name": "결과 팝업 = 11스테이지 여정 문구('여섯 시대' 없음)",
+    "ok": true,
+    "detail": "VICTORY"
+   },
+   {
+    "name": "컷씬 원화 19장이 모두 화면에 그려졌다(샷별 원화 프레임 > 0)",
+    "ok": true,
+    "detail": [
+     "open_st01:0=6",
+     "open_st07:0=6",
+     "open_st11:0=6",
+     "open_st12:0=6",
+     "open_st08:0=6",
+     "open_st09:0=6",
+     "open_st10:0=6",
+     "end_st01:0=6",
+     "end_st02:0=5",
+     "end_st03:0=6",
+     "gongsan_sacrifice:0=6",
+     "gochang:0=5",
+     "gwibu:0=6",
+     "seohui_win:0=3",
+     "seohui_end:0=7",
+     "bridge230:0=7",
+     "liberation1945:0=240",
+     "liberation1945:1=240",
+     "tribute:2=300"
+    ]
+   }
+  ]
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 1175,
+ "sec": 184.2
+}

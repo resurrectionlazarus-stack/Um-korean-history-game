@@ -574,3 +574,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_e(B)
+    # P5-F(실플레이 외과 패치 — 알림 벨 · 5단 녹음 · 졸라맨 · 자막 · 콤보 해금 감속 · 동래성 · 퀴즈 감사 · 전선 배경 해제) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5f.py
+    spec = importlib.util.spec_from_file_location("r41_p5f", os.path.join(HERE, "r41_p5f.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_f(B)

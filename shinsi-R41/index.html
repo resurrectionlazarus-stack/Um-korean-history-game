@@ -366,6 +366,8 @@
   [data-layout="classic"] .r41-call-no b{font-size:15px}
   [data-layout="classic"] .r41-call-sub{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   @media (prefers-reduced-motion:reduce){.r41-call,.r41-call-ink,.r41-ko-flag{animation:none}}
+  /* [R41 P5] P5-F 컷씬 자막 가독성 — 낱말 중간에서 끊지 않고(keep-all) 줄 길이를 고르게(balance) · 문장 끝 줄바꿈(pre-line · r41fCap) · 줄 간격 1.6 */
+  .r40-cap[data-testid="cinema-cap"],[data-r41ui] .r40-cap[data-testid="cinema-cap"]{word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;white-space:pre-line;line-height:1.6}
 </style>
 <script id="ios-zoom-v2">
   ["gesturestart", "gesturechange", "gestureend"].forEach(function (ev) {
@@ -4377,6 +4379,7 @@
         if (D.bg) {
           for (const k of Object.keys(D.bg)) zero(D.bg[k]);
           if (D.bg.act2) for (const k of Object.keys(D.bg.act2)) zero(D.bg.act2[k]);
+          if (D.bg.fronts) for (const f of Object.values(D.bg.fronts)) if (f) { zero(f.sky); zero(f.ground); } // [R41 P5] P5-F 4시대 전선 배경의 sky / ground 도 해제
         }
         zero(D.dawn);
         for (const a of [...Object.values(D.actors || {}), ...Object.values(D.mobs || {})]) {
@@ -6906,7 +6909,7 @@
   };
   var R41_QTAG_STAT = { tagged: 0, total: 0, by: {}, first: 0, mixed: { pair: 0, ox: 0 }, midPick: [], wrongRetry: 0, recentHard: 0 };
   { // 꼬리표 달기(은행 · 심화 은행 모두 — 문제 글 · 보기 · 해설의 낱말)
-    const tag = (bank) => { for (const era of Object.keys(bank)) for (const q of bank[era] || []) { R41_QTAG_STAT.total++; const T = R41_QTAG[era]; if (!T) continue; const s = [q.src, q.q, (q.opts || []).join(" "), q.exp].join(" "); for (const [st, re] of T) if (re.test(s)) { q.stage41 = st; R41_QTAG_STAT.tagged++; R41_QTAG_STAT.by[st] = (R41_QTAG_STAT.by[st] || 0) + 1; break; } } };
+    const tag = (bank) => { for (const era of Object.keys(bank)) for (const q of bank[era] || []) { R41_QTAG_STAT.total++; const T = R41_QTAG[era]; if (!T) continue; const s = [q.src, q.q, (q.opts || [])[q.a], q.exp].join(" "); /* [P5-F] 정답 보기만 — 오답 보기의 낱말로 다른 스테이지에 잘못 붙지 않게 */ for (const [st, re] of T) if (re.test(s)) { q.stage41 = st; R41_QTAG_STAT.tagged++; R41_QTAG_STAT.by[st] = (R41_QTAG_STAT.by[st] || 0) + 1; break; } } };
     tag(QUIZ_BANK); tag(HARD_QUIZ_BANK);
   }
   var r41StageFirst = (list) => { // 지금 스테이지 꼬리표 → 꼬리표 없음(시대 공통) → 다른 스테이지 순(각 무리 안의 순서는 섞인 그대로)
@@ -6917,22 +6920,29 @@
   };
   // Q4 형식 섞기: 3문항 이상 시험의 마지막 한 칸을 선후 판별(R40_PAIRS) 또는 OX(은행의 다른 문항 + 보기 하나)로 — 번갈아
   var R41_QMIX = { n: 0, on: true };
-  var r41PairYear = (s) => { const m = /(BC|기원전)?\s*(\d{1,4})/.exec(String(s)); return m ? (m[1] ? -1 : 1) * +m[2] : null; };
+  // [P5-F] 월까지 읽는다('1894. 1' < '1894. 11' · '1920. 6' < '1920. 10') — 값 = 연 × 100 + 월(월 없음 = 0) · 같은 해인데 한쪽에 월이 없으면 비교하지 않는다(r41PairCmp = null)
+  var r41PairYM = (s) => { const m = /(BC|기원전)?\s*(\d{1,4})(?:\s*년)?(?:\s*\.\s*(\d{1,2})(?!\d)|\s+(\d{1,2})\s*월)?/.exec(String(s)); if (!m) return null; const y = (m[1] ? -1 : 1) * +m[2], mo = +(m[3] || m[4] || 0); return { y, m: mo >= 1 && mo <= 12 ? mo : 0 }; };
+  var r41PairYear = (s) => { const P = r41PairYM(s); return P ? P.y * 100 + (P.y < 0 ? -P.m : P.m) : null; };
+  var r41PairCmp = (a, b) => { const A = r41PairYM(a), B = r41PairYM(b); if (!A || !B) return null; if (A.y !== B.y) return A.y < B.y ? -1 : 1; if (!A.m || !B.m || A.m === B.m) return null; return A.m < B.m ? -1 : 1; };
   var r41PairQ = (rnd) => {
     const T = R41_QTAG[(R39_STAGES[R39_CUR_STAGE] || {}).era] || [], re = (T.find((x) => x[0] === R39_CUR_STAGE) || [])[1];
-    const ok = R40_PAIRS.map((P, i) => [P, i]).filter(([P]) => { const a = r41PairYear(P[0][1]), b = r41PairYear(P[1][1]); return a != null && b != null && a !== b; });
+    const ok = R40_PAIRS.map((P, i) => [P, i]).filter(([P]) => r41PairCmp(P[0][1], P[1][1]) != null);
     const near = re ? ok.filter(([P]) => re.test(P[0][0] + " " + P[1][0])) : [];
     const L = near.length ? near : ok;
     if (!L.length) return null;
     const [P, i] = L[Math.floor(rnd() * L.length)];
-    const first = r41PairYear(P[0][1]) < r41PairYear(P[1][1]) ? 0 : 1, flip = rnd() < 0.5;
+    const first = r41PairCmp(P[0][1], P[1][1]) < 0 ? 0 : 1, flip = rnd() < 0.5;
     const opts = flip ? [P[1][0], P[0][0]] : [P[0][0], P[1][0]];
     return { id: "R41-PAIR-" + i, src: "⏳ 선후 판별", q: "두 사건 가운데 먼저 일어난 것은?", opts, a: flip ? 1 - first : first, exp: P[0][0] + "(" + P[0][1] + ") · " + P[1][0] + "(" + P[1][1] + ")", kind41: "pair" };
   };
   var r41OxQ = (bank, era, used, rnd) => {
-    const pool = (bank[era] || []).filter((q) => !used.has(q.id) && Array.isArray(q.opts) && q.opts.length >= 2);
-    if (!pool.length) return null;
-    const q = pool[Math.floor(rnd() * pool.length)], right = rnd() < 0.5;
+    // [P5-F] 시대 은행 원본(bank[era]) 대신 drawExam 과 같은 길: r41QuizPool(스테이지 분리) → 섞기 → r41StageFirst(지금 스테이지 문항 먼저) — 맨 앞 문항으로 낸다
+    const base = (bank[era] || bank[1] || []).slice();
+    const pool0 = (typeof r41QuizPool === "function" ? r41QuizPool(base, era, 3) : base).filter((q) => !used.has(q.id) && Array.isArray(q.opts) && q.opts.length >= 2);
+    if (!pool0.length) return null;
+    for (let i = pool0.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = pool0[i]; pool0[i] = pool0[j]; pool0[j] = t; }
+    const pool = r41StageFirst(pool0);
+    const q = pool[0], right = rnd() < 0.5;
     const wrong = q.opts.filter((o, i) => i !== q.a);
     const pick = right ? q.opts[q.a] : wrong[Math.floor(rnd() * wrong.length)];
     return { id: "R41-OX-" + q.id + (right ? "-o" : "-x"), src: "⭕❌ OX · " + (q.src || ""), q: q.q + " — 답: 「" + pick + "」 맞으면 O, 틀리면 X", opts: ["⭕ 맞다", "❌ 틀리다"], a: right ? 0 : 1, exp: "정답은 「" + q.opts[q.a] + "」 · " + (q.exp || ""), kind41: "ox", stage41: q.stage41 };
@@ -6962,7 +6972,7 @@
     3: [M41("살수 대첩", "612년 고구려의 을지문덕이 살수에서 수나라 대군을 크게 물리쳤어요.", "을지문덕 · 살수", "612년 을지문덕이 수나라 대군을 크게 물리친 싸움은?", "살수 대첩", "행주 대첩"),
       M41("황산벌 전투", "660년 백제의 계백은 5천 결사대를 이끌고 황산벌에서 신라군에 맞섰어요.", "계백 · 황산벌", "660년 황산벌에서 5천 결사대를 이끌고 신라군에 맞선 백제 장군은?", "계백", "강감찬")],
     4: [M41("천문령 전투", "대조영은 천문령에서 쫓아온 당나라 군대를 물리친 뒤 698년 발해를 세웠어요.", "천문령", "대조영이 발해를 세우기 직전, 쫓아온 당나라 군대를 크게 물리친 곳은?", "천문령", "귀주"),
-      M41("발해를 세운 사람들", "발해는 고구려의 유민과 말갈 사람들이 함께 세운 나라로, 고구려를 이은 나라예요.", "고구려 유민 · 말갈", "발해를 세운 사람들은 어느 나라의 유민과 말갈 사람이었을까?", "고구려", "백제")],
+      M41("발해를 세운 사람들", "발해는 고구려의 유민과 말갈 사람들이 함께 세운 나라로, 고구려를 이은 나라예요.", "고구려 유민 · 말갈", "발해를 세운 사람들은 어느 나라의 유민과 말갈 사람들이었나요?", "고구려", "백제")],
     5: [M41("고려 건국", "918년 왕건은 궁예를 몰아내고 고려를 세웠어요.", "918 · 왕건", "918년 궁예를 몰아내고 고려를 세운 사람은?", "왕건", "궁예"),
       M41("일리천 전투", "936년 고려는 일리천 전투에서 후백제를 무너뜨리고 후삼국을 통일했어요.", "936 · 일리천", "936년 고려가 후백제를 무너뜨리고 후삼국을 통일한 마지막 싸움은?", "일리천 전투", "황산벌 전투")],
     6: [M41("동북 9성", "1107년 윤관은 별무반을 이끌고 여진을 몰아낸 뒤 동북 9성을 쌓았어요.", "윤관 · 별무반", "1107년 윤관이 별무반을 이끌고 여진을 몰아낸 뒤 쌓은 성은?", "동북 9성", "남한산성"),
@@ -6976,9 +6986,9 @@
     8: [M41("황토현 전투", "1894년 동학 농민군은 황토현에서 관군을 크게 물리쳤어요.", "황토현", "1894년 동학 농민군이 관군을 크게 물리친 고개의 싸움은?", "황토현 전투", "행주 대첩"),
       M41("우금치 전투", "1894년 11월 동학 농민군은 우금치에서 일본군과 관군의 신식 무기에 맞서다 크게 졌어요.", "우금치", "1894년 11월 동학 농민군이 일본군의 신식 무기에 맞서다 크게 패한 곳은?", "우금치", "봉오동")],
     9: [M41("청산리 대첩", "1920년 10월 김좌진의 북로군정서와 홍범도의 부대가 청산리 일대에서 일본군을 크게 무찔렀어요.", "청산리 대첩", "1920년 10월 독립군이 청산리 일대에서 일본군을 크게 무찌른 싸움은?", "청산리 대첩", "살수 대첩"),
-      M41("북로군정서", "청산리 대첩에서 북로군정서를 이끈 장군은 김좌진이에요.", "김좌진 · 북로군정서", "청산리 대첩에서 북로군정서를 이끈 장군은?", "김좌진", "권율")],
+      M41("간도 참변", "청산리 대첩 뒤인 1920년 10월부터 일본군은 보복으로 간도의 한인 마을을 불태우고 많은 사람을 해쳤어요(간도 참변 · 경신참변).", "간도 참변", "청산리 대첩 뒤 일본군이 보복으로 간도의 한인 마을을 불태우고 많은 사람을 해친 사건은?", "간도 참변", "삼둔자 전투")], // [P5-F] 기존 문항(김좌진 · 청산리)과 겹치던 칸 교체
     10: [M41("의열단", "1919년 김원봉은 만주 길림에서 항일 무장 단체 의열단을 만들었어요.", "1919 · 의열단", "1919년 김원봉이 만주 길림에서 만든 항일 무장 단체는?", "의열단", "별무반"),
-      M41("한국광복군", "1940년 중국 충칭의 대한민국 임시 정부는 한국광복군을 만들었어요.", "1940 · 한국광복군", "1940년 중국 충칭의 대한민국 임시 정부가 만든 군대는?", "한국광복군", "별기군")]
+      M41("국내 진공 작전", "1945년 한국광복군은 미국 전략 정보국(OSS)과 함께 훈련하며 국내 진공 작전을 준비했지만, 일본이 먼저 항복해 실행하지 못했어요.", "광복군 · OSS", "1945년 한국광복군이 미국 전략 정보국(OSS)과 함께 준비한 작전은?", "국내 진공 작전", "윤봉길 의거")] // [P5-F] 기존 문항(1940 한국광복군 창설)과 겹치던 칸 교체
   };
   var R41_MIDQ_PICK = { st: 0, pick: null };
   {
@@ -7004,6 +7014,75 @@
         return o;
       });
     };
+  }
+
+
+  // ═══════════ [R41 P5] P5-F 실플레이 외과 패치(모듈 범위) — 알림 벨 제거 · 5단 녹음 통일 · 졸라맨 제거 · 자막 줄바꿈 · 콤보 해금 감속 · 동래성 수성전 ═══════════
+  var R41F_STAT = { fig: 0, crowd: 0, ink: 0, cap: 0, rush: { slash: 0, fin: 0, axe: 0, mute: 0, breathCut: 0 }, ann: { held: 0, sent: 0 }, siege: { on: 0, meat: 0, heal: 0, volley: 0, rush: 0, shots: 0, shotHit: 0, hits: 0, dmg: 0 }, mini: { art: 0, ink: 0 } };
+
+  // ── ③ 졸라맨 제거: c40Fig / c40Crowd(선 · 원으로 그린 사람)는 이제 아무것도 그리지 않는다.
+  //    컷씬 코드 그림(원화가 없을 때)은 수묵 바탕 · 제목 글자 · 자막만 남고, 플레이 화면의 폴백(원화를 읽는 중인 아군 · 피란민)은 r41fInk(팔다리 없는 먹 번짐)로 바꿔 그린다.
+  c40Fig = (S, x, y, s, o) => { R41F_STAT.fig++; };
+  c40Crowd = (S, x0, x1, y, n, s, o, seed) => { R41F_STAT.crowd++; };
+  var r41fInk = (S, x, y, s, light) => { // 사람 자리 표시 — 세로로 번진 먹 한 점(머리 · 팔다리 없음)
+    const h = 74 * (s || 1), w = 20 * (s || 1), cy = y - h * 0.5;
+    S.save();
+    const G = S.createRadialGradient(x, cy, 1, x, cy, h * 0.6);
+    G.addColorStop(0, light ? "rgba(248,250,252,0.5)" : "rgba(6,8,14,0.82)");
+    G.addColorStop(0.55, light ? "rgba(203,213,225,0.28)" : "rgba(6,8,14,0.42)");
+    G.addColorStop(1, "rgba(0,0,0,0)");
+    S.fillStyle = G;
+    S.beginPath(); S.ellipse(x, cy, w, h * 0.5, 0, 0, Math.PI * 2); S.fill();
+    S.restore();
+    R41F_STAT.ink++;
+  };
+
+  // ── ④ 컷씬 자막: 문장 끝(. ! ? … 뒤 · 줄표 — 앞)에서만 끊어 가장 고른 두 줄로(낱말 중간 · 숫자 '1894. 1' 은 끊지 않는다). 표시는 CSS pre-line · keep-all · balance
+  var r41fCap = (s) => {
+    s = String(s == null ? "" : s).replace(/\s*\n\s*/g, " ").trim();
+    if (s.length < 28) return s;
+    const seg = [], re = /([.!?…]['"’”)\]」』]*)\s+(?=[^\d\s])|\s+(?=—\s)/g;
+    let last = 0, m;
+    while ((m = re.exec(s))) { const end = m.index + (m[1] ? m[1].length : 0); seg.push(s.slice(last, end).trim()); last = m.index + m[0].length; }
+    seg.push(s.slice(last).trim());
+    const L = seg.filter(Boolean);
+    if (L.length < 2) return s;
+    const tot = L.join(" ").length;
+    let best = 1, bd = 1e9;
+    for (let i = 1; i < L.length; i++) { const d = Math.abs(tot - 2 * L.slice(0, i).join(" ").length); if (d < bd) { bd = d; best = i; } }
+    R41F_STAT.cap++;
+    return L.slice(0, best).join(" ") + "\n" + L.slice(best).join(" ");
+  };
+
+  // ── ⑤ 콤보 해금 감속: 레벨(4단 Lv.6 · 5단 Lv.10)에 더해 '그 스테이지 격파 수'가 격파 목표(r41KillGoal)의 50% · 80% 에 닿아야 열린다.
+  //    초반 = 3단 → 중후반 = 4단 → 후반 ~ 보스 앞 = 5단. 퀴즈 무기 등급(TI.2 / TI.3)의 선행 해금은 그 문턱의 80% 에서(조금 먼저 · 거저는 아님).
+  var R41F_GATE = { on: true, k4: 0.5, k5: 0.8, min4: 40, min5: 70, tierK: 0.8 };
+  var r41fGate = (g) => {
+    const goal = Math.max(1, (typeof r41KillGoal === "function" ? r41KillGoal(g) : 0) || 0), G = R41F_GATE;
+    const k4 = Math.max(G.min4, Math.ceil(goal * G.k4)), k5 = Math.max(G.min5, Math.ceil(goal * G.k5));
+    return { goal, k4, k5, t4: Math.ceil(k4 * G.tierK), t5: Math.ceil(k5 * G.tierK) };
+  };
+  r41ComboSt = (g) => {
+    const st = g.stats || {}, lv = st.level || 1, t = st.weaponTier || 1, C = R41_COMBO, kills = st.kills || 0;
+    const K = R41F_GATE.on ? r41fGate(g) : { goal: 0, k4: 0, k5: 0, t4: 0, t5: 0 };
+    const byLv = lv >= C.lv5 && kills >= K.k5 ? 5 : lv >= C.lv4 && kills >= K.k4 ? 4 : 3;
+    const byT = t >= C.tier5 && kills >= K.t5 ? 5 : t >= C.tier4 && kills >= K.t4 ? 4 : 3;
+    return { max: Math.max(byLv, byT), byLv, byT, reso: Math.min(byLv, byT), lv, tier: t, kills, goal: K.goal, k4: K.k4, k5: K.k5, t4: K.t4, t5: K.t5 };
+  };
+  // 레벨업 회복: 최대 체력의 25% → 6%(동래성 수성 중에는 0)
+  R41_LV.healK = 0.06;
+
+  // ── ⑤ ST.7 동래성 60초 수성전(내부 7 · 1막 구역 0 · siege.phase = run 동안만)
+  //    press = 수성 중 R41_PRESS[7] 대신 쓰는 압박 표(재공격 간격 · 예고 · 이동 · 동시 공격 +4) · dmgK = 주인공이 받는 피해 배율 ·
+  //    volley = 조총 일제 사격 주기(틱 · 원거리 병이 한꺼번에 + warn 틱 예고 뒤 빈 줄 두 칸만 남긴 탄막 lanes 줄을 좌우 성벽에서 한 번씩) · 그 60틱 뒤 창칼 일제 돌격(근접 병이 한꺼번에) · 고기 드랍 · 레벨업 회복 없음
+  var R41F_SIEGE = { dmgK: 1.5, volley: 270, volleyN: 12, rushLag: 60, rushN: 10, rushSpd: 1.25, from: 240, warn: 45, shot2: 22, lanes: 8, laneGap: 22, shotSpd: 12, shotDmg: 90 };
+  R41F_SIEGE.press = Object.assign({}, R41_PRESS[7], { cdK: 0.58, teleK: 0.82, spdK: 1.16, atk: 4, name: "동래성 수성 — 왜군의 총공세" });
+  var R41F_SIEGE_ON = { v: false };
+  var r41fSiegeOn = (g) => !!(g && !R41F_SIEGE.off && R39_CUR_STAGE === 7 && g.zoneIdx === 0 && g.r41x && g.r41x.siege && g.r41x.siege.phase === "run");
+  var r41fSiegeK = (g) => { if (!r41fSiegeOn(g)) return 1; R41F_STAT.siege.hits++; return R41F_SIEGE.dmgK; };
+  {
+    const press0 = r41Press;
+    r41Press = () => { const K = press0(); return K && K === R41_PRESS[7] && R41F_SIEGE_ON.v ? R41F_SIEGE.press : K; };
   }
 
   // src/painters.js
@@ -12556,7 +12635,7 @@
     const smpStat = { loaded: 0, failed: 0, played: 0, capped: 0, by: {} };
     // [R41 P5] P5-D 사각파 비프 / 박자음 제거 — 이 이름들은 합성음 대신: "" = 무음 · { to } = 녹음(차임 · 징 · 각성) · horn = 낮게 깔리는 짧은 나팔(gap ms 안에는 다시 울리지 않는다).
     //  녹음이 준비 전이거나 file:// · ?sfx=synth 면 무음이다(합성 폴백 없음). 전투 예고는 붉은 예고 표시가 주 신호 — 소리는 낮게 한 번만.
-    const R41_SND = { alarm: { horn: 1, gap: 3600 }, levelup: { to: "buddhaChime", v: 0.9, r: 1 }, coin: { to: "buddhaChime", v: 0.55, r: 1.26 }, go: { to: "missionGong", v: 0.7, r: 1.12 }, orb: "", ui: "", bad: "" }; // orb(정수 구슬 흡수 — 잦다) = 무음 · 기술 / 연격 해금은 그 자리에서 relicAwaken 을 직접 울린다
+    const R41_SND = { alarm: { horn: 1, gap: 3600 }, levelup: { to: "thudHeavy", v: 0.5, r: 1, fr: 0.62 }, coin: { to: "whooshBlade", v: 0.6, r: 1, fr: 0.78 }, go: { to: "missionGong", v: 0.7, r: 1.12 }, orb: "", ui: "", bad: "", buddhaChime: "", relicAwaken: { to: "thudHeavy", v: 0.6, r: 1, fr: 0.56 } }; /* [R41 P5] P5-F 알림 벨(buddhaChime · relicAwaken) 제거 → 낮은 북 · 붓 스침 · 무음 */ // orb(정수 구슬 흡수 — 잦다) = 무음 · 기술 / 연격 해금은 그 자리에서 relicAwaken 을 직접 울린다
     const r41snd = { asked: {}, sent: {}, mute: 0, horn: 0, t: {} };
     smpStat.r41 = r41snd;
     const r41Horn = (o) => { // war_horn 앞머리 1.1초를 피치 0.62 로(끝은 페이드) — warHorn 의 동시 발음 칸을 차지하지 않는다
@@ -12907,7 +12986,7 @@
           if (Q41.horn) { r41Horn(o); return; }
           if (!smpBuf[Q41.to]) { r41snd.mute++; return; }
           name = Q41.to;
-          o = { v: (o && o.v || 1) * Q41.v, r: (o && o.r || 1) * Q41.r };
+          o = { v: (o && o.v || 1) * Q41.v, r: Q41.fr || (o && o.r || 1) * Q41.r }; // [R41 P5] P5-F fr = 피치 고정
           r41snd.sent[name] = (r41snd.sent[name] || 0) + 1;
         }
         voices++;
@@ -16042,7 +16121,7 @@
       } else if (B.kind === "flash") {
         L.push({ k: "slash", t0: now, dur: 300, x: p.x, y: hy + 6, dir: p.facing, tilt: -0.04, w: power > 1 ? 9 : 6, c2: B.c2, c3: B.c3 });
       }
-      if (power > 1) sfx("breath");
+      if (power > 1) { if (r41fRushOn()) R41F_STAT.rush.breathCut++; else sfx("breath"); } // [R41 P5] P5-F 5단 마무리의 합성 breath 제거
       g.breathCount = (g.breathCount || 0) + 1;
     };
     // [R27] 저스트 패링 카운터 일섬 — 0.2초 슬로우 + 화면을 가로지르는 백열 일섬으로 앞쪽 적에게 반격(다음 틱에 판정)
@@ -16140,7 +16219,8 @@
         return "guard";
       }
       if (r40ShieldBlock(g, p)) return "shield"; // [R40 P2] 팔만대장경 호부
-      const dmg = Math.round(dmgBase * PLAYER_DMG_TAKEN * r40TakenK(g, heavy)); // [R40 P2] 강타 경감 · 갈림길
+      const dmg = Math.round(dmgBase * PLAYER_DMG_TAKEN * r40TakenK(g, heavy) * r41fSiegeK(g)); // [R40 P2] 강타 경감 · 갈림길 · [R41 P5] P5-F 동래성 수성 피해 배율
+      if (r41fSiegeOn(g)) R41F_STAT.siege.dmg += dmg;
       g.stats.hp = Math.max(0, g.stats.hp - dmg);
       // [R31] 홍건적 미션: 피격 수(3번째 피격에서 실패)
       const M31 = g.mission;
@@ -16170,6 +16250,7 @@
     };
     const spawnPickup = (x, z, type) => {
       const g = gameRef.current;
+      if (type === "MEAT" && r41fSiegeOn(g)) { R41F_STAT.siege.meat++; return; } // [R41 P5] P5-F 동래성 수성 중 고기 드랍 없음
       if (g.pickups.length > 14) g.pickups.shift();
       const icon = type === "BOMB" ? BOMB_INFO[g.era][0] : type === "HEAL" ? HEAL_INFO[g.era][0] : SUBW[g.era].icon;
       g.pickups.push({ x, z, y: 26, vy: 4.2, vx: rand(-1.5, 1.5), type, icon, seed: Math.random() * 10, life: 720 });
@@ -16329,7 +16410,7 @@
           // [R31] 양단음(slice_flesh_sever) — 한 틱에 한 번
           if (g.tick !== g._sevT) {
             g._sevT = g.tick;
-            r37Hit("sever", null, target);
+            if (!r41fRushHit("sever", null, target)) r37Hit("sever", null, target); // [R41 P5] P5-F
           }
         }
       }
@@ -16382,6 +16463,7 @@
         // 강타 = 연타의 마지막 타(피니시를 배우기 전에는 3타, 배운 뒤에는 4타) · 2시대는 3타부터
         const lastStep = e2 || r41Lv(g) < SKILL_LV.finisher ? 3 : 4;
         if (isCounter) sfx("counter");
+        else if (r41fRushHit(cs >= lastStep ? "heavy" : "light", null, target)) ; // [R41 P5] P5-F 5단 = 녹음만(합성 cutFlurry · cutSever · cutHeavy 폴백 없음)
         // [R37] 새 녹음 타격음(무기별 · 콤보 피치 · 강타 임팩트 · 사람 적의 신음) — 못 쓰면 R35 타격음(r37Hit 안에서)
         else if (g._r31gun) r37Hit("gun", null, target);
         else if (cs >= lastStep) r37Hit("heavy", e2 ? R31_E2_HEAVY_SND : big ? { v: 1.08, r: 0.95 } : null, target);
@@ -16534,6 +16616,7 @@
     const announceSkill = (lv) => {
       const U = r41SkillFor(skillUnlockOf(lv, gameRef.current.era)); // [R41 P5] 근접 전용 해금은 총기 주인공에게 알리지 않는다
       if (!U) return;
+      if (U.combo41 && !gameRef.current._r41fAnn && r41ComboSt(gameRef.current).byLv < U.combo41) { R41F_STAT.ann.held++; return; } // [R41 P5] P5-F 격파 문턱 전에는 미룬다
       const g = gameRef.current;
       const p = g.player;
       (g.skillUnlockLog || (g.skillUnlockLog = [])).push({ lv, tick: g.tick });
@@ -16799,7 +16882,7 @@
       p._spinAtk = p._r31slam = false;
       g.rushes = (g.rushes || 0) + 1;
       if (g.rushes <= 3) addDamagePopup(p.x, p.z, p.y + 118, "5-HIT RUSH!", true, null, 0, "#f472b6");
-      r37Hit("flurry");
+      if (!r41fRushHit("flurry")) r37Hit("flurry"); // [R41 P5] P5-F 질풍연참 시작 = 녹음만
       r37Effort(4, 4, "heavy");
       if (g.era === 4) r33Storm();
       rushSlash(1);
@@ -16831,7 +16914,7 @@
         g.r38bRushVar = (g.r38bRushVar || 0) + 1;
       }
       p.invincibleTimer = Math.max(p.invincibleTimer || 0, last ? 30 : 12);
-      sfx(last ? "dash" : "swing");
+      r41fRushSnd(k, last); // [R41 P5] P5-F 합성 swing / dash → R37 베기 녹음
       if (k === 1) {
         // 첫 연참: 앞쪽 가벼운 적을 칼끝 앞으로 끌어당긴다(피니시 볼링으로 날아간 적까지 — 5연참이 이어지게)
         const tx = p.x + p.facing * 95;
@@ -20472,7 +20555,7 @@
       const sn = V.mode === "snipe";
       return H40("div", { className: "fixed inset-0 z-50 bg-black flex flex-col items-center justify-center", style: { pointerEvents: "auto" }, "data-testid": "cinema", "data-cine": V.key, "data-shot": V.i, onPointerDown: (e) => { e.preventDefault(); if (V.mode === "mini") r41MiniPointer(e); else if (sn) r40SnipePress(); else r40ShotNext(); } },
         H40("canvas", { ref: r40CineCanvasRef, width: 960, height: 540, "data-testid": "cinema-canvas", style: { width: "min(100vw, 177.78dvh)", maxHeight: "100dvh", aspectRatio: "16 / 9", display: "block" } }),
-        H40("div", { className: "r40-cap bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-2 text-[13px] font-bold leading-snug text-slate-100 text-center", "data-testid": "cinema-cap" }, V.cap,
+        H40("div", { className: "r40-cap bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-2 text-[13px] font-bold leading-snug text-slate-100 text-center", "data-testid": "cinema-cap" }, r41fCap(V.cap),
           H40("div", { className: "text-[9px] font-bold text-slate-400 mt-1" }, V.mode === "mini" ? "카드를 터치하거나 숫자 1 · 2 · 3" : sn ? "화면 어디든 터치 · 스페이스 · Enter" : "터치 · Enter = 다음" + (V.n > 1 ? " (" + (V.i + 1) + "/" + V.n + ")" : ""))),
         V.mode === "mini" && V.cards ? H40("div", { className: "flex gap-2 mt-1", "data-testid": "mini-cards" }, V.cards.map((txt, i) => H40("button", { key: i, "data-mini": i, onPointerDown: (e) => { e.stopPropagation(); e.preventDefault(); r41MiniPick(i); }, className: "px-3 py-2 rounded-xl border font-black text-[11px] active:scale-95 " + (V.pick === i && V.phase !== "ask" ? "bg-amber-400 text-slate-950" : "bg-slate-800 border-slate-600 text-slate-200") }, (i + 1) + ". " + txt))) : null,
         H40("button", { onPointerDown: (e) => { e.stopPropagation(); e.preventDefault(); r40SeqSkip(); }, "data-testid": "cinema-skip", className: "absolute top-2 right-2 px-2 py-1 rounded-lg bg-slate-900/70 border border-slate-600 text-slate-300 text-[10px] font-black" }, "건너뛰기 ▶▶"));
@@ -21068,7 +21151,7 @@
       S.restore();
       // 앞쪽 실루엣 — 활을 당기는 이성계
       const pull = N.phase === "result" ? 0 : Math.min(1, 0.3 + t / 10 * 0.7);
-      if (!r41SnipeFg(S, N, now, pull)) c40Fig(S, 150, 520, 3.3, { col: "#000", hat: "helmet", pose: "aim", pull, arrow: N.phase !== "result" }); // [R41 P5] 전경 원화(없으면 옛 코드 실루엣)
+      r41SnipeFg(S, N, now, pull); // [R41 P5] P5-F 전경 원화만(없으면 졸라맨 대신 빈 전경) // [R41 P5] 전경 원화(없으면 옛 코드 실루엣)
       S.save();
       S.strokeStyle = "#fca5a5"; S.lineWidth = 3; S.beginPath(); S.arc(mx, my, 30, 0, TAU); S.stroke();
       if (N.phase === "run" && !hide) { const rr = 30 + Math.max(0, R40_SNIPE.target - t) * 13; S.globalAlpha = 0.85; S.strokeStyle = t > 9 ? "#fde047" : "#f8fafc"; S.lineWidth = 2.5; S.beginPath(); S.arc(mx, my, rr, 0, TAU); S.stroke(); }
@@ -21610,6 +21693,7 @@
       r41P5Tick(g); // [R41 P5] 낱장 미리 받기 · 보스 배너 · 행주산성의 백성
       r41P5bTick(g); // [R41 P5] 콤보 단수 · 콜아웃 · 스테이지 압박 · 투석 · 최종 사령관
       r41P5dTick(g); // [R41 P5] P5-D 지금 구역 · 공산 전투 포위 물결
+      r41fSiegeTick(g); // [R41 P5] P5-F 동래성 수성전(조총 일제 사격 · 창칼 일제 돌격 · 압박 표)
       r41P5eTick(g); // [R41 P5] P5-E 우금치 개틀링(셋째 진지 · 이동식 포대) · 스테이지 표식
       if (r41Gun()) {
         if (g.trailPts.length) g.trailPts.length = 0; // 칼끝 궤적 없음
@@ -22016,23 +22100,17 @@
     const r41MiniDraw = (S, M, now) => {
       const q = R41_SEOHUI[M.round];
       const t = now / 1000;
-      c40Sky(S, "#0b1620", "#1e3a4a");
-      S.fillStyle = "#0e2230"; S.beginPath(); S.moveTo(60, 372); S.lineTo(480, 40); S.lineTo(900, 372); S.closePath(); S.fill();
-      S.fillStyle = "#071018"; S.fillRect(0, 352, C40_W, 188);
-      c40Disc(S, 480, 250, 170, "#f59e0b", 0.07 + 0.03 * Math.sin(t * 3));
-      const wob = M.phase === "right" ? Math.sin((now - M.tr) / 40) * 5 : 0;
-      c40Fig(S, 720 + wob, 352, 1.7, { col: "#020608", hat: "horn", pose: M.phase === "right" ? "arms" : "point", flip: true, cloth: "#164e63" });
-      c40Fig(S, 210, 352, 1.6, { col: "#020608", hat: "gat", cloth: "#1d4ed8", pose: M.phase === "right" ? "point" : "stand" });
-      // 소손녕의 말풍선
+      r41fMiniBg(S, M, now); // [R41 P5] P5-F 졸라맨 제거 → 원화 r41_seohui_02(없으면 01 · 수묵 바탕)
+      // 소손녕의 말풍선(서희 · 소손녕의 얼굴을 가리지 않게 가운데 위)
       S.save();
-      S.fillStyle = "rgba(2,6,23,0.9)"; S.strokeStyle = "#7dd3fc"; S.lineWidth = 2.5;
-      S.beginPath(); S.roundRect(250, 58, 420, 132, 14); S.fill(); S.stroke();
-      S.beginPath(); S.moveTo(620, 190); S.lineTo(660, 216); S.lineTo(640, 190); S.closePath(); S.fill();
+      S.fillStyle = "rgba(2,6,23,0.88)"; S.strokeStyle = "#7dd3fc"; S.lineWidth = 2.5;
+      S.beginPath(); S.roundRect(310, 54, 350, 136, 14); S.fill(); S.stroke();
+      S.beginPath(); S.moveTo(612, 190); S.lineTo(664, 214); S.lineTo(636, 190); S.closePath(); S.fill();
       S.fillStyle = "#7dd3fc"; S.font = "900 15px 'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif"; S.textAlign = "left"; S.textBaseline = "top";
-      S.fillText("거란 장수 소손녕", 268, 68);
+      S.fillText("거란 장수 소손녕", 326, 64);
       S.fillStyle = "#f8fafc"; S.font = "800 19px 'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif";
-      const L0 = r41Wrap(S, "\"" + q.say + "\"", 384);
-      for (let i = 0; i < L0.length && i < 4; i++) S.fillText(L0[i], 268, 94 + i * 24);
+      const L0 = r41Wrap(S, "\"" + q.say + "\"", 318);
+      for (let i = 0; i < L0.length && i < 4; i++) S.fillText(L0[i], 326, 90 + i * 24);
       S.restore();
       // 진행: 논파 구슬 3개 · 연승
       for (let i = 0; i < 3; i++) c40Disc(S, 436 + i * 44, 30, 11, i < M.round || i === M.round && M.phase === "right" ? "#fde047" : "#334155", 1);
@@ -22955,6 +23033,7 @@
       if (C.max > M.max) {
         const how = C.byLv >= C.max ? "lv" : "tier"; // 레벨로 열린 단은 레벨업 배너(announceSkill)가 알린다
         if (how === "tier") r41ComboNote(g, C.max, "tier");
+        else r41fAnnounce(g, C.max); // [R41 P5] P5-F 격파 문턱에서 열린 단의 배너
         r41UnlockCall(g, C.max, how); // [P5-D] 화면 중앙 대형 콜아웃(4단 연격 해금 / 5단 피니시 해금 + 누르는 법) + 첫 적중 강조 예약
         M.log.push({ tick: g.tick, max: C.max, how });
       }
@@ -23566,7 +23645,7 @@
       const C = r41ComboSt(g);
       if (C.byLv >= 5) return null;
       const step = C.byLv + 1;
-      return { step, kills: r41KillsTo(g.stats, step === 5 ? R41_COMBO.lv5 : R41_COMBO.lv4), open: C.max >= step };
+      return { step, kills: Math.max(r41KillsTo(g.stats, step === 5 ? R41_COMBO.lv5 : R41_COMBO.lv4), (step === 5 ? C.k5 : C.k4) - (g.stats.kills || 0)), open: C.max >= step }; // [R41 P5] P5-F 격파 문턱
     };
 
     // ── 매 틱(r41P5bTick 바로 뒤)
@@ -23671,6 +23750,115 @@
     const r41P5eTick = (g) => {
       if (g.r41st5e !== R39_CUR_STAGE) { g.r41st5e = R39_CUR_STAGE; R41_MIDQ_PICK.pick = null; if (R39_CUR_STAGE !== R41_FIN.stage) g.r41finCine = false; }
       r41GatTick(g);
+    };
+    // ═══════════ [R41 P5] P5-F 실플레이 외과 패치(App 범위) ═══════════
+    // ── ② 5단(질풍연참 · 피니시) 타격음 = R37 실제 녹음만: 연참 = sfx_sword_slash 연사 · 마무리 = 낮은 sfx_sword_cut_hit(1시대 = sfx_stone_axe_hit 연사 · sfx_stone_axe_heavy)
+    //    R31 / R35 합성 WAV(cutFlurry · cutSever · cutHeavy · breath)와 합성 swing / dash 로 떨어지지 않는다 — 녹음이 준비 전이면 조용히 넘어간다.
+    const r41fRushOn = () => { const p = gameRef.current.player; return !!(p && p.rush) && !r41Gun(); };
+    const r41fRushPlay = (fin, o) => {
+      const g = gameRef.current, E = r37(), era1 = g.era === 1, R = R41F_STAT.rush;
+      const key = fin ? (era1 ? "sfx_stone_axe_heavy" : "sfx_sword_cut_hit") : (era1 ? "sfx_stone_axe_hit" : "sfx_sword_slash");
+      const ok = !!(E && E.play(key, o));
+      if (!ok) R.mute++;
+      else if (era1) R.axe++;
+      else if (fin) R.fin++;
+      else R.slash++;
+      return ok;
+    };
+    // rushSlash 의 휘두름(합성 swing / dash 대신): 연참 한 줄기마다 베기 녹음 한 번 · 마지막 줄기는 조금 낮게
+    const r41fRushSnd = (k, last) => {
+      if (r41Gun()) { sfx(last ? "dash" : "swing"); return; }
+      const p = gameRef.current.player;
+      if (p.rush) p.rush.snd41 = k;
+      r41fRushPlay(false, { v: last ? 1 : 0.85, r: last ? 0.9 : 1 + 0.015 * Math.min(6, k), pan: 0 });
+    };
+    // r37Hit 의 앞머리: 5단 동안의 적중음 — 같은 줄기에서 이미 베기를 울렸으면 연사는 건너뛰고, 마무리 / 양단 / 강타는 낮은 베기 적중음
+    const r41fRushHit = (lv, o, target) => {
+      if (lv === "gun" || !r41fRushOn()) return false;
+      const g = gameRef.current, p = g.player, fin = !!p._fin || lv === "heavy" || lv === "crush" || lv === "sever";
+      const pan = target ? r37Pan(target.x) : 0;
+      if (fin) { if (g._r41fFinT !== g.tick) { g._r41fFinT = g.tick; r41fRushPlay(true, { v: 1.1, r: 0.8, pan }); } }
+      else if (p.rush.snd41 !== p.rush.k && g._r41fHitT !== g.tick) { g._r41fHitT = g.tick; p.rush.snd41 = p.rush.k; r41fRushPlay(false, { v: 0.8, r: 1.04, pan }); }
+      const L = g.r37snd || (g.r37snd = { r37: 0, r35: 0 });
+      L.r41f = (L.r41f || 0) + 1;
+      return true;
+    };
+    // ── ⑤ 콤보 해금 배너: 레벨이 먼저 닿아도 격파 문턱 전에는 띄우지 않고, 격파 문턱에서 열릴 때 띄운다(같은 단을 두 번 알리지 않는다)
+    const r41fAnnounce = (g, step) => {
+      const lv = step === 5 ? R41_COMBO.lv5 : R41_COMBO.lv4;
+      const log = g.skillUnlockLog || [];
+      for (let i = log.length - 1; i >= 0 && i >= log.length - 4; i--) if (log[i].lv === lv && g.tick - log[i].tick < 8) return;
+      g._r41fAnn = 1;
+      try { announceSkill(lv); } finally { g._r41fAnn = 0; }
+      R41F_STAT.ann.sent++;
+    };
+    // ── ⑤ 동래성 60초 수성전: 조총 일제 사격 → 60틱 뒤 창칼 일제 돌격(같은 주기로 되풀이) · 압박 표 바꿔 끼우기 신호
+    const r41fSiegeTick = (g) => {
+      const on = r41fSiegeOn(g);
+      R41F_SIEGE_ON.v = on;
+      if (!on) return;
+      const S = g.r41x.siege, F = R41F_SIEGE, L = g.enemies, p = g.player, ST = R41F_STAT.siege;
+      ST.on++;
+      if (S.hitCd41 > 0) S.hitCd41--;
+      const SH0 = g.mobShots; // 수성 탄막 판정: 공격 · 연참이 주는 무적 프레임(마구 누르기)으로는 못 피한다 — 회피 · 막기 · 쓰러짐 · 피격 직후(40틱)만 지켜 준다
+      if (SH0 && SH0.length && !(S.hitCd41 > 0) && p.downTimer <= 0 && p.y < 64 && (p.invincibleTimer <= 0 || p.rush || p.attackTimer > 0)) {
+        for (let i = SH0.length - 1; i >= 0; i--) {
+          const s = SH0[i]; if (!s.r41f) continue;
+          const x0 = s.x - s.vx, lo = Math.min(x0, s.x) - 20, hi = Math.max(x0, s.x) + 20;
+          if (p.x < lo || p.x > hi || Math.abs(p.z - s.z) >= 16) continue;
+          const inv = p.invincibleTimer; p.invincibleTimer = 0;
+          logUnit(g, "hit", s.src);
+          const res = hurtPlayer(Math.floor(s.dmg * r40ShotK(g, s, p)), s.label, "#fde047");
+          if (res === "parry") r40Reflect(g, s); else p.invincibleTimer = Math.max(p.invincibleTimer, inv);
+          spawnSparks(p.x, p.z, s.y, 4, s.vx > 0 ? 1 : -1);
+          SH0.splice(i, 1); S.hitCd41 = 40; ST.shotHit = (ST.shotHit || 0) + 1;
+          break;
+        }
+      }
+      if (S.t < F.from) return;
+      const ph = S.t % F.volley;
+      if (ph === F.volley - F.warn) { // 탄막 예고: 한 줄(두 칸)만 비운 조총 일렬 사격 — 그 틈으로 피하거나 막아라
+        S.gap41 = Math.floor(Math.random() * (F.lanes - 1));
+        S.z41 = Math.max(344 + F.laneGap * 0.5, Math.min(492 - F.laneGap * (F.lanes - 0.5), p.z - F.laneGap * (F.lanes - 1) / 2));
+        g.r41alert = g.tick + F.warn + 30;
+        addDamagePopup(p.x, p.z, p.y + 170, "조총 일제 사격!", false, "빈 줄로 피하라 · 막아라", 0, "#fca5a5");
+      }
+      if ((ph === 0 || ph === F.shot2) && S.z41 != null) { // 오른쪽 성벽 → 왼쪽 성벽 순으로 두 번
+        const R = ph === 0, SH = g.mobShots || (g.mobShots = []);
+        for (let j = 0; j < F.lanes; j++) { if (j === S.gap41 || j === S.gap41 + 1) continue; SH.push({ x: R ? g.cameraX + VIEW_W + 20 : g.cameraX - 20, z: S.z41 + j * F.laneGap, y: 54, vx: R ? -F.shotSpd : F.shotSpd, vz: 0, life: Math.ceil((VIEW_W + 60) / F.shotSpd), dmg: F.shotDmg, kind: "ball", label: "왜군 조총 일제 사격", src: "MID", r41f: 1 }); ST.shots++; }
+        sfx("gunRifle");
+      }
+      if (ph === 0) { // 조총 일제 사격: 원거리 병이 거의 한꺼번에(2 ~ 8틱 사이로 흩어)
+        let n = 0;
+        for (let i = 0; i < L.length && n < F.volleyN; i++) { const en = L[i]; if (en.state === "DYING" || en.state === "SPAWN" || en.uBusy > 0 || en.charge || r41RoleOf(en) !== "ranged") continue; en.attackCooldown = Math.min(en.attackCooldown || 99, 2 + n % 4 * 2); n++; }
+        ST.volley++;
+        if (n) { g.r41alert = g.tick + 70; if (ST.volley % 2 === 1) addDamagePopup(p.x, p.z, p.y + 150, "조총 일제 사격!", false, "성벽 아래로 엎드려라", 0, "#fca5a5"); }
+      } else if (ph === F.rushLag) { // 창칼 일제 돌격: 근접 · 특수 병이 한꺼번에 덮친다(잠깐 빨라짐)
+        let n = 0;
+        for (let i = 0; i < L.length && n < F.rushN; i++) { const en = L[i]; if (en.state === "DYING" || en.state === "SPAWN" || en.uBusy > 0 || en.charge || en.isMidBoss) continue; const r = r41RoleOf(en); if (r !== "melee" && r !== "special") continue; en.attackCooldown = Math.min(en.attackCooldown || 99, 3 + n % 5 * 2); if (en.speed && !en.r41fRush) { en.speed *= F.rushSpd; en.r41fRush = 1; } n++; }
+        ST.rush++;
+        if (n) { g.trauma = Math.max(g.trauma, 0.3); if (ST.rush % 2 === 1) addDamagePopup(p.x, p.z, p.y + 150, "창칼 일제 돌격!", false, "왜군 선봉이 성문으로", 0, "#fca5a5"); }
+      }
+    };
+    // ── ③ 서희 담판 미니게임 바탕: 졸라맨 두 명 대신 원화 r41_seohui_02(서희 · 소손녕 마주 앉은 막사) → 없으면 r41_seohui_01 → 없으면 수묵 바탕(사람 그림 없음)
+    const r41fMiniBg = (S, M, now) => {
+      const p2 = c41Art("seohui_02"), p1 = c41Art("seohui_01");
+      const img = r41Img(p2) || (r41Has(p2) && r40CineArt(p2)) || r41Img(p1) || (r41Has(p1) && r40CineArt(p1)) || null; // 담판 컷씬이 이미 읽은 그림(R41_IMG · 컷씬 캐시)
+      if (!img) { // 아직 읽는 중: 처음 2.5초는 검은 화면으로 기다리고(사람 그림이 잠깐 비치지 않게) 그 뒤에는 수묵 바탕
+        if (now - (M.t00 || now) < 2500 && r41Has(p2)) { S.fillStyle = "#000"; S.fillRect(0, 0, C40_W, C40_H); M.t00 = M.t00 || now; R41F_STAT.mini.wait = (R41F_STAT.mini.wait || 0) + 1; return false; }
+        c41Ink(S, now / 1000, null, null); R41F_STAT.mini.ink++; return false;
+      }
+      const dt = now - (M.tr || 0);
+      const sh = M.phase === "right" ? Math.sin(dt / 40) * 3 * Math.max(0, 1 - dt / 600) : 0;
+      const k = Math.max(C40_W / img.width, C40_H / img.height) * 1.02;
+      S.drawImage(img, (C40_W - img.width * k) / 2 + sh, (C40_H - img.height * k) / 2 - 8, img.width * k, img.height * k);
+      const G = S.createLinearGradient(0, 300, 0, C40_H); // 아래 카드 자리는 먹빛으로 눌러 글자를 살린다
+      G.addColorStop(0, "rgba(4,6,10,0)"); G.addColorStop(0.35, "rgba(4,6,10,0.8)"); G.addColorStop(1, "rgba(4,6,10,0.95)");
+      S.fillStyle = G; S.fillRect(0, 300, C40_W, C40_H - 300);
+      if (M.phase === "wrong") { S.fillStyle = "rgba(127,29,29," + (0.24 * Math.max(0, 1 - dt / 600)).toFixed(3) + ")"; S.fillRect(0, 0, C40_W, C40_H); }
+      if (M.phase === "right") c40Disc(S, 260, 200, 220, "#fde68a", 0.14 * Math.max(0, 1 - dt / 900));
+      R41F_STAT.mini.art++;
+      return true;
     };
     const advanceToNextEraImmediate = () => {
       const g = gameRef.current;
@@ -23914,7 +24102,7 @@
         st.level += 1;
         st.maxExp += 90;
         st.atk += 40;
-        st.hp = Math.min(st.maxHp, st.hp + Math.round(st.maxHp * R41_LV.healK)); // [R41 P5] P5-D 레벨업 회복 = 최대 체력의 25%(전에는 전부)
+        if (r41fSiegeOn(g)) R41F_STAT.siege.heal++; else st.hp = Math.min(st.maxHp, st.hp + Math.round(st.maxHp * R41_LV.healK)); // [R41 P5] P5-F 레벨업 회복 = 최대 체력의 6%(P5-D 25%) · 동래성 수성 중 0
         sfx("levelup");
         addDamagePopup(g.player.x, g.player.z, g.player.y + 40, "LEVEL UP!", true, `LV.${st.level} \uB3C4\uB2EC!`, 0, "#4ade80");
         explode(g.player.x, g.player.z, 40, 0.8, "#4ade80");
@@ -26533,7 +26721,7 @@
             S.save();
             S.globalAlpha = Math.max(0, Math.min(1, e.a));
             if (!down) { S.fillStyle = "rgba(0,0,0,0.3)"; S.beginPath(); S.ellipse(e.x, e.z + 2, 20, 6, 0, 0, TAU); S.fill(); }
-            c40Fig(S, e.x, e.z - (down ? 0 : e.lift || 0), 1.3, figO(e.flash > 0 ? "#f8fafc" : f[0], f[1], f[2], f[3], down ? "fall" : e.cheer > 0 ? "arms" : e.atk > 0 ? "spear" : e.mv ? "run" : "stand", true, e.face < 0));
+            if (!down) r41fInk(S, e.x, e.z - (e.lift || 0), 1.3, e.flash > 0); // [R41 P5] P5-F 졸라맨 → 먹 번짐(쓰러진 자리는 그림자만)
             S.restore();
             if (e.name && !down) { S.save(); S.font = "900 12px 'Pretendard','Noto Sans KR',sans-serif"; S.textAlign = "center"; S.lineWidth = 3; S.strokeStyle = "#090d16"; S.strokeText(e.name, e.x, e.z - 126); S.fillStyle = "#fde68a"; S.fillText(e.name, e.x, e.z - 126); S.restore(); }
             g.r41figDrawn = (g.r41figDrawn || 0) + 1;
@@ -26595,7 +26783,7 @@
             S.fillStyle = "rgba(0,0,0,0.3)";
             S.beginPath(); S.ellipse(x, z + 2, 46, 9, 0, 0, TAU); S.fill();
             r41Horse(S, x, z + bob, 1.05, "#0b1220");
-            c40Fig(S, x - 4, z - 44 + bob, 0.95, figO("#0b1220", "#1d4ed8", "helmet", null, "spear", true, false));
+            r41fInk(S, x - 4, z - 44 + bob, 0.8, false); // [R41 P5] P5-F 기수 졸라맨 → 먹 번짐
           }
         }
         const V = g.r41volleyFx; // 북로군정서 측면 일제사격의 총구 섬광
@@ -27041,7 +27229,7 @@
           S.beginPath();
           S.ellipse(a.x, a.z + 2, 20, 6, 0, 0, TAU);
           S.fill();
-          c40Fig(S, a.x, a.z + (a.mv ? Math.sin(a.mv * 0.5) * 2 : 0), gw ? 1.45 : 1.28, figO("#111827", gw ? "#b91c1c" : "#e5e7eb", gw ? "gat" : null, gw ? null : "#f8fafc", up.phase === 3 ? "arms" : a.atk > 0 ? "spear" : a.mv ? "run" : "stand", true, a.dir < 0));
+          r41fInk(S, a.x, a.z + (a.mv ? Math.sin(a.mv * 0.5) * 2 : 0), gw ? 1.45 : 1.28, false); // [R41 P5] P5-F 의병 졸라맨 → 먹 번짐
           if (gw) {
             S.font = "900 13px 'Pretendard','Noto Sans KR',sans-serif";
             S.textAlign = "center";
@@ -27127,7 +27315,7 @@
             S.beginPath();
             S.ellipse(fx, rf.z + 2, 15, 5, 0, 0, TAU);
             S.fill();
-            c40Fig(S, fx, rf.z + Math.sin((rf.walk + i * 5) * 0.4) * 2, i === 1 ? 0.8 : 1.1, figO("#1f2937", i === 2 ? "#d6d3d1" : "#f5f5f4", i === 2 ? "gat" : null, null, "stand", false, false));
+            r41fInk(S, fx, rf.z + Math.sin((rf.walk + i * 5) * 0.4) * 2, i === 1 ? 0.8 : 1.1, true); // [R41 P5] P5-F 피란민 졸라맨 → 먹 번짐
           }
           if (!rf.done && rf.danger > 0) {
             S.fillStyle = "#020617";
@@ -28985,6 +29173,15 @@
           // [R41 P5] 원화 연결 검증
           r41p5: () => { const g = gameRef.current; const HA = r41HA(g); const R = r41Rig(); return { stage: R39_CUR_STAGE, rig: !!R, fixed: Object.assign({}, R41_FIXED), hero: HA ? { name: HA.name, poses: Object.keys(HA.frames).length, choreo: !!HA.choreo41, gun: !!(HA.weapon && HA.weapon.gun41), tiers: HA.weapons ? Object.keys(HA.weapons).length : 0, anchorX: HA.anchorX, poseDX: Object.assign({}, HA.poseDX) } : null, gun: Object.assign({}, R41_GUNDRAW), muz: g.r41muz || null, frame: g.player._assetFrame || null, prop: Object.assign({}, R41_PROPDRAW), img: r41ImgState(), fx: Object.keys((r40SA() || { fx: {} }).fx).filter((k) => k.indexOf("r41_") === 0), cfx: g.r41cfx || 0, cutins: g.r41cutins || 0, ults: g.r41ults || 0, ultDrawn: g.r41ultDrawn || 0, banners: (g.r41banners || []).slice(), bannerDrawn: g.r41bannerDrawn || 0, face: r41FaceKey(r41Hero2(g)), danbiAlert: r41DanbiAlert(g), sync: R41_SYNC.st04_hero, gat: Object.assign({}, R41_GAT), relics: R40_RELICS.length, reward: (r39MidQuizList(g.era) || []).map((q) => q.upgradeReward ? q.upgradeReward.relic : null) }; },
           r41banner: (slot) => r41BossIn(gameRef.current, slot || "boss"),
+          // [R41 P5] P5-F 검증(알림 벨 · 5단 녹음 · 졸라맨 · 자막 · 콤보 해금 · 동래성)
+          r41p5f: () => { const g = gameRef.current, C = r41ComboSt(g); return { stage: R39_CUR_STAGE, stat: JSON.parse(JSON.stringify(R41F_STAT)), snd: { r37snd: Object.assign({}, g.r37snd || {}), r35snd: Object.assign({}, g.r35snd || {}) }, combo: C, gate: Object.assign({}, R41F_GATE), healK: R41_LV.healK, siege: { on: r41fSiegeOn(g), pressOn: R41F_SIEGE_ON.v, press: r41Press() ? r41Press().name : null, maxAtk: r41MaxAtk(g), cfg: Object.assign({}, R41F_SIEGE, { press: null }) }, hp: g.stats.hp, maxHp: g.stats.maxHp }; },
+          r41fCap: (s) => r41fCap(s),
+          r41fPair: (a, b) => r41PairCmp(a, b),
+          r41fQuiz: (n) => { const out = []; for (let i = 0; i < (n || 20); i++) { const L = drawExam(gameRef.current.era, [], 3, Math.random, QUIZ_BANK); const x = L[L.length - 1]; if (x && x.kind41 === "ox") out.push({ id: x.id, stage41: x.stage41 || null }); } return out; },
+          r41fMidExtra: (st) => (R41_MIDQ_EXTRA[st] || []).map((q) => q.question),
+          r41fGateOn: (on) => { R41F_GATE.on = !!on; return R41F_GATE.on; },
+          r41fSiegeCfg: (o) => { Object.assign(R41F_SIEGE, o || {}); return Object.assign({}, R41F_SIEGE, { press: null }); },
+          r41fRushTest: () => { const g = gameRef.current, p = g.player; p.comboStep = 4; p.comboResetTimer = 20; startRush(); return !!p.rush; },
           // [R41 P5] P5-E 검증(30장 연결 · 컷씬 · 엔딩 · 개틀링 · 활시위 · 퀴즈)
           r41p5e: () => { const g = gameRef.current, H = r41HA(g), SA = r40SA(), E = eraObjOf(), st = R39_CUR_STAGE; return { stage: st, era: g.era, zone: g.zoneIdx, wg: { theme: r41St().theme, ult: R41_HFX[5].ult, ult2: R41_HFX[5].ult2, ultfx: R41_ULTFX[5], special: r41SpecialName(), ultName: E.ultName, ultQuote: E.ultQuote, roar: R41_WG_STAT.roar, fx: SA ? Object.keys(SA.fx).filter((k) => /wanggeon|gyeonhwon/.test(k)) : [] }, cutin: R41_CUTIN[st] || null, kwb: Object.assign({}, R41_KWB_STAT, { poses: H && H.frames ? Object.keys(H.frames).filter((k) => k === "slide" || k === "crossfire") : [], muzT: R41_MUZ41[R41_KWB.actor] || null, fxOn: !!(SA && SA.fx[R41_KWB.fx]), frame: g.player._assetFrame || null }), plates: (R40_STAGE_ART[st] || {}).plates || null, fronts: SA ? Object.keys(SA.fronts || {}) : [], bg: g._r33bgState || null, plateOn: !!g.r40plateOn, opening: (R41_OPENING[st] || []).map((s) => s.cine || (s.mini ? "mini:" + s.mini : "?")), ending: (R41_ENDING[st] || []).map((s) => s.cine || (s.snipe ? "snipe" : "by")), fin: Object.assign({}, R41_FIN.stat), finCine: !!g.r41finCine, mg: Object.assign({}, R41_MG_STAT), gat: (g.enemies || []).filter((e) => e.unit === "GATLING" || e.unit === "MG_NEST").map((e) => ({ unit: e.unit, x: Math.round(e.x), z: Math.round(e.z), mv: !!e.r41mv, set: e.r41mv ? e.r41mv.set : -1, busy: e.uBusy || 0, fire: e.mgFire ? { n: e.mgFire.n || 0, N: e.mgFire.N || 0, T: e.mgFire.T || 36, sw: !!e.mgFire.sw41 } : null, frame: e._assetFrame || null, dead: e.state === "DYING" })), press: r41Press() ? r41Press().name : null, aggroMg: g.r41x ? g.r41x.aggroMg : null, bossPat: g.boss && g.boss._r40pat ? g.boss._r40pat.slice() : (R40_BOSS_PAT[st] || null), bow: Object.assign({}, R41_BOW_STAT), quiz: JSON.parse(JSON.stringify(R41_QTAG_STAT)), midPick: R41_MIDQ_PICK.pick ? R41_MIDQ_PICK.pick.slice() : null, mix: R41_QMIX.n }; },
           r41cine: () => { const R = r40CineRef.current; return { state: syncRef.current.gameState, key: R ? R.key : null, i: R ? R.i : null, n: R && R.shots ? R.shots.length : 0, trib: R && R.trib41 ? Math.round(performance.now() - R.trib41) : null, seen: Object.assign({}, R41_CINE_SEEN) }; },

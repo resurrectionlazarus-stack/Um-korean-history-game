@@ -224,7 +224,7 @@
   };
   var R41_QTAG_STAT = { tagged: 0, total: 0, by: {}, first: 0, mixed: { pair: 0, ox: 0 }, midPick: [], wrongRetry: 0, recentHard: 0 };
   { // 꼬리표 달기(은행 · 심화 은행 모두 — 문제 글 · 보기 · 해설의 낱말)
-    const tag = (bank) => { for (const era of Object.keys(bank)) for (const q of bank[era] || []) { R41_QTAG_STAT.total++; const T = R41_QTAG[era]; if (!T) continue; const s = [q.src, q.q, (q.opts || []).join(" "), q.exp].join(" "); for (const [st, re] of T) if (re.test(s)) { q.stage41 = st; R41_QTAG_STAT.tagged++; R41_QTAG_STAT.by[st] = (R41_QTAG_STAT.by[st] || 0) + 1; break; } } };
+    const tag = (bank) => { for (const era of Object.keys(bank)) for (const q of bank[era] || []) { R41_QTAG_STAT.total++; const T = R41_QTAG[era]; if (!T) continue; const s = [q.src, q.q, (q.opts || [])[q.a], q.exp].join(" "); /* [P5-F] 정답 보기만 — 오답 보기의 낱말로 다른 스테이지에 잘못 붙지 않게 */ for (const [st, re] of T) if (re.test(s)) { q.stage41 = st; R41_QTAG_STAT.tagged++; R41_QTAG_STAT.by[st] = (R41_QTAG_STAT.by[st] || 0) + 1; break; } } };
     tag(QUIZ_BANK); tag(HARD_QUIZ_BANK);
   }
   var r41StageFirst = (list) => { // 지금 스테이지 꼬리표 → 꼬리표 없음(시대 공통) → 다른 스테이지 순(각 무리 안의 순서는 섞인 그대로)
@@ -235,22 +235,29 @@
   };
   // Q4 형식 섞기: 3문항 이상 시험의 마지막 한 칸을 선후 판별(R40_PAIRS) 또는 OX(은행의 다른 문항 + 보기 하나)로 — 번갈아
   var R41_QMIX = { n: 0, on: true };
-  var r41PairYear = (s) => { const m = /(BC|기원전)?\s*(\d{1,4})/.exec(String(s)); return m ? (m[1] ? -1 : 1) * +m[2] : null; };
+  // [P5-F] 월까지 읽는다('1894. 1' < '1894. 11' · '1920. 6' < '1920. 10') — 값 = 연 × 100 + 월(월 없음 = 0) · 같은 해인데 한쪽에 월이 없으면 비교하지 않는다(r41PairCmp = null)
+  var r41PairYM = (s) => { const m = /(BC|기원전)?\s*(\d{1,4})(?:\s*년)?(?:\s*\.\s*(\d{1,2})(?!\d)|\s+(\d{1,2})\s*월)?/.exec(String(s)); if (!m) return null; const y = (m[1] ? -1 : 1) * +m[2], mo = +(m[3] || m[4] || 0); return { y, m: mo >= 1 && mo <= 12 ? mo : 0 }; };
+  var r41PairYear = (s) => { const P = r41PairYM(s); return P ? P.y * 100 + (P.y < 0 ? -P.m : P.m) : null; };
+  var r41PairCmp = (a, b) => { const A = r41PairYM(a), B = r41PairYM(b); if (!A || !B) return null; if (A.y !== B.y) return A.y < B.y ? -1 : 1; if (!A.m || !B.m || A.m === B.m) return null; return A.m < B.m ? -1 : 1; };
   var r41PairQ = (rnd) => {
     const T = R41_QTAG[(R39_STAGES[R39_CUR_STAGE] || {}).era] || [], re = (T.find((x) => x[0] === R39_CUR_STAGE) || [])[1];
-    const ok = R40_PAIRS.map((P, i) => [P, i]).filter(([P]) => { const a = r41PairYear(P[0][1]), b = r41PairYear(P[1][1]); return a != null && b != null && a !== b; });
+    const ok = R40_PAIRS.map((P, i) => [P, i]).filter(([P]) => r41PairCmp(P[0][1], P[1][1]) != null);
     const near = re ? ok.filter(([P]) => re.test(P[0][0] + " " + P[1][0])) : [];
     const L = near.length ? near : ok;
     if (!L.length) return null;
     const [P, i] = L[Math.floor(rnd() * L.length)];
-    const first = r41PairYear(P[0][1]) < r41PairYear(P[1][1]) ? 0 : 1, flip = rnd() < 0.5;
+    const first = r41PairCmp(P[0][1], P[1][1]) < 0 ? 0 : 1, flip = rnd() < 0.5;
     const opts = flip ? [P[1][0], P[0][0]] : [P[0][0], P[1][0]];
     return { id: "R41-PAIR-" + i, src: "⏳ 선후 판별", q: "두 사건 가운데 먼저 일어난 것은?", opts, a: flip ? 1 - first : first, exp: P[0][0] + "(" + P[0][1] + ") · " + P[1][0] + "(" + P[1][1] + ")", kind41: "pair" };
   };
   var r41OxQ = (bank, era, used, rnd) => {
-    const pool = (bank[era] || []).filter((q) => !used.has(q.id) && Array.isArray(q.opts) && q.opts.length >= 2);
-    if (!pool.length) return null;
-    const q = pool[Math.floor(rnd() * pool.length)], right = rnd() < 0.5;
+    // [P5-F] 시대 은행 원본(bank[era]) 대신 drawExam 과 같은 길: r41QuizPool(스테이지 분리) → 섞기 → r41StageFirst(지금 스테이지 문항 먼저) — 맨 앞 문항으로 낸다
+    const base = (bank[era] || bank[1] || []).slice();
+    const pool0 = (typeof r41QuizPool === "function" ? r41QuizPool(base, era, 3) : base).filter((q) => !used.has(q.id) && Array.isArray(q.opts) && q.opts.length >= 2);
+    if (!pool0.length) return null;
+    for (let i = pool0.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = pool0[i]; pool0[i] = pool0[j]; pool0[j] = t; }
+    const pool = r41StageFirst(pool0);
+    const q = pool[0], right = rnd() < 0.5;
     const wrong = q.opts.filter((o, i) => i !== q.a);
     const pick = right ? q.opts[q.a] : wrong[Math.floor(rnd() * wrong.length)];
     return { id: "R41-OX-" + q.id + (right ? "-o" : "-x"), src: "⭕❌ OX · " + (q.src || ""), q: q.q + " — 답: 「" + pick + "」 맞으면 O, 틀리면 X", opts: ["⭕ 맞다", "❌ 틀리다"], a: right ? 0 : 1, exp: "정답은 「" + q.opts[q.a] + "」 · " + (q.exp || ""), kind41: "ox", stage41: q.stage41 };
@@ -280,7 +287,7 @@
     3: [M41("살수 대첩", "612년 고구려의 을지문덕이 살수에서 수나라 대군을 크게 물리쳤어요.", "을지문덕 · 살수", "612년 을지문덕이 수나라 대군을 크게 물리친 싸움은?", "살수 대첩", "행주 대첩"),
       M41("황산벌 전투", "660년 백제의 계백은 5천 결사대를 이끌고 황산벌에서 신라군에 맞섰어요.", "계백 · 황산벌", "660년 황산벌에서 5천 결사대를 이끌고 신라군에 맞선 백제 장군은?", "계백", "강감찬")],
     4: [M41("천문령 전투", "대조영은 천문령에서 쫓아온 당나라 군대를 물리친 뒤 698년 발해를 세웠어요.", "천문령", "대조영이 발해를 세우기 직전, 쫓아온 당나라 군대를 크게 물리친 곳은?", "천문령", "귀주"),
-      M41("발해를 세운 사람들", "발해는 고구려의 유민과 말갈 사람들이 함께 세운 나라로, 고구려를 이은 나라예요.", "고구려 유민 · 말갈", "발해를 세운 사람들은 어느 나라의 유민과 말갈 사람이었을까?", "고구려", "백제")],
+      M41("발해를 세운 사람들", "발해는 고구려의 유민과 말갈 사람들이 함께 세운 나라로, 고구려를 이은 나라예요.", "고구려 유민 · 말갈", "발해를 세운 사람들은 어느 나라의 유민과 말갈 사람들이었나요?", "고구려", "백제")],
     5: [M41("고려 건국", "918년 왕건은 궁예를 몰아내고 고려를 세웠어요.", "918 · 왕건", "918년 궁예를 몰아내고 고려를 세운 사람은?", "왕건", "궁예"),
       M41("일리천 전투", "936년 고려는 일리천 전투에서 후백제를 무너뜨리고 후삼국을 통일했어요.", "936 · 일리천", "936년 고려가 후백제를 무너뜨리고 후삼국을 통일한 마지막 싸움은?", "일리천 전투", "황산벌 전투")],
     6: [M41("동북 9성", "1107년 윤관은 별무반을 이끌고 여진을 몰아낸 뒤 동북 9성을 쌓았어요.", "윤관 · 별무반", "1107년 윤관이 별무반을 이끌고 여진을 몰아낸 뒤 쌓은 성은?", "동북 9성", "남한산성"),
@@ -294,9 +301,9 @@
     8: [M41("황토현 전투", "1894년 동학 농민군은 황토현에서 관군을 크게 물리쳤어요.", "황토현", "1894년 동학 농민군이 관군을 크게 물리친 고개의 싸움은?", "황토현 전투", "행주 대첩"),
       M41("우금치 전투", "1894년 11월 동학 농민군은 우금치에서 일본군과 관군의 신식 무기에 맞서다 크게 졌어요.", "우금치", "1894년 11월 동학 농민군이 일본군의 신식 무기에 맞서다 크게 패한 곳은?", "우금치", "봉오동")],
     9: [M41("청산리 대첩", "1920년 10월 김좌진의 북로군정서와 홍범도의 부대가 청산리 일대에서 일본군을 크게 무찔렀어요.", "청산리 대첩", "1920년 10월 독립군이 청산리 일대에서 일본군을 크게 무찌른 싸움은?", "청산리 대첩", "살수 대첩"),
-      M41("북로군정서", "청산리 대첩에서 북로군정서를 이끈 장군은 김좌진이에요.", "김좌진 · 북로군정서", "청산리 대첩에서 북로군정서를 이끈 장군은?", "김좌진", "권율")],
+      M41("간도 참변", "청산리 대첩 뒤인 1920년 10월부터 일본군은 보복으로 간도의 한인 마을을 불태우고 많은 사람을 해쳤어요(간도 참변 · 경신참변).", "간도 참변", "청산리 대첩 뒤 일본군이 보복으로 간도의 한인 마을을 불태우고 많은 사람을 해친 사건은?", "간도 참변", "삼둔자 전투")], // [P5-F] 기존 문항(김좌진 · 청산리)과 겹치던 칸 교체
     10: [M41("의열단", "1919년 김원봉은 만주 길림에서 항일 무장 단체 의열단을 만들었어요.", "1919 · 의열단", "1919년 김원봉이 만주 길림에서 만든 항일 무장 단체는?", "의열단", "별무반"),
-      M41("한국광복군", "1940년 중국 충칭의 대한민국 임시 정부는 한국광복군을 만들었어요.", "1940 · 한국광복군", "1940년 중국 충칭의 대한민국 임시 정부가 만든 군대는?", "한국광복군", "별기군")]
+      M41("국내 진공 작전", "1945년 한국광복군은 미국 전략 정보국(OSS)과 함께 훈련하며 국내 진공 작전을 준비했지만, 일본이 먼저 항복해 실행하지 못했어요.", "광복군 · OSS", "1945년 한국광복군이 미국 전략 정보국(OSS)과 함께 준비한 작전은?", "국내 진공 작전", "윤봉길 의거")] // [P5-F] 기존 문항(1940 한국광복군 창설)과 겹치던 칸 교체
   };
   var R41_MIDQ_PICK = { st: 0, pick: null };
   {

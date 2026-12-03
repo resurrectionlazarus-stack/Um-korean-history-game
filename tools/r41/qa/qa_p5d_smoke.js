@@ -30,7 +30,8 @@ if (ARG && ARG.portrait) {
   return { suite: "qa_p5d_smoke(portrait)", pass: R.filter((r) => r.ok).length, total: R.length, fails: R.filter((r) => !r.ok), checks: R };
 }
 
-// ── ① 스테이지 진입 = Lv.1 · 레벨업 회복 25% · 4단 Lv.6 / 5단 Lv.10 · 해금 콜아웃 · 첫 적중 슬로 · HUD 남은 격파
+X.gate41 = true; D.r41fGateOn(true); // [P5-F] 이 스모크는 격파 문턱을 켠 채로 본다
+// ── ① 스테이지 진입 = Lv.1 · 레벨업 회복 6%(P5-F) · 4단 Lv.6 + 격파 문턱 / 5단 Lv.10 + 격파 문턱(P5-F) · 해금 콜아웃 · 첫 적중 슬로 · HUD 남은 격파
 await sec("Lv.1 · 해금", async () => {
   await Q.stage(3);
   let s = P();
@@ -44,15 +45,21 @@ await sec("Lv.1 · 해금", async () => {
   S.hp = Math.round(S.maxHp * 0.2);
   const hp0 = S.hp;
   D.r41kills(2);
-  ck("레벨업 회복 = 최대 체력의 25%(전부 아님)", S.level === 2 && S.hp === Math.min(S.maxHp, hp0 + Math.round(S.maxHp * 0.25)) && S.hp < S.maxHp, { hp0, hp: S.hp, maxHp: S.maxHp, level: S.level });
+  ck("레벨업 회복 = 최대 체력의 6%(P5-F · 전에는 25%)", S.level === 2 && S.hp === Math.min(S.maxHp, hp0 + Math.round(S.maxHp * 0.06)) && S.hp < S.maxHp, { hp0, hp: S.hp, maxHp: S.maxHp, level: S.level });
   D.r41kills(24);
+  await T.ticks(8); await T.frames(4);
+  const F0 = D.r41p5f(), K4 = F0.combo.k4, K5 = F0.combo.k5;
+  ck("[P5-F] 26격파 = Lv.6 이어도 격파 문턱(목표의 50%) 전에는 3단 · 4단 배너 미룸", S.level === 6 && S.kills === 26 && F0.combo.max === 3 && K4 >= 40 && K4 === Math.max(40, Math.ceil(F0.combo.goal * 0.5)) && K5 === Math.max(70, Math.ceil(F0.combo.goal * 0.8)) && F0.stat.ann.held >= 1 && !P().unlock.calls.some((c) => c.step === 4), { level: S.level, kills: S.kills, combo: F0.combo, ann: F0.stat.ann });
+  D.r41kills(K4 - 26);
   await T.ticks(8); await T.frames(4);
   s = P();
   const c4 = q('[data-testid="unlock-callout"]');
-  ck("26격파 = Lv.6 → 4단 해금: 화면 중앙 콜아웃 '4단 연격 해금' + 누르는 법", S.level === 6 && S.kills === 26 && s.combo.max === 4 && s.unlock.calls.some((c) => c.step === 4 && c.how === "lv") && !!c4 && c4.getAttribute("data-step") === "4" && /4단 연격 해금/.test(c4.innerText) && /J/.test(c4.innerText) && /×4/.test(c4.innerText), { level: S.level, kills: S.kills, calls: s.unlock.calls, dom: c4 ? c4.innerText : null });
+  ck("[P5-F] 격파 문턱(" + K4 + "격파) → 4단 해금: 화면 중앙 콜아웃 '4단 연격 해금' + 누르는 법 + 배너", S.level >= 6 && S.kills === K4 && s.combo.max === 4 && D.r41p5f().stat.ann.sent >= 1 && s.unlock.calls.some((c) => c.step === 4 && c.how === "lv") && !!c4 && c4.getAttribute("data-step") === "4" && /4단 연격 해금/.test(c4.innerText) && /J/.test(c4.innerText) && /×4/.test(c4.innerText), { level: S.level, kills: S.kills, calls: s.unlock.calls, dom: c4 ? c4.innerText : null });
   await T.ticks(8); await T.frames(3);
   const nx = q('[data-testid="hud-combo-next"]');
-  ck("HUD '다음 단까지 N격파'(Lv.6 → Lv.10 = 50격파)", !!nx && nx.getAttribute("data-kills") === "50" && nx.getAttribute("data-step") === "5" && /다음 단까지\s*50\s*격파/.test(nx.innerText.replace(/\s+/g, " ")), nx ? nx.innerText : null);
+  const NX = String(Math.max(76 - K4, K5 - K4));
+  ck("HUD '다음 단까지 N격파'(Lv.10 · 격파 문턱 가운데 먼 쪽 = " + NX + "격파)", !!nx && nx.getAttribute("data-kills") === NX && nx.getAttribute("data-step") === "5" && new RegExp("다음 단까지\\s*" + NX + "\\s*격파").test(nx.innerText.replace(/\s+/g, " ")), nx ? nx.innerText : null);
+  X.gate41 = false; // [P5-F] later sections (UI, Cheok FX) run with the kill gate off, as before
   // first 4-hit after the unlock: slow 12 once
   const en = dummy(78), p = G().player;
   p._finRot = -1;
@@ -66,11 +73,15 @@ await sec("Lv.1 · 해금", async () => {
   ck("해금 뒤 첫 4단 적중 한 번만: 슬로 12 + '4단 연격!'", s.unlock.first.filter((f) => f.step === 4).length === 1 && s.unlock.first[0].slow >= 12 && slowMax >= 11 && TXT.has("4단 연격!") && !s.unlock.pending[4], { first: s.unlock.first, slowMax, pending: s.unlock.pending });
   ck("연격 수는 우측 상단 K.O. 엠블럼에(영문 콤보 등급 없음)", !!comboDom && /연격/.test(comboDom) && !/SWIFT WARRIOR|HEROIC VANGUARD|SOVEREIGN MASTER|MYTHIC LIBERATOR|BRAVE FIGHTER|ENGAGING/.test(document.body.innerText) && !!q('[data-testid="hud-ko"]'), { comboDom });
   T.clearEnemies();
-  D.r41kills(50);
+  const N5 = Math.max(76, K5);
+  D.r41kills(N5 - 1 - S.kills);
+  await T.ticks(8);
+  const pre5 = D.r41p5f().combo.max;
+  D.r41kills(1);
   await T.ticks(8); await T.frames(4);
   s = P();
   const c5 = q('[data-testid="unlock-callout"]');
-  ck("76격파 = Lv.10 → 5단 해금: 콜아웃 '5단 피니시 해금' · HUD 남은 격파 줄 사라짐", S.level === 10 && S.kills === 76 && s.combo.max === 5 && s.unlock.calls.some((c) => c.step === 5) && !!c5 && c5.getAttribute("data-step") === "5" && /5단 피니시 해금/.test(c5.innerText) && s.next === null, { level: S.level, kills: S.kills, calls: s.unlock.calls, dom: c5 ? c5.innerText : null, next: s.next });
+  ck("[P5-F] " + N5 + "격파(Lv.10 + 목표의 80%) → 5단 해금(한 격파 전까지 4단): 콜아웃 '5단 피니시 해금' · HUD 남은 격파 줄 사라짐", pre5 === 4 && S.level >= 10 && S.kills === N5 && s.combo.max === 5 && s.unlock.calls.some((c) => c.step === 5) && !!c5 && c5.getAttribute("data-step") === "5" && /5단 피니시 해금/.test(c5.innerText) && s.next === null, { level: S.level, kills: S.kills, calls: s.unlock.calls, dom: c5 ? c5.innerText : null, next: s.next });
 });
 
 // ── ② 크러시 제거 · 패드 재배분 · 전투 중 연표 접기 · 팝업 상한 · 스킨
@@ -107,7 +118,7 @@ await sec("소리", async () => {
   D.r41levelup(); T.tap("e"); await T.ticks(6);
   T.tap("p"); await T.frames(6); if (T.state() === "PAUSED") { T.tap("p"); await T.frames(6); }
   const snd = P().snd;
-  ck("레벨업 · 막기 · 일시정지: 사각파 발진기 0 · 비프 이름은 대체 표(녹음 / 무음)로", squares() === sq0 && !!snd && snd.asked.levelup >= 1 && (snd.asked.ui || 0) >= 1 && (snd.sent.buddhaChime || 0) + snd.mute >= 2, { squares: squares() - sq0, osc: OSC.length - o0, snd });
+  ck("레벨업 · 막기 · 일시정지: 사각파 발진기 0 · 비프 이름은 대체 표(녹음 / 무음)로", squares() === sq0 && !!snd && snd.asked.levelup >= 1 && (snd.asked.ui || 0) >= 1 && (snd.sent.thudHeavy || 0) + snd.mute >= 2 && !snd.sent.buddhaChime, { squares: squares() - sq0, osc: OSC.length - o0, snd });
 });
 
 // ── ④ 척준경 FX 절제

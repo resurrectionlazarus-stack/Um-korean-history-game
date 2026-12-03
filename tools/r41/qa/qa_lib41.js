@@ -45,6 +45,9 @@
   Q.stage = async (st) => {
     const was = X.auto; X.auto = true;
     D().r39stage(st);
+    // [P5-F] combo kill gate (50% / 80% of the stage kill goal) is OFF in the harness unless a script sets X.gate41 = true
+    // (older suites raise the level directly to test 4 / 5-hit features; qa_p5d_smoke and qa_p5f_smoke test the gate itself)
+    if (D().r41fGateOn && !X.gate41) D().r41fGateOn(false);
     const g = G();
     g.mission = null; g.front4 = null;
     await T.waitFor(() => D().assets.status(g.era) === "ready", 90000);

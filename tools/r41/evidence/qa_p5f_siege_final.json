@@ -1,0 +1,193 @@
+{
+ "script": "qa_p5f_siege.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.89",
+ "result": {
+  "pass": 4,
+  "total": 4,
+  "fails": [],
+  "runs": [
+   {
+    "run": {
+     "off": true,
+     "bot": true
+    },
+    "combo": {
+     "max": 5,
+     "byLv": 5,
+     "byT": 3,
+     "reso": 3,
+     "lv": 36,
+     "tier": 1,
+     "kills": 486,
+     "goal": 331,
+     "k4": 166,
+     "k5": 265,
+     "t4": 133,
+     "t5": 212
+    },
+    "maxHp": 3200,
+    "dmg30": 793,
+    "x30": 0.25,
+    "hpPer5s": [
+     0,
+     0,
+     0.06,
+     0.06,
+     0.06,
+     0.25
+    ],
+    "hitSamples": 2,
+    "ko": 486,
+    "avgAttacking": 2.12,
+    "maxAttacking": 7,
+    "maxAlive": 28,
+    "maxAtk": 8,
+    "press": "왜군의 총공세",
+    "volley": 0,
+    "shots": 0,
+    "shotHit": 0,
+    "rush": 0,
+    "siegeT": 1812
+   },
+   {
+    "run": {
+     "off": false,
+     "bot": true
+    },
+    "combo": {
+     "max": 5,
+     "byLv": 5,
+     "byT": 3,
+     "reso": 3,
+     "lv": 38,
+     "tier": 1,
+     "kills": 545,
+     "goal": 331,
+     "k4": 166,
+     "k5": 265,
+     "t4": 133,
+     "t5": 212
+    },
+    "maxHp": 3200,
+    "dmg30": 5672,
+    "x30": 1.77,
+    "hpPer5s": [
+     0,
+     0.11,
+     1.18,
+     1.44,
+     1.55,
+     1.77
+    ],
+    "hitSamples": 10,
+    "ko": 545,
+    "avgAttacking": 2,
+    "maxAttacking": 9,
+    "maxAlive": 28,
+    "maxAtk": 11,
+    "press": "동래성 수성 — 왜군의 총공세",
+    "volley": 6,
+    "shots": 60,
+    "shotHit": 6,
+    "rush": 6,
+    "siegeT": 1812
+   },
+   {
+    "run": {
+     "off": true,
+     "bot": false
+    },
+    "combo": {
+     "max": 3,
+     "byLv": 3,
+     "byT": 3,
+     "reso": 3,
+     "lv": 13,
+     "tier": 1,
+     "kills": 0,
+     "goal": 331,
+     "k4": 166,
+     "k5": 265,
+     "t4": 133,
+     "t5": 212
+    },
+    "maxHp": 3200,
+    "dmg30": 20635,
+    "x30": 6.45,
+    "hpPer5s": [
+     0,
+     0.1,
+     1.57,
+     2.91,
+     4.76,
+     6.45
+    ],
+    "hitSamples": 34,
+    "ko": 0,
+    "avgAttacking": 6.22,
+    "maxAttacking": 8,
+    "maxAlive": 24,
+    "maxAtk": 8,
+    "press": "왜군의 총공세",
+    "volley": 0,
+    "shots": 0,
+    "shotHit": 0,
+    "rush": 0,
+    "siegeT": 1812
+   },
+   {
+    "run": {
+     "off": false,
+     "bot": false
+    },
+    "combo": {
+     "max": 3,
+     "byLv": 3,
+     "byT": 3,
+     "reso": 3,
+     "lv": 13,
+     "tier": 1,
+     "kills": 0,
+     "goal": 331,
+     "k4": 166,
+     "k5": 265,
+     "t4": 133,
+     "t5": 212
+    },
+    "maxHp": 3200,
+    "dmg30": 26654,
+    "x30": 8.33,
+    "hpPer5s": [
+     0,
+     0.42,
+     2.16,
+     4.18,
+     5.91,
+     8.33
+    ],
+    "hitSamples": 37,
+    "ko": 0,
+    "avgAttacking": 8.42,
+    "maxAttacking": 11,
+    "maxAlive": 24,
+    "maxAtk": 11,
+    "press": "동래성 수성 — 왜군의 총공세",
+    "volley": 6,
+    "shots": 60,
+    "shotHit": 1,
+    "rush": 6,
+    "siegeT": 1812
+   }
+  ]
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 301,
+ "sec": 261.6
+}

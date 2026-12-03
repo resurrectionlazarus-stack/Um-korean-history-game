@@ -18,37 +18,37 @@
      "per10": [
       {
        "sec": 10,
-       "alive": 15,
+       "alive": 11,
        "allies": 3,
-       "ko": 158,
+       "ko": 183,
        "falls": 8
       },
       {
        "sec": 20,
-       "alive": 17,
+       "alive": 24,
        "allies": 0,
-       "ko": 334,
+       "ko": 380,
        "falls": 17
       },
       {
        "sec": 30,
-       "alive": 18,
+       "alive": 23,
        "allies": 0,
-       "ko": 532,
+       "ko": 599,
        "falls": 20
       },
       {
        "sec": 40,
-       "alive": 21,
+       "alive": 26,
        "allies": 0,
-       "ko": 748,
+       "ko": 818,
        "falls": 20
       },
       {
        "sec": 50,
-       "alive": 16,
+       "alive": 20,
        "allies": 0,
-       "ko": 971,
+       "ko": 1042,
        "falls": 20
       }
      ]
@@ -59,23 +59,23 @@
     "ok": true,
     "detail": {
      "maxAlive": 28,
-     "avgAlive": 18.55,
+     "avgAlive": 18.61,
      "emptyPct": 0.6,
-     "maxAttackers": 8,
-     "avgAttackers": 1.62
+     "maxAttackers": 11,
+     "avgAttackers": 1.81
     }
    },
    {
     "name": "60초 동안 K.O. 가 계속 오른다(무쌍)",
     "ok": true,
     "detail": {
-     "ko": 1182,
+     "ko": 1252,
      "per10": [
-      158,
-      334,
-      532,
-      748,
-      971
+      183,
+      380,
+      599,
+      818,
+      1042
      ]
     }
    },
@@ -85,14 +85,14 @@
     "detail": {
      "hits": 60,
      "by": {
-      "melee": 56,
-      "shot": 4
+      "melee": 43,
+      "shot": 17
      },
      "falls": 20,
      "needFalls": 1,
-     "kbTicks": 468,
+     "kbTicks": 441,
      "maxAlliesAtOnce": 8,
-     "maxDownAtOnce": 7,
+     "maxDownAtOnce": 9,
      "spawned": 20
     }
    },
@@ -105,12 +105,12 @@
      "n": 3,
      "siegeLog": [
       {
-       "tick": 3655,
+       "tick": 3657,
        "t": 3600,
        "falls": 20,
        "hits": 60,
-       "ko": 1206,
-       "alive": 25,
+       "ko": 1277,
+       "alive": 23,
        "maxAlive": 28
       }
      ]
@@ -135,13 +135,13 @@
    "ticks": 3528,
    "samples": 3528,
    "maxAlive": 28,
-   "avgAlive": 18.55,
-   "maxAttackers": 8,
-   "avgAttackers": 1.62,
+   "avgAlive": 18.61,
+   "maxAttackers": 11,
+   "avgAttackers": 1.81,
    "emptyPct": 0.6,
    "battleTicks": 3528,
-   "battleAvgAlive": 18.55,
-   "battleAvgAttackers": 1.62
+   "battleAvgAlive": 18.61,
+   "battleAvgAttackers": 1.81
   }
  },
  "pageErrors": [],
@@ -149,6 +149,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 292,
- "sec": 158.6
+ "responses": 293,
+ "sec": 205.7
 }

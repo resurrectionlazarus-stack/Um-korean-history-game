@@ -170,3 +170,5 @@
   [data-layout="classic"] .r41-call-no b{font-size:15px}
   [data-layout="classic"] .r41-call-sub{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   @media (prefers-reduced-motion:reduce){.r41-call,.r41-call-ink,.r41-ko-flag{animation:none}}
+  /* [R41 P5] P5-F 컷씬 자막 가독성 — 낱말 중간에서 끊지 않고(keep-all) 줄 길이를 고르게(balance) · 문장 끝 줄바꿈(pre-line · r41fCap) · 줄 간격 1.6 */
+  .r40-cap[data-testid="cinema-cap"],[data-r41ui] .r40-cap[data-testid="cinema-cap"]{word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;white-space:pre-line;line-height:1.6}
