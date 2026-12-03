@@ -589,3 +589,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_h(B)
+    # P5-I(최종 보스 3페이즈 강화 · 단비 「신시 어셈블」 10영웅 릴레이 소환 · 김원봉 탄피 / 잔상 보정) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5i.py
+    spec = importlib.util.spec_from_file_location("r41_p5i", os.path.join(HERE, "r41_p5i.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_i(B)

@@ -38,6 +38,8 @@ if ($p5) {
   if (Test-Path (Join-Path $repo "tools\r41\qa\qa_p5e_smoke.js")) { $jobs += @{ n = "qa_p5e_smoke"; a = @("--js", "tools/r41/qa/qa_p5e_smoke.js") } }
   if (Test-Path (Join-Path $repo "tools\r41\qa\qa_p5f_smoke.js")) { $jobs += @{ n = "qa_p5f_smoke"; a = @("--js", "tools/r41/qa/qa_p5f_smoke.js") } }
   if (Test-Path (Join-Path $repo "tools\r41\qa\qa_p5g_smoke.js")) { $jobs += @{ n = "qa_p5g_smoke"; a = @("--js", "tools/r41/qa/qa_p5g_smoke.js") } }
+  # P5-I: final commander x1.45 / barrier / Danbi 10-hero assemble / casings + afterimages
+  if (Test-Path (Join-Path $repo "tools\r41\qa\qa_p5i_smoke.js")) { $jobs += @{ n = "qa_p5i_smoke"; a = @("--js", "tools/r41/qa/qa_p5i_smoke.js") } }
 }
 foreach ($k in @("a", "b", "c", "d", "e")) {
   $jobs += @{ n = "qa40_r41_$k"; a = @("--real", "--nostart", "--pre", "tools/r41/qa/qa40_r41.js", "--js", "tools/r41/qa/qa40_run.js", "--arg", "{\`"parts\`":\`"$k\`"}", "--profile", (Join-Path $tmp "qa40_$k")) }

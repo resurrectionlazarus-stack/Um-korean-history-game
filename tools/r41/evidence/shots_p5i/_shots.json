@@ -1,0 +1,302 @@
+{
+ "shots": {
+  "i01_kwb_run_ghosts": {
+   "bytes": 186743,
+   "ret": {
+    "alpha": {
+     "run": 0.7,
+     "air": 0.7,
+     "dash": 0.72,
+     "cross": 0.7
+    },
+    "caseW": 16.2,
+    "caseH": 6.5,
+    "cases": 0
+   }
+  },
+  "i02_kwb_casings_glint": {
+   "bytes": 193728,
+   "ret": {
+    "kw": {
+     "alpha": {
+      "run": 0.7,
+      "air": 0.7,
+      "dash": 0.72,
+      "cross": 0.7
+     },
+     "caseW": 16.2,
+     "caseH": 6.5,
+     "cases": 11
+    },
+    "glint": 1
+   }
+  },
+  "i03_barrier_dome": {
+   "bytes": 203259,
+   "ret": {
+    "hpBase": 1606855,
+    "cdBase": 0.7,
+    "st": "barrier",
+    "bt": 88,
+    "floor": 512587,
+    "k": 0,
+    "hp0": 0,
+    "hpT": 0,
+    "t0": null,
+    "sh": null,
+    "vt": null,
+    "slots": null
+   }
+  },
+  "i04_danbi_portal_cast": {
+   "bytes": 213963,
+   "ret": {
+    "vt": 44,
+    "stat": 45
+   }
+  },
+  "i05_hero01_hunter": {
+   "bytes": 221936,
+   "ret": {
+    "vt": 90,
+    "k": 1,
+    "pct": 21.3,
+    "hero": {
+     "hunter": 27
+    },
+    "wpn": {
+     "hunter": 27
+    }
+   }
+  },
+  "i06_hero02_haemosu": {
+   "bytes": 231498,
+   "ret": {
+    "vt": 130,
+    "k": 2,
+    "pct": 20.6,
+    "hero": {
+     "hunter": 70,
+     "haemosu": 27
+    },
+    "wpn": {
+     "hunter": 70,
+     "haemosu": 27
+    }
+   }
+  },
+  "i07_hero03_kimyusin": {
+   "bytes": 233486,
+   "ret": {
+    "vt": 172,
+    "k": 3,
+    "pct": 19.9,
+    "hero": {
+     "hunter": 71,
+     "haemosu": 71,
+     "yusin": 27
+    },
+    "wpn": {
+     "hunter": 71,
+     "haemosu": 71
+    }
+   }
+  },
+  "i08_hero04_daejoyeong": {
+   "bytes": 236648,
+   "ret": {
+    "vt": 216,
+    "k": 4,
+    "pct": 19.2,
+    "hero": {
+     "hunter": 71,
+     "haemosu": 71,
+     "yusin": 68,
+     "joyeong": 27
+    },
+    "wpn": {
+     "hunter": 71,
+     "haemosu": 71
+    }
+   }
+  },
+  "i09_hero05_wanggeon": {
+   "bytes": 230062,
+   "ret": {
+    "vt": 257,
+    "k": 5,
+    "pct": 18.5,
+    "hero": {
+     "hunter": 71,
+     "haemosu": 71,
+     "yusin": 68,
+     "joyeong": 71,
+     "wanggeon": 27
+    },
+    "wpn": {
+     "hunter": 71,
+     "haemosu": 71
+    }
+   }
+  },
+  "i10_hero06_cheok": {
+   "bytes": 239316,
+   "ret": {
+    "vt": 300,
+    "k": 6,
+    "pct": 17.8,
+    "hero": {
+     "hunter": 71,
+     "haemosu": 71,
+     "yusin": 68,
+     "joyeong": 71,
+     "wanggeon": 71,
+     "cheok": 27
+    },
+    "wpn": {
+     "hunter": 71,
+     "haemosu": 71,
+     "cheok": 27
+    }
+   }
+  },
+  "i11_hero07_gwonyul": {
+   "bytes": 228051,
+   "ret": {
+    "vt": 345,
+    "k": 7,
+    "pct": 17.1,
+    "hero": {
+     "hunter": 71,
+     "haemosu": 71,
+     "yusin": 68,
+     "joyeong": 71,
+     "wanggeon": 71,
+     "cheok": 68,
+     "gwonyul": 27
+    },
+    "wpn": {
+     "hunter": 71,
+     "haemosu": 71,
+     "cheok": 68
+    }
+   }
+  },
+  "i12_hero08_yang_eo": {
+   "bytes": 229736,
+   "ret": {
+    "vt": 387,
+    "k": 8,
+    "pct": 16.4,
+    "hero": {
+     "hunter": 71,
+     "haemosu": 71,
+     "yusin": 68,
+     "joyeong": 71,
+     "wanggeon": 71,
+     "cheok": 68,
+     "gwonyul": 71,
+     "yangeo": 54
+    },
+    "wpn": {
+     "hunter": 71,
+     "haemosu": 71,
+     "cheok": 68,
+     "yang": 27,
+     "eo": 27
+    }
+   }
+  },
+  "i13_hero09_jeonbongjun": {
+   "bytes": 228178,
+   "ret": {
+    "vt": 427,
+    "k": 9,
+    "pct": 15.7,
+    "hero": {
+     "hunter": 71,
+     "haemosu": 71,
+     "yusin": 68,
+     "joyeong": 71,
+     "wanggeon": 71,
+     "cheok": 68,
+     "gwonyul": 71,
+     "yangeo": 140,
+     "jeon": 27
+    },
+    "wpn": {
+     "hunter": 71,
+     "haemosu": 71,
+     "cheok": 68,
+     "yang": 70,
+     "eo": 70
+    }
+   }
+  },
+  "i14_hero10_hongbeomdo_shatter": {
+   "bytes": 192546,
+   "ret": {
+    "vt": 471,
+    "k": 10,
+    "pct": 15,
+    "hero": {
+     "hunter": 71,
+     "haemosu": 71,
+     "yusin": 68,
+     "joyeong": 71,
+     "wanggeon": 71,
+     "cheok": 68,
+     "gwonyul": 71,
+     "yangeo": 142,
+     "jeon": 68,
+     "hong": 32
+    },
+    "wpn": {
+     "hunter": 71,
+     "haemosu": 71,
+     "cheok": 68,
+     "yang": 71,
+     "eo": 71,
+     "hong": 32
+    }
+   }
+  },
+  "i15_last_hit_popup": {
+   "bytes": 226921,
+   "ret": {
+    "I": "groggy",
+    "shatter": {
+     "tick": 906,
+     "hp": 15,
+     "alive": true,
+     "ult": 100,
+     "heal": 0,
+     "maxHp": 3200
+    }
+   }
+  },
+  "i16_groggy": {
+   "bytes": 200719,
+   "ret": {
+    "hp": 349491,
+    "maxHp": 2329940,
+    "pct": 15,
+    "phase": 3,
+    "phaseInv": 0,
+    "stunT": 153,
+    "dying": false,
+    "quiz": false,
+    "cdMult": 0.5459999999999999,
+    "x": 9123.89469363196,
+    "z": 419.4000000000001,
+    "dmgK": 1.5,
+    "active": true
+   }
+  }
+ },
+ "errors": {},
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "http4xx": []
+}

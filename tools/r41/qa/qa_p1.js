@@ -16,7 +16,8 @@ if (on(1)) {
   const r = D.r41();
   out.feel = { cap: r.cap, maxAtk: r.maxAtk, reinforceAt: r.reinforceAt, queueCd: r.queueCd, hitstop: r.hitstop, shakePx: r.feel.shakePx, ribbonMs: r.feel.ribbonMs, mobDmgK: r.feel.mobDmgK, wave0: r.wave0 };
   chk("ST.7 cap 25~30", r.cap >= 25 && r.cap <= 30, r.cap);
-  chk("max attackers 6~8 (P5-B: the Imjin stage pressure adds one — 7 -> 8)", r.maxAtk >= 6 && r.maxAtk <= 8, r.maxAtk);
+  const sg41 = typeof D.r41p5f === "function" && !!D.r41p5f().siege.on; // P5-F: Dongnae 60 s siege press = 7 + 4
+  chk("max attackers 6~8 (P5-B: the Imjin stage pressure adds one — 7 -> 8; P5-F siege run: 11)", sg41 ? r.maxAtk === 11 : r.maxAtk >= 6 && r.maxAtk <= 8, { maxAtk: r.maxAtk, siege: sg41 });
   chk("queue release 4~5 ticks", r.queueCd >= 4 && r.queueCd <= 5, r.queueCd);
   chk("hit-stop light 40ms / heavy 90ms / fin 90~110ms / kill 90~110ms", Math.abs(r.hitstop.light * 16.667 - 40) < 1 && Math.abs(r.hitstop.heavy * 16.667 - 90) < 1 && r.hitstop.fin * 16.667 >= 90 && r.hitstop.fin * 16.667 <= 110 && r.hitstop.kill * 16.667 >= 90 && r.hitstop.kill * 16.667 <= 110, r.hitstop);
   chk("shake peak 12px · ribbon 280ms", r.feel.shakePx === 12 && r.feel.ribbonMs === 280);

@@ -265,13 +265,13 @@
     "ok": true,
     "detail": {
      "hero": "st10_hongbeomdo",
-     "gun": 277,
+     "gun": 279,
      "muz": {
       "x": 89,
       "up": 78,
       "rig": true,
       "pose": "atk4_heavy",
-      "tick": 1319,
+      "tick": 1357,
       "dir": 1
      },
      "frames": [
@@ -701,7 +701,7 @@
     "ok": true,
     "detail": {
      "put": {
-      "hit": 4,
+      "hit": 3,
       "arc": 1,
       "cleave": 1
      }
@@ -751,7 +751,7 @@
     "name": "ST.7 3막 행주: 백성이 돌을 던진다(포물선 투사체 · atk 자세)",
     "ok": true,
     "detail": {
-     "thrown": 3,
+     "thrown": 6,
      "maxAir": 3,
      "seen": {
       "idle": 1,
@@ -765,7 +765,7 @@
     "ok": true,
     "detail": {
      "hits": 3,
-     "drawn": 57
+     "drawn": 114
     }
    },
    {
@@ -774,12 +774,12 @@
     "detail": {
      "poses": {
       "point": 115,
-      "shoot": 107,
-      "walk": 162,
-      "idle": 36
+      "idle": 36,
+      "shoot": 104,
+      "walk": 165
      },
-     "walk": 162,
-     "shots": 7
+     "walk": 165,
+     "shots": 8
     }
    },
    {
@@ -788,9 +788,9 @@
     "detail": {
      "poses": {
       "point": 115,
-      "shoot": 107,
-      "walk": 162,
-      "idle": 36
+      "idle": 36,
+      "shoot": 104,
+      "walk": 165
      },
      "volleys": 1
     }
@@ -851,22 +851,22 @@
     "name": "전용 연출(f45slash · f45shot · f45burst) 실행 · 전용 자세(slash · gun · burst) 사용",
     "ok": true,
     "detail": {
-     "fx": 16,
+     "fx": 18,
      "seenFx": [
+      "none",
       "f45slash",
       "f45shot",
       "boom",
       "f45burst",
-      "none",
       "f45core",
       "bullet"
      ],
      "pose": {
-      "idle": 352,
-      "hit": 13,
-      "slash": 161,
-      "gun": 298,
-      "burst": 78
+      "idle": 286,
+      "hit": 14,
+      "slash": 220,
+      "gun": 278,
+      "burst": 104
      }
     }
    },
@@ -875,7 +875,7 @@
     "ok": true,
     "detail": [
      "f45slash",
-     "f45slash",
+     "f45cross",
      "f45cross",
      "f45aim",
      "f45aim",
@@ -923,7 +923,7 @@
     "ok": true,
     "detail": {
      "started": true,
-     "n": 81,
+     "n": 89,
      "last": "aim"
     }
    },
@@ -931,8 +931,8 @@
     "name": "화살의 출발점 = 원화의 활(옛 실루엣 자리 300, 330 아님)",
     "ok": true,
     "detail": {
-     "x": 340.4141521300006,
-     "y": 295.3935922814562
+     "x": 340.39781847000063,
+     "y": 293.46950159710684
     }
    },
    {
@@ -1118,7 +1118,6 @@
     "detail": {
      "bars": 6,
      "beats": [
-      0,
       1,
       2,
       0,
@@ -1126,7 +1125,8 @@
       2,
       0,
       1,
-      2
+      2,
+      0
      ]
     }
    },
@@ -1135,18 +1135,18 @@
     "ok": true,
     "detail": {
      "cut": [
-      3,
-      10,
-      8
+      5,
+      15,
+      7
      ],
-     "held": 41,
+     "held": 3,
      "have": [
-      "ranged:0:0",
       "melee:0:0",
       "special:0:0",
       "ranged:0:0",
       "melee:0:0",
-      "special:0:0"
+      "special:0:0",
+      "ranged:0:0"
      ]
     }
    },
@@ -1155,7 +1155,7 @@
     "ok": true,
     "detail": {
      "surges": 1,
-     "surged": 27
+     "surged": 28
     }
    },
    {
@@ -1163,9 +1163,9 @@
     "ok": true,
     "detail": {
      "maxAlive": 28,
-     "avgAlive": 8.56,
-     "avgAtk": 1.37,
-     "maxAtk": 8
+     "avgAlive": 8.51,
+     "avgAtk": 0.88,
+     "maxAtk": 6
     }
    },
    {
@@ -1175,7 +1175,7 @@
      "siege": 1,
      "log": [
       {
-       "tick": 6734,
+       "tick": 6864,
        "beat": 0,
        "role": "ranged",
        "n": 0,
@@ -1183,17 +1183,17 @@
        "have": 0
       },
       {
-       "tick": 6776,
-       "beat": 1,
-       "role": "melee",
-       "n": 7,
-       "held": 1,
-       "have": 8
+       "tick": 6901,
+       "siege": 1,
+       "n": 4
       },
       {
-       "tick": 6786,
-       "siege": 1,
-       "n": 3
+       "tick": 6908,
+       "beat": 1,
+       "role": "melee",
+       "n": 4,
+       "held": 8,
+       "have": 12
       }
      ]
     }
@@ -1456,9 +1456,9 @@
     "name": "실제 처치로 K.O. 가 오른다(봇 전투) · 엠블럼 숫자 = 누계(HUD 갱신 주기 6틱 안에 반영)",
     "ok": true,
     "detail": {
-     "ko": 82,
-     "dom": "82",
-     "ticks": 21,
+     "ko": 76,
+     "dom": "76",
+     "ticks": 17,
      "state": "PLAYING"
     }
    },
@@ -1501,7 +1501,7 @@
      "title": "남북국 시대 — 발해",
      "sub": "696 영주 탈출 → 698 천문령 → 발해 건국 → 해동성국",
      "year": "696 ~ 698 ~ 926",
-     "tick": 9854
+     "tick": 9981
     }
    },
    {
@@ -1509,7 +1509,7 @@
     "ok": true,
     "detail": {
      "cy": 0.4,
-     "h": 109
+     "h": 108
     }
    },
    {
@@ -1522,7 +1522,7 @@
     "ok": true,
     "detail": {
      "pe": "none",
-     "hPct": 0.151
+     "hPct": 0.15
     }
    },
    {
@@ -1549,7 +1549,7 @@
      "title": "2막 · 당의 추격",
      "sub": "걸사비우가 쓰러졌다 — 흩어진 무리를 모아 천문령으로",
      "year": "697",
-     "tick": 10193
+     "tick": 10317
     }
    },
    {
@@ -1562,7 +1562,7 @@
      "title": "2막 · 1593. 1 평양성 탈환",
      "sub": "조선 · 명 연합군과 함께 성문을 넘어라",
      "year": "1593. 1",
-     "tick": 10367
+     "tick": 10492
     }
    },
    {
@@ -1575,7 +1575,7 @@
      "title": "호란과 양요",
      "sub": "정묘 · 병자호란 → 230년 뒤 병인 · 신미양요",
      "year": "1866. 9 ~ 1871. 4",
-     "tick": 10376
+     "tick": 10501
     }
    },
    {
@@ -1588,7 +1588,7 @@
      "title": "후삼국 통일",
      "sub": "[공-고-훤-신-일] 918 고려 건국에서 936 통일까지",
      "year": "927 ~ 936",
-     "tick": 10416
+     "tick": 10542
     }
    },
    {
@@ -1633,10 +1633,10 @@
     "detail": {
      "open": true,
      "cards": [
+      0,
       3,
-      2,
       1,
-      0
+      2
      ],
      "state": "SEAL_TRIAL"
     }
@@ -1681,8 +1681,8 @@
     "name": "서희 담판: 답 카드 3장이 DOM 버튼으로도 표시(글자 = 캔버스 카드와 같음)",
     "ok": true,
     "detail": [
-     "1. 신라 땅만 있어도 충분합니다.",
-     "2. 우리는 고구려를 이은 나라다!",
+     "1. 우리는 고구려를 이은 나라다!",
+     "2. 신라 땅만 있어도 충분합니다.",
      "3. 땅을 드릴 테니 그만 돌아가 주세요."
     ]
    },
@@ -1692,14 +1692,14 @@
     "detail": {
      "round": 0,
      "phase": "right",
-     "okAt": 1,
+     "okAt": 0,
      "wrong": 0,
      "cards": [
-      "신라 땅만 있어도 충분합니다.",
       "우리는 고구려를 이은 나라다!",
+      "신라 땅만 있어도 충분합니다.",
       "땅을 드릴 테니 그만 돌아가 주세요."
      ],
-     "frames": 73,
+     "frames": 72,
      "key": "mini_seohui"
     }
    },
@@ -1736,6 +1736,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 3954,
- "sec": 505.1
+ "responses": 3974,
+ "sec": 495.1
 }

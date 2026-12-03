@@ -12,9 +12,12 @@
     "info": 28
    },
    {
-    "name": "max attackers 6~8 (P5-B: the Imjin stage pressure adds one — 7 -> 8)",
+    "name": "max attackers 6~8 (P5-B: the Imjin stage pressure adds one — 7 -> 8; P5-F siege run: 11)",
     "ok": true,
-    "info": 8
+    "info": {
+     "maxAtk": 11,
+     "siege": true
+    }
    },
    {
     "name": "queue release 4~5 ticks",
@@ -44,22 +47,22 @@
    {
     "name": "ST.7 average alive in zone battles >= 10 (R40: 3.94)",
     "ok": true,
-    "info": 19.24
+    "info": 18.56
    },
    {
     "name": "K.O. counter increases with kills",
     "ok": true,
-    "info": 473
+    "info": 481
    },
    {
     "name": "K.O. HUD drawn (top-right emblem shows the count)",
     "ok": true,
     "info": {
-     "koDrawn": 2226,
-     "dom": "473",
-     "ko": 473,
-     "atSampleEnd": 473,
-     "ticks": 19,
+     "koDrawn": 2275,
+     "dom": "485",
+     "ko": 485,
+     "atSampleEnd": 481,
+     "ticks": 26,
      "state": "PLAYING"
     }
    },
@@ -68,7 +71,7 @@
     "ok": true,
     "info": {
      "ink": 130,
-     "drawn": 4120
+     "drawn": 4173
     }
    },
    {
@@ -185,7 +188,7 @@
     "ok": true,
     "info": {
      "ok": true,
-     "ms": 806,
+     "ms": 784,
      "tried": 2,
      "recovered": 1,
      "giveUp": false,
@@ -218,13 +221,14 @@
       4,
       2
      ],
-     "rushes": 12,
+     "rushes": 13,
      "sig": {
       "kind": "hwangryong",
-      "tick": 4721,
+      "tick": 4740,
       "stage": 3
      },
      "sigLog": [
+      "hwacha",
       "hwacha",
       "hwacha",
       "hwacha",
@@ -240,9 +244,9 @@
      ],
      "punch": {
       "lvl": 3,
-      "tick": 4721
+      "tick": 4740
      },
-     "poolDrawn": 780
+     "poolDrawn": 846
     }
    },
    {
@@ -257,7 +261,7 @@
     "name": "K.O. milestones 50 / 100 / 200 / 300",
     "ok": true,
     "info": {
-     "ko": 523,
+     "ko": 535,
      "mile": [
       50,
       100,
@@ -265,13 +269,13 @@
       300,
       500
      ],
-     "mileDrawn": 343
+     "mileDrawn": 360
     }
    }
   ],
   "feel": {
    "cap": 28,
-   "maxAtk": 8,
+   "maxAtk": 11,
    "reinforceAt": 18,
    "queueCd": 4,
    "hitstop": {
@@ -295,22 +299,22 @@
    "p0": 1144
   },
   "st7": {
-   "ko": 473,
+   "ko": 481,
    "waves": [
-    12,
-    9
+    9,
+    10
    ],
-   "hits": 0,
+   "hits": 2,
    "ticks": 1500,
    "samples": 1500,
    "maxAlive": 28,
-   "avgAlive": 19.24,
-   "maxAttackers": 8,
-   "avgAttackers": 1.4,
+   "avgAlive": 18.56,
+   "maxAttackers": 11,
+   "avgAttackers": 1.75,
    "emptyPct": 2.1,
    "battleTicks": 1500,
-   "battleAvgAlive": 19.24,
-   "battleAvgAttackers": 1.4
+   "battleAvgAlive": 18.56,
+   "battleAvgAttackers": 1.75
   },
   "scaling": {
    "before": {
@@ -388,7 +392,7 @@
      "k": 0,
      "x": 2330,
      "n": 0,
-     "tick": 1739,
+     "tick": 1745,
      "r41": "rest"
     },
     {
@@ -397,7 +401,7 @@
      "k": 1,
      "x": 2739,
      "n": 0,
-     "tick": 1747,
+     "tick": 1753,
      "r41": "rest"
     }
    ],
@@ -408,7 +412,7 @@
     "k": 1,
     "warn": null,
     "text": "📜 660년 황산벌 — 김유신의 신라군과 계백의 백제 결사대 5천이 맞섰어요. 화랑 관창의 용기가 신라군을 일으켰지요.",
-    "tick": 1747,
+    "tick": 1753,
     "r41": "rest"
    }
   },
@@ -501,7 +505,7 @@
   },
   "retry": {
    "ok": true,
-   "ms": 806,
+   "ms": 784,
    "tried": 2,
    "recovered": 1,
    "giveUp": false,
@@ -521,13 +525,14 @@
     4,
     2
    ],
-   "rushes": 12,
+   "rushes": 13,
    "sig": {
     "kind": "hwangryong",
-    "tick": 4721,
+    "tick": 4740,
     "stage": 3
    },
    "sigLog": [
+    "hwacha",
     "hwacha",
     "hwacha",
     "hwacha",
@@ -543,16 +548,16 @@
    ],
    "punch": {
     "lvl": 3,
-    "tick": 4721
+    "tick": 4740
    },
-   "poolDrawn": 780
+   "poolDrawn": 846
   },
   "ult": {
    "count": 1,
    "drawn": 85
   },
   "ko": {
-   "ko": 523,
+   "ko": 535,
    "mile": [
     50,
     100,
@@ -560,7 +565,7 @@
     300,
     500
    ],
-   "mileDrawn": 343
+   "mileDrawn": 360
   },
   "pass": true,
   "failed": []
@@ -570,6 +575,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1408,
- "sec": 232.7
+ "responses": 1431,
+ "sec": 163.3
 }

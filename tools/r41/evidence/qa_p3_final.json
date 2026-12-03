@@ -79,7 +79,7 @@
     "ok": true,
     "detail": {
      "used": true,
-     "hits": 45
+     "hits": 43
     }
    },
    {
@@ -192,7 +192,7 @@
       "gochang",
       "gwibu"
      ],
-     "escortHits": 4
+     "escortHits": 5
     }
    },
    {
@@ -225,7 +225,7 @@
     "detail": {
      "bossHits": 3,
      "bossDmg": 15252,
-     "hp": 99
+     "hp": 98
     }
    },
    {
@@ -293,8 +293,8 @@
      "okAt": 2,
      "wrong": 0,
      "cards": [
-      "신라 땅만 있어도 충분합니다.",
       "땅을 드릴 테니 그만 돌아가 주세요.",
+      "신라 땅만 있어도 충분합니다.",
       "우리는 고구려를 이은 나라다!"
      ],
      "frames": 10,
@@ -310,7 +310,7 @@
      "log": [
       {
        "kind": "seohui",
-       "tick": 2361,
+       "tick": 2317,
        "win": false,
        "wrong": 1
       }
@@ -339,13 +339,13 @@
      "log": [
       {
        "kind": "seohui",
-       "tick": 2361,
+       "tick": 2317,
        "win": false,
        "wrong": 1
       },
       {
        "kind": "seohui",
-       "tick": 2411,
+       "tick": 2367,
        "win": true,
        "wrong": 0
       }
@@ -446,7 +446,7 @@
       },
       {
        "ev": "shatter",
-       "blast": 59132,
+       "blast": 56078,
        "hp": 10
       }
      ],
@@ -466,9 +466,9 @@
     "name": "ST.6 최종막: 최무선의 진포 화포 지원",
     "ok": true,
     "detail": {
-     "cd": 64,
+     "cd": 48,
      "n": 1,
-     "hits": 14
+     "hits": 11
     }
    },
    {
@@ -538,8 +538,8 @@
     "ok": true,
     "detail": {
      "maxAlive": 28,
-     "avgAlive": 19.19,
-     "maxAttackers": 8,
+     "avgAlive": 19.7,
+     "maxAttackers": 10,
      "waves": [
       9,
       10
@@ -550,40 +550,39 @@
     "name": "ST.7 아군 실제 피격: 맞고(피격 수) · 밀리고(넉백) · 쓰러진다(fall)",
     "ok": true,
     "detail": {
-     "hits": 31,
+     "hits": 40,
      "by": {
-      "melee": 54,
-      "shot": 11
+      "melee": 56,
+      "shot": 8
      },
-     "falls": 9,
+     "falls": 12,
      "byKind": {
-      "uib": 14,
-      "women": 1,
-      "ming": 5
+      "uib": 16,
+      "women": 1
      },
-     "kbTicks": 252,
-     "hurtTicks": 264,
-     "enemyTargetTicks": 7024
+     "kbTicks": 327,
+     "hurtTicks": 336,
+     "enemyTargetTicks": 6361
     }
    },
    {
     "name": "ST.7 쓰러진 군민 = fall 자세 · 다시 일어나지 않음",
     "ok": true,
     "detail": {
-     "downTicks": 1466,
+     "downTicks": 2600,
      "notFallTicks": 0,
-     "maxDownAtOnce": 5,
-     "falls": 9
+     "maxDownAtOnce": 6,
+     "falls": 12
     }
    },
    {
     "name": "ST.7 수성전 HUD(남은 시간) 표시 · K.O. 증가",
     "ok": true,
     "detail": {
-     "hud": 1411,
+     "hud": 1434,
      "ko": [
-      344,
-      610
+      340,
+      618
      ]
     }
    },
@@ -596,12 +595,12 @@
      "n": 3,
      "siege": [
       {
-       "tick": 4995,
+       "tick": 4966,
        "t": 3600,
-       "falls": 9,
-       "hits": 31,
-       "ko": 613,
-       "alive": 28,
+       "falls": 12,
+       "hits": 40,
+       "ko": 618,
+       "alive": 22,
        "maxAlive": 28
       }
      ]
@@ -676,7 +675,7 @@
     "detail": {
      "cd": 500,
      "n": 1,
-     "hits": 26
+     "hits": 18
     }
    },
    {
@@ -768,13 +767,13 @@
      "leg": 2,
      "era": 6,
      "clears": [
-      6,
-      6
+      7,
+      7
      ],
      "legLog": [
       {
        "to": 12,
-       "tick": 6316
+       "tick": 6288
       }
      ],
      "run": 12
@@ -810,21 +809,21 @@
     "name": "ST.8 2부 양헌수: 근접 0 · 검기 0 · 조준 사격 명중",
     "ok": true,
     "detail": {
-     "shots": 41,
-     "hits": 63,
-     "aimed": 40,
-     "straight": 1,
-     "aimedHits": 55,
+     "shots": 29,
+     "hits": 49,
+     "aimed": 23,
+     "straight": 6,
+     "aimedHits": 36,
      "nades": 0,
      "blasts": 0,
      "melee": 0,
      "slash": 0,
      "slides": 0,
      "air": 0,
-     "snipes": 4,
+     "snipes": 2,
      "timeBombs": 0,
      "live": 0,
-     "beams": 4
+     "beams": 2
     }
    },
    {
@@ -839,21 +838,21 @@
     "name": "ST.8 2부 어재연: 근접 0 · 조준 사격 명중",
     "ok": true,
     "detail": {
-     "shots": 43,
-     "hits": 68,
-     "aimed": 43,
-     "straight": 0,
-     "aimedHits": 60,
+     "shots": 33,
+     "hits": 58,
+     "aimed": 32,
+     "straight": 1,
+     "aimedHits": 44,
      "nades": 0,
      "blasts": 0,
      "melee": 0,
      "slash": 0,
      "slides": 0,
      "air": 0,
-     "snipes": 4,
+     "snipes": 3,
      "timeBombs": 0,
-     "live": 2,
-     "beams": 4
+     "live": 0,
+     "beams": 3
     }
    },
    {
@@ -873,15 +872,15 @@
     "detail": {
      "id": 8,
      "clears": [
-      6,
-      7
+      7,
+      8
      ],
      "next": true,
      "last": {
       "stage": 11,
       "mode": "jeongsa",
       "grade": "A",
-      "t": 1796259943694
+      "t": 1796293414027
      }
     }
    },
@@ -942,30 +941,30 @@
       "nong": 17
      },
      "by": {
-      "melee": 32,
-      "shot": 10
+      "melee": 40,
+      "shot": 2
      },
      "down": 6,
      "log": [
       {
        "kind": "nong",
-       "how": "shot",
-       "tick": 8436
+       "how": "melee",
+       "tick": 8403
       },
       {
        "kind": "nong",
-       "how": "shot",
-       "tick": 8489
+       "how": "melee",
+       "tick": 8403
       },
       {
        "kind": "nong",
-       "how": "shot",
-       "tick": 8494
+       "how": "melee",
+       "tick": 8420
       },
       {
        "kind": "nong",
-       "how": "shot",
-       "tick": 8544
+       "how": "melee",
+       "tick": 8456
       }
      ]
     }
@@ -974,19 +973,19 @@
     "name": "ST.9 농민군 자세: 앞으로 기운 몸 · 제자리 뒤집힘(12틱 안 급반전) 0회",
     "ok": true,
     "detail": {
-     "movedTicks": 1733,
-     "leanTicks": 1733,
+     "movedTicks": 1504,
+     "leanTicks": 1504,
      "rapidFlips": 0,
-     "faceTurns": 2,
+     "faceTurns": 0,
      "sent": 17,
-     "run2Ticks": 730
+     "run2Ticks": 548
     }
    },
    {
     "name": "ST.9 농민군이 적을 실제로 친다",
     "ok": true,
     "detail": {
-     "strikes": 32
+     "strikes": 31
     }
    },
    {
@@ -1022,7 +1021,7 @@
       "faces": [
        -1,
        -1,
-       1,
+       -1,
        -1,
        -1
       ]
@@ -1076,7 +1075,7 @@
     "name": "ST.10 3막 청산리: 김좌진 합류(실제 피격 대상 · 쓰러지지 않는 사령관)",
     "ok": true,
     "detail": {
-     "pose": "idle",
+     "pose": "walk",
      "r41": true,
      "immortal": true
     }
@@ -1089,9 +1088,9 @@
      "volleys": 2,
      "volleyHits": 14,
      "poses": {
-      "idle": 81,
+      "idle": 120,
       "atk1": 0,
-      "point": 94,
+      "point": 72,
       "n": 720
      }
     }
@@ -1100,22 +1099,22 @@
     "name": "ST.10 김좌진 idle 93.7% 해소(싸움 중 가만히 선 비율)",
     "ok": true,
     "detail": {
-     "fightTicks": 562,
+     "fightTicks": 560,
      "idleTicks": 0,
      "idlePct": 0,
      "aimPct": 99.6,
-     "poseIdlePct": 11.3
+     "poseIdlePct": 16.7
     }
    },
    {
     "name": "ST.10 보스전: 김좌진이 보스를 사격(보스 타격) + 일제사격 호출",
     "ok": true,
     "detail": {
-     "bossShots": 13,
+     "bossShots": 12,
      "volleys": 2,
      "bossVolley": 2,
-     "bossHits": 15,
-     "inRangePct": 90,
+     "bossHits": 14,
+     "inRangePct": 87.4,
      "hud": "ERA BOSS 일본군 간도 토벌대장"
     }
    },
@@ -1184,6 +1183,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1025,
- "sec": 317.9
+ "responses": 1047,
+ "sec": 333.0
 }

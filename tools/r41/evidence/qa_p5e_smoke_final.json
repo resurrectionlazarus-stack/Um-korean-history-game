@@ -66,9 +66,9 @@
     "name": "ST.5 중간 서사 원화: 공산(신숭겸) → 고창 → 귀부",
     "ok": true,
     "detail": {
-     "gongsan": 6,
+     "gongsan": 5,
      "gochang": 6,
-     "gwibu": 6
+     "gwibu": 5
     }
    },
    {
@@ -204,7 +204,7 @@
        "z": 372,
        "mv": false,
        "set": -1,
-       "busy": 71,
+       "busy": 77,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -215,7 +215,7 @@
        "z": 468,
        "mv": false,
        "set": -1,
-       "busy": 75,
+       "busy": 81,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -230,14 +230,14 @@
     "detail": {
      "unit": "GATLING",
      "x": 9480,
-     "z": 374,
+     "z": 359,
      "mv": false,
      "set": -1,
      "busy": 43,
      "fire": {
       "n": 0,
-      "N": 15,
-      "T": 60,
+      "N": 17,
+      "T": 68,
       "sw": true
      },
      "frame": "idle",
@@ -249,7 +249,7 @@
     "ok": true,
     "detail": {
      "bursts": 4,
-     "shots": 32,
+     "shots": 36,
      "stagger": 0,
      "hazard": 1,
      "nest3": 0,
@@ -276,7 +276,7 @@
     "detail": {
      "mg": {
       "bursts": 4,
-      "shots": 38,
+      "shots": 42,
       "stagger": 0,
       "hazard": 2,
       "nest3": 1,
@@ -288,12 +288,12 @@
       {
        "unit": "GATLING",
        "x": 9480,
-       "z": 374,
+       "z": 359,
        "mv": false,
        "set": -1,
-       "busy": 28,
+       "busy": 26,
        "fire": {
-        "n": 4,
+        "n": 5,
         "N": 16,
         "T": 64,
         "sw": true
@@ -304,14 +304,14 @@
       {
        "unit": "GATLING",
        "x": 9450,
-       "z": 471,
+       "z": 466,
        "mv": false,
        "set": -1,
        "busy": 30,
        "fire": {
         "n": 4,
-        "N": 17,
-        "T": 68,
+        "N": 16,
+        "T": 64,
         "sw": true
        },
        "frame": "fire",
@@ -358,9 +358,9 @@
     "ok": true,
     "detail": {
      "mg": {
-      "bursts": 11,
-      "shots": 151,
-      "stagger": 6,
+      "bursts": 10,
+      "shots": 164,
+      "stagger": 4,
       "hazard": 5,
       "nest3": 1,
       "mobile": 2,
@@ -392,8 +392,8 @@
      "cmd": true,
      "mg": {
       "bursts": 11,
-      "shots": 151,
-      "stagger": 6,
+      "shots": 166,
+      "stagger": 4,
       "hazard": 6,
       "nest3": 1,
       "mobile": 2,
@@ -566,8 +566,8 @@
     "detail": {
      "m": [
       {
-       "id": "mid_6_1_s10_w1",
-       "question": "1940년 대한민국 임시정부가 충칭에서 창설한 군대는?",
+       "id": "mid_6_1_s10_x1",
+       "question": "1945년 한국광복군이 미국 전략 정보국(OSS)과 함께 준비한 작전은?",
        "ok": 0,
        "reward": "st11_w_t2_mauser"
       },
@@ -579,7 +579,7 @@
       }
      ],
      "pick": [
-      1,
+      3,
       2
      ]
     }
@@ -660,7 +660,7 @@
        "kind": "mcq"
       },
       {
-       "id": "H3-03",
+       "id": "H3-04",
        "n": 4,
        "retry": false,
        "kind": "mcq"
@@ -668,19 +668,19 @@
      ],
      "L2": [
       {
+       "id": "H3-03",
+       "n": 4,
+       "retry": false,
+       "kind": "mcq"
+      },
+      {
        "id": "H3-02",
        "n": 4,
        "retry": false,
        "kind": "mcq"
       },
       {
-       "id": "H3-04",
-       "n": 4,
-       "retry": false,
-       "kind": "mcq"
-      },
-      {
-       "id": "R41-OX-H3-03-x",
+       "id": "R41-OX-H3-04-o",
        "n": 2,
        "retry": false,
        "kind": "ox"
@@ -693,8 +693,8 @@
     "ok": true,
     "detail": {
      "L2": [
-      "H3-02",
-      "H3-04"
+      "H3-03",
+      "H3-02"
      ],
      "L3": [
       "H3-05",
@@ -737,7 +737,7 @@
     "name": "[P5-H] 총 길이 ≈ 39.5초(엔딩 19.0 + 감사 20.5 · 원화 기다림 포함 45초 이내)",
     "ok": true,
     "detail": {
-     "ms": 39517,
+     "ms": 39501,
      "secs": 39.5
     }
    },
@@ -758,20 +758,20 @@
     "name": "컷씬 원화(P5-E 16장 + P5-H 새 엔딩 8샷)가 모두 화면에 그려졌다(샷별 원화 프레임 > 0)",
     "ok": true,
     "detail": [
-     "open_st01:0=6",
-     "open_st07:0=6",
+     "open_st01:0=5",
+     "open_st07:0=4",
      "open_st11:0=5",
      "open_st12:0=6",
      "open_st08:0=6",
-     "open_st09:0=5",
-     "open_st10:0=6",
-     "end_st01:0=5",
-     "end_st02:0=5",
-     "end_st03:0=5",
-     "gongsan_sacrifice:0=6",
+     "open_st09:0=6",
+     "open_st10:0=5",
+     "end_st01:0=6",
+     "end_st02:0=6",
+     "end_st03:0=6",
+     "gongsan_sacrifice:0=5",
      "gochang:0=6",
-     "gwibu:0=6",
-     "seohui_win:0=6",
+     "gwibu:0=5",
+     "seohui_win:0=5",
      "seohui_end:0=6",
      "bridge230:0=6",
      "liberation1945:0=240",
@@ -791,6 +791,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1177,
- "sec": 153.2
+ "responses": 1193,
+ "sec": 187.5
 }

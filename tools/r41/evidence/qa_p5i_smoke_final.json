@@ -1,0 +1,768 @@
+{
+ "script": "qa_p5i_smoke.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.89",
+ "result": {
+  "checks": [
+   {
+    "name": "잔상(달리기 · 점프 · 회피 · 교차 연사) 처음 불투명도 ≈ 0.70(전 0.42 ~ 0.62) · 실제 잔상에서 0.62 이상이 보인다",
+    "ok": true,
+    "detail": {
+     "alpha": {
+      "run": 0.7,
+      "air": 0.7,
+      "dash": 0.72,
+      "cross": 0.7
+     },
+     "maxGhostAlpha": 0.645,
+     "ghostSamples": 574,
+     "caseW": 16.2,
+     "caseH": 6.5,
+     "caseDraw": 933,
+     "glint": 43,
+     "casesAfter": 0
+    }
+   },
+   {
+    "name": "황금 탄피 ×1.8(9 × 3.6 → 16.2 × 6.5) · 먹 외곽선 · 금빛 코어로 그려진다",
+    "ok": true,
+    "detail": {
+     "alpha": {
+      "run": 0.7,
+      "air": 0.7,
+      "dash": 0.72,
+      "cross": 0.7
+     },
+     "maxGhostAlpha": 0.645,
+     "ghostSamples": 574,
+     "caseW": 16.2,
+     "caseH": 6.5,
+     "caseDraw": 933,
+     "glint": 43,
+     "casesAfter": 0
+    }
+   },
+   {
+    "name": "탄피가 바닥에 튈 때 흰 글린트(튄 순간 2프레임)",
+    "ok": true,
+    "detail": {
+     "alpha": {
+      "run": 0.7,
+      "air": 0.7,
+      "dash": 0.72,
+      "cross": 0.7
+     },
+     "maxGhostAlpha": 0.645,
+     "ghostSamples": 574,
+     "caseW": 16.2,
+     "caseH": 6.5,
+     "caseDraw": 933,
+     "glint": 43,
+     "casesAfter": 0
+    }
+   },
+   {
+    "name": "ST.11 최종전에서만 켜짐(보스러시 r40rush · 다른 스테이지 = 꺼짐)",
+    "ok": true,
+    "detail": {
+     "stage10": true,
+     "rush": false,
+     "stage9": false
+    }
+   },
+   {
+    "name": "체력 ×1.45(보스전 진입 때 한 번) · 패턴 간격 ×0.78",
+    "ok": true,
+    "detail": {
+     "toBoss": true,
+     "hpBase": 1606855,
+     "maxHp": 2329940,
+     "cdBase": 0.7,
+     "cdMult": 0.5459999999999999,
+     "init": 1
+    }
+   },
+   {
+    "name": "보스전 진입 때 소환 낱장 27장(자세 · T3 무기 · 전용 FX · 단비)만 r41Img 로 미리 받음 — ACTOR_SPEC 시트 없음",
+    "ok": true,
+    "detail": {
+     "on": true,
+     "own": 27,
+     "n": 27
+    }
+   },
+   {
+    "name": "3페이즈(33%) 진입 = 검붉은 압도 결계(받는 피해 ×0.15 · 체력 하한 22%)",
+    "ok": true,
+    "detail": {
+     "phase": 3,
+     "st": "barrier",
+     "floor": 512587,
+     "floorPct": 22,
+     "dmgK": 0.15000000000000002,
+     "barrier": 1,
+     "hitDrop": 403
+    }
+   },
+   {
+    "name": "결계 중에도 주인공 공격은 들어간다(−85% · 격파 없음)",
+    "ok": true,
+    "detail": {
+     "phase": 3,
+     "st": "barrier",
+     "floor": 512587,
+     "floorPct": 22,
+     "dmgK": 0.15000000000000002,
+     "barrier": 1,
+     "hitDrop": 403
+    }
+   },
+   {
+    "name": "결계로 6초(360틱)를 버티면 단비 시공 포탈 자동 발동(체력 25% 위)",
+    "ok": true,
+    "detail": {
+     "why": "hold",
+     "tick": 746,
+     "bt": 360,
+     "hp": 26.69
+    }
+   },
+   {
+    "name": "단비: 김원봉 뒤 공중 · 황금 수묵 마법진 · 말풍선(\"더는 혼자 싸우게 두지 않아요! 시공의 문을 전부 열게요!\") · 짝꿍 단비는 그동안 숨김",
+    "ok": true,
+    "detail": {
+     "danbi": 497,
+     "circle": 485,
+     "bubble": 190,
+     "cp": 497
+    }
+   },
+   {
+    "name": "10영웅이 차례로 포탈에서 나와 일격(대사냥꾼 → … → 홍범도 · 8번 양헌수 · 어재연 동시)",
+    "ok": true,
+    "detail": {
+     "strikes": [
+      "hunter:25.53",
+      "haemosu:24.36",
+      "yusin:23.19",
+      "joyeong:22.02",
+      "wanggeon:20.85",
+      "cheok:19.68",
+      "gwonyul:18.51",
+      "yangeo:17.34",
+      "jeon:16.17",
+      "hong:15"
+     ],
+     "gaps": [
+      40,
+      42,
+      44,
+      41,
+      43,
+      45,
+      42,
+      40,
+      44
+     ],
+     "total": 469,
+     "end": 513,
+     "minPct": 15,
+     "pcts": [
+      25.53,
+      24.36,
+      23.19,
+      22.02,
+      20.85,
+      19.68,
+      18.51,
+      17.34,
+      16.17,
+      15
+     ],
+     "protTicks": 470,
+     "guardBlock": 0,
+     "teleMax": 0,
+     "hero": {
+      "hunter": 71,
+      "haemosu": 71,
+      "yusin": 68,
+      "joyeong": 71,
+      "wanggeon": 71,
+      "cheok": 68,
+      "gwonyul": 71,
+      "yangeo": 142,
+      "jeon": 68,
+      "hong": 22
+     },
+     "wpn": {
+      "hunter": 71,
+      "haemosu": 71,
+      "cheok": 68,
+      "yang": 71,
+      "eo": 71,
+      "hong": 22
+     },
+     "fx": {
+      "hunter": 50,
+      "haemosu": 50,
+      "yusin": 50,
+      "joyeong": 50,
+      "wanggeon": 50,
+      "cheok": 50,
+      "gwonyul": 50,
+      "yangeo": 50,
+      "jeon": 50,
+      "hong": 8
+     },
+     "portal": 1023,
+     "danbi": 497,
+     "circle": 485,
+     "bubble": 190,
+     "cp": 497,
+     "hud": 497,
+     "dmgHits": 0
+    }
+   },
+   {
+    "name": "간격 0.65 ~ 0.75초(39 ~ 45틱) · 전체 약 8.5초(영웅 연출 끝 = 513틱)",
+    "ok": true,
+    "detail": {
+     "gaps": [
+      40,
+      42,
+      44,
+      41,
+      43,
+      45,
+      42,
+      40,
+      44
+     ],
+     "end": 513
+    }
+   },
+   {
+    "name": "맨손 방지: 무기 분리 6명(대사냥꾼 · 해모수 · 척준경 · 양헌수 · 어재연 · 홍범도)은 T3 무기를 손에 쥐고 그려진다",
+    "ok": true,
+    "detail": {
+     "hunter": 71,
+     "haemosu": 71,
+     "cheok": 68,
+     "yang": 71,
+     "eo": 71,
+     "hong": 22
+    }
+   },
+   {
+    "name": "보스 체력은 일격마다 조금씩 15% 선까지만(소환으로 죽지 않음)",
+    "ok": true,
+    "detail": {
+     "pcts": [
+      25.53,
+      24.36,
+      23.19,
+      22.02,
+      20.85,
+      19.68,
+      18.51,
+      17.34,
+      16.17,
+      15
+     ],
+     "minPct": 15,
+     "dead": false
+    }
+   },
+   {
+    "name": "연출 중 보스 무적(phaseInv) · 예고 0 · 주인공 무적(피격 0)",
+    "ok": true,
+    "detail": {
+     "invOk": true,
+     "teleMax": 0,
+     "protOk": true,
+     "hits": 0,
+     "guardBlock": 0
+    }
+   },
+   {
+    "name": "홍범도 일격에 흑적 결계 붕괴 → 대그로기 4.5초(270틱 · 받는 피해 ×1.5)",
+    "ok": true,
+    "detail": {
+     "sh": {
+      "tick": 1215,
+      "hp": 15,
+      "alive": true,
+      "ult": 100,
+      "heal": 1280,
+      "maxHp": 3200
+     },
+     "st": "groggy",
+     "stunT": 269,
+     "dmgK": 1.5,
+     "ult": 100,
+     "hp": 2240,
+     "maxHp": 3200,
+     "popupFrames": 1,
+     "shards": 1
+    }
+   },
+   {
+    "name": "김원봉 각성 게이지 100% · 체력 +40%(30% → 70%)",
+    "ok": true,
+    "detail": {
+     "sh": {
+      "tick": 1215,
+      "hp": 15,
+      "alive": true,
+      "ult": 100,
+      "heal": 1280,
+      "maxHp": 3200
+     },
+     "st": "groggy",
+     "stunT": 269,
+     "dmgK": 1.5,
+     "ult": 100,
+     "hp": 2240,
+     "maxHp": 3200,
+     "popupFrames": 1,
+     "shards": 1
+    }
+   },
+   {
+    "name": "10영웅 모두 몸 원화 + 전용 FX 가 실제로 그려진다(홍범도 포함 · 연출 끝까지)",
+    "ok": true,
+    "detail": {
+     "hero": {
+      "hunter": 71,
+      "haemosu": 71,
+      "yusin": 68,
+      "joyeong": 71,
+      "wanggeon": 71,
+      "cheok": 68,
+      "gwonyul": 71,
+      "yangeo": 142,
+      "jeon": 68,
+      "hong": 73
+     },
+     "fx": {
+      "hunter": 50,
+      "haemosu": 50,
+      "yusin": 50,
+      "joyeong": 50,
+      "wanggeon": 50,
+      "cheok": 50,
+      "gwonyul": 50,
+      "yangeo": 50,
+      "jeon": 50,
+      "hong": 55
+     }
+    }
+   },
+   {
+    "name": "팝업 「시공의 길이 열렸다! 마지막 일격을!」 · 결계 조각",
+    "ok": true,
+    "detail": {
+     "popup": 63,
+     "shards": 55
+    }
+   },
+   {
+    "name": "대그로기 중 주인공 공격이 들어간다(받는 피해 ×1.5)",
+    "ok": true,
+    "detail": {
+     "drop": 13017,
+     "dmgK": 1.5,
+     "killed": true,
+     "cache": {
+      "on": false,
+      "drop": 1,
+      "st": 0
+     }
+    }
+   },
+   {
+    "name": "마지막 일격은 주인공이 — 주인공 공격으로 격파(시험 / 격파 연출로)",
+    "ok": true,
+    "detail": {
+     "drop": 13017,
+     "dmgK": 1.5,
+     "killed": true,
+     "cache": {
+      "on": false,
+      "drop": 1,
+      "st": 0
+     }
+    }
+   },
+   {
+    "name": "보스 격파 뒤 소환 낱장 캐시 비움(이 소환이 처음 받은 그림만)",
+    "ok": true,
+    "detail": {
+     "on": false,
+     "drop": 1,
+     "st": 0
+    }
+   },
+   {
+    "name": "6명 모두 리그 좌표가 있고(근접 = R27_HUNTER / R26_HM / R26_CJG · 총 = MANIFEST r41.gun · 어재연 = 앞 손 실측) 손 ±10px 이 불투명 · 무기 쥔 자리 불투명",
+    "ok": true,
+    "detail": {
+     "hunter": {
+      "fr": [
+       472,
+       176,
+       10,
+       0
+      ],
+      "body": 419,
+      "grip": 440
+     },
+     "haemosu": {
+      "fr": [
+       394,
+       36,
+       -88,
+       0
+      ],
+      "body": 441,
+      "grip": 434
+     },
+     "cheok": {
+      "fr": [
+       439,
+       205,
+       -60,
+       0
+      ],
+      "body": 441,
+      "grip": 427
+     },
+     "yang": {
+      "fr": [
+       108,
+       112,
+       -78,
+       0
+      ],
+      "body": 441,
+      "grip": 360
+     },
+     "eo": {
+      "fr": [
+       370,
+       198,
+       -16,
+       0
+      ],
+      "body": 441,
+      "grip": 355
+     },
+     "hong": {
+      "fr": [
+       179,
+       176,
+       -8,
+       0
+      ],
+      "body": 441,
+      "grip": 430
+     }
+    }
+   },
+   {
+    "name": "결계 중 체력을 밀어도 하한 22%(격파 · 시험 없음) → 25% 이하 경로로 즉시 발동",
+    "ok": true,
+    "detail": {
+     "ok": true,
+     "init": 2,
+     "st0": "barrier",
+     "pct": 22,
+     "quiz": false,
+     "dying": false,
+     "st": "summon",
+     "trig": {
+      "why": "hp",
+      "tick": 1488,
+      "bt": 69,
+      "hp": 22
+     }
+    }
+   }
+  ],
+  "num": {
+   "kwb": {
+    "alpha": {
+     "run": 0.7,
+     "air": 0.7,
+     "dash": 0.72,
+     "cross": 0.7
+    },
+    "maxGhostAlpha": 0.645,
+    "ghostSamples": 574,
+    "caseW": 16.2,
+    "caseH": 6.5,
+    "caseDraw": 933,
+    "glint": 43,
+    "casesAfter": 0
+   },
+   "scope": {
+    "stage10": true,
+    "rush": false,
+    "stage9": false
+   },
+   "boss": {
+    "toBoss": true,
+    "hpBase": 1606855,
+    "maxHp": 2329940,
+    "cdBase": 0.7,
+    "cdMult": 0.5459999999999999,
+    "init": 1
+   },
+   "cache": {
+    "on": true,
+    "own": 27,
+    "n": 27,
+    "st": {
+     "fairy_cast.png": "ready",
+     "era1_hunter_atk3_2.webp": "ready",
+     "era1_t3.png": "ready",
+     "r41_fx_combo5_crater.webp": "ready",
+     "era2_hero_summon_sky.webp": "ready",
+     "era2_t3.png": "ready",
+     "r41_ultfx_haemosu_sword.webp": "ready",
+     "era3_hero_ult_cast.webp": "ready",
+     "r41_ultfx_silla_dragon.webp": "ready",
+     "st04_hero_ult_cast.webp": "ready",
+     "r41_ultfx_balhae_phoenix.webp": "ready",
+     "st05_hero_ult_cast.webp": "ready",
+     "r41_ultfx_wanggeon_unify.webp": "ready",
+     "era4_hero_dragon_stance.webp": "ready",
+     "era4_t3.png": "ready",
+     "r41_ultfx_cheok_dragonfang.webp": "ready",
+     "era5_hero_ult_cast.webp": "ready",
+     "r41_ultfx_gwonyul_hwacha.webp": "ready",
+     "st08_yangheonsu_ult_cast.webp": "ready",
+     "st08_yangheonsu_t3.webp": "ready",
+     "st09_eojaeyeon_ult_cast.webp": "ready",
+     "st09_eojaeyeon_t3.webp": "ready",
+     "r41_ultfx_gunner_sonic.webp": "ready",
+     "st08_hero_ult_cast.webp": "ready",
+     "r41_ultfx_jeonbongjun_crescent.webp": "ready",
+     "st10_hongbeomdo_ult_cast.webp": "ready",
+     "st10_hongbeomdo_t3.webp": "ready"
+    }
+   },
+   "bar": {
+    "phase": 3,
+    "st": "barrier",
+    "floor": 512587,
+    "floorPct": 22,
+    "dmgK": 0.15000000000000002,
+    "barrier": 1,
+    "hitDrop": 403
+   },
+   "trig": {
+    "why": "hold",
+    "tick": 746,
+    "bt": 360,
+    "hp": 26.69
+   },
+   "sum": {
+    "strikes": [
+     "hunter:25.53",
+     "haemosu:24.36",
+     "yusin:23.19",
+     "joyeong:22.02",
+     "wanggeon:20.85",
+     "cheok:19.68",
+     "gwonyul:18.51",
+     "yangeo:17.34",
+     "jeon:16.17",
+     "hong:15"
+    ],
+    "gaps": [
+     40,
+     42,
+     44,
+     41,
+     43,
+     45,
+     42,
+     40,
+     44
+    ],
+    "total": 469,
+    "end": 513,
+    "minPct": 15,
+    "pcts": [
+     25.53,
+     24.36,
+     23.19,
+     22.02,
+     20.85,
+     19.68,
+     18.51,
+     17.34,
+     16.17,
+     15
+    ],
+    "protTicks": 470,
+    "guardBlock": 0,
+    "teleMax": 0,
+    "hero": {
+     "hunter": 71,
+     "haemosu": 71,
+     "yusin": 68,
+     "joyeong": 71,
+     "wanggeon": 71,
+     "cheok": 68,
+     "gwonyul": 71,
+     "yangeo": 142,
+     "jeon": 68,
+     "hong": 22
+    },
+    "wpn": {
+     "hunter": 71,
+     "haemosu": 71,
+     "cheok": 68,
+     "yang": 71,
+     "eo": 71,
+     "hong": 22
+    },
+    "fx": {
+     "hunter": 50,
+     "haemosu": 50,
+     "yusin": 50,
+     "joyeong": 50,
+     "wanggeon": 50,
+     "cheok": 50,
+     "gwonyul": 50,
+     "yangeo": 50,
+     "jeon": 50,
+     "hong": 8
+    },
+    "portal": 1023,
+    "danbi": 497,
+    "circle": 485,
+    "bubble": 190,
+    "cp": 497,
+    "hud": 497,
+    "dmgHits": 0
+   },
+   "shatter": {
+    "sh": {
+     "tick": 1215,
+     "hp": 15,
+     "alive": true,
+     "ult": 100,
+     "heal": 1280,
+     "maxHp": 3200
+    },
+    "st": "groggy",
+    "stunT": 269,
+    "dmgK": 1.5,
+    "ult": 100,
+    "hp": 2240,
+    "maxHp": 3200,
+    "popupFrames": 1,
+    "shards": 1
+   },
+   "last": {
+    "drop": 13017,
+    "dmgK": 1.5,
+    "killed": true,
+    "cache": {
+     "on": false,
+     "drop": 1,
+     "st": 0
+    }
+   },
+   "rig": {
+    "hunter": {
+     "fr": [
+      472,
+      176,
+      10,
+      0
+     ],
+     "body": 419,
+     "grip": 440
+    },
+    "haemosu": {
+     "fr": [
+      394,
+      36,
+      -88,
+      0
+     ],
+     "body": 441,
+     "grip": 434
+    },
+    "cheok": {
+     "fr": [
+      439,
+      205,
+      -60,
+      0
+     ],
+     "body": 441,
+     "grip": 427
+    },
+    "yang": {
+     "fr": [
+      108,
+      112,
+      -78,
+      0
+     ],
+     "body": 441,
+     "grip": 360
+    },
+    "eo": {
+     "fr": [
+      370,
+      198,
+      -16,
+      0
+     ],
+     "body": 441,
+     "grip": 355
+    },
+    "hong": {
+     "fr": [
+      179,
+      176,
+      -8,
+      0
+     ],
+     "body": 441,
+     "grip": 430
+    }
+   },
+   "hpPath": {
+    "ok": true,
+    "init": 2,
+    "st0": "barrier",
+    "pct": 22,
+    "quiz": false,
+    "dying": false,
+    "st": "summon",
+    "trig": {
+     "why": "hp",
+     "tick": 1488,
+     "bt": 69,
+     "hp": 22
+    }
+   }
+  }
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 436,
+ "sec": 66.2
+}

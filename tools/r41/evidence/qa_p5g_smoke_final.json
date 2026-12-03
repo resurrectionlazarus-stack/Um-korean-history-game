@@ -23,7 +23,7 @@
      "cases": 20,
      "caseDraw": 933,
      "maxCasesLive": 15,
-     "maxGhosts": 2,
+     "maxGhosts": 3,
      "casesAfter": 0
     }
    },
@@ -40,7 +40,7 @@
      "cases": 20,
      "caseDraw": 933,
      "maxCasesLive": 15,
-     "maxGhosts": 2,
+     "maxGhosts": 3,
      "casesAfter": 0
     }
    },
@@ -57,14 +57,14 @@
      "cases": 20,
      "caseDraw": 933,
      "maxCasesLive": 15,
-     "maxGhosts": 2,
+     "maxGhosts": 3,
      "casesAfter": 0
     }
    },
    {
     "name": "잔상 상한 12(기존 그리기 상한) 안에서만",
     "ok": true,
-    "detail": 2
+    "detail": 3
    },
    {
     "name": "다른 스테이지(내부 9 홍범도)에서는 꺼짐",
@@ -252,12 +252,12 @@
     "ok": true,
     "detail": {
      "kbGrow": 51,
-     "xf": 65,
-     "xfFirst": 29,
+     "xf": 60,
+     "xfFirst": 25,
      "type": 39,
      "capShown": false,
      "fin41": "1",
-     "wipeMid": 216,
+     "wipeMid": 193,
      "years": [
       "1945",
       "1953",
@@ -268,20 +268,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 36,
-     "night": 36,
+     "xin": 35,
+     "night": 37,
      "kimgu": 37,
-     "taeguk": 54,
-     "ember": 54,
-     "mark": 1483,
-     "kb41h": 1483,
+     "taeguk": 56,
+     "ember": 56,
+     "mark": 1323,
+     "kb41h": 1323,
      "seen": {
       "l0": 56,
-      "l3": 284,
-      "t0": 36,
-      "t1": 36,
+      "l3": 223,
+      "t0": 35,
+      "t1": 37,
       "t2": 37,
-      "t3": 54
+      "t3": 56
      },
      "state": "PLAYING"
     }
@@ -291,12 +291,12 @@
     "ok": true,
     "detail": {
      "kbGrow": 51,
-     "xf": 65,
-     "xfFirst": 29,
+     "xf": 60,
+     "xfFirst": 25,
      "type": 39,
      "capShown": false,
      "fin41": "1",
-     "wipeMid": 216,
+     "wipeMid": 193,
      "years": [
       "1945",
       "1953",
@@ -307,20 +307,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 36,
-     "night": 36,
+     "xin": 35,
+     "night": 37,
      "kimgu": 37,
-     "taeguk": 54,
-     "ember": 54,
-     "mark": 1483,
-     "kb41h": 1483,
+     "taeguk": 56,
+     "ember": 56,
+     "mark": 1323,
+     "kb41h": 1323,
      "seen": {
       "l0": 56,
-      "l3": 284,
-      "t0": 36,
-      "t1": 36,
+      "l3": 223,
+      "t0": 35,
+      "t1": 37,
       "t2": 37,
-      "t3": 54
+      "t3": 56
      },
      "state": "PLAYING"
     }
@@ -330,12 +330,12 @@
     "ok": true,
     "detail": {
      "kbGrow": 51,
-     "xf": 65,
-     "xfFirst": 29,
+     "xf": 60,
+     "xfFirst": 25,
      "type": 39,
      "capShown": false,
      "fin41": "1",
-     "wipeMid": 216,
+     "wipeMid": 193,
      "years": [
       "1945",
       "1953",
@@ -346,20 +346,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 36,
-     "night": 36,
+     "xin": 35,
+     "night": 37,
      "kimgu": 37,
-     "taeguk": 54,
-     "ember": 54,
-     "mark": 1483,
-     "kb41h": 1483,
+     "taeguk": 56,
+     "ember": 56,
+     "mark": 1323,
+     "kb41h": 1323,
      "seen": {
       "l0": 56,
-      "l3": 284,
-      "t0": 36,
-      "t1": 36,
+      "l3": 223,
+      "t0": 35,
+      "t1": 37,
       "t2": 37,
-      "t3": 54
+      "t3": 56
      },
      "state": "PLAYING"
     }
@@ -369,12 +369,12 @@
     "ok": true,
     "detail": {
      "kbGrow": 51,
-     "xf": 65,
-     "xfFirst": 29,
+     "xf": 60,
+     "xfFirst": 25,
      "type": 39,
      "capShown": false,
      "fin41": "1",
-     "wipeMid": 216,
+     "wipeMid": 193,
      "years": [
       "1945",
       "1953",
@@ -385,20 +385,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 36,
-     "night": 36,
+     "xin": 35,
+     "night": 37,
      "kimgu": 37,
-     "taeguk": 54,
-     "ember": 54,
-     "mark": 1483,
-     "kb41h": 1483,
+     "taeguk": 56,
+     "ember": 56,
+     "mark": 1323,
+     "kb41h": 1323,
      "seen": {
       "l0": 56,
-      "l3": 284,
-      "t0": 36,
-      "t1": 36,
+      "l3": 223,
+      "t0": 35,
+      "t1": 37,
       "t2": 37,
-      "t3": 54
+      "t3": 56
      },
      "state": "PLAYING"
     }
@@ -408,12 +408,12 @@
     "ok": true,
     "detail": {
      "kbGrow": 51,
-     "xf": 65,
-     "xfFirst": 29,
+     "xf": 60,
+     "xfFirst": 25,
      "type": 39,
      "capShown": false,
      "fin41": "1",
-     "wipeMid": 216,
+     "wipeMid": 193,
      "years": [
       "1945",
       "1953",
@@ -424,20 +424,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 36,
-     "night": 36,
+     "xin": 35,
+     "night": 37,
      "kimgu": 37,
-     "taeguk": 54,
-     "ember": 54,
-     "mark": 1483,
-     "kb41h": 1483,
+     "taeguk": 56,
+     "ember": 56,
+     "mark": 1323,
+     "kb41h": 1323,
      "seen": {
       "l0": 56,
-      "l3": 284,
-      "t0": 36,
-      "t1": 36,
+      "l3": 223,
+      "t0": 35,
+      "t1": 37,
       "t2": 37,
-      "t3": 54
+      "t3": 56
      },
      "state": "PLAYING"
     }
@@ -447,12 +447,12 @@
     "ok": true,
     "detail": {
      "kbGrow": 51,
-     "xf": 65,
-     "xfFirst": 29,
+     "xf": 60,
+     "xfFirst": 25,
      "type": 39,
      "capShown": false,
      "fin41": "1",
-     "wipeMid": 216,
+     "wipeMid": 193,
      "years": [
       "1945",
       "1953",
@@ -463,20 +463,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 36,
-     "night": 36,
+     "xin": 35,
+     "night": 37,
      "kimgu": 37,
-     "taeguk": 54,
-     "ember": 54,
-     "mark": 1483,
-     "kb41h": 1483,
+     "taeguk": 56,
+     "ember": 56,
+     "mark": 1323,
+     "kb41h": 1323,
      "seen": {
       "l0": 56,
-      "l3": 284,
-      "t0": 36,
-      "t1": 36,
+      "l3": 223,
+      "t0": 35,
+      "t1": 37,
       "t2": 37,
-      "t3": 54
+      "t3": 56
      },
      "state": "PLAYING"
     }
@@ -486,12 +486,12 @@
     "ok": true,
     "detail": {
      "kbGrow": 51,
-     "xf": 65,
-     "xfFirst": 29,
+     "xf": 60,
+     "xfFirst": 25,
      "type": 39,
      "capShown": false,
      "fin41": "1",
-     "wipeMid": 216,
+     "wipeMid": 193,
      "years": [
       "1945",
       "1953",
@@ -502,20 +502,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 36,
-     "night": 36,
+     "xin": 35,
+     "night": 37,
      "kimgu": 37,
-     "taeguk": 54,
-     "ember": 54,
-     "mark": 1483,
-     "kb41h": 1483,
+     "taeguk": 56,
+     "ember": 56,
+     "mark": 1323,
+     "kb41h": 1323,
      "seen": {
       "l0": 56,
-      "l3": 284,
-      "t0": 36,
-      "t1": 36,
+      "l3": 223,
+      "t0": 35,
+      "t1": 37,
       "t2": 37,
-      "t3": 54
+      "t3": 56
      },
      "state": "PLAYING"
     }
@@ -532,7 +532,7 @@
     "cases": 20,
     "caseDraw": 933,
     "maxCasesLive": 15,
-    "maxGhosts": 2,
+    "maxGhosts": 3,
     "casesAfter": 0
    },
    "end": {
@@ -589,12 +589,12 @@
    ],
    "play": {
     "kbGrow": 51,
-    "xf": 65,
-    "xfFirst": 29,
+    "xf": 60,
+    "xfFirst": 25,
     "type": 39,
     "capShown": false,
     "fin41": "1",
-    "wipeMid": 216,
+    "wipeMid": 193,
     "years": [
      "1945",
      "1953",
@@ -605,20 +605,20 @@
     ],
     "yearEnd": "2026",
     "wipeMidAfter": 0,
-    "xin": 36,
-    "night": 36,
+    "xin": 35,
+    "night": 37,
     "kimgu": 37,
-    "taeguk": 54,
-    "ember": 54,
-    "mark": 1483,
-    "kb41h": 1483,
+    "taeguk": 56,
+    "ember": 56,
+    "mark": 1323,
+    "kb41h": 1323,
     "seen": {
      "l0": 56,
-     "l3": 284,
-     "t0": 36,
-     "t1": 36,
+     "l3": 223,
+     "t0": 35,
+     "t1": 37,
      "t2": 37,
-     "t3": 54
+     "t3": 56
     },
     "state": "PLAYING"
    }
@@ -629,6 +629,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 376,
- "sec": 36.8
+ "responses": 358,
+ "sec": 46.6
 }

@@ -140,15 +140,15 @@
     "ok": true,
     "detail": {
      "maxHp": 3200,
-     "dmg30": 26587,
-     "x": 8.31,
+     "dmg30": 28167,
+     "x": 8.8,
      "at15": [
       {
        "sec": 15,
-       "dmg": 7320
+       "dmg": 7904
       }
      ],
-     "hitsCounted": 36,
+     "hitsCounted": 37,
      "volley": 6,
      "shots": 60,
      "shotHit": 1,
@@ -157,7 +157,7 @@
      "heal": 1,
      "maxAlive": 24,
      "maxAttacking": 11,
-     "avgAttacking": 8.38,
+     "avgAttacking": 8.45,
      "press": "동래성 수성 — 왜군의 총공세",
      "maxAtk": 11,
      "siegeT": 1814
@@ -168,15 +168,15 @@
     "ok": true,
     "detail": {
      "maxHp": 3200,
-     "dmg30": 26587,
-     "x": 8.31,
+     "dmg30": 28167,
+     "x": 8.8,
      "at15": [
       {
        "sec": 15,
-       "dmg": 7320
+       "dmg": 7904
       }
      ],
-     "hitsCounted": 36,
+     "hitsCounted": 37,
      "volley": 6,
      "shots": 60,
      "shotHit": 1,
@@ -185,7 +185,7 @@
      "heal": 1,
      "maxAlive": 24,
      "maxAttacking": 11,
-     "avgAttacking": 8.38,
+     "avgAttacking": 8.45,
      "press": "동래성 수성 — 왜군의 총공세",
      "maxAtk": 11,
      "siegeT": 1814
@@ -205,11 +205,15 @@
     "ok": true,
     "detail": [
      {
-      "id": "R41-OX-6-05-x",
+      "id": "R41-OX-6-04-x",
       "stage41": 9
      },
      {
-      "id": "R41-OX-R39-6-01-o",
+      "id": "R41-OX-R39-6-02-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-R39-6-03-x",
       "stage41": 9
      },
      {
@@ -217,23 +221,19 @@
       "stage41": 9
      },
      {
-      "id": "R41-OX-6-05-x",
+      "id": "R41-OX-R39-6-02-x",
       "stage41": 9
      },
      {
-      "id": "R41-OX-6-04-o",
+      "id": "R41-OX-R39-6-03-x",
       "stage41": 9
      },
      {
-      "id": "R41-OX-R39-6-04-x",
+      "id": "R41-OX-6-05-o",
       "stage41": 9
      },
      {
-      "id": "R41-OX-R39-6-01-o",
-      "stage41": 9
-     },
-     {
-      "id": "R41-OX-R39-6-01-o",
+      "id": "R41-OX-R39-6-03-x",
       "stage41": 9
      }
     ]
@@ -336,15 +336,15 @@
    },
    "siege": {
     "maxHp": 3200,
-    "dmg30": 26587,
-    "x": 8.31,
+    "dmg30": 28167,
+    "x": 8.8,
     "at15": [
      {
       "sec": 15,
-      "dmg": 7320
+      "dmg": 7904
      }
     ],
-    "hitsCounted": 36,
+    "hitsCounted": 37,
     "volley": 6,
     "shots": 60,
     "shotHit": 1,
@@ -353,7 +353,7 @@
     "heal": 1,
     "maxAlive": 24,
     "maxAttacking": 11,
-    "avgAttacking": 8.38,
+    "avgAttacking": 8.45,
     "press": "동래성 수성 — 왜군의 총공세",
     "maxAtk": 11,
     "siegeT": 1814
@@ -361,11 +361,15 @@
    "quiz": {
     "ox": [
      {
-      "id": "R41-OX-6-05-x",
+      "id": "R41-OX-6-04-x",
       "stage41": 9
      },
      {
-      "id": "R41-OX-R39-6-01-o",
+      "id": "R41-OX-R39-6-02-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-R39-6-03-x",
       "stage41": 9
      },
      {
@@ -373,23 +377,19 @@
       "stage41": 9
      },
      {
-      "id": "R41-OX-6-05-x",
+      "id": "R41-OX-R39-6-02-x",
       "stage41": 9
      },
      {
-      "id": "R41-OX-6-04-o",
+      "id": "R41-OX-R39-6-03-x",
       "stage41": 9
      },
      {
-      "id": "R41-OX-R39-6-04-x",
+      "id": "R41-OX-6-05-o",
       "stage41": 9
      },
      {
-      "id": "R41-OX-R39-6-01-o",
-      "stage41": 9
-     },
-     {
-      "id": "R41-OX-R39-6-01-o",
+      "id": "R41-OX-R39-6-03-x",
       "stage41": 9
      }
     ],
@@ -416,6 +416,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 832,
- "sec": 118.7
+ "responses": 831,
+ "sec": 105.2
 }
