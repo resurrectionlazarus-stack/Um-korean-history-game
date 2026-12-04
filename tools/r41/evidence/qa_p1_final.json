@@ -47,21 +47,21 @@
    {
     "name": "ST.7 average alive in zone battles >= 10 (R40: 3.94)",
     "ok": true,
-    "info": 19.3
+    "info": 18.78
    },
    {
     "name": "K.O. counter increases with kills",
     "ok": true,
-    "info": 403
+    "info": 458
    },
    {
     "name": "K.O. HUD drawn (top-right emblem shows the count)",
     "ok": true,
     "info": {
-     "koDrawn": 2198,
-     "dom": "405",
-     "ko": 405,
-     "atSampleEnd": 403,
+     "koDrawn": 2190,
+     "dom": "458",
+     "ko": 458,
+     "atSampleEnd": 458,
      "ticks": 22,
      "state": "PLAYING"
     }
@@ -70,8 +70,8 @@
     "name": "ink ribbons drawn",
     "ok": true,
     "info": {
-     "ink": 121,
-     "drawn": 4019
+     "ink": 127,
+     "drawn": 4156
     }
    },
    {
@@ -188,7 +188,7 @@
     "ok": true,
     "info": {
      "ok": true,
-     "ms": 826,
+     "ms": 797,
      "tried": 2,
      "recovered": 1,
      "giveUp": false,
@@ -221,10 +221,10 @@
       4,
       2
      ],
-     "rushes": 12,
+     "rushes": 13,
      "sig": {
       "kind": "hwangryong",
-      "tick": 4684,
+      "tick": 4721,
       "stage": 3
      },
      "sigLog": [
@@ -243,7 +243,7 @@
      ],
      "punch": {
       "lvl": 3,
-      "tick": 4684
+      "tick": 4721
      },
      "poolDrawn": 780
     }
@@ -260,14 +260,15 @@
     "name": "K.O. milestones 50 / 100 / 200 / 300",
     "ok": true,
     "info": {
-     "ko": 457,
+     "ko": 507,
      "mile": [
       50,
       100,
       200,
-      300
+      300,
+      500
      ],
-     "mileDrawn": 288
+     "mileDrawn": 325
     }
    }
   ],
@@ -297,22 +298,22 @@
    "p0": 1144
   },
   "st7": {
-   "ko": 403,
+   "ko": 458,
    "waves": [
-    9,
-    10
+    10,
+    11
    ],
    "hits": 5,
    "ticks": 1500,
    "samples": 1500,
    "maxAlive": 28,
-   "avgAlive": 19.3,
-   "maxAttackers": 9,
-   "avgAttackers": 1.81,
-   "emptyPct": 2.1,
+   "avgAlive": 18.78,
+   "maxAttackers": 8,
+   "avgAttackers": 1.77,
+   "emptyPct": 2.3,
    "battleTicks": 1500,
-   "battleAvgAlive": 19.3,
-   "battleAvgAttackers": 1.81
+   "battleAvgAlive": 18.78,
+   "battleAvgAttackers": 1.77
   },
   "scaling": {
    "before": {
@@ -503,7 +504,7 @@
   },
   "retry": {
    "ok": true,
-   "ms": 826,
+   "ms": 797,
    "tried": 2,
    "recovered": 1,
    "giveUp": false,
@@ -523,10 +524,10 @@
     4,
     2
    ],
-   "rushes": 12,
+   "rushes": 13,
    "sig": {
     "kind": "hwangryong",
-    "tick": 4684,
+    "tick": 4721,
     "stage": 3
    },
    "sigLog": [
@@ -545,7 +546,7 @@
    ],
    "punch": {
     "lvl": 3,
-    "tick": 4684
+    "tick": 4721
    },
    "poolDrawn": 780
   },
@@ -554,14 +555,15 @@
    "drawn": 85
   },
   "ko": {
-   "ko": 457,
+   "ko": 507,
    "mile": [
     50,
     100,
     200,
-    300
+    300,
+    500
    ],
-   "mileDrawn": 288
+   "mileDrawn": 325
   },
   "pass": true,
   "failed": []
@@ -571,6 +573,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1427,
- "sec": 382.3
+ "responses": 1446,
+ "sec": 273.9
 }

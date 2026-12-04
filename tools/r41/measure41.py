@@ -29,9 +29,9 @@ GUN = ["st08_yangheonsu", "st09_eojaeyeon_h", "st10_hongbeomdo", "st11_kimwonbon
 # 본체와 떨어진 파편을 지울 그림(눈으로 확인) — 잉크 방울 · 검기 조각 · 입김처럼 일부러 그린 것은 지우지 않는다
 ERASE_FILES = ["assets/hero/st08_yangheonsu_atk2.webp", "assets/hero/st10_hongbeomdo_atk1.webp", "assets/hero/st10_hongbeomdo_atk2.webp", "assets/hero/st09_eojaeyeon_atk1.webp",
                "assets/mob/st04_khitan_cav_atk.webp", "assets/mob/st04_khitan_cav_walk.webp", "assets/mob/st07_ming_ally_atk.webp", "assets/mob/st08_nongmin_b_run2.webp"]
-# 대조영 달리기 보폭 동기(게임의 R41_SYNC 가 MANIFEST r41.sync 에서 읽는다): 반 걸음 16틱 = 접지 5틱(딛는 장 2 + 디딘 장 3) + 체공 11틱.
-#  접지 동안 몸을 +amp → −amp 로 늦추고 체공 동안 따라잡는다. 디딘 장(run2)은 두 걸음이 함께 쓴다 — 새 원화의 run6 · run7 은 디딤발이 이미 뒤로 빠져 있다.
-SYNC = {"st04_hero": {"cycle": 32, "half": 16, "stance": 5, "amp": 9, "t": [0, 2, 5, 16, 18, 21], "names": ["run", "run2", "run4", "run5", "run2", "run8"]}}
+# 대조영 달리기 보폭 동기(게임의 R41_SYNC 가 MANIFEST r41.sync 에서 읽는다): P5-K 새 원화 8장(run~run8)을 4틱씩 고르게 돌린다(32틱 = 두 걸음).
+#  반 걸음 16틱 중 접지 3틱(run · run5 의 디딤발) 동안 몸을 +amp → −amp 로 늦추고 나머지 13틱에 따라잡는다. P5-J 임시 6프레임 일정(run2 두 번 · amp 6 보정)을 대신한다.
+SYNC = {"st04_hero": {"cycle": 32, "half": 16, "stance": 3, "amp": 11, "t": [0, 4, 8, 12, 16, 20, 24, 28], "names": ["run", "run2", "run3", "run4", "run5", "run6", "run7", "run8"]}}
 RUN_V = 7.2    # 달리기 속도(px/틱) — p.mvx 의 목표값
 VIEW = {"st04_hero": 0.295}
 

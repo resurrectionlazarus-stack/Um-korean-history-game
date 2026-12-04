@@ -1,0 +1,435 @@
+{
+ "script": "qa_p5k_smoke.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.89",
+ "result": {
+  "pass": 13,
+  "fail": 0,
+  "total": 13,
+  "checks": [
+   {
+    "name": "[P5-K] 엔딩 54.5초: 감사 4.5 · 5.0 · 5.5 · 8.5(2026 수호자들) · 12(2026 태극)",
+    "ok": true,
+    "detail": {
+     "secs": 54.5,
+     "trib": [
+      4500,
+      5000,
+      5500,
+      8500,
+      12000
+     ],
+     "arts": [
+      "assets/cine/r41_end_korea_port.webp",
+      "assets/cine/r41_end_seoul_night.webp",
+      "assets/cine/r41_end_kimgu_smile.webp",
+      "assets/cine/r41_end_guardians_2026.webp",
+      "assets/cine/r41_end_taegeuk_2026.webp"
+     ]
+    }
+   },
+   {
+    "name": "[P5-K] 수자기: 1920 봉오동 없음 · 광성보 → 척화비 → 1894 고부(동학) 순 · 2007 귀환 자막",
+    "ok": true,
+    "detail": [
+     {
+      "d": 5600,
+      "cap": "1871년 신미양요 — 강화도 광성보. 어재연 장군과 조선군은 끝까지 물러서지 않았다.",
+      "k": null
+     },
+     {
+      "d": 6400,
+      "cap": "광성보는 함락되고, 장군의 깃발 '수자기(帥字旗)'는 미군에게 빼앗겨 바다를 건너갔다.",
+      "k": null
+     },
+     {
+      "d": 7200,
+      "cap": "빼앗긴 수자기는 미군 함선에 실려 바다를 건너갔다. 136년 뒤인 2007년에야 장기 대여로 고국 땅을 다시 밟았다.",
+      "k": null
+     },
+     {
+      "d": 6200,
+      "cap": "흥선 대원군은 서울 종로와 전국 곳곳에 척화비를 세웠다. '서양 오랑캐가 쳐들어오는데 싸우지 않으면 화친하자는 것이요, 화친을 주장하면 나라를 파는 것이다.'",
+      "k": "cheokhwabi"
+     },
+     {
+      "d": 6800,
+      "cap": "1894년 전라도 고부 — 군수 조병갑의 횡포를 견디다 못한 농민들이 전봉준을 앞세워 들고일어났다. 동학 농민 운동의 시작이다. 이제 우금치로!",
+      "k": "gobu"
+     }
+    ]
+   },
+   {
+    "name": "[P5-K] 대조영 달리기 = MANIFEST 정식 값(poseDX run 7 · run4 -4 · run8 -8 · amp 11 · 사이클 32)",
+    "ok": true,
+    "detail": {
+     "pdx": {
+      "run": 7,
+      "run2": -6,
+      "run3": 2,
+      "run4": -4,
+      "run5": 8,
+      "run6": 8,
+      "run7": -6,
+      "run8": -8,
+      "atk_prep": 9,
+      "atk3": -84,
+      "atk4_heavy": 18,
+      "atk5_fin": -46,
+      "air_atk": -44,
+      "ult_cast": -31
+     },
+     "sync": {
+      "cycle": 32,
+      "half": 16,
+      "stance": 3,
+      "amp": 11,
+      "t": [
+       0,
+       4,
+       8,
+       12,
+       16,
+       20,
+       24,
+       28
+      ],
+      "names": [
+       "run",
+       "run2",
+       "run3",
+       "run4",
+       "run5",
+       "run6",
+       "run7",
+       "run8"
+      ],
+      "slidePx": [
+       0.3,
+       0.3
+      ]
+     }
+    }
+   },
+   {
+    "name": "[P5-K] 척준경 단비 그림 = 새 ult_cast 원화",
+    "ok": true,
+    "detail": [
+     {
+      "pose": "assets/hero/era4_hero_ult_cast.webp"
+     }
+    ]
+   },
+   {
+    "name": "[P5-K] 임시 정부 인장 = 새 webp 원화(옛 PNG 대체 없음)",
+    "ok": true,
+    "detail": {
+     "png": [],
+     "seal": "assets/relic/legend6_seal.webp"
+    }
+   },
+   {
+    "name": "[P5-K] 단비 10영웅 크기 ×1.2(1.08 → 1.296)",
+    "ok": true,
+    "detail": 1.296
+   },
+   {
+    "name": "[P5-K] 소리 표: 돌진 = 칼바람(whooshBlade) · 막기 = 쇠(parryCounter) · 비금속 막기 = 돌(rock_hit) · 새 녹음 키 3",
+    "ok": true,
+    "detail": {
+     "dash": {
+      "to": "whooshBlade",
+      "v": 0.85,
+      "r": 1,
+      "fr": 0.92
+     },
+     "guard": {
+      "to": "parryCounter",
+      "v": 0.6,
+      "r": 1,
+      "fr": 0.9
+     },
+     "guardRock": {
+      "to": "rockHit1",
+      "v": 0.8,
+      "r": 1
+     },
+     "smp": [
+      "rockHit1",
+      "rockHit2",
+      "rockHeavy"
+     ]
+    }
+   },
+   {
+    "name": "[P5-K] 일반 근접 타격(ST.6) = 칼 베는 소리(cut +1 · 쇠 아님)",
+    "ok": true,
+    "detail": {
+     "ok": true,
+     "before": {
+      "cut": 0,
+      "axe": 0,
+      "metal": 0,
+      "hurt": 0,
+      "skip": 0
+     },
+     "after": {
+      "cut": 1,
+      "axe": 0,
+      "metal": 0,
+      "hurt": 1,
+      "skip": 0
+     }
+    }
+   },
+   {
+    "name": "[P5-K] 1시대 근접 타격 = 돌도끼(axe +1)",
+    "ok": true,
+    "detail": {
+     "ok": true,
+     "before": {
+      "cut": 1,
+      "axe": 0,
+      "metal": 0,
+      "hurt": 1,
+      "skip": 0
+     },
+     "after": {
+      "cut": 1,
+      "axe": 1,
+      "metal": 0,
+      "hurt": 1,
+      "skip": 0
+     }
+    }
+   },
+   {
+    "name": "[P5-K] 데스크톱은 캡슐 없음 · 터치 기기 = 「번호 · 구역 ♥」 캡슐(가운데)",
+    "ok": true,
+    "detail": {
+     "desk": false,
+     "txt": "6-2 · 9성 ♥♥♥",
+     "cap": [
+      597,
+      683
+     ],
+     "ctl": [
+      1212,
+      52
+     ],
+     "w": 1280
+    }
+   },
+   {
+    "name": "[P5-K] 일시정지 · 소리 버튼 = 화면 오른쪽 위 고정",
+    "ok": true,
+    "detail": {
+     "desk": false,
+     "txt": "6-2 · 9성 ♥♥♥",
+     "cap": [
+      597,
+      683
+     ],
+     "ctl": [
+      1212,
+      52
+     ],
+     "w": 1280
+    }
+   },
+   {
+    "name": "[P5-K] 개틀링 고정 진지 = 사수 원화 3장(u_idle · u_fire · u_hit) 연결 · 사격 프레임 그려짐",
+    "ok": true,
+    "detail": {
+     "frames": [
+      "idle",
+      "fire1",
+      "fire2",
+      "move1",
+      "move2",
+      "u_idle",
+      "u_fire",
+      "u_hit"
+     ],
+     "stat": {
+      "u_idle": 156,
+      "u_fire": 9,
+      "u_hit": 0
+     }
+    }
+   },
+   {
+    "name": "[P5-K] ST.7 동래성: 송상현 NPC 등장 · 독려 + 대사(「싸워서 죽기는 쉬워도 …」) · 그려짐",
+    "ok": true,
+    "detail": {
+     "s0": {
+      "x": 549,
+      "z": 352,
+      "mode": "idle",
+      "n": 0,
+      "say": false
+     },
+     "s1": {
+      "x": 550,
+      "z": 352,
+      "mode": "rally",
+      "n": 1,
+      "say": true
+     },
+     "stat": {
+      "idle": 42,
+      "rally": 24,
+      "defend": 0,
+      "line": 1,
+      "drawn": 46
+     }
+    }
+   }
+  ],
+  "num": {
+   "end": {
+    "secs": 54.5,
+    "trib": [
+     4500,
+     5000,
+     5500,
+     8500,
+     12000
+    ],
+    "arts": [
+     "assets/cine/r41_end_korea_port.webp",
+     "assets/cine/r41_end_seoul_night.webp",
+     "assets/cine/r41_end_kimgu_smile.webp",
+     "assets/cine/r41_end_guardians_2026.webp",
+     "assets/cine/r41_end_taegeuk_2026.webp"
+    ]
+   },
+   "sujagi": [
+    {
+     "d": 5600,
+     "cap": "1871년 신미양요 — 강화도 광성보. 어재연 장군과 조선군은 끝까지 물러서지 않았다.",
+     "k": null
+    },
+    {
+     "d": 6400,
+     "cap": "광성보는 함락되고, 장군의 깃발 '수자기(帥字旗)'는 미군에게 빼앗겨 바다를 건너갔다.",
+     "k": null
+    },
+    {
+     "d": 7200,
+     "cap": "빼앗긴 수자기는 미군 함선에 실려 바다를 건너갔다. 136년 뒤인 2007년에야 장기 대여로 고국 땅을 다시 밟았다.",
+     "k": null
+    },
+    {
+     "d": 6200,
+     "cap": "흥선 대원군은 서울 종로와 전국 곳곳에 척화비를 세웠다. '서양 오랑캐가 쳐들어오는데 싸우지 않으면 화친하자는 것이요, 화친을 주장하면 나라를 파는 것이다.'",
+     "k": "cheokhwabi"
+    },
+    {
+     "d": 6800,
+     "cap": "1894년 전라도 고부 — 군수 조병갑의 횡포를 견디다 못한 농민들이 전봉준을 앞세워 들고일어났다. 동학 농민 운동의 시작이다. 이제 우금치로!",
+     "k": "gobu"
+    }
+   ],
+   "hk": 1.296,
+   "hit": {
+    "a": {
+     "ok": true,
+     "before": {
+      "cut": 0,
+      "axe": 0,
+      "metal": 0,
+      "hurt": 0,
+      "skip": 0
+     },
+     "after": {
+      "cut": 1,
+      "axe": 0,
+      "metal": 0,
+      "hurt": 1,
+      "skip": 0
+     }
+    },
+    "b": {
+     "ok": true,
+     "before": {
+      "cut": 1,
+      "axe": 0,
+      "metal": 0,
+      "hurt": 1,
+      "skip": 0
+     },
+     "after": {
+      "cut": 1,
+      "axe": 1,
+      "metal": 0,
+      "hurt": 1,
+      "skip": 0
+     }
+    }
+   },
+   "cap": {
+    "desk": false,
+    "txt": "6-2 · 9성 ♥♥♥",
+    "cap": [
+     597,
+     683
+    ],
+    "ctl": [
+     1212,
+     52
+    ],
+    "w": 1280
+   },
+   "gat": {
+    "frames": [
+     "idle",
+     "fire1",
+     "fire2",
+     "move1",
+     "move2",
+     "u_idle",
+     "u_fire",
+     "u_hit"
+    ],
+    "stat": {
+     "u_idle": 156,
+     "u_fire": 9,
+     "u_hit": 0
+    }
+   },
+   "song": {
+    "s0": {
+     "x": 549,
+     "z": 352,
+     "mode": "idle",
+     "n": 0,
+     "say": false
+    },
+    "s1": {
+     "x": 550,
+     "z": 352,
+     "mode": "rally",
+     "n": 1,
+     "say": true
+    },
+    "stat": {
+     "idle": 42,
+     "rally": 24,
+     "defend": 0,
+     "line": 1,
+     "drawn": 46
+    }
+   }
+  }
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 686,
+ "sec": 114.7
+}

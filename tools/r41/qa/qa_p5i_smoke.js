@@ -48,7 +48,7 @@ await sec("보스 강화 · 결계", async () => {
   await T.waitFor(() => Object.values(P().cache.st).every((s) => s === "ready"), 20000);
   const c = P().cache;
   NUM.cache = { on: c.on, own: c.own, n: Object.keys(c.st).length, st: c.st };
-  ck("보스전 진입 때 소환 낱장 27장(자세 · T3 무기 · 전용 FX · 단비)만 r41Img 로 미리 받음 — ACTOR_SPEC 시트 없음", c.on && NUM.cache.n === 27 && Object.values(c.st).every((s) => s === "ready") && c.own >= 20, { on: c.on, own: c.own, n: NUM.cache.n });
+  ck("보스전 진입 때 소환 낱장 26장(자세 · T3 무기 · 전용 FX · 단비 — [P5-K] 척준경은 무기 든 ult_cast 한 장)만 r41Img 로 미리 받음 — ACTOR_SPEC 시트 없음", c.on && NUM.cache.n === 26 && Object.values(c.st).every((s) => s === "ready") && c.own >= 20, { on: c.on, own: c.own, n: NUM.cache.n });
   // 패턴 간격 실측: 1페이즈에서 공격 사이 틱(부팅 직후 첫 공격 제외)
   const b = G().boss;
   b.hp = Math.round(b.maxHp * 0.32); await T.ticks(70);
@@ -93,7 +93,7 @@ await sec("신시 어셈블", async () => {
   ck("단비: 김원봉 뒤 공중 · 황금 수묵 마법진 · 말풍선(\"" + p.cfg.line.join(" ") + "\") · 짝꿍 단비는 그동안 숨김", S.danbi > 100 && S.circle > 100 && S.bubble > 60 && S.cp > 100, { danbi: S.danbi, circle: S.circle, bubble: S.bubble, cp: S.cp });
   ck("10영웅이 차례로 포탈에서 나와 일격(대사냥꾼 → … → 홍범도 · 8번 양헌수 · 어재연 동시)", S.strikes.length === 10 && S.strikes.map((s) => s.key).join() === keys.join() && S.hero.yangeo > 2 * 30 && S.portal > 300, NUM.sum);
   ck("간격 0.65 ~ 0.75초(39 ~ 45틱) · 전체 약 8.5초(영웅 연출 끝 = " + p.end + "틱)", gaps.length === 9 && gaps.every((d) => d >= 39 && d <= 45) && p.end >= 495 && p.end <= 530, { gaps, end: p.end });
-  ck("맨손 방지: 무기 분리 6명(대사냥꾼 · 해모수 · 척준경 · 양헌수 · 어재연 · 홍범도)은 T3 무기를 손에 쥐고 그려진다", ["hunter", "haemosu", "cheok", "yang", "eo", "hong"].every((k) => S.wpn[k] > 20), S.wpn);
+  ck("맨손 방지: 무기 분리 5명(대사냥꾼 · 해모수 · 양헌수 · 어재연 · 홍범도 — [P5-K] 척준경은 무기를 든 ult_cast 원화)은 T3 무기를 손에 쥐고 그려진다", ["hunter", "haemosu", "yang", "eo", "hong"].every((k) => S.wpn[k] > 20), S.wpn);
   ck("보스 체력은 일격마다 조금씩 15% 선까지만(소환으로 죽지 않음)", S.strikes.every((s, i) => s.alive && (i === 0 || s.hp < S.strikes[i - 1].hp)) && Math.abs(S.strikes[9].hp - 15) < 0.05 && minPct >= 14.99 && !dead, { pcts: S.strikes.map((s) => s.hp), minPct, dead });
   ck("연출 중 보스 무적(phaseInv) · 예고 0 · 주인공 무적(피격 0)", invOk && teleMax === 0 && protOk && NUM.sum.dmgHits === 0, { invOk, teleMax, protOk, hits: NUM.sum.dmgHits, guardBlock: S.guardBlock });
   // ⑤ 결계 붕괴 · 대그로기 · 각성 · 회복 · 팝업
@@ -135,7 +135,7 @@ await sec("쥔 자리", async () => {
     out[e.key] = { fr: e.fr, body: body && e.fr ? opaque(body, Math.round(e.fr[0]), Math.round(e.fr[1]), 10) : -1, grip: wp ? opaque(wp, 70, 60, 10) : -1 };
   }
   NUM.rig = out;
-  ck("6명 모두 리그 좌표가 있고(근접 = R27_HUNTER / R26_HM / R26_CJG · 총 = MANIFEST r41.gun · 어재연 = 앞 손 실측) 손 ±10px 이 불투명 · 무기 쥔 자리 불투명", L.length === 6 && L.every((e) => Array.isArray(e.fr)) && Object.values(out).every((o) => o.body > 150 && o.grip > 60), out);
+  ck("5명 모두 리그 좌표가 있고(근접 = R27_HUNTER / R26_HM · 총 = MANIFEST r41.gun · 어재연 = 앞 손 실측) 손 ±10px 이 불투명 · 무기 쥔 자리 불투명", L.length === 5 && L.every((e) => Array.isArray(e.fr)) && Object.values(out).every((o) => o.body > 150 && o.grip > 60), out);
 });
 
 // ── ⑧ 체력 25% 이하 경로 + 결계 체력 하한 22%(새 보스전 — 보스 한 마리마다 한 번)

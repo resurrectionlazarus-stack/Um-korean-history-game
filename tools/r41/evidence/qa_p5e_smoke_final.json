@@ -67,7 +67,7 @@
     "ok": true,
     "detail": {
      "gongsan": 6,
-     "gochang": 6,
+     "gochang": 5,
      "gwibu": 5
     }
    },
@@ -130,14 +130,14 @@
     "detail": {
      "asked0": {
       "coin": 1,
-      "relicAwaken": 5,
+      "relicAwaken": 3,
       "ult": 1,
       "explosion": 5,
       "ui": 3
      },
      "asked1": {
       "coin": 1,
-      "relicAwaken": 5,
+      "relicAwaken": 3,
       "ult": 1,
       "explosion": 5,
       "ui": 5
@@ -208,7 +208,7 @@
        "z": 372,
        "mv": false,
        "set": -1,
-       "busy": 75,
+       "busy": 0,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -219,7 +219,7 @@
        "z": 420,
        "mv": false,
        "set": -1,
-       "busy": 79,
+       "busy": 0,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -230,7 +230,7 @@
        "z": 468,
        "mv": false,
        "set": -1,
-       "busy": 83,
+       "busy": 0,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -245,14 +245,14 @@
     "detail": {
      "unit": "GATLING",
      "x": 9480,
-     "z": 362,
+     "z": 370,
      "mv": false,
      "set": -1,
-     "busy": 41,
+     "busy": 43,
      "fire": {
-      "n": 1,
-      "N": 18,
-      "T": 72,
+      "n": 0,
+      "N": 17,
+      "T": 68,
       "sw": true
      },
      "frame": "idle",
@@ -263,8 +263,8 @@
     "name": "G1 · G2 실제 발사 수 · 엇박자",
     "ok": true,
     "detail": {
-     "bursts": 4,
-     "shots": 52,
+     "bursts": 3,
+     "shots": 50,
      "stagger": 0,
      "hazard": 1,
      "nest3": 0,
@@ -290,9 +290,9 @@
     "ok": true,
     "detail": {
      "mg": {
-      "bursts": 6,
-      "shots": 61,
-      "stagger": 1,
+      "bursts": 3,
+      "shots": 50,
+      "stagger": 0,
       "hazard": 2,
       "nest3": 1,
       "mobile": 3,
@@ -303,60 +303,34 @@
       {
        "unit": "GATLING",
        "x": 9480,
-       "z": 362,
+       "z": 370,
        "mv": false,
        "set": -1,
-       "busy": 33,
-       "fire": {
-        "n": 3,
-        "N": 16,
-        "T": 64,
-        "sw": true
-       },
-       "frame": "fire",
+       "busy": 0,
+       "fire": null,
+       "frame": "idle",
        "dead": false
       },
       {
        "unit": "GATLING",
        "x": 9410,
-       "z": 391,
+       "z": 454,
        "mv": false,
        "set": -1,
-       "busy": 31,
-       "fire": {
-        "n": 3,
-        "N": 15,
-        "T": 60,
-        "sw": true
-       },
-       "frame": "fire",
+       "busy": 0,
+       "fire": null,
+       "frame": "idle",
        "dead": false
       },
       {
        "unit": "GATLING",
        "x": 9450,
-       "z": 468,
+       "z": 485,
        "mv": false,
        "set": -1,
-       "busy": 32,
-       "fire": {
-        "n": 3,
-        "N": 16,
-        "T": 80,
-        "sw": true
-       },
-       "frame": "fire",
-       "dead": false
-      },
-      {
-       "unit": "GATLING",
-       "x": 9527,
-       "z": 396,
-       "mv": true,
-       "set": 0,
-       "busy": 1,
+       "busy": 0,
        "fire": null,
-       "frame": "move1",
+       "frame": "idle",
        "dead": false
       },
       {
@@ -372,8 +346,19 @@
       },
       {
        "unit": "GATLING",
-       "x": 9387,
-       "z": 437,
+       "x": 9530,
+       "z": 474,
+       "mv": true,
+       "set": 0,
+       "busy": 1,
+       "fire": null,
+       "frame": "move1",
+       "dead": false
+      },
+      {
+       "unit": "GATLING",
+       "x": 9388,
+       "z": 425,
        "mv": false,
        "set": -1,
        "busy": 0,
@@ -383,8 +368,8 @@
       },
       {
        "unit": "GATLING",
-       "x": 9530,
-       "z": 474,
+       "x": 9527,
+       "z": 396,
        "mv": true,
        "set": 0,
        "busy": 1,
@@ -400,13 +385,13 @@
     "ok": true,
     "detail": {
      "mg": {
-      "bursts": 14,
-      "shots": 223,
-      "stagger": 9,
+      "bursts": 12,
+      "shots": 198,
+      "stagger": 0,
       "hazard": 5,
       "nest3": 1,
       "mobile": 3,
-      "set": 3,
+      "set": 2,
       "cmd": 0
      },
      "frames": [
@@ -434,13 +419,13 @@
     "detail": {
      "cmd": true,
      "mg": {
-      "bursts": 15,
-      "shots": 225,
-      "stagger": 9,
+      "bursts": 12,
+      "shots": 198,
+      "stagger": 0,
       "hazard": 6,
       "nest3": 1,
       "mobile": 3,
-      "set": 3,
+      "set": 2,
       "cmd": 1
      }
     }
@@ -574,21 +559,21 @@
      [
       [
        "A",
-       true
+       false
       ],
       [
        "B",
-       false
+       true
       ]
      ],
      [
       [
        "A",
-       false
+       true
       ],
       [
        "B",
-       true
+       false
       ]
      ],
      [
@@ -723,7 +708,7 @@
        "kind": "mcq"
       },
       {
-       "id": "R41-OX-H3-02-o",
+       "id": "R41-OX-H3-03-x",
        "n": 2,
        "retry": false,
        "kind": "ox"
@@ -778,11 +763,11 @@
     ]
    },
    {
-    "name": "[P5-J] 총 길이 ≈ 49.5초(엔딩 19.0 + 감사 30.5 · 원화 기다림 포함 55초 이내)",
+    "name": "[P5-K] 총 길이 ≈ 54.5초(엔딩 19.0 + 감사 35.5 · 원화 기다림 포함 60초 이내)",
     "ok": true,
     "detail": {
-     "ms": 49468,
-     "secs": 49.5
+     "ms": 54484,
+     "secs": 54.5
     }
    },
    {
@@ -802,22 +787,22 @@
     "name": "컷씬 원화(P5-E 16장 + P5-H 새 엔딩 8샷)가 모두 화면에 그려졌다(샷별 원화 프레임 > 0)",
     "ok": true,
     "detail": [
-     "open_st01:0=5",
-     "open_st07:0=6",
+     "open_st01:0=6",
+     "open_st07:0=7",
      "open_st11:0=6",
-     "open_st12:0=5",
+     "open_st12:0=6",
      "open_st08:0=6",
-     "open_st09:0=5",
-     "open_st10:0=6",
-     "end_st01:0=5",
-     "end_st02:0=5",
-     "end_st03:0=5",
+     "open_st09:0=6",
+     "open_st10:0=5",
+     "end_st01:0=6",
+     "end_st02:0=6",
+     "end_st03:0=6",
      "gongsan_sacrifice:0=6",
-     "gochang:0=6",
+     "gochang:0=5",
      "gwibu:0=5",
      "seohui_win:0=6",
-     "seohui_end:0=5",
-     "bridge230:0=6",
+     "seohui_end:0=6",
+     "bridge230:0=5",
      "liberation1945:0=240",
      "liberation1945:1=240",
      "liberation1945:2=270",
@@ -825,7 +810,7 @@
      "tribute:0=270",
      "tribute:1=300",
      "tribute:2=330",
-     "tribute:3=360"
+     "tribute:3=510"
     ]
    }
   ]
@@ -835,6 +820,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1206,
- "sec": 143.1
+ "responses": 1216,
+ "sec": 201.1
 }

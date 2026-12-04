@@ -40,10 +40,10 @@ await sec("엔딩 구성", async () => {
   const h = H(), L = h.lib, Tr = h.trib, sum = (a) => a.reduce((s, x) => s + x.d, 0);
   NUM.end = { lib: L.map((s) => s.d), trib: Tr.map((s) => s.d), libMs: sum(L), tribMs: sum(Tr), secs: h.secs, xf: h.xf, holdMs: h.holdMs, arts: L.concat(Tr).map((s) => (s.art || "").split("/").pop()), warm: h.warm.map((p) => p.split("/").pop()), gone: h.gone };
   ck("[P5-H] 엔딩 = 4.0 · 4.0 · 4.5 · 6.5초(와이프 · 마지막은 먹빛으로 닫지 않고 감사로 이어짐) · 전부 Ken Burns 그리기(paint41)", L.length === 4 && L.every((s) => s.paint) && NUM.end.lib.join() === "4000,4000,4500,6500" && L[3].wipe && L[3].carry && !L[3].cap, NUM.end);
-  ck("[P5-J] 감사 = 4.5 · 5.0 · 5.5 · 6.0 · 9.5초 · 첫 샷은 엔딩 마지막 장면 위로 크로스페이드(xin) · 둘째 = 남산 뒷모습 야경 · 셋째 = 수묵 백범 단독 풀프레임 · 넷째 = 다음 세대를 향한 다짐(2026 한강) · 다섯째 = 태극기(+4초) · 총 49.5초", Tr.length === 5 && Tr.every((s) => s.paint) && NUM.end.trib.join() === "4500,5000,5500,6000,9500" && Tr[0].xin && !Tr[1].kimgu && /end_seoul_night/.test(Tr[1].art || "") && Tr[2].kimgu && /end_kimgu_smile/.test(Tr[2].art || "") && /end_seoul_day/.test(Tr[3].art || "") && Tr[3].cap === "이제, 우리의 차례입니다." && /tribute_taegeuk/.test(Tr[4].art || "") && h.secs === 49.5, NUM.end);
+  ck("[P5-K] 감사 = 4.5 · 5.0 · 5.5 · 8.5 · 12초 · 첫 샷은 엔딩 마지막 장면 위로 크로스페이드(xin) · 둘째 = 남산 뒷모습 야경 · 셋째 = 수묵 백범 단독 풀프레임 · 넷째 = 다음 세대를 향한 다짐(2026 수호자들) · 다섯째 = 태극(2026) · 총 54.5초", Tr.length === 5 && Tr.every((s) => s.paint) && NUM.end.trib.join() === "4500,5000,5500,8500,12000" && Tr[0].xin && !Tr[1].kimgu && /end_seoul_night/.test(Tr[1].art || "") && Tr[2].kimgu && /end_kimgu_smile/.test(Tr[2].art || "") && /end_guardians_2026/.test(Tr[3].art || "") && Tr[3].cap === "이제, 우리의 차례입니다." && /end_taegeuk_2026/.test(Tr[4].art || "") && h.secs === 54.5, NUM.end);
   ck("[P5-H] 크로스페이드 0.8초 · 감사 첫 3초 건너뛰기 잠금(3000ms) 유지", h.xf === 0.8 && h.holdMs === 3000, { xf: h.xf, holdMs: h.holdMs });
   const want = ["r41_end_joseon_guardians.webp", "r41_end_martyrs_gaze.webp", "r41_end_martyr_smile.webp", "r41_end_ruins_1950.webp", "r41_end_seoul_day.webp", "r41_end_korea_port.webp", "r41_end_seoul_night.webp", "r41_end_kimgu_smile.webp", "r41_tribute_taegeuk.webp"];
-  ck("[P5-H] 새 엔딩 원화 8장(+ 태극기)을 r41WarmStage(10)이 미리 받는 목록에 · 샷 원화 연결", want.every((w) => NUM.end.warm.includes(w)) && NUM.end.arts.join() === "r41_end_joseon_guardians.webp,r41_end_martyrs_gaze.webp,r41_end_martyr_smile.webp,r41_end_ruins_1950.webp,r41_end_korea_port.webp,r41_end_seoul_night.webp,r41_end_kimgu_smile.webp,r41_end_seoul_day.webp,r41_tribute_taegeuk.webp", NUM.end);
+  ck("[P5-H] 새 엔딩 원화 8장(+ 태극기)을 r41WarmStage(10)이 미리 받는 목록에 · 샷 원화 연결", want.every((w) => NUM.end.warm.includes(w)) && NUM.end.arts.join() === "r41_end_joseon_guardians.webp,r41_end_martyrs_gaze.webp,r41_end_martyr_smile.webp,r41_end_ruins_1950.webp,r41_end_korea_port.webp,r41_end_seoul_night.webp,r41_end_kimgu_smile.webp,r41_end_guardians_2026.webp,r41_end_taegeuk_2026.webp", NUM.end);
   ck("[P5-H] 옛 엔딩 삭제: 초상 몽타주 · 호명 크레딧 · 영웅 표 · 호명 명단이 빌드에 없다", h.gone.length === 0, h.gone);
   ck("[P5-H] 백범 김구 선생 편입: 감사 셋째 샷 = r41_end_kimgu_smile 풀프레임(합성 오버레이 없음) · 「나의 소원」 문구 · 문구 3줄(옛 '김구 언급 0' 규칙 해제)", Tr.filter((s) => s.kimgu).length === 1 && Tr[2].kimgu && NUM.end.warm.includes("r41_end_kimgu_smile.webp") && /높은 문화의 힘/.test(Tr[0].cap) && Tr[1].cap === "보고 계십니까." && Tr[2].cap === "우리가, 이렇게 지켜 냈습니다.", { cap0: Tr[0].cap, cap1: Tr[1].cap, cap2: Tr[2].cap });
 });
@@ -53,7 +53,7 @@ await sec("엔딩 재생", async () => {
   await Q.stage(10); await T.ticks(6);
   await T.waitFor(() => H().img.every((s) => /:ready$/.test(s)), 15000);
   NUM.img = H().img;
-  ck("[P5-H] 마지막 스테이지 진입 때 새 엔딩 원화 9장을 미리 받아 둔다(r41WarmStage · 모두 ready)", NUM.img.length === 9 && NUM.img.every((s) => /:ready$/.test(s)), NUM.img);
+  ck("[P5-H] 마지막 스테이지 진입 때 새 엔딩 원화 9장 + [P5-K] 2026 원화 2장을 미리 받아 둔다(r41WarmStage · 모두 ready)", NUM.img.length === 11 && NUM.img.every((s) => /:ready$/.test(s)), NUM.img);
   D.r40noCine(false); D.r31autoQuiz(false); await T.sleep(150);
   const s0 = P().stat, h0 = H().stat;
   D.r40cine("liberation1945");

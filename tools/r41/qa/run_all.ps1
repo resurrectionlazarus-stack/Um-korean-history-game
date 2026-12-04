@@ -42,6 +42,7 @@ if ($p5) {
   if (Test-Path (Join-Path $repo "tools\r41\qa\qa_p5i_smoke.js")) { $jobs += @{ n = "qa_p5i_smoke"; a = @("--js", "tools/r41/qa/qa_p5i_smoke.js") } }
   # P5-J: iPhone-landscape feedback (mobile bar / touch words / toasts / quiz, relic-by-stage, synth replacement + bow + fire, arrow, 500 K.O., ending 49.5 s, balance, Dae Jo-yeong)
   if (Test-Path (Join-Path $repo "tools\r41\qa\qa_p5j_smoke.js")) { $jobs += @{ n = "qa_p5j_smoke"; a = @("--js", "tools/r41/qa/qa_p5j_smoke.js") } }
+  if (Test-Path (Join-Path $repo "tools\r41\qa\qa_p5k_smoke.js")) { $jobs += @{ n = "qa_p5k_smoke"; a = @("--js", "tools/r41/qa/qa_p5k_smoke.js") } }
 }
 foreach ($k in @("a", "b", "c", "d", "e")) {
   $jobs += @{ n = "qa40_r41_$k"; a = @("--real", "--nostart", "--pre", "tools/r41/qa/qa40_r41.js", "--js", "tools/r41/qa/qa40_run.js", "--arg", "{\`"parts\`":\`"$k\`"}", "--profile", (Join-Path $tmp "qa40_$k")) }

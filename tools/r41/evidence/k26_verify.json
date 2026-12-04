@@ -1,0 +1,167 @@
+{
+ "name": "R41-Grand-Finale-26",
+ "files": 25,
+ "diskOk": 25,
+ "manifestOk": 25,
+ "specOk": 25,
+ "retouch": 12,
+ "npc": 3,
+ "bad": [],
+ "list": {
+  "assets/cine/r40_gungye_01.webp": {
+   "sha256": "4f7f577b95b22dbcf6dbc9095f0c171073a8ae33fe18a205b0722933574586da",
+   "bytes": 394348,
+   "was": "4c2a97046b2c0e493e02090bb01bda8987d7aa5ce6b75c6756ec1c68c85b67d0",
+   "retouch": true
+  },
+  "assets/cine/r40_gungye_02.webp": {
+   "sha256": "cd2492379734b5356139a488e07be37a0b2214c54a65e2d270fa3c634ae99368",
+   "bytes": 390710,
+   "was": "8e3f36c764965289aa49c89e599de00c836453b6db716b5ce78e0fc84b151943",
+   "retouch": true
+  },
+  "assets/cine/r40_gungye_03.webp": {
+   "sha256": "bda2b37d60bef914f8e2e06fc847ca93f7ef8a14f9ea1af5c6ff33ef2ccc7183",
+   "bytes": 459570,
+   "was": "69604830ecb07e82438805f85530e716bcf38f95df7dd8a557d35216695abecb",
+   "retouch": true
+  },
+  "assets/hero/st09_kimjwajin_atk1.webp": {
+   "sha256": "cb26e8574e5136f725ff6e3746f39e2afcfb958a89ff630dc7e8ff1c3cdaa284",
+   "bytes": 33744,
+   "was": "12e200e57de3addfa4742563cfab23cdc26f37281591b6552b9a3ac2516775ae",
+   "retouch": true
+  },
+  "assets/hero/st04_hero_run.webp": {
+   "sha256": "61b53ead3aa9d9d64761f078d457f07cb18787bdcd620664422425bb4b7d85ee",
+   "bytes": 51508,
+   "was": "39c56fdce7dac686cc159d3bede7ecf9652161229d56f12049afe99a73dbc78b",
+   "retouch": true
+  },
+  "assets/hero/st04_hero_run2.webp": {
+   "sha256": "02a59262dbf21bb6fcfa63677ac1ab7e38c56bb0474ab4e2532709218f7a087e",
+   "bytes": 50986,
+   "was": "c894f2aaa7bd611a92436ac1c09b71b0b9391b4d077ba58557aa97f9d0d074e1",
+   "retouch": true
+  },
+  "assets/hero/st04_hero_run3.webp": {
+   "sha256": "0dab976e9b20938b52f7f32690062053e2ba4f1d1bb9eeb028b5671935438269",
+   "bytes": 53242,
+   "was": "5d0aa0b99b1303c2d7521d83e8ae3cd0536aa3e6daf30456d340a7873750693b",
+   "retouch": true
+  },
+  "assets/hero/st04_hero_run4.webp": {
+   "sha256": "47b5c4932c5dcf03d92439cc3ff7f77b75dd17251a3bcb4a8ff96d8d722e2f8e",
+   "bytes": 54238,
+   "was": "a08064f307bd530c536a6c551ed031aee323fa686076cede671428c38ebe5321",
+   "retouch": true
+  },
+  "assets/hero/st04_hero_run5.webp": {
+   "sha256": "84c589c482c46ba0854ba2b8ef75f312628cbc8a0ca35746f76cfaa9eee163ce",
+   "bytes": 53782,
+   "was": "0422f6a240aa1046468449411ac25a79771c93693a1489c28e0faea046b4e9c7",
+   "retouch": true
+  },
+  "assets/hero/st04_hero_run6.webp": {
+   "sha256": "c51e669c16a212dc842f4b17d2695c5bcfd44908fd1c0117eebebf5f9320a806",
+   "bytes": 51848,
+   "was": "9d4363cfff2e77975e4da87bc4acce6fceb138af0c285dccea7bf3fdd5dce618",
+   "retouch": true
+  },
+  "assets/hero/st04_hero_run7.webp": {
+   "sha256": "91eba4bbffc3b998cbd05b1b421d1fa4ea9928c43b5c04c40905672618233f44",
+   "bytes": 52834,
+   "was": "1103663775e08cac47fc77e8890b6b406b8d16113cf29fdec9e42801df0ff44d",
+   "retouch": true
+  },
+  "assets/hero/st04_hero_run8.webp": {
+   "sha256": "0e10b5f2aaad2d239abe23e07d1a71844ca9cd3221331f6dd4da05e8752a0ff9",
+   "bytes": 53608,
+   "was": "3b5e76402bb6fb8d5730c454bca9e55c1f7b9061b30bedbe731697fc450bf31f",
+   "retouch": true
+  },
+  "assets/fx/r41_cutin_cheok.webp": {
+   "sha256": "af88d8bd9280fffba359ad8885a64ad0290374180a70da95792596b3ca807c4e",
+   "bytes": 113018,
+   "was": "1270d520b7664c87007cf11fd0400712f7221165ce15887808e54113df79eaef",
+   "retouch": false
+  },
+  "assets/hero/era4_hero_ult_cast.webp": {
+   "sha256": "84a9e2666402fafaa438923261ba972d038fea6c495438d0066b9df5a991c005",
+   "bytes": 48032,
+   "was": null,
+   "retouch": false
+  },
+  "assets/fx/r41_cutin_kimwonbong.webp": {
+   "sha256": "afdb5d705c167da23b6e1830f9deb41b11aa023401da7ffd04effc8db50aeec6",
+   "bytes": 128254,
+   "was": "d07cc99caeeeefbe99c8fc63fce278aac0b91c65a63650da78ce57d49a546d83",
+   "retouch": false
+  },
+  "assets/ui/hud_item_pistol.webp": {
+   "sha256": "c1e5860f440dbd3b11c10588d5b9aa713484eaae889396c7cfc52d2c348393c4",
+   "bytes": 3572,
+   "was": null,
+   "retouch": false
+  },
+  "assets/mob/st08_mob_gatling_idle.webp": {
+   "sha256": "4c6095bdaee29e7843792322abeed325deb80d187b874ee57e11e0bcae78d0c4",
+   "bytes": 32900,
+   "was": null,
+   "retouch": false
+  },
+  "assets/mob/st08_mob_gatling_fire.webp": {
+   "sha256": "827e1afdf220c19489ddcf30d37445c6d53b67cef96e1ff8f20595cb34803989",
+   "bytes": 36458,
+   "was": null,
+   "retouch": false
+  },
+  "assets/mob/st08_mob_gatling_hit.webp": {
+   "sha256": "281e4d3021fb1d9593eb97bbca8c1aff273293bca7ff14b42c0fabd3d8cecb99",
+   "bytes": 36392,
+   "was": null,
+   "retouch": false
+  },
+  "assets/npc/st07_songsanghyeon_idle.webp": {
+   "sha256": "94b64ea8aed3118e63478a774202edfb939ae499a016e28b47b4b0afe331386e",
+   "bytes": 30776,
+   "was": null,
+   "retouch": false
+  },
+  "assets/npc/st07_songsanghyeon_rally.webp": {
+   "sha256": "b52ef2933b9c94e9f245bea85f914307932226712b29fbb65b54f81f7efaa055",
+   "bytes": 36052,
+   "was": null,
+   "retouch": false
+  },
+  "assets/npc/st07_songsanghyeon_defend.webp": {
+   "sha256": "0144ef175a93e9cb9a9e2c47796b4dd59bb31708ca3affa3142c25ca0660f5cf",
+   "bytes": 40914,
+   "was": null,
+   "retouch": false
+  },
+  "assets/cine/r41_end_guardians_2026.webp": {
+   "sha256": "77ecf6271e1174c12b28d34bea1059a167346b4dc82f53e63fe804c600ddfe86",
+   "bytes": 457236,
+   "was": null,
+   "retouch": false
+  },
+  "assets/cine/r41_end_taegeuk_2026.webp": {
+   "sha256": "c501c05ce3462155f2b516ea27ba7c924838b74380215b33a18e1d5e2f1caf2a",
+   "bytes": 337188,
+   "was": null,
+   "retouch": false
+  },
+  "assets/relic/legend6_seal.webp": {
+   "sha256": "c288926b820416be8cfcb5889a4de36b26d4572a17feae472aec33aec4b33ef8",
+   "bytes": 18472,
+   "was": "e82fd8429f42f2ccbdd269cd0ac1b70703036bcbd917405571e9365743a60b1f",
+   "retouch": false
+  }
+ },
+ "thumb": true,
+ "art": 351,
+ "pack": 363,
+ "manifestFiles": 1074,
+ "retouchedTotal": 21
+}

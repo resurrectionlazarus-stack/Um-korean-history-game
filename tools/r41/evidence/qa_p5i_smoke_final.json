@@ -21,7 +21,7 @@
      "caseW": 16.2,
      "caseH": 6.5,
      "caseDraw": 933,
-     "glint": 46,
+     "glint": 39,
      "casesAfter": 0
     }
    },
@@ -40,7 +40,7 @@
      "caseW": 16.2,
      "caseH": 6.5,
      "caseDraw": 933,
-     "glint": 46,
+     "glint": 39,
      "casesAfter": 0
     }
    },
@@ -59,7 +59,7 @@
      "caseW": 16.2,
      "caseH": 6.5,
      "caseDraw": 933,
-     "glint": 46,
+     "glint": 39,
      "casesAfter": 0
     }
    },
@@ -85,12 +85,12 @@
     }
    },
    {
-    "name": "보스전 진입 때 소환 낱장 27장(자세 · T3 무기 · 전용 FX · 단비)만 r41Img 로 미리 받음 — ACTOR_SPEC 시트 없음",
+    "name": "보스전 진입 때 소환 낱장 26장(자세 · T3 무기 · 전용 FX · 단비 — [P5-K] 척준경은 무기 든 ult_cast 한 장)만 r41Img 로 미리 받음 — ACTOR_SPEC 시트 없음",
     "ok": true,
     "detail": {
      "on": true,
-     "own": 27,
-     "n": 27
+     "own": 26,
+     "n": 26
     }
    },
    {
@@ -103,7 +103,7 @@
      "floorPct": 22,
      "dmgK": 0.15000000000000002,
      "barrier": 1,
-     "hitDrop": 401
+     "hitDrop": 194
     }
    },
    {
@@ -116,7 +116,7 @@
      "floorPct": 22,
      "dmgK": 0.15000000000000002,
      "barrier": 1,
-     "hitDrop": 401
+     "hitDrop": 194
     }
    },
    {
@@ -124,9 +124,9 @@
     "ok": true,
     "detail": {
      "why": "hold",
-     "tick": 750,
+     "tick": 748,
      "bt": 360,
-     "hp": 26.68
+     "hp": 26.69
     }
    },
    {
@@ -144,13 +144,13 @@
     "ok": true,
     "detail": {
      "strikes": [
-      "hunter:25.51",
-      "haemosu:24.34",
-      "yusin:23.17",
+      "hunter:25.52",
+      "haemosu:24.35",
+      "yusin:23.18",
       "joyeong:22.01",
       "wanggeon:20.84",
-      "cheok:19.67",
-      "gwonyul:18.5",
+      "cheok:19.68",
+      "gwonyul:18.51",
       "yangeo:17.34",
       "jeon:16.17",
       "hong:15"
@@ -170,13 +170,13 @@
      "end": 513,
      "minPct": 15,
      "pcts": [
-      25.51,
-      24.34,
-      23.17,
+      25.52,
+      24.35,
+      23.18,
       22.01,
       20.84,
-      19.67,
-      18.5,
+      19.68,
+      18.51,
       17.34,
       16.17,
       15
@@ -199,7 +199,6 @@
      "wpn": {
       "hunter": 71,
       "haemosu": 71,
-      "cheok": 68,
       "yang": 71,
       "eo": 71,
       "hong": 22
@@ -244,12 +243,11 @@
     }
    },
    {
-    "name": "맨손 방지: 무기 분리 6명(대사냥꾼 · 해모수 · 척준경 · 양헌수 · 어재연 · 홍범도)은 T3 무기를 손에 쥐고 그려진다",
+    "name": "맨손 방지: 무기 분리 5명(대사냥꾼 · 해모수 · 양헌수 · 어재연 · 홍범도 — [P5-K] 척준경은 무기를 든 ult_cast 원화)은 T3 무기를 손에 쥐고 그려진다",
     "ok": true,
     "detail": {
      "hunter": 71,
      "haemosu": 71,
-     "cheok": 68,
      "yang": 71,
      "eo": 71,
      "hong": 22
@@ -260,13 +258,13 @@
     "ok": true,
     "detail": {
      "pcts": [
-      25.51,
-      24.34,
-      23.17,
+      25.52,
+      24.35,
+      23.18,
       22.01,
       20.84,
-      19.67,
-      18.5,
+      19.68,
+      18.51,
       17.34,
       16.17,
       15
@@ -291,7 +289,7 @@
     "ok": true,
     "detail": {
      "sh": {
-      "tick": 1219,
+      "tick": 1217,
       "hp": 15,
       "alive": true,
       "ult": 100,
@@ -313,7 +311,7 @@
     "ok": true,
     "detail": {
      "sh": {
-      "tick": 1219,
+      "tick": 1217,
       "hp": 15,
       "alive": true,
       "ult": 100,
@@ -372,7 +370,7 @@
     "name": "대그로기 중 주인공 공격이 들어간다(받는 피해 ×1.5)",
     "ok": true,
     "detail": {
-     "drop": 12283,
+     "drop": 14555,
      "dmgK": 1.5,
      "killed": true,
      "cache": {
@@ -386,7 +384,7 @@
     "name": "마지막 일격은 주인공이 — 주인공 공격으로 격파(시험 / 격파 연출로)",
     "ok": true,
     "detail": {
-     "drop": 12283,
+     "drop": 14555,
      "dmgK": 1.5,
      "killed": true,
      "cache": {
@@ -406,7 +404,7 @@
     }
    },
    {
-    "name": "6명 모두 리그 좌표가 있고(근접 = R27_HUNTER / R26_HM / R26_CJG · 총 = MANIFEST r41.gun · 어재연 = 앞 손 실측) 손 ±10px 이 불투명 · 무기 쥔 자리 불투명",
+    "name": "5명 모두 리그 좌표가 있고(근접 = R27_HUNTER / R26_HM · 총 = MANIFEST r41.gun · 어재연 = 앞 손 실측) 손 ±10px 이 불투명 · 무기 쥔 자리 불투명",
     "ok": true,
     "detail": {
      "hunter": {
@@ -428,16 +426,6 @@
       ],
       "body": 441,
       "grip": 434
-     },
-     "cheok": {
-      "fr": [
-       439,
-       205,
-       -60,
-       0
-      ],
-      "body": 441,
-      "grip": 427
      },
      "yang": {
       "fr": [
@@ -484,7 +472,7 @@
      "st": "summon",
      "trig": {
       "why": "hp",
-      "tick": 1493,
+      "tick": 1481,
       "bt": 69,
       "hp": 22
      }
@@ -504,7 +492,7 @@
     "caseW": 16.2,
     "caseH": 6.5,
     "caseDraw": 933,
-    "glint": 46,
+    "glint": 39,
     "casesAfter": 0
    },
    "scope": {
@@ -522,8 +510,8 @@
    },
    "cache": {
     "on": true,
-    "own": 27,
-    "n": 27,
+    "own": 26,
+    "n": 26,
     "st": {
      "fairy_cast.png": "ready",
      "era1_hunter_atk3_2.webp": "ready",
@@ -538,8 +526,7 @@
      "r41_ultfx_balhae_phoenix.webp": "ready",
      "st05_hero_ult_cast.webp": "ready",
      "r41_ultfx_wanggeon_unify.webp": "ready",
-     "era4_hero_dragon_stance.webp": "ready",
-     "era4_t3.png": "ready",
+     "era4_hero_ult_cast.webp": "ready",
      "r41_ultfx_cheok_dragonfang.webp": "ready",
      "era5_hero_ult_cast.webp": "ready",
      "r41_ultfx_gwonyul_hwacha.webp": "ready",
@@ -561,23 +548,23 @@
     "floorPct": 22,
     "dmgK": 0.15000000000000002,
     "barrier": 1,
-    "hitDrop": 401
+    "hitDrop": 194
    },
    "trig": {
     "why": "hold",
-    "tick": 750,
+    "tick": 748,
     "bt": 360,
-    "hp": 26.68
+    "hp": 26.69
    },
    "sum": {
     "strikes": [
-     "hunter:25.51",
-     "haemosu:24.34",
-     "yusin:23.17",
+     "hunter:25.52",
+     "haemosu:24.35",
+     "yusin:23.18",
      "joyeong:22.01",
      "wanggeon:20.84",
-     "cheok:19.67",
-     "gwonyul:18.5",
+     "cheok:19.68",
+     "gwonyul:18.51",
      "yangeo:17.34",
      "jeon:16.17",
      "hong:15"
@@ -597,13 +584,13 @@
     "end": 513,
     "minPct": 15,
     "pcts": [
-     25.51,
-     24.34,
-     23.17,
+     25.52,
+     24.35,
+     23.18,
      22.01,
      20.84,
-     19.67,
-     18.5,
+     19.68,
+     18.51,
      17.34,
      16.17,
      15
@@ -626,7 +613,6 @@
     "wpn": {
      "hunter": 71,
      "haemosu": 71,
-     "cheok": 68,
      "yang": 71,
      "eo": 71,
      "hong": 22
@@ -653,7 +639,7 @@
    },
    "shatter": {
     "sh": {
-     "tick": 1219,
+     "tick": 1217,
      "hp": 15,
      "alive": true,
      "ult": 100,
@@ -670,7 +656,7 @@
     "shards": 1
    },
    "last": {
-    "drop": 12283,
+    "drop": 14555,
     "dmgK": 1.5,
     "killed": true,
     "cache": {
@@ -699,16 +685,6 @@
      ],
      "body": 441,
      "grip": 434
-    },
-    "cheok": {
-     "fr": [
-      439,
-      205,
-      -60,
-      0
-     ],
-     "body": 441,
-     "grip": 427
     },
     "yang": {
      "fr": [
@@ -751,7 +727,7 @@
     "st": "summon",
     "trig": {
      "why": "hp",
-     "tick": 1493,
+     "tick": 1481,
      "bt": 69,
      "hp": 22
     }
@@ -763,6 +739,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 436,
- "sec": 42.9
+ "responses": 444,
+ "sec": 100.3
 }

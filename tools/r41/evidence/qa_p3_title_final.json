@@ -110,6 +110,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 35,
- "sec": 15.4
+ "responses": 124,
+ "sec": 8.7
 }

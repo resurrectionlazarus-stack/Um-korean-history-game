@@ -5725,24 +5725,42 @@
   },
   "assets/cine/r40_gungye_01.webp": {
    "size": "1920x1080",
-   "bytes": 366746,
+   "bytes": 394348,
    "kind": "cine",
    "pose": "01",
-   "r40": "R40-Final-Master-220"
+   "r40": "R40-Final-Master-220",
+   "category": "cine",
+   "purpose": "궁예 컷씬 1 — 승려 민머리 고증(미륵불을 자처한 궁예)",
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-Final-Polish",
+   "replaces": "R40-Final-Master-220",
+   "r41": "R41-Grand-Finale-26"
   },
   "assets/cine/r40_gungye_02.webp": {
    "size": "1920x1080",
-   "bytes": 387648,
+   "bytes": 390710,
    "kind": "cine",
    "pose": "02",
-   "r40": "R40-Final-Master-220"
+   "r40": "R40-Final-Master-220",
+   "category": "cine",
+   "purpose": "궁예 컷씬 2 — 승려 민머리 고증(관심법 · 폭정)",
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-Final-Polish",
+   "replaces": "R40-Final-Master-220",
+   "r41": "R41-Grand-Finale-26"
   },
   "assets/cine/r40_gungye_03.webp": {
    "size": "1920x1080",
-   "bytes": 492292,
+   "bytes": 459570,
    "kind": "cine",
    "pose": "03",
-   "r40": "R40-Final-Master-220"
+   "r40": "R40-Final-Master-220",
+   "category": "cine",
+   "purpose": "궁예 컷씬 3 — 승려 민머리 고증(쫓겨난 궁예)",
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-Final-Polish",
+   "replaces": "R40-Final-Master-220",
+   "r41": "R41-Grand-Finale-26"
   },
   "assets/cine/r40_manbugyo_01.webp": {
    "size": "1920x1080",
@@ -6174,11 +6192,14 @@
    "groundY": 470,
    "bottomOpaqueY": 469,
    "facing": "right",
-   "bytes": 45352,
+   "bytes": 51508,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Grand-Finale-26",
+   "purpose": "대조영 달리기 8프레임 풀세트 1 — 접지(왼발)",
+   "src": "R41-Grand-Finale",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st04_hero_run2.webp": {
    "category": "hero",
@@ -6187,37 +6208,46 @@
    "groundY": 470,
    "bottomOpaqueY": 469,
    "facing": "right",
-   "bytes": 44510,
+   "bytes": 50986,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Grand-Finale-26",
+   "purpose": "대조영 달리기 8프레임 풀세트 2 — 디딤",
+   "src": "R41-Grand-Finale",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st04_hero_run3.webp": {
    "category": "hero",
    "pose": "run3",
    "size": "512x512",
-   "groundY": 470,
+   "groundY": 467,
    "bottomOpaqueY": 466,
    "facing": "right",
-   "bytes": 43052,
+   "bytes": 53242,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Grand-Finale-26",
+   "purpose": "대조영 달리기 8프레임 풀세트 3 — 밀기",
+   "src": "R41-Grand-Finale",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st04_hero_run4.webp": {
    "category": "hero",
    "pose": "run4",
    "size": "512x512",
-   "groundY": 470,
+   "groundY": 457,
    "bottomOpaqueY": 456,
    "facing": "right",
-   "bytes": 46244,
+   "bytes": 54238,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Grand-Finale-26",
+   "purpose": "대조영 달리기 8프레임 풀세트 4 — 체공",
+   "src": "R41-Grand-Finale",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st04_hero_run5.webp": {
    "category": "hero",
@@ -6226,11 +6256,14 @@
    "groundY": 470,
    "bottomOpaqueY": 469,
    "facing": "right",
-   "bytes": 45528,
+   "bytes": 53782,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Grand-Finale-26",
+   "purpose": "대조영 달리기 8프레임 풀세트 5 — 접지(오른발)",
+   "src": "R41-Grand-Finale",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st04_hero_run6.webp": {
    "category": "hero",
@@ -6239,37 +6272,46 @@
    "groundY": 470,
    "bottomOpaqueY": 469,
    "facing": "right",
-   "bytes": 45458,
+   "bytes": 51848,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Grand-Finale-26",
+   "purpose": "대조영 달리기 8프레임 풀세트 6 — 디딤",
+   "src": "R41-Grand-Finale",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st04_hero_run7.webp": {
    "category": "hero",
    "pose": "run7",
    "size": "512x512",
-   "groundY": 470,
+   "groundY": 467,
    "bottomOpaqueY": 466,
    "facing": "right",
-   "bytes": 43606,
+   "bytes": 52834,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Grand-Finale-26",
+   "purpose": "대조영 달리기 8프레임 풀세트 7 — 밀기",
+   "src": "R41-Grand-Finale",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st04_hero_run8.webp": {
    "category": "hero",
    "pose": "run8",
    "size": "512x512",
-   "groundY": 470,
+   "groundY": 457,
    "bottomOpaqueY": 456,
    "facing": "right",
-   "bytes": 45856,
+   "bytes": 53608,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Grand-Finale-26",
+   "purpose": "대조영 달리기 8프레임 풀세트 8 — 체공",
+   "src": "R41-Grand-Finale",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/hero/st05_hero_atk1.webp": {
    "size": "512x512",
@@ -6817,18 +6859,19 @@
   },
   "assets/hero/st09_kimjwajin_atk1.webp": {
    "category": "hero",
-   "purpose": "ST.9 김좌진 atk1 — 남색 코트 통일(idle · walk · shoot 와 같은 의상)",
+   "purpose": "ST.9 김좌진 atk1 — 남색 코트 · 남색 모자 통일(idle · walk · shoot 와 같은 의상)",
    "size": "512x512",
    "groundY": 470,
    "bottomOpaqueY": 469,
-   "bytes": 41246,
+   "bytes": 33744,
    "kind": "hero",
    "alpha": true,
    "pose": "atk1",
    "tone": "hero_bright",
    "facing": "right",
-   "replaces": "R40-Final-Master-220",
-   "r41": "R41-Ending-8"
+   "replaces": "R41-Ending-8",
+   "r41": "R41-Grand-Finale-26",
+   "src": "R41-Final-Polish"
   },
   "assets/hero/st09_kimjwajin_idle.webp": {
    "category": "hero",
@@ -8830,13 +8873,16 @@
    "pose": "cutin",
    "size": "1280x260",
    "groundY": null,
-   "bottomOpaqueY": null,
+   "bottomOpaqueY": 259,
    "facing": "scene",
-   "bytes": 112448,
+   "bytes": 128254,
    "tone": "fx_cutin",
    "kind": "fx",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Grand-Finale-26",
+   "purpose": "김원봉 필살 컷인 — 녹색 틴트 제거 · 무광 건메탈 권총",
+   "src": "R41-Grand-Finale",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/fx/r41_ultfx_haemosu_sword.webp": {
    "category": "fx",
@@ -11272,11 +11318,14 @@
    "groundY": null,
    "bottomOpaqueY": null,
    "facing": "right",
-   "bytes": 7252,
+   "bytes": 18472,
    "tone": "icon",
    "kind": "relic",
    "alpha": true,
-   "r41": "R41-Ultimate-289"
+   "r41": "R41-Grand-Finale-26",
+   "purpose": "전설 성물 6 — 대한민국 임시 정부 국새(깨진 붓 한 획 그림 교체 · P5-J 의 PNG 우회 해제)",
+   "src": "R41-Misc-2",
+   "replaces": "R41-Ultimate-289"
   },
   "assets/bgm/st01_prehistoric.mp3": {
    "format": "mp3_44100hz_stereo_192kbps",
@@ -11783,15 +11832,17 @@
   },
   "assets/fx/r41_cutin_cheok.webp": {
    "category": "fx",
-   "purpose": "척준경 전용 필살 컷인 배너 (푸른 도깨비불 안광)",
+   "purpose": "척준경 필살 컷인 — 투구 벗은 얼굴 · 푸른 도깨비불 안광",
    "size": "1280x260",
    "groundY": null,
-   "bottomOpaqueY": null,
+   "bottomOpaqueY": 259,
    "facing": "scene",
-   "bytes": 139626,
+   "bytes": 113018,
    "kind": "fx",
    "alpha": true,
-   "r41": "R41-Final-Art-30"
+   "r41": "R41-Grand-Finale-26",
+   "src": "R41-Grand-Finale",
+   "replaces": "R41-Final-Art-30"
   },
   "assets/hero/st11_kimwonbong_slide.webp": {
    "category": "hero",
@@ -11986,6 +12037,131 @@
    "style": "shinsi-dark-sumie-graphic-novel",
    "src": "R41-Ending-8-v2",
    "r41": "R41-Ending-8"
+  },
+  "assets/hero/era4_hero_ult_cast.webp": {
+   "category": "hero",
+   "facing": "right",
+   "kind": "hero",
+   "purpose": "척준경 필살 시전(ult_cast) — 투구 벗은 산발 · 푸른 도깨비불",
+   "size": "512x512",
+   "bytes": 48032,
+   "alpha": true,
+   "groundY": 470,
+   "bottomOpaqueY": 469,
+   "src": "R41-Grand-Finale",
+   "r41": "R41-Grand-Finale-26"
+  },
+  "assets/ui/hud_item_pistol.webp": {
+   "category": "ui",
+   "facing": "right",
+   "kind": "ui",
+   "purpose": "HUD 투척 권총 아이콘 — 무광 건메탈 + 호두나무 손잡이",
+   "size": "128x128",
+   "bytes": 3572,
+   "alpha": true,
+   "bottomOpaqueY": 98,
+   "src": "R41-Grand-Finale",
+   "r41": "R41-Grand-Finale-26"
+  },
+  "assets/mob/st08_mob_gatling_idle.webp": {
+   "category": "mob",
+   "facing": "right",
+   "kind": "mob",
+   "purpose": "우금치(1894) 개틀링 사수 유닛 — 대기",
+   "size": "512x512",
+   "bytes": 32900,
+   "alpha": true,
+   "groundY": 470,
+   "bottomOpaqueY": 469,
+   "src": "R41-Grand-Finale",
+   "r41": "R41-Grand-Finale-26"
+  },
+  "assets/mob/st08_mob_gatling_fire.webp": {
+   "category": "mob",
+   "facing": "right",
+   "kind": "mob",
+   "purpose": "우금치(1894) 개틀링 사수 유닛 — 사격",
+   "size": "512x512",
+   "bytes": 36458,
+   "alpha": true,
+   "groundY": 470,
+   "bottomOpaqueY": 469,
+   "src": "R41-Grand-Finale",
+   "r41": "R41-Grand-Finale-26"
+  },
+  "assets/mob/st08_mob_gatling_hit.webp": {
+   "category": "mob",
+   "facing": "right",
+   "kind": "mob",
+   "purpose": "우금치(1894) 개틀링 사수 유닛 — 피격",
+   "size": "512x512",
+   "bytes": 36392,
+   "alpha": true,
+   "groundY": 470,
+   "bottomOpaqueY": 469,
+   "src": "R41-Grand-Finale",
+   "r41": "R41-Grand-Finale-26"
+  },
+  "assets/npc/st07_songsanghyeon_idle.webp": {
+   "category": "npc",
+   "facing": "right",
+   "kind": "npc",
+   "purpose": "동래성(1592) 부사 송상현 — 대기",
+   "size": "512x512",
+   "bytes": 30776,
+   "alpha": true,
+   "groundY": 470,
+   "bottomOpaqueY": 469,
+   "src": "R41-Grand-Finale",
+   "r41": "R41-Grand-Finale-26"
+  },
+  "assets/npc/st07_songsanghyeon_rally.webp": {
+   "category": "npc",
+   "facing": "right",
+   "kind": "npc",
+   "purpose": "동래성(1592) 부사 송상현 — 독려(전사이 가도난)",
+   "size": "512x512",
+   "bytes": 36052,
+   "alpha": true,
+   "groundY": 470,
+   "bottomOpaqueY": 469,
+   "src": "R41-Grand-Finale",
+   "r41": "R41-Grand-Finale-26"
+  },
+  "assets/npc/st07_songsanghyeon_defend.webp": {
+   "category": "npc",
+   "facing": "right",
+   "kind": "npc",
+   "purpose": "동래성(1592) 부사 송상현 — 방어",
+   "size": "512x512",
+   "bytes": 40914,
+   "alpha": true,
+   "groundY": 470,
+   "bottomOpaqueY": 469,
+   "src": "R41-Grand-Finale",
+   "r41": "R41-Grand-Finale-26"
+  },
+  "assets/cine/r41_end_guardians_2026.webp": {
+   "category": "cine",
+   "facing": "scene",
+   "kind": "cine",
+   "purpose": "최종 엔딩 — 다음 세대를 향한 다짐(2026 · 수호자들과 서울)",
+   "size": "1920x1080",
+   "bytes": 457236,
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-Grand-Finale",
+   "r41": "R41-Grand-Finale-26"
+  },
+  "assets/cine/r41_end_taegeuk_2026.webp": {
+   "category": "cine",
+   "facing": "scene",
+   "kind": "cine",
+   "purpose": "최종 엔딩 — 태극기 피날레(2026)",
+   "size": "1920x1080",
+   "bytes": 337188,
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-Grand-Finale",
+   "r41": "R41-Grand-Finale-26"
   }
  },
  "r24HeroFileCount": 14,
@@ -12172,13 +12348,13 @@
   "naming": "st{NN}_ = 스테이지 전용(tools/r40 R40_STAGE_ART 가 읽는다) · r40_ = 공통 컷신/이펙트 · era5_hero_run* = 권율 달리기"
  },
  "r41": {
-  "note": "R41 AAA — 미술팀 R41 마스터 아트 289장(새 파일 274 + R40 리터치 15) + 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 63장(원화 교체 17 + 새 파일 46) = 아트 338장 + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json · 최종 아트 R41-Final-Art-30 30장(교체 1 · 추가 29) · 대체되어 지운 원화 1장 · 엔딩 아트 R41-Ending-8 10장(새 엔딩 원화 8 = v2 수묵 그래픽노블 · 김좌진 R40 리터치 2)",
+  "note": "R41 AAA — 미술팀 R41 마스터 아트 289장(새 파일 282 + R40 리터치 7) + 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26 86장(원화 교체 31 + 새 파일 55) = 아트 351장 + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json",
   "pack": "R41-Ultimate-289",
   "bgm": 12,
-  "art": 338,
-  "totalFiles": 1064,
-  "artNew": 320,
-  "retouched": 18,
+  "art": 351,
+  "totalFiles": 1074,
+  "artNew": 330,
+  "retouched": 21,
   "poseDX": {
    "era3_hero": {
     "atk_prep": 1,
@@ -12195,14 +12371,14 @@
     "atk5_fin": -46,
     "air_atk": -44,
     "ult_cast": -31,
-    "run": 3,
-    "run2": 0,
-    "run3": 0,
-    "run4": -1,
-    "run5": -1,
-    "run6": 0,
-    "run7": -1,
-    "run8": 3
+    "run": 7,
+    "run2": -6,
+    "run3": 2,
+    "run4": -4,
+    "run5": 8,
+    "run6": 8,
+    "run7": -6,
+    "run8": -8
    },
    "st05_hero": {
     "atk_prep": 12,
@@ -12414,27 +12590,31 @@
    "st04_hero": {
     "cycle": 32,
     "half": 16,
-    "stance": 5,
-    "amp": 9,
+    "stance": 3,
+    "amp": 11,
     "t": [
      0,
-     2,
-     5,
+     4,
+     8,
+     12,
      16,
-     18,
-     21
+     20,
+     24,
+     28
     ],
     "names": [
      "run",
      "run2",
+     "run3",
      "run4",
      "run5",
-     "run2",
+     "run6",
+     "run7",
      "run8"
     ],
     "slidePx": [
-     7.2,
-     7.2
+     0.3,
+     0.3
     ]
    }
   },
@@ -13068,10 +13248,10 @@
    }
   },
   "patch": {
-   "name": "R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8",
-   "files": 63,
-   "replaced": 17,
-   "added": 46,
+   "name": "R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26",
+   "files": 86,
+   "replaced": 31,
+   "added": 55,
    "base": 289
   },
   "final": {
@@ -13095,6 +13275,28 @@
    "retouch": [
     "assets/hero/st09_kimjwajin_atk1.webp",
     "assets/hero/st09_kimjwajin_point.webp"
+   ]
+  },
+  "grandFinale": {
+   "name": "R41-Grand-Finale-26",
+   "files": 25,
+   "replaced": 15,
+   "added": 10,
+   "thumb": true,
+   "npc": 3,
+   "retouch": [
+    "assets/cine/r40_gungye_01.webp",
+    "assets/cine/r40_gungye_02.webp",
+    "assets/cine/r40_gungye_03.webp",
+    "assets/hero/st04_hero_run.webp",
+    "assets/hero/st04_hero_run2.webp",
+    "assets/hero/st04_hero_run3.webp",
+    "assets/hero/st04_hero_run4.webp",
+    "assets/hero/st04_hero_run5.webp",
+    "assets/hero/st04_hero_run6.webp",
+    "assets/hero/st04_hero_run7.webp",
+    "assets/hero/st04_hero_run8.webp",
+    "assets/hero/st09_kimjwajin_atk1.webp"
    ]
   }
  }

@@ -9,7 +9,7 @@
    "c": {
     "items": 25,
     "fails": [],
-    "ms": 86004
+    "ms": 154444
    }
   },
   "detail": {
@@ -17,7 +17,7 @@
     "started": true,
     "cines36": true,
     "allDrawn": true,
-    "minColors": 30,
+    "minColors": 32,
     "ending4": true,
     "opening5": true,
     "ending5": true,
@@ -40,7 +40,7 @@
     "to9": true,
     "skipDodge": true,
     "fails": [],
-    "ms": 86004
+    "ms": 154444
    }
   }
  },
@@ -49,6 +49,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1124,
- "sec": 94.3
+ "responses": 1139,
+ "sec": 168.0
 }

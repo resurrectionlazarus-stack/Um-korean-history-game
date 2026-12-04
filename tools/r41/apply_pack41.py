@@ -118,7 +118,8 @@ def commit(m, pack):
     pt_rep = [k for k in pt if pack["files"][k].get("was")]
     pt_new = len(pt) - len(pt_rep)
     # [P5-E] 패치가 R40 원화 자리에 넣은 교체(김좌진 idle)는 pack41 에는 새 항목이다 — 마스터 묶음 장수(289)에서 뺀다
-    pt_newpack = [k for k in pt if not pack["files"][k].get("was") or str(pack["files"][k]["was"].get("pack", "")).startswith("R40")]
+    # [P5-K] 패치가 넣은 원화를 다음 패치가 다시 바꾼 자리(was = 앞 패치 · 척준경 컷인 · 김좌진 atk1)도 마스터 묶음 밖이다 — 마스터(R41-Ultimate-289) 원화를 바꾼 자리만 뺀다
+    pt_newpack = [k for k in pt if not pack["files"][k].get("was") or not str(pack["files"][k]["was"].get("pack", "")).startswith("R41-Ultimate")]
     base = n_art - len(pt_newpack)  # 마스터 아트 묶음의 장수(289)
     ret_base = [k for k in ret if not pack["files"][k].get("patch")]
     pnames = [p["name"] for p in pack.get("patches") or []]

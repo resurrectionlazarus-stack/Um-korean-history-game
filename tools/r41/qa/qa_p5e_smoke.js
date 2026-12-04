@@ -170,7 +170,7 @@ await sec("컷씬 원화", async () => {
   cineOn(false);
 });
 
-// ── ⑦ 최종 엔딩 · 감사 49.5초(P5-H + P5-J 다짐 샷 6초 · 태극기 9.5초 「시공의 보고」 · 퀴즈 건너뛰기 켠 일반 플레이) · 엔딩곡 · 감사 첫 3초 건너뛰기 막기 · VICTORY 문구
+// ── ⑦ 최종 엔딩 · 감사 54.5초(P5-H + P5-K 다짐 샷 8.5초 · 태극기 12초 「시공의 보고」 · 퀴즈 건너뛰기 켠 일반 플레이) · 엔딩곡 · 감사 첫 3초 건너뛰기 막기 · VICTORY 문구
 await sec("최종 엔딩", async () => {
   await Q.stage(10); Q.deployHero(3); T.safe(true, true);
   D.r40noCine(false); D.r31autoQuiz(true); await T.sleep(150); await T.frames(4);
@@ -195,7 +195,7 @@ await sec("최종 엔딩", async () => {
   ck("마지막 보스 격파 → 최종 엔딩이 퀴즈 건너뛰기를 켠 채로도 나온다", ok, { ok, state: T.state() });
   ck("엔딩 · 감사 컷씬 동안 엔딩곡(shinsi_ending)", bg1, { track: b.track, want: b.want });
   ck("[P5-J] 컷씬 9샷 순서: 엔딩(수호자 · 투사들 · 미소 · 시공 반전 와이프) → 감사(항만 · 남산 야경 · 백범 풀프레임 · 다음 세대를 향한 다짐 · 태극기)", seen.join() === "liberation1945:0,liberation1945:1,liberation1945:2,liberation1945:3,tribute:0,tribute:1,tribute:2,tribute:3,tribute:4", seen);
-  ck("[P5-J] 총 길이 ≈ 49.5초(엔딩 19.0 + 감사 30.5 · 원화 기다림 포함 55초 이내)", D.r41p5h().secs === 49.5 && (t1 - t0) >= 48500 && (t1 - t0) <= 55000, { ms: Math.round(t1 - t0), secs: D.r41p5h().secs });
+  ck("[P5-K] 총 길이 ≈ 54.5초(엔딩 19.0 + 감사 35.5 · 원화 기다림 포함 60초 이내)", D.r41p5h().secs === 54.5 && (t1 - t0) >= 53500 && (t1 - t0) <= 60000, { ms: Math.round(t1 - t0), secs: D.r41p5h().secs });
   ck("감사 컷씬 첫 3초는 건너뛰기를 받지 않는다", held && held.before === held.after && held.before === "tribute:0", held);
   ck("결과 팝업 = 11스테이지 여정 문구('여섯 시대' 없음)", T.state() === "VICTORY" && /열한 개의 전장/.test(vic) && !/여섯 시대를 건너/.test(vic), T.state());
 });

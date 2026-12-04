@@ -1,11 +1,14 @@
 {
- "note": "R41 PHASE 5 [FINAL CONSOLIDATION ORDER]로 명시 승인된 변경만 통과시킨다: 미술팀 R41 마스터 아트 289장(새 파일 + 아래 retouched 의 R40 원화 리터치 15장) · 풀트랙 BGM 10곡 · PHASE 4 합성 BGM 2곡 · 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8(R41 이 들여온 원화 17장 교체 + 새 파일 46장). 그 밖의 보존 구간 · 에셋 · 상수는 shinsi-R40 과 그대로 비교한다. · [P5-H 오너 승인] 김좌진 R40 원화 리터치 3장(idle = R41-Final-Art-30 · atk1 / point = R41-Ending-8 — 남색 코트 통일 · 접지선 470)은 retouched 로 통과시킨다.",
+ "note": "R41 PHASE 5 [FINAL CONSOLIDATION ORDER]로 명시 승인된 변경만 통과시킨다: 미술팀 R41 마스터 아트 289장(새 파일 + 아래 retouched 의 R40 원화 리터치 15장) · 풀트랙 BGM 10곡 · PHASE 4 합성 BGM 2곡 · 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26(R41 이 들여온 원화 31장 교체 + 새 파일 55장). 그 밖의 보존 구간 · 에셋 · 상수는 shinsi-R40 과 그대로 비교한다. · [P5-H 오너 승인] 김좌진 R40 원화 리터치 3장(idle = R41-Final-Art-30 · atk1 / point = R41-Ending-8 — 남색 코트 통일 · 접지선 470)은 retouched 로 통과시킨다. · [P5-K 오너 승인] R41-Grand-Finale-26: 궁예 컷씬 3장(R40 원화 · 승려 민머리 고증) · 김좌진 atk1(남색 모자 · 코트) · 대조영 달리기 8장(8프레임 풀세트) 리터치와 척준경 ult_cast(새 자세) · 개틀링 유닛 3 · 송상현 NPC 3(assets/npc) · 2026 엔딩 2 · HUD 권총 추가를 통과시킨다.",
  "manifest": {
   "removed": [],
   "retouched": [
    "assets/boss/st05_boss_singeom_idle.webp",
    "assets/boss/st07_boss_ukita_idle.webp",
    "assets/boss/st07_boss_yonggoldae_foot_idle.webp",
+   "assets/cine/r40_gungye_01.webp",
+   "assets/cine/r40_gungye_02.webp",
+   "assets/cine/r40_gungye_03.webp",
    "assets/fx/st08_gatling_idle.webp",
    "assets/hero/st04_hero_run.webp",
    "assets/hero/st04_hero_run2.webp",
@@ -23,7 +26,7 @@
    "assets/mob/st08_gatling_fire2.webp"
   ],
   "pack": "tools/r41/pack41.json",
-  "why": "PHASE 5 STEP 1: 289장 + BGM 12곡 병합. retouched = 대조영 달리기 8장 · 보스 하단선 제거 3장(신검 · 우키타 · 용골대) · 개틀링 진지 3장 · 어재연 idle(빈손 포수) — 정식 개선본으로 덮어씀 / P5-C: 패치 63장(교체 17 · 추가 46)은 pack41.json 의 patch · was 로 추적 / P5-H: 김좌진 atk1 · point(R41-Ending-8)를 retouched 에 더함(R40 원화 리터치 18장)"
+  "why": "PHASE 5 STEP 1: 289장 + BGM 12곡 병합. retouched = 대조영 달리기 8장 · 보스 하단선 제거 3장(신검 · 우키타 · 용골대) · 개틀링 진지 3장 · 어재연 idle(빈손 포수) — 정식 개선본으로 덮어씀 / P5-C: 패치 86장(교체 31 · 추가 55)은 pack41.json 의 patch · was 로 추적 / P5-H: 김좌진 atk1 · point(R41-Ending-8)를 retouched 에 더함(R40 원화 리터치 18장) / P5-K: 궁예 컷씬 3장(R41-Grand-Finale-26)을 retouched 에 더함(R40 원화 리터치 21장) · 대조영 달리기 8장 · 김좌진 atk1 은 같은 묶음으로 다시 교체"
  },
  "heroSprites": {
   "keep": [

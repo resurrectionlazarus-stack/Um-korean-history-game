@@ -10,31 +10,32 @@
   "fails": [],
   "checks": [
    {
-    "name": "MANIFEST: R41 아트 338장(마스터 289 · 패치 24장 중 23 · 최종 30장 = 교체 1 + 새 29 · [P5-H] 엔딩 10장 = 새 8 + 김좌진 리터치 2) · 리터치 18 · BGM 12곡 · 전체 1064",
+    "name": "MANIFEST: R41 아트 351장(마스터 289 중 265 · 패치 24장 중 23 · 최종 30장 중 29 · [P5-H] 엔딩 10장 중 9 · [P5-K] 그랜드 피날레 25장 = 교체 15 + 새 10) · 리터치 21 · BGM 12곡 · 전체 1074",
     "ok": true,
     "detail": {
-     "art": 338,
-     "base": 275,
+     "art": 351,
+     "base": 265,
      "patch": 23,
      "bgm": 12,
-     "total": 1064,
+     "total": 1074,
      "cat": {
       "boss": 13,
+      "cine": 45,
       "fx": 43,
-      "hero": 117,
-      "mob": 32,
-      "cine": 40,
+      "hero": 118,
+      "mob": 35,
       "bg": 12,
       "weapon": 12,
       "prop": 13,
       "relic": 42,
-      "ui": 14
+      "ui": 15,
+      "npc": 3
      },
      "r41patch": {
-      "name": "R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8",
-      "files": 63,
-      "replaced": 17,
-      "added": 46,
+      "name": "R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26",
+      "files": 86,
+      "replaced": 31,
+      "added": 55,
       "base": 289
      }
     }
@@ -58,11 +59,11 @@
     }
    },
    {
-    "name": "338장 전부: 요청 200 · 바이트 = MANIFEST · 디코딩 성공 · 크기 = MANIFEST",
+    "name": "351장 전부: 요청 200 · 바이트 = MANIFEST · 디코딩 성공 · 크기 = MANIFEST",
     "ok": true,
     "detail": {
-     "ok": 338,
-     "mb": 33.12,
+     "ok": 351,
+     "mb": 35.37,
      "bad": []
     }
    },
@@ -165,7 +166,7 @@
      "3:ready:hero:18:st03",
      "4:ready:st04_hero:18:st04",
      "5:ready:st05_hero:18:st05",
-     "6:ready:hero:26:st06",
+     "6:ready:hero:27:st06",
      "7:ready:hero:18:st07",
      "11:ready:hero:18:st07",
      "12:ready:st08_yangheonsu:18:st08_yangheonsu",
@@ -271,7 +272,7 @@
       "up": 78,
       "rig": true,
       "pose": "atk4_heavy",
-      "tick": 1504,
+      "tick": 1712,
       "dir": 1
      },
      "frames": [
@@ -337,9 +338,9 @@
     "detail": {
      "face": "st08_yangheonsu",
      "img": {
+      "prop_crate_wood.webp": "ready",
       "prop_crate_jar.webp": "ready",
       "prop_barrel_fire.webp": "ready",
-      "prop_crate_wood.webp": "ready",
       "prop_crate_comb.webp": "ready",
       "pickup_meat.webp": "ready",
       "pickup_gem.webp": "ready",
@@ -395,6 +396,8 @@
       "r41_end_korea_port.webp": "ready",
       "r41_end_seoul_night.webp": "ready",
       "r41_end_kimgu_smile.webp": "ready",
+      "r41_end_guardians_2026.webp": "ready",
+      "r41_end_taegeuk_2026.webp": "ready",
       "r41_end_seoul_day.webp": "ready",
       "r41_tribute_taegeuk.webp": "ready"
      }
@@ -669,7 +672,7 @@
     "ok": true,
     "detail": {
      "put": {
-      "hit": 2,
+      "hit": 1,
       "arc": 1
      },
      "artFx": 0,
@@ -692,7 +695,7 @@
     "name": "ST.6 강타 섬광: 전용 섬광(cheok_spark · 가산)이 공통 섬광(r40_hit_spark)을 대신한다",
     "ok": true,
     "detail": {
-     "hit": 2,
+     "hit": 1,
      "common": 0
     }
    },
@@ -724,10 +727,28 @@
     }
    },
    {
-    "name": "ST.6 필살: 대형 FX = 용아(cheok_dragonfang · 몸 뒤 층) · 청룡 원화 겹침 없음 · 파동마다 섬광 · dragon_stance",
+    "name": "ST.6 필살: 대형 FX = 용아(cheok_dragonfang · 몸 뒤 층) · 청룡 원화 겹침 없음 · 파동마다 섬광 · 필살 자세([P5-K] 새 ult_cast 원화 또는 dragon_stance)",
     "ok": true,
     "detail": {
      "ultK": "r41_ultfx_cheok_dragonfang",
+     "frames": {
+      "atk_prep": 2,
+      "atk1": 7,
+      "atk1_2": 1,
+      "atk1_3": 3,
+      "idle": 214,
+      "atk2_prep": 1,
+      "atk2": 7,
+      "atk2_2": 1,
+      "atk2_3": 3,
+      "cleave_prep": 3,
+      "cleave_hit": 4,
+      "atk3_prep": 4,
+      "atk3_3": 3,
+      "charge": 7,
+      "ult_cast": 19,
+      "atk3": 6
+     },
      "put": {
       "ult": 1,
       "hit": 5,
@@ -751,7 +772,7 @@
     "name": "ST.7 3막 행주: 백성이 돌을 던진다(포물선 투사체 · atk 자세)",
     "ok": true,
     "detail": {
-     "thrown": 5,
+     "thrown": 6,
      "maxAir": 3,
      "seen": {
       "idle": 1,
@@ -765,7 +786,7 @@
     "ok": true,
     "detail": {
      "hits": 2,
-     "drawn": 89
+     "drawn": 114
     }
    },
    {
@@ -774,11 +795,11 @@
     "detail": {
      "poses": {
       "point": 115,
-      "shoot": 116,
-      "walk": 129,
-      "idle": 60
+      "idle": 48,
+      "shoot": 113,
+      "walk": 144
      },
-     "walk": 129,
+     "walk": 144,
      "shots": 7
     }
    },
@@ -788,9 +809,9 @@
     "detail": {
      "poses": {
       "point": 115,
-      "shoot": 116,
-      "walk": 129,
-      "idle": 60
+      "idle": 48,
+      "shoot": 113,
+      "walk": 144
      },
      "volleys": 1
     }
@@ -851,7 +872,7 @@
     "name": "전용 연출(f45slash · f45shot · f45burst) 실행 · 전용 자세(slash · gun · burst) 사용",
     "ok": true,
     "detail": {
-     "fx": 19,
+     "fx": 18,
      "seenFx": [
       "none",
       "f45slash",
@@ -862,10 +883,10 @@
       "bullet"
      ],
      "pose": {
-      "idle": 328,
-      "hit": 26,
-      "slash": 238,
-      "gun": 206,
+      "idle": 295,
+      "hit": 13,
+      "slash": 212,
+      "gun": 278,
       "burst": 104
      }
     }
@@ -874,6 +895,7 @@
     "name": "보스 패턴 기록: 전용 패턴만",
     "ok": true,
     "detail": [
+     "f45slash",
      "f45cross",
      "f45cross",
      "f45aim",
@@ -882,7 +904,6 @@
      "f45shell",
      "f45burst",
      "f45burst",
-     "f45dash",
      "f45dash",
      "f45search",
      "f45search"
@@ -923,7 +944,7 @@
     "ok": true,
     "detail": {
      "started": true,
-     "n": 84,
+     "n": 65,
      "last": "aim"
     }
    },
@@ -931,8 +952,8 @@
     "name": "화살의 출발점 = 원화의 활(옛 실루엣 자리 300, 330 아님)",
     "ok": true,
     "detail": {
-     "x": 340.43865262000054,
-     "y": 291.5096177770615
+     "x": 340.4876536000005,
+     "y": 294.2579748773207
     }
    },
    {
@@ -1136,10 +1157,10 @@
     "detail": {
      "cut": [
       5,
-      17,
-      4
+      7,
+      6
      ],
-     "held": 12,
+     "held": 32,
      "have": [
       "ranged:0:0",
       "melee:0:0",
@@ -1155,7 +1176,7 @@
     "ok": true,
     "detail": {
      "surges": 1,
-     "surged": 49
+     "surged": 28
     }
    },
    {
@@ -1163,9 +1184,9 @@
     "ok": true,
     "detail": {
      "maxAlive": 28,
-     "avgAlive": 7.15,
-     "avgAtk": 0.33,
-     "maxAtk": 6
+     "avgAlive": 8.22,
+     "avgAtk": 0.65,
+     "maxAtk": 7
     }
    },
    {
@@ -1175,25 +1196,25 @@
      "siege": 1,
      "log": [
       {
-       "tick": 6996,
-       "beat": 0,
-       "role": "ranged",
+       "tick": 7216,
+       "beat": 2,
+       "role": "special",
        "n": 0,
        "held": 0,
        "have": 0
       },
       {
-       "tick": 7040,
-       "beat": 1,
-       "role": "melee",
-       "n": 4,
-       "held": 5,
-       "have": 8
+       "tick": 7259,
+       "siege": 1,
+       "n": 3
       },
       {
-       "tick": 7041,
-       "siege": 1,
-       "n": 5
+       "tick": 7260,
+       "beat": 0,
+       "role": "ranged",
+       "n": 1,
+       "held": 14,
+       "have": 2
       }
      ]
     }
@@ -1456,8 +1477,8 @@
     "name": "실제 처치로 K.O. 가 오른다(봇 전투) · 엠블럼 숫자 = 누계(HUD 갱신 주기 6틱 안에 반영)",
     "ok": true,
     "detail": {
-     "ko": 73,
-     "dom": "73",
+     "ko": 79,
+     "dom": "79",
      "ticks": 22,
      "state": "PLAYING"
     }
@@ -1501,7 +1522,7 @@
      "title": "남북국 시대 — 발해",
      "sub": "696 영주 탈출 → 698 천문령 → 발해 건국 → 해동성국",
      "year": "696 ~ 698 ~ 926",
-     "tick": 10152
+     "tick": 10279
     }
    },
    {
@@ -1509,7 +1530,7 @@
     "ok": true,
     "detail": {
      "cy": 0.4,
-     "h": 109
+     "h": 108
     }
    },
    {
@@ -1522,7 +1543,7 @@
     "ok": true,
     "detail": {
      "pe": "none",
-     "hPct": 0.151
+     "hPct": 0.15
     }
    },
    {
@@ -1549,7 +1570,7 @@
      "title": "2막 · 당의 추격",
      "sub": "걸사비우가 쓰러졌다 — 흩어진 무리를 모아 천문령으로",
      "year": "697",
-     "tick": 10493
+     "tick": 10616
     }
    },
    {
@@ -1562,7 +1583,7 @@
      "title": "2막 · 1593. 1 평양성 탈환",
      "sub": "조선 · 명 연합군과 함께 성문을 넘어라",
      "year": "1593. 1",
-     "tick": 10669
+     "tick": 10775
     }
    },
    {
@@ -1575,7 +1596,7 @@
      "title": "호란과 양요",
      "sub": "정묘 · 병자호란 → 230년 뒤 병인 · 신미양요",
      "year": "1866. 9 ~ 1871. 4",
-     "tick": 10678
+     "tick": 10784
     }
    },
    {
@@ -1588,7 +1609,7 @@
      "title": "후삼국 통일",
      "sub": "[공-고-훤-신-일] 918 고려 건국에서 936 통일까지",
      "year": "927 ~ 936",
-     "tick": 10718
+     "tick": 10824
     }
    },
    {
@@ -1633,10 +1654,10 @@
     "detail": {
      "open": true,
      "cards": [
-      2,
-      1,
+      0,
       3,
-      0
+      1,
+      2
      ],
      "state": "SEAL_TRIAL"
     }
@@ -1681,9 +1702,9 @@
     "name": "서희 담판: 답 카드 3장이 DOM 버튼으로도 표시(글자 = 캔버스 카드와 같음)",
     "ok": true,
     "detail": [
-     "1. 우리는 고구려를 이은 나라다!",
-     "2. 신라 땅만 있어도 충분합니다.",
-     "3. 땅을 드릴 테니 그만 돌아가 주세요."
+     "1. 땅을 드릴 테니 그만 돌아가 주세요.",
+     "2. 우리는 고구려를 이은 나라다!",
+     "3. 신라 땅만 있어도 충분합니다."
     ]
    },
    {
@@ -1692,33 +1713,34 @@
     "detail": {
      "round": 0,
      "phase": "right",
-     "okAt": 0,
+     "okAt": 1,
      "wrong": 0,
      "cards": [
+      "땅을 드릴 테니 그만 돌아가 주세요.",
       "우리는 고구려를 이은 나라다!",
-      "신라 땅만 있어도 충분합니다.",
-      "땅을 드릴 테니 그만 돌아가 주세요."
+      "신라 땅만 있어도 충분합니다."
      ],
-     "frames": 71,
+     "frames": 73,
      "key": "mini_seohui"
     }
    },
    {
-    "name": "이 실행 동안 R41 원화 338장(마스터 289 + 패치 23 + 최종 30 + 엔딩 10 − 겹침)이 10개 분류 모두에서 요청됨(검사 A 의 전수 요청 포함)",
+    "name": "이 실행 동안 R41 원화 351장(마스터 289 + 패치 23 + 최종 30 + 엔딩 10 + 그랜드 피날레 25 − 겹침)이 11개 분류 모두에서 요청됨(검사 A 의 전수 요청 포함)",
     "ok": true,
     "detail": {
-     "used": 338,
+     "used": 351,
      "cats": [
       "boss",
+      "cine",
       "fx",
       "hero",
       "mob",
-      "cine",
       "bg",
       "weapon",
       "prop",
       "relic",
-      "ui"
+      "ui",
+      "npc"
      ]
     }
    },
@@ -1736,6 +1758,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 3982,
- "sec": 491.6
+ "responses": 4020,
+ "sec": 752.4
 }

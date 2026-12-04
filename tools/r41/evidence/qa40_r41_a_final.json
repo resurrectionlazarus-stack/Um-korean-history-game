@@ -9,7 +9,7 @@
    "a": {
     "items": 13,
     "fails": [],
-    "ms": 5132
+    "ms": 6102
    }
   },
   "detail": {
@@ -28,7 +28,7 @@
     "importBadRejected": true,
     "crackSealed2": true,
     "fails": [],
-    "ms": 5132
+    "ms": 6102
    }
   }
  },
@@ -37,6 +37,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 173,
- "sec": 12.9
+ "responses": 170,
+ "sec": 19.9
 }

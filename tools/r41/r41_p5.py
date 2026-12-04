@@ -599,3 +599,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_j(B)
+    # P5-K(그랜드 피날레 마감 — 26 원화 이관 후속 · 어퍼 / 돌진 · 타격 · 막힘 소리 재배치 · 아이폰 가로 캡슐 상단 바 · 부활 / 광복 결과 2열 · 서희 카드 한 벌 · 수자기 → 척화비 → 고부 · 송상현 · 개틀링 사수 · 엔딩 2026 · 단비 ×1.2) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5k.py
+    spec = importlib.util.spec_from_file_location("r41_p5k", os.path.join(HERE, "r41_p5k.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_k(B)

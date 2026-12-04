@@ -62,7 +62,7 @@ await sec("성물 매핑", async () => {
   NUM.relic = M;
   ck("들판 유물 사당 = 스테이지별(발해 4 · 고려 건국 5 · 호란 11 · 양요 12 · 동학 8 · 독립전쟁 9) — 시대 묶음 해제", /이불병좌상/.test(by[4].room) && /왕건/.test(by[5].room) && /수어장대/.test(by[11].room) && /외규장각/.test(by[12].room) && /사발통문/.test(by[8].room) && /독립 선언서/.test(by[9].room) && /충무공/.test(by[7].room) && /칠지도/.test(by[3].room), M.map((m) => m.st + ":" + m.room));
   ck("사당 그림은 사당 모양(obj)을 따른다(새 그림 없음 · relic_obj_* 재사용)", M.every((m) => m.objImg && /^relic_obj_era\d_/.test(m.objImg)) && by[4].obj === "lantern" && by[11].obj === "brick", M.map((m) => m.st + ":" + m.objImg));
-  ck("전설 성물 = 받는 스테이지 기준(발해 4 천문령 · 호란 11 백마산성 · 양요 12 수자기 · 9/10 임시 정부 인장 PNG) — 백제 · 임진 성물이 엉뚱한 스테이지에 안 나옴", /천문령/.test(by[4].legend) && /백마산성/.test(by[11].legend) && /수자기/.test(by[12].legend) && /거북선/.test(by[7].legend) && /인장/.test(by[9].legend) && /legend6_seal\.png$/.test(by[9].legendImg) && M.every((m) => !m.legendImg || !/r41j_/.test(m.legendImg)), M.map((m) => m.st + ":" + m.legend + ":" + (m.legendImg || "").split("/").pop()));
+  ck("전설 성물 = 받는 스테이지 기준(발해 4 천문령 · 호란 11 백마산성 · 양요 12 수자기 · 9/10 임시 정부 인장 = P5-K 새 원화 webp) — 백제 · 임진 성물이 엉뚱한 스테이지에 안 나옴", /천문령/.test(by[4].legend) && /백마산성/.test(by[11].legend) && /수자기/.test(by[12].legend) && /거북선/.test(by[7].legend) && /인장/.test(by[9].legend) && /legend6_seal\.webp$/.test(by[9].legendImg) && M.every((m) => !m.legendImg || !/r41j_/.test(m.legendImg)), M.map((m) => m.st + ":" + m.legend + ":" + (m.legendImg || "").split("/").pop()));
   ck("호란(내부 11) 무기 보상 = 백마산성 수비대 환도 · 임경업 추련도(기존 원화 별칭) · 12스테이지 중 무기 보상 7", by[11].weapon && by[11].weapon.join() === "백마산성 수비대 환도,임경업 장군의 추련도" && by[11].weaponImg.every((u) => /era4_(byeolmuban|hwatong)_sword\.(webp|png)$/.test(u)) && M.filter((m) => m.weapon).length === 7, by[11]);
 });
 
@@ -115,7 +115,7 @@ await sec("500 K.O.", async () => {
 // ── ⑥ 엔딩 +10초 · 밸런스 · 대조영
 await sec("엔딩 · 밸런스 · 대조영", async () => {
   const e = J().end;
-  ck("엔딩 49.5초: 감사 4.5 · 5.0 · 5.5 · 6.0(다짐) · 9.5(태극기)", e.secs === 49.5 && e.trib.join() === "4500,5000,5500,6000,9500", e);
+  ck("[P5-K] 엔딩 54.5초: 감사 4.5 · 5.0 · 5.5 · 8.5(다짐 2026) · 12(태극 2026)", e.secs === 54.5 && e.trib.join() === "4500,5000,5500,8500,12000", e);
   await Q.stage(7); T.safe(true, true); await T.ticks(10);
   const g = G(), st = g.stats;
   st.level = 4; st.exp = 0; const b0 = J().bal; D.r41kills(6); const b1 = J().bal;
@@ -129,8 +129,8 @@ await sec("엔딩 · 밸런스 · 대조영", async () => {
   NUM.drop = { o4, o7, o7lo };
   ck("ST.7 임진왜란 아이템 드랍 ×0.70(난수 0.3: ST.4 = 20/20 · ST.7 = 0/20 · 난수 0.1: ST.7 = 20/20) · 상자 / 중간보스 드랍도 70%", o4 === 20 && o7 === 0 && o7lo === 20, NUM.drop);
   ck("우금치 이동식 개틀링 최대 3대 · 등장 420 · 840 · 1260틱", B.mobileMax === 3 && B.mobileAt.join() === "420,840,1260", B);
-  const run = J().run;
-  ck("대조영(st04_hero) 달리기: 몸통 정렬 poseDX(run -2 · run2 -3 · run3 2 · run4 10 · run5 -2 · run6 1 · run7 2 · run8 18) · 보폭 동기 amp 9 → 6", run.pdx.run === -2 && run.pdx.run4 === 10 && run.pdx.run8 === 18 && run.sync && run.sync.amp === 6 && run.sync.cycle === 32, run);
+  const run = D.r41p5k().run; // [P5-K] 실제로 쓰이는 값 = ACTOR_SPEC 위에 MANIFEST r41 poseDX
+  ck("[P5-K] 대조영(st04_hero) 달리기: 새 8장 정식 실측 poseDX(run 7 · run4 -4 · run8 -8) · 보폭 동기 amp 11 · 8장 사이클 32", run.pdx.run === 7 && run.pdx.run4 === -4 && run.pdx.run8 === -8 && run.sync && run.sync.amp === 11 && run.sync.cycle === 32, run);
 });
 
 X.auto = false;
