@@ -21,11 +21,11 @@ await sec("모바일 UI", async () => {
   const desk = { mob: q("[data-r41ui]").getAttribute("data-r41mob"), score: vis('[data-r41j-row="score"]'), keys: D.r41jKeys("J 4연타 · K") };
   D.r41jTouch(true); await T.ticks(4); await T.frames(3);
   const root = q("[data-r41ui]");
-  NUM.mob = { desk, mob: root.getAttribute("data-r41mob"), touch: root.getAttribute("data-r41touch"), zone: (q('[data-testid="hdr-zone"]') || {}).innerText || null, hp: (q('[data-testid="hdr-hp"]') || {}).innerText || null,
+  NUM.mob = { desk, mob: root.getAttribute("data-r41mob"), touch: root.getAttribute("data-r41touch"), zone: (q('[data-testid="hdr-zone"]') || {}).innerText || null, hp: (q('[data-testid="hdr-hp"]') || {}).innerText || null, ht: document.querySelectorAll('[data-testid="hdr-hp"] .r41l-ht').length,
     score: vis('[data-r41j-row="score"]'), tl: vis('[data-testid="timeline-bar"]'), dev: vis("[data-r41j-dev]"),
     k1: D.r41jKeys("J 4연타 · K"), k2: D.r41jKeys("⏱ 지금! 10.00초에 맞춰 터치! (스페이스 · Enter)"), k3: D.r41jKeys("E · Shift 막기 / K.O. 500"), k4: D.r41jKeys("U · F · J"), k5: D.r41jKeys("화면 어디든 터치 · 스페이스 · Enter"), k6: D.r41jKeys("터치 · Enter = 다음") };
   ck("데스크톱(마우스 · 1280×720)은 그대로: 모바일 바 꺼짐 · SCORE 줄 보임 · 키 표기 유지", desk.mob === "0" && desk.score && desk.keys === "J 4연타 · K", desk);
-  ck("터치 기기: 상단 바 = 스테이지 · 이름 · 지금 전투(⚔ 구역) · 하트만 — SCORE / HI / 격파 줄 · 연표 바 · DEV 숨김", NUM.mob.mob === "1" && NUM.mob.touch === "1" && /⚔/.test(NUM.mob.zone || "") && /♥/.test(NUM.mob.hp || "") && !NUM.mob.score && !NUM.mob.tl && !NUM.mob.dev, NUM.mob);
+  ck("터치 기기: 상단 바 = 스테이지 · 이름 · 지금 전투(⚔ 구역) · 하트만 — SCORE / HI / 격파 줄 · 연표 바 · DEV 숨김", NUM.mob.mob === "1" && NUM.mob.touch === "1" && /◆/.test(NUM.mob.zone || "") && NUM.mob.ht > 0 && !NUM.mob.score && !NUM.mob.tl && !NUM.mob.dev, NUM.mob);
   ck("터치 기기: 키 표기 → 터치 용어(J → 공격 · K → 돌진 · E/Shift → 막기 · U/F → 각성 · '(스페이스 · Enter)' 삭제 · K.O. 유지)", NUM.mob.k1 === "공격 4연타 · 돌진" && !/스페이스|Enter/.test(NUM.mob.k2) && /^막기 막기|^막기/.test(NUM.mob.k3) && /K\.O\. 500/.test(NUM.mob.k3) && NUM.mob.k4 === "각성 · 공격" && NUM.mob.k5 === "화면 어디든 터치" && NUM.mob.k6 === "터치 = 다음", NUM.mob);
   // 일시정지 창: SCORE · HI · 격파 · K.O. · DEV
   T.tap("p"); await T.ticks(2); await T.frames(3);
@@ -130,7 +130,7 @@ await sec("엔딩 · 밸런스 · 대조영", async () => {
   ck("ST.7 임진왜란 아이템 드랍 ×0.70(난수 0.3: ST.4 = 20/20 · ST.7 = 0/20 · 난수 0.1: ST.7 = 20/20) · 상자 / 중간보스 드랍도 70%", o4 === 20 && o7 === 0 && o7lo === 20, NUM.drop);
   ck("우금치 이동식 개틀링 최대 3대 · 등장 420 · 840 · 1260틱", B.mobileMax === 3 && B.mobileAt.join() === "420,840,1260", B);
   const run = D.r41p5k().run; // [P5-K] 실제로 쓰이는 값 = ACTOR_SPEC 위에 MANIFEST r41 poseDX
-  ck("[P5-K] 대조영(st04_hero) 달리기: 새 8장 정식 실측 poseDX(run 7 · run4 -4 · run8 -8) · 보폭 동기 amp 11 · 8장 사이클 32", run.pdx.run === 7 && run.pdx.run4 === -4 && run.pdx.run8 === -8 && run.sync && run.sync.amp === 11 && run.sync.cycle === 32, run);
+  ck("[P5-K] 대조영(st04_hero) 달리기: 새 8장 정식 실측 poseDX(run 7 · run4 -4 · run8 -8) · 보폭 동기 amp 11 · 8장 사이클 32", run.pdx.run === 7 && run.pdx.run4 === -4 && run.pdx.run8 === -8 && run.sync && run.sync.amp === 5 && run.sync.cycle === 32, run); // [P5-L] amp 11 → 5
 });
 
 X.auto = false;

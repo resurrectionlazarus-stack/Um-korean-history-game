@@ -604,3 +604,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_k(B)
+    # P5-L(아이폰 가로 HUD · 이모지 0 · 성물 재설계(슬롯 · 현현 · 계열 패시브 · 성물함) · 수자기 3장 · 송상현 접지 · 호랑이 증원 원화 · 우금치 기관총 · 이름표 40px · 단비 10영웅 컷인 · 탄피 1/4 · 보폭 · '뚭' 임시) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5l.py
+    spec = importlib.util.spec_from_file_location("r41_p5l", os.path.join(HERE, "r41_p5l.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_l(B)

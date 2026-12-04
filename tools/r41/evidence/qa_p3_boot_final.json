@@ -3,7 +3,7 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": true,
- "browser": "Chrome/158.0.8127.89",
+ "browser": "Chrome/158.0.8127.108",
  "result": {
   "stages": [
    {
@@ -258,7 +258,7 @@
     ],
     "next": 9,
     "art": "ready",
-    "names": 23,
+    "names": 24,
     "fails": [],
     "state": "PLAYING",
     "heroArt": "idle"
@@ -358,6 +358,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1080,
- "sec": 90.7
+ "responses": 1082,
+ "sec": 104.3
 }

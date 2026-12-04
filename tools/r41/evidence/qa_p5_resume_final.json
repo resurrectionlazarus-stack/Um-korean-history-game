@@ -3,7 +3,7 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": true,
- "browser": "Chrome/158.0.8127.89",
+ "browser": "Chrome/158.0.8127.108",
  "result": {
   "pass": 4,
   "total": 4,
@@ -13,7 +13,7 @@
     "name": "이어하기: 타이틀에 [이어하기] 버튼 · 화면 번호 STAGE 8(내부 12 = 2부)",
     "ok": true,
     "detail": {
-     "text": "▶ 이어하기 (STAGE 8 · 정사 · 275,300점)",
+     "text": "▶ 이어하기 (STAGE 8 · 정사 · 268,800점)",
      "run": {
       "stage": 12,
       "ko": 57,
@@ -56,6 +56,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 308,
- "sec": 44.3
+ "responses": 303,
+ "sec": 30.4
 }

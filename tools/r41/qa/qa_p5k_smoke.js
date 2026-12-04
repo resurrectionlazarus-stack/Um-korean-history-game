@@ -19,8 +19,8 @@ await sec("정적 구성", async () => {
   NUM.end = k.end; NUM.sujagi = k.sujagi; NUM.hk = k.hk;
   ck("[P5-K] 엔딩 54.5초: 감사 4.5 · 5.0 · 5.5 · 8.5(2026 수호자들) · 12(2026 태극)", k.end.secs === 54.5 && k.end.trib.join() === "4500,5000,5500,8500,12000" && /end_guardians_2026/.test(k.end.arts[3] || "") && /end_taegeuk_2026/.test(k.end.arts[4] || ""), k.end);
   const caps = k.sujagi.map((s) => s.cap || "").join(" | ");
-  ck("[P5-K] 수자기: 1920 봉오동 없음 · 광성보 → 척화비 → 1894 고부(동학) 순 · 2007 귀환 자막", k.sujagi.length === 5 && !/봉오동|1920/.test(caps) && /2007/.test(caps) && k.sujagi[3].k === "cheokhwabi" && k.sujagi[4].k === "gobu", k.sujagi);
-  ck("[P5-K] 대조영 달리기 = MANIFEST 정식 값(poseDX run 7 · run4 -4 · run8 -8 · amp 11 · 사이클 32)", k.run.pdx.run === 7 && k.run.pdx.run4 === -4 && k.run.pdx.run8 === -8 && k.run.sync && k.run.sync.amp === 11 && k.run.sync.cycle === 32, k.run);
+  ck("[P5-K → P5-L] 수자기: 1920 봉오동 없음 · 원래 먹 그림 3장(척화비 · 고부 캔버스 샷 삭제) · 2007 귀환 → 1894 동학 · 우금치 다리 자막", k.sujagi.length === 3 && !/봉오동|1920/.test(caps) && /2007/.test(caps) && /1894/.test(k.sujagi[2].cap || "") && /우금치/.test(k.sujagi[2].cap || "") && k.sujagi.every((s) => !s.k), k.sujagi);
+  ck("[P5-K → P5-L] 대조영 달리기 = MANIFEST poseDX(run 7 · run4 -4 · run8 -8) · 사이클 32 · [P5-L] 몸통 흔들림 amp 11 → 5 · 접지 4틱", k.run.pdx.run === 7 && k.run.pdx.run4 === -4 && k.run.pdx.run8 === -8 && k.run.sync && k.run.sync.amp === 5 && k.run.sync.stance === 4 && k.run.sync.cycle === 32, k.run);
   ck("[P5-K] 척준경 단비 그림 = 새 ult_cast 원화", Array.isArray(k.cheok) && k.cheok.length === 1 && /era4_hero_ult_cast\.webp$/.test(k.cheok[0].pose || ""), k.cheok);
   ck("[P5-K] 임시 정부 인장 = 새 webp 원화(옛 PNG 대체 없음)", !k.png.legend6_seal && /legend6_seal\.webp$/.test(k.seal || ""), { png: Object.keys(k.png), seal: k.seal });
   ck("[P5-K] 단비 10영웅 크기 ×1.2(1.08 → 1.296)", Math.abs(k.hk - 1.296) < 1e-6, k.hk);
@@ -47,8 +47,8 @@ await sec("캡슐 바", async () => {
   const cap = q('[data-testid="hdr-cap"]'), ctl = q("[data-r41k-ctl]");
   const cr = cap ? cap.getBoundingClientRect() : null, tr = ctl ? ctl.getBoundingClientRect() : null;
   NUM.cap = { desk, txt: cap ? cap.innerText.replace(/\s+/g, " ").trim() : null, cap: cr && [Math.round(cr.left), Math.round(cr.right)], ctl: tr && [Math.round(tr.left), Math.round(tr.top)], w: innerWidth };
-  ck("[P5-K] 데스크톱은 캡슐 없음 · 터치 기기 = 「번호 · 구역 ♥」 캡슐(가운데)", !desk && cap && vis('[data-testid="hdr-cap"]') && /^\d+-\d+ · \S+ ♥/.test(NUM.cap.txt || "") && Math.abs((cr.left + cr.right) / 2 - innerWidth / 2) < 40, NUM.cap);
-  ck("[P5-K] 일시정지 · 소리 버튼 = 화면 오른쪽 위 고정", tr && getComputedStyle(ctl).position === "fixed" && tr.right > innerWidth - 80 && tr.top < 70, NUM.cap);
+  ck("[P5-K] 데스크톱은 캡슐 없음 · 터치 기기 = 「번호 · 구역 ♥」 캡슐(가운데)", !desk && cap && vis('[data-testid="hdr-cap"]') && /^\d+-\d+ · \S+/.test(NUM.cap.txt || "") && cap.querySelectorAll(".r41l-ht").length === 3 && Math.abs((cr.left + cr.right) / 2 - innerWidth / 2) < 40, NUM.cap);
+  ck("[P5-K → P5-L] 일시정지 · 소리 버튼 = 캡슐 바로 오른쪽 틈(겹침 없음 · 위쪽 70px 안)", tr && getComputedStyle(ctl).position === "absolute" && tr.left >= cr.right + 2 && tr.top < 70 && tr.width >= 50, NUM.cap);
   D.r41jTouch(false); await T.ticks(2);
 });
 

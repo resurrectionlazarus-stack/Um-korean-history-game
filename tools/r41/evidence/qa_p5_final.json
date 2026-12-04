@@ -3,7 +3,7 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": true,
- "browser": "Chrome/158.0.8127.89",
+ "browser": "Chrome/158.0.8127.108",
  "result": {
   "pass": 114,
   "total": 114,
@@ -266,13 +266,13 @@
     "ok": true,
     "detail": {
      "hero": "st10_hongbeomdo",
-     "gun": 277,
+     "gun": 276,
      "muz": {
       "x": 89,
       "up": 78,
       "rig": true,
       "pose": "atk4_heavy",
-      "tick": 1712,
+      "tick": 1283,
       "dir": 1
      },
      "frames": [
@@ -338,9 +338,9 @@
     "detail": {
      "face": "st08_yangheonsu",
      "img": {
-      "prop_crate_wood.webp": "ready",
       "prop_crate_jar.webp": "ready",
       "prop_barrel_fire.webp": "ready",
+      "prop_crate_wood.webp": "ready",
       "prop_crate_comb.webp": "ready",
       "pickup_meat.webp": "ready",
       "pickup_gem.webp": "ready",
@@ -672,8 +672,8 @@
     "ok": true,
     "detail": {
      "put": {
-      "hit": 1,
-      "arc": 1
+      "arc": 1,
+      "hit": 2
      },
      "artFx": 0,
      "frames": [
@@ -695,7 +695,7 @@
     "name": "ST.6 강타 섬광: 전용 섬광(cheok_spark · 가산)이 공통 섬광(r40_hit_spark)을 대신한다",
     "ok": true,
     "detail": {
-     "hit": 1,
+     "hit": 2,
      "common": 0
     }
    },
@@ -704,8 +704,8 @@
     "ok": true,
     "detail": {
      "put": {
-      "hit": 3,
       "arc": 1,
+      "hit": 3,
       "cleave": 1
      }
     }
@@ -751,7 +751,7 @@
      },
      "put": {
       "ult": 1,
-      "hit": 5,
+      "hit": 6,
       "spark": 4
      },
      "drawn": 69,
@@ -772,7 +772,7 @@
     "name": "ST.7 3막 행주: 백성이 돌을 던진다(포물선 투사체 · atk 자세)",
     "ok": true,
     "detail": {
-     "thrown": 6,
+     "thrown": 3,
      "maxAir": 3,
      "seen": {
       "idle": 1,
@@ -786,7 +786,7 @@
     "ok": true,
     "detail": {
      "hits": 2,
-     "drawn": 114
+     "drawn": 57
     }
    },
    {
@@ -795,12 +795,12 @@
     "detail": {
      "poses": {
       "point": 115,
-      "idle": 48,
-      "shoot": 113,
-      "walk": 144
+      "idle": 96,
+      "shoot": 95,
+      "walk": 114
      },
-     "walk": 144,
-     "shots": 7
+     "walk": 114,
+     "shots": 6
     }
    },
    {
@@ -809,9 +809,9 @@
     "detail": {
      "poses": {
       "point": 115,
-      "idle": 48,
-      "shoot": 113,
-      "walk": 144
+      "idle": 96,
+      "shoot": 95,
+      "walk": 114
      },
      "volleys": 1
     }
@@ -883,9 +883,9 @@
       "bullet"
      ],
      "pose": {
-      "idle": 295,
+      "idle": 294,
       "hit": 13,
-      "slash": 212,
+      "slash": 213,
       "gun": 278,
       "burst": 104
      }
@@ -944,7 +944,7 @@
     "ok": true,
     "detail": {
      "started": true,
-     "n": 65,
+     "n": 84,
      "last": "aim"
     }
    },
@@ -952,8 +952,8 @@
     "name": "화살의 출발점 = 원화의 활(옛 실루엣 자리 300, 330 아님)",
     "ok": true,
     "detail": {
-     "x": 340.4876536000005,
-     "y": 294.2579748773207
+     "x": 340.43865262000054,
+     "y": 294.8106837984857
     }
    },
    {
@@ -1137,9 +1137,8 @@
     "name": "엇박자 마디: 원거리 → 근접 → 특수 순서로 돈다(132틱 한 마디)",
     "ok": true,
     "detail": {
-     "bars": 5,
+     "bars": 6,
      "beats": [
-      0,
       1,
       2,
       0,
@@ -1147,7 +1146,8 @@
       2,
       0,
       1,
-      2
+      2,
+      0
      ]
     }
    },
@@ -1156,18 +1156,18 @@
     "ok": true,
     "detail": {
      "cut": [
-      5,
-      7,
-      6
+      6,
+      9,
+      3
      ],
-     "held": 32,
+     "held": 18,
      "have": [
-      "ranged:0:0",
       "melee:0:0",
       "special:0:0",
       "ranged:0:0",
       "melee:0:0",
-      "special:0:0"
+      "special:0:0",
+      "ranged:0:0"
      ]
     }
    },
@@ -1176,7 +1176,7 @@
     "ok": true,
     "detail": {
      "surges": 1,
-     "surged": 28
+     "surged": 43
     }
    },
    {
@@ -1184,9 +1184,9 @@
     "ok": true,
     "detail": {
      "maxAlive": 28,
-     "avgAlive": 8.22,
-     "avgAtk": 0.65,
-     "maxAtk": 7
+     "avgAlive": 6.65,
+     "avgAtk": 0.83,
+     "maxAtk": 5
     }
    },
    {
@@ -1196,25 +1196,25 @@
      "siege": 1,
      "log": [
       {
-       "tick": 7216,
-       "beat": 2,
-       "role": "special",
-       "n": 0,
-       "held": 0,
-       "have": 0
-      },
-      {
-       "tick": 7259,
-       "siege": 1,
-       "n": 3
-      },
-      {
-       "tick": 7260,
+       "tick": 6732,
        "beat": 0,
        "role": "ranged",
-       "n": 1,
-       "held": 14,
+       "n": 2,
+       "held": 0,
        "have": 2
+      },
+      {
+       "tick": 6747,
+       "siege": 1,
+       "n": 5
+      },
+      {
+       "tick": 6776,
+       "beat": 1,
+       "role": "melee",
+       "n": 1,
+       "held": 10,
+       "have": 12
       }
      ]
     }
@@ -1284,7 +1284,7 @@
     "name": "HUD 단수 표시: 3단 열림 · 4단 🔒 LV.6 · TI.2 · 5단 🔒 LV.10 · TI.3",
     "ok": true,
     "detail": {
-     "steps": "연격 3단 4단 🔒 LV.6 · TI.2 5단 🔒 LV.10 · TI.3",
+     "steps": "연격 3단 4단 ▣ LV.6 · TI.2 5단 ▣ LV.10 · TI.3",
      "pips": "3"
     }
    },
@@ -1293,7 +1293,7 @@
     "ok": true,
     "detail": {
      "lvNow": 6,
-     "bn": "🔓 ✦ SKILL EVOLVE · 기술 진화 ✦ 4단 콤보 해금 · 강타 피니시LV.6 조작 · J 4연타 J 연타가 4단까지 이어져요 — 4단은 앞뒤를 쓸어 "
+     "bn": "◇ ◆ SKILL EVOLVE · 기술 진화 ◆ 4단 콤보 해금 · 강타 피니시LV.6 조작 · J 4연타 J 연타가 4단까지 이어져요 — 4단은 앞뒤를 쓸어 버"
     }
    },
    {
@@ -1313,7 +1313,7 @@
    {
     "name": "HUD: 4단 = 해금 · 5단 = 잠김",
     "ok": true,
-    "detail": "연격 3단 4단 해금 5단 🔒 LV.10 · TI.3"
+    "detail": "연격 3단 4단 해금 5단 ▣ LV.10 · TI.3"
    },
    {
     "name": "Lv.6 + TI.2 = 공명: 4단 표시가 '공명' · 4단 타격 피해 ×1.12",
@@ -1333,14 +1333,14 @@
       "t4": 0,
       "t5": 0
      },
-     "steps": "연격 3단 4단 공명 5단 🔒 LV.10 · TI.3"
+     "steps": "연격 3단 4단 공명 5단 ▣ LV.10 · TI.3"
     }
    },
    {
     "name": "Lv.10 도달: 「5단 콤보 해금」 배너",
     "ok": true,
     "detail": {
-     "bn5": "🔓 ✦ SKILL EVOLVE · 기술 진화 ✦ 5단 콤보 해금 · 질풍연참 피니시LV.10 조작 · J 5연타 4단 뒤 J 한 번 더 — 다섯 줄기 연참 끝에"
+     "bn5": "◇ ◆ SKILL EVOLVE · 기술 진화 ◆ 5단 콤보 해금 · 질풍연참 피니시LV.10 조작 · J 5연타 4단 뒤 J 한 번 더 — 다섯 줄기 연참 끝에 "
     }
    },
    {
@@ -1361,8 +1361,8 @@
     "name": "Lv.3 + TI.2 = 4단 선행 해금: 배너(TI.2) · HUD 'TI.2 선행'",
     "ok": true,
     "detail": {
-     "bt": "🔓 ✦ SKILL EVOLVE · 기술 진화 ✦ 4단 콤보 선행 해금 · 무기 TI.2TI.2 조작 · J 4연타 퀴즈로 강화한 무기가 4단을",
-     "steps": "연격 3단 4단 TI.2 선행 5단 🔒 LV.10 · TI.3"
+     "bt": "◇ ◆ SKILL EVOLVE · 기술 진화 ◆ 4단 콤보 선행 해금 · 무기 TI.2TI.2 조작 · J 4연타 퀴즈로 강화한 무기가 4단을 ",
+     "steps": "연격 3단 4단 TI.2 선행 5단 ▣ LV.10 · TI.3"
     }
    },
    {
@@ -1382,7 +1382,7 @@
     "name": "Lv.3 + TI.3 = 5단 선행 해금 · 실제 입력이 5단(질풍연참)까지",
     "ok": true,
     "detail": {
-     "bt5": "🔓 ✦ SKILL EVOLVE · 기술 진화 ✦ 5단 피니시 선행 해금 · 무기 TI.3TI.3 조작 · J 5연타 퀴즈로 강화한 무기가 5단",
+     "bt5": "◇ ◆ SKILL EVOLVE · 기술 진화 ◆ 5단 피니시 선행 해금 · 무기 TI.3TI.3 조작 · J 5연타 퀴즈로 강화한 무기가 5단을",
      "e5": {
       "steps": [
        1,
@@ -1477,8 +1477,8 @@
     "name": "실제 처치로 K.O. 가 오른다(봇 전투) · 엠블럼 숫자 = 누계(HUD 갱신 주기 6틱 안에 반영)",
     "ok": true,
     "detail": {
-     "ko": 79,
-     "dom": "79",
+     "ko": 70,
+     "dom": "70",
      "ticks": 22,
      "state": "PLAYING"
     }
@@ -1522,7 +1522,7 @@
      "title": "남북국 시대 — 발해",
      "sub": "696 영주 탈출 → 698 천문령 → 발해 건국 → 해동성국",
      "year": "696 ~ 698 ~ 926",
-     "tick": 10279
+     "tick": 9847
     }
    },
    {
@@ -1530,7 +1530,7 @@
     "ok": true,
     "detail": {
      "cy": 0.4,
-     "h": 108
+     "h": 109
     }
    },
    {
@@ -1543,7 +1543,7 @@
     "ok": true,
     "detail": {
      "pe": "none",
-     "hPct": 0.15
+     "hPct": 0.151
     }
    },
    {
@@ -1570,7 +1570,7 @@
      "title": "2막 · 당의 추격",
      "sub": "걸사비우가 쓰러졌다 — 흩어진 무리를 모아 천문령으로",
      "year": "697",
-     "tick": 10616
+     "tick": 10192
     }
    },
    {
@@ -1583,7 +1583,7 @@
      "title": "2막 · 1593. 1 평양성 탈환",
      "sub": "조선 · 명 연합군과 함께 성문을 넘어라",
      "year": "1593. 1",
-     "tick": 10775
+     "tick": 10370
     }
    },
    {
@@ -1596,7 +1596,7 @@
      "title": "호란과 양요",
      "sub": "정묘 · 병자호란 → 230년 뒤 병인 · 신미양요",
      "year": "1866. 9 ~ 1871. 4",
-     "tick": 10784
+     "tick": 10379
     }
    },
    {
@@ -1609,7 +1609,7 @@
      "title": "후삼국 통일",
      "sub": "[공-고-훤-신-일] 918 고려 건국에서 936 통일까지",
      "year": "927 ~ 936",
-     "tick": 10824
+     "tick": 10419
     }
    },
    {
@@ -1654,10 +1654,10 @@
     "detail": {
      "open": true,
      "cards": [
-      0,
-      3,
       1,
-      2
+      0,
+      2,
+      3
      ],
      "state": "SEAL_TRIAL"
     }
@@ -1702,9 +1702,9 @@
     "name": "서희 담판: 답 카드 3장이 DOM 버튼으로도 표시(글자 = 캔버스 카드와 같음)",
     "ok": true,
     "detail": [
-     "1. 땅을 드릴 테니 그만 돌아가 주세요.",
-     "2. 우리는 고구려를 이은 나라다!",
-     "3. 신라 땅만 있어도 충분합니다."
+     "1. 우리는 고구려를 이은 나라다!",
+     "2. 신라 땅만 있어도 충분합니다.",
+     "3. 땅을 드릴 테니 그만 돌아가 주세요."
     ]
    },
    {
@@ -1713,14 +1713,14 @@
     "detail": {
      "round": 0,
      "phase": "right",
-     "okAt": 1,
+     "okAt": 0,
      "wrong": 0,
      "cards": [
-      "땅을 드릴 테니 그만 돌아가 주세요.",
       "우리는 고구려를 이은 나라다!",
-      "신라 땅만 있어도 충분합니다."
+      "신라 땅만 있어도 충분합니다.",
+      "땅을 드릴 테니 그만 돌아가 주세요."
      ],
-     "frames": 73,
+     "frames": 74,
      "key": "mini_seohui"
     }
    },
@@ -1758,6 +1758,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 4020,
- "sec": 752.4
+ "responses": 4010,
+ "sec": 355.2
 }

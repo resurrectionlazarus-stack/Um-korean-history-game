@@ -25,7 +25,7 @@ await sec("김원봉 탄피 · 잔상", async () => {
   const s1 = P().stat, kw = P().kw;
   NUM.kwb = { alpha: kw.alpha, maxGhostAlpha: +maxA.toFixed(3), ghostSamples: seenG, caseW: kw.caseW, caseH: kw.caseH, caseDraw: s1.caseDraw - s0.caseDraw, glint: s1.glint - s0.glint, casesAfter: kw.cases };
   ck("잔상(달리기 · 점프 · 회피 · 교차 연사) 처음 불투명도 ≈ 0.70(전 0.42 ~ 0.62) · 실제 잔상에서 0.62 이상이 보인다", kw.alpha.run === 0.7 && kw.alpha.air === 0.7 && kw.alpha.cross === 0.7 && kw.alpha.dash >= 0.7 && maxA >= 0.62 && seenG > 20, NUM.kwb);
-  ck("황금 탄피 ×1.8(9 × 3.6 → 16.2 × 6.5) · 먹 외곽선 · 금빛 코어로 그려진다", kw.caseW === 16.2 && kw.caseH === 6.5 && NUM.kwb.caseDraw > 0, NUM.kwb);
+  ck("황금 탄피 [P5-L] 1/4(16.2 × 6.5 → 4.1 × 1.6) · 먹 외곽선 · 금빛 코어로 그려진다", kw.caseW === 4.1 && kw.caseH === 1.6 && NUM.kwb.caseDraw > 0, NUM.kwb);
   ck("탄피가 바닥에 튈 때 흰 글린트(튄 순간 2프레임)", NUM.kwb.glint > 0 && NUM.kwb.casesAfter === 0, NUM.kwb);
 });
 
@@ -92,7 +92,7 @@ await sec("신시 어셈블", async () => {
   NUM.sum = { strikes: S.strikes.map((s) => s.key + ":" + s.hp), gaps, total: S.shatter ? S.shatter.tick - tickT0 : null, end: p.end, minPct, pcts, protTicks: S.prot, guardBlock: S.guardBlock, teleMax, hero: S.hero, wpn: S.wpn, fx: S.fx, portal: S.portal, danbi: S.danbi, circle: S.circle, bubble: S.bubble, cp: S.cp, hud: S.hud, dmgHits: drops };
   ck("단비: 김원봉 뒤 공중 · 황금 수묵 마법진 · 말풍선(\"" + p.cfg.line.join(" ") + "\") · 짝꿍 단비는 그동안 숨김", S.danbi > 100 && S.circle > 100 && S.bubble > 60 && S.cp > 100, { danbi: S.danbi, circle: S.circle, bubble: S.bubble, cp: S.cp });
   ck("10영웅이 차례로 포탈에서 나와 일격(대사냥꾼 → … → 홍범도 · 8번 양헌수 · 어재연 동시)", S.strikes.length === 10 && S.strikes.map((s) => s.key).join() === keys.join() && S.hero.yangeo > 2 * 30 && S.portal > 300, NUM.sum);
-  ck("간격 0.65 ~ 0.75초(39 ~ 45틱) · 전체 약 8.5초(영웅 연출 끝 = " + p.end + "틱)", gaps.length === 9 && gaps.every((d) => d >= 39 && d <= 45) && p.end >= 495 && p.end <= 530, { gaps, end: p.end });
+  ck("간격 0.65 ~ 0.75초(39 ~ 45틱) · [P5-L] 영웅 컷인 0.52초(31틱) → 전체 약 8초(영웅 연출 끝 = " + p.end + "틱)", gaps.length === 9 && gaps.every((d) => d >= 39 && d <= 45) && p.end >= 470 && p.end <= 490, { gaps, end: p.end });
   ck("맨손 방지: 무기 분리 5명(대사냥꾼 · 해모수 · 양헌수 · 어재연 · 홍범도 — [P5-K] 척준경은 무기를 든 ult_cast 원화)은 T3 무기를 손에 쥐고 그려진다", ["hunter", "haemosu", "yang", "eo", "hong"].every((k) => S.wpn[k] > 20), S.wpn);
   ck("보스 체력은 일격마다 조금씩 15% 선까지만(소환으로 죽지 않음)", S.strikes.every((s, i) => s.alive && (i === 0 || s.hp < S.strikes[i - 1].hp)) && Math.abs(S.strikes[9].hp - 15) < 0.05 && minPct >= 14.99 && !dead, { pcts: S.strikes.map((s) => s.hp), minPct, dead });
   ck("연출 중 보스 무적(phaseInv) · 예고 0 · 주인공 무적(피격 0)", invOk && teleMax === 0 && protOk && NUM.sum.dmgHits === 0, { invOk, teleMax, protOk, hits: NUM.sum.dmgHits, guardBlock: S.guardBlock });

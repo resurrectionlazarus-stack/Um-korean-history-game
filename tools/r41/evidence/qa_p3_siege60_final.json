@@ -3,7 +3,7 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": true,
- "browser": "Chrome/158.0.8127.89",
+ "browser": "Chrome/158.0.8127.108",
  "result": {
   "pass": 6,
   "total": 6,
@@ -18,37 +18,37 @@
      "per10": [
       {
        "sec": 10,
-       "alive": 20,
-       "allies": 2,
-       "ko": 144,
-       "falls": 9
+       "alive": 21,
+       "allies": 1,
+       "ko": 152,
+       "falls": 7
       },
       {
        "sec": 20,
-       "alive": 17,
+       "alive": 23,
        "allies": 3,
-       "ko": 315,
-       "falls": 14
+       "ko": 338,
+       "falls": 11
       },
       {
        "sec": 30,
        "alive": 18,
-       "allies": 4,
-       "ko": 509,
-       "falls": 16
+       "allies": 0,
+       "ko": 551,
+       "falls": 20
       },
       {
        "sec": 40,
-       "alive": 12,
+       "alive": 23,
        "allies": 0,
-       "ko": 715,
+       "ko": 756,
        "falls": 20
       },
       {
        "sec": 50,
-       "alive": 13,
+       "alive": 19,
        "allies": 0,
-       "ko": 923,
+       "ko": 959,
        "falls": 20
       }
      ]
@@ -59,23 +59,23 @@
     "ok": true,
     "detail": {
      "maxAlive": 28,
-     "avgAlive": 18.43,
+     "avgAlive": 18.52,
      "emptyPct": 0.6,
-     "maxAttackers": 10,
-     "avgAttackers": 1.79
+     "maxAttackers": 9,
+     "avgAttackers": 1.56
     }
    },
    {
     "name": "60초 동안 K.O. 가 계속 오른다(무쌍)",
     "ok": true,
     "detail": {
-     "ko": 1124,
+     "ko": 1159,
      "per10": [
-      144,
-      315,
-      509,
-      715,
-      923
+      152,
+      338,
+      551,
+      756,
+      959
      ]
     }
    },
@@ -85,14 +85,14 @@
     "detail": {
      "hits": 60,
      "by": {
-      "melee": 41,
-      "shot": 19
+      "melee": 45,
+      "shot": 15
      },
      "falls": 20,
      "needFalls": 1,
-     "kbTicks": 438,
+     "kbTicks": 450,
      "maxAlliesAtOnce": 8,
-     "maxDownAtOnce": 7,
+     "maxDownAtOnce": 8,
      "spawned": 20
     }
    },
@@ -105,11 +105,11 @@
      "n": 3,
      "siegeLog": [
       {
-       "tick": 3656,
+       "tick": 3653,
        "t": 3600,
        "falls": 20,
        "hits": 60,
-       "ko": 1146,
+       "ko": 1175,
        "alive": 26,
        "maxAlive": 28
       }
@@ -135,13 +135,13 @@
    "ticks": 3528,
    "samples": 3528,
    "maxAlive": 28,
-   "avgAlive": 18.43,
-   "maxAttackers": 10,
-   "avgAttackers": 1.79,
+   "avgAlive": 18.52,
+   "maxAttackers": 9,
+   "avgAttackers": 1.56,
    "emptyPct": 0.6,
    "battleTicks": 3528,
-   "battleAvgAlive": 18.43,
-   "battleAvgAttackers": 1.79
+   "battleAvgAlive": 18.52,
+   "battleAvgAttackers": 1.56
   }
  },
  "pageErrors": [],
@@ -149,6 +149,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 301,
- "sec": 213.3
+ "responses": 302,
+ "sec": 128.5
 }

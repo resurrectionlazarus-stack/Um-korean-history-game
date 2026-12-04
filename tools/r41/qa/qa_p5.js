@@ -445,7 +445,7 @@ const sameDx = (got, want) => !!got && Object.keys(want).every((p) => got[p] ===
   const a = await press(4);
   ck("Lv.1 · TI.1 = 3단: J 4연타가 1-2-3-1(4단 없음)", B5().combo.max === 3 && a.steps.join() === "1,2,3,1" && a.rush === 0, { combo: B5().combo, a });
   await T.frames(8);
-  ck("HUD 단수 표시: 3단 열림 · 4단 🔒 LV.6 · TI.2 · 5단 🔒 LV.10 · TI.3", !!dom("hud-combo-steps") && dom("hud-combo-steps").dataset.max === "3" && /4단 🔒 LV\.6 · TI\.2/.test(txt("hud-combo-steps")) && /5단 🔒 LV\.10 · TI\.3/.test(txt("hud-combo-steps")) && dom("pad-combo-pips").dataset.max === "3", { steps: txt("hud-combo-steps"), pips: dom("pad-combo-pips") && dom("pad-combo-pips").dataset.max });
+  ck("HUD 단수 표시: 3단 열림 · 4단 🔒 LV.6 · TI.2 · 5단 🔒 LV.10 · TI.3", !!dom("hud-combo-steps") && dom("hud-combo-steps").dataset.max === "3" && /4단 \S LV\.6 · TI\.2/.test(txt("hud-combo-steps")) && /5단 \S LV\.10 · TI\.3/.test(txt("hud-combo-steps")) && dom("pad-combo-pips").dataset.max === "3", { steps: txt("hud-combo-steps"), pips: dom("pad-combo-pips") && dom("pad-combo-pips").dataset.max });
   // 레벨업으로 Lv.6 도달 → 4단 해금 배너
   st.level = 5; await T.ticks(8);
   const lg0 = (g.skillUnlockLog || []).length;

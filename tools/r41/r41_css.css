@@ -270,3 +270,44 @@
   /* 부활 시험 · 광복 결과 바탕(정적 CSS 에 없던 Tailwind 이름 — P5-K 에서 직접) */
   .bg-slate-950\/92{background-color:rgba(2,6,23,.92)}
   .bg-slate-950\/94{background-color:rgba(2,6,23,.94)}
+  /* [R41 P5] P5-L 아이폰 가로 — 일시정지 / 음소거 = 캡슐 바로 오른쪽 틈(캡슐 · K.O. 패널과 겹침 없음) · 캡슐 최대 30vw · 보스 체력바 = 패드 사이(r41lBossPos) · '막기' = 돌진 바로 위 고정 */
+  [data-r41mob="1"] [data-testid="top-header"]{clip-path:none!important;overflow:visible!important;max-width:min(30vw,280px)!important}
+  [data-r41mob="1"] [data-r41k-ctl]{position:absolute!important;top:50%!important;left:calc(100% + 8px)!important;right:auto!important;transform:translateY(-50%);margin:0!important;z-index:46;display:flex;gap:5px}
+  [data-r41mob="1"] [data-r41k-ctl] button:not([data-r41j-dev]){width:28px;height:28px;padding:0!important;display:grid!important;place-items:center;border-radius:9px!important;border:1px solid rgba(251,191,36,.55)!important;background:rgba(8,6,10,.84)!important;color:#fde68a!important}
+  [data-r41mob="1"] .r41k-zn{max-width:7.5em}
+  [data-r41mob="1"] [data-testid="pad-items"]{position:relative}
+  [data-r41mob="1"] [data-testid="pad-items"]>[data-r41l-guard]{grid-column:9/span 4!important;grid-row:1!important}
+  [data-r41mob="1"] [data-testid="pad-items"]>button:not([data-r41l-guard]){grid-row:1!important}
+  [data-r41mob="1"] [data-testid="buff-chips"]{position:absolute!important;left:0;right:0;bottom:calc(100% + 4px)}
+  /* 단색 루비 하트(OS 컬러 이모지 ♥ 대신) · 붉은 낙관 [史] · 금빛 ◆ */
+  .r41l-ht{display:inline-block;width:.86em;height:.78em;margin:0 .05em;vertical-align:-.04em;background:linear-gradient(180deg,#fda4af 0%,#e11d48 46%,#881337 100%);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'><path d='M10 18 1.7 9.6A5.1 5.1 0 0 1 10 2.8a5.1 5.1 0 0 1 8.3 6.8z'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'><path d='M10 18 1.7 9.6A5.1 5.1 0 0 1 10 2.8a5.1 5.1 0 0 1 8.3 6.8z'/></svg>") center/contain no-repeat}
+  i .r41l-ht,.r41k-hp i .r41l-ht{background:#334155}
+  .r41l-shi{display:inline-grid;place-items:center;width:1.4em;height:1.4em;margin-right:.35em;vertical-align:-.2em;background:#9f1239;color:#fff7ed;font:900 .8em/1 'Nanum Myeongjo','Noto Serif KR','Batang',serif;font-style:normal;border:1px solid #fca5a5;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);transform:rotate(-4deg)}
+  .r41l-dia{color:#f6c453;font-size:.86em;margin-right:.12em;font-style:normal}
+  /* 성물 슬롯(단비 옆 · 화면 24×24 금테 — 왼쪽 영웅 패널이 0.78배로 줄어 그려지므로 31px) — 계열 패시브 발동 때 깜박 */
+  .r41l-slots{display:flex;gap:3px;margin-top:3px;flex-wrap:nowrap;pointer-events:auto}
+  .r41l-slot{flex:none;width:31px;height:31px;display:grid;place-items:center;background:radial-gradient(circle,#2a1a08 0%,#0e0905 80%);border:1px solid #c9a24a;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(246,196,83,.35)}
+  .r41l-slot img{width:27px;height:27px;object-fit:contain}
+  .r41l-slot[data-fam="seal"]{border-color:#f87171}
+  .r41l-fl{animation:r41lfl .6s ease-out 1}
+  @keyframes r41lfl{0%{box-shadow:0 0 0 2px #fde68a,0 3px 0 3px #fbbf24;transform:scale(1.3)}100%{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(246,196,83,.35);transform:scale(1)}}
+  /* 일시정지 '획득한 성물함' */
+  .r41l-box{margin-top:10px;text-align:left;border:1px solid #c9a24a;background:rgba(14,9,4,.82);padding:8px 10px}
+  .r41l-box-h{font:900 12px/1.4 'Nanum Myeongjo','Noto Serif KR',serif;color:#fde68a;margin-bottom:6px;display:flex;align-items:center}
+  .r41l-box-h b{margin-left:4px;color:#fff}
+  .r41l-box-l{max-height:34vh;overflow-y:auto;display:grid;gap:6px}
+  .r41l-row{display:flex;gap:8px;align-items:flex-start}
+  .r41l-row .r41l-slot{width:30px;height:30px}
+  .r41l-end .r41l-slot{width:24px;height:24px}
+  .r41l-end .r41l-slot img{width:20px;height:20px}
+  .r41l-row .r41l-slot img{width:26px;height:26px}
+  .r41l-txt{min-width:0;flex:1}
+  .r41l-nm{font:900 11px/1.35 system-ui,sans-serif;color:#fff7d6}
+  .r41l-nm i{font-style:normal;font-size:10px}
+  .r41l-note{font:700 10px/1.4 system-ui,sans-serif;color:#cbd5e1}
+  .r41l-eff{font:800 10px/1.4 system-ui,sans-serif;color:#fbbf24}
+  /* 광복 결과: 금빛 성물 한 줄 */
+  .r41l-end{display:flex;align-items:center;gap:6px;padding:4px 0 2px;border-top:1px dashed rgba(201,162,74,.5);margin-top:2px}
+  .r41l-end-h{flex:none;color:#fbbf24;font-weight:900;font-size:10px}
+  .r41l-end-l{display:flex;flex-wrap:wrap;gap:3px}
+  @media (max-height:450px){[data-r41j-pause] .r41l-box-l{max-height:30vh}}
