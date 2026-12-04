@@ -21,7 +21,7 @@
      "caseW": 16.2,
      "caseH": 6.5,
      "caseDraw": 933,
-     "glint": 43,
+     "glint": 46,
      "casesAfter": 0
     }
    },
@@ -40,7 +40,7 @@
      "caseW": 16.2,
      "caseH": 6.5,
      "caseDraw": 933,
-     "glint": 43,
+     "glint": 46,
      "casesAfter": 0
     }
    },
@@ -59,7 +59,7 @@
      "caseW": 16.2,
      "caseH": 6.5,
      "caseDraw": 933,
-     "glint": 43,
+     "glint": 46,
      "casesAfter": 0
     }
    },
@@ -103,7 +103,7 @@
      "floorPct": 22,
      "dmgK": 0.15000000000000002,
      "barrier": 1,
-     "hitDrop": 403
+     "hitDrop": 401
     }
    },
    {
@@ -116,7 +116,7 @@
      "floorPct": 22,
      "dmgK": 0.15000000000000002,
      "barrier": 1,
-     "hitDrop": 403
+     "hitDrop": 401
     }
    },
    {
@@ -124,9 +124,9 @@
     "ok": true,
     "detail": {
      "why": "hold",
-     "tick": 746,
+     "tick": 750,
      "bt": 360,
-     "hp": 26.69
+     "hp": 26.68
     }
    },
    {
@@ -144,13 +144,13 @@
     "ok": true,
     "detail": {
      "strikes": [
-      "hunter:25.53",
-      "haemosu:24.36",
-      "yusin:23.19",
-      "joyeong:22.02",
-      "wanggeon:20.85",
-      "cheok:19.68",
-      "gwonyul:18.51",
+      "hunter:25.51",
+      "haemosu:24.34",
+      "yusin:23.17",
+      "joyeong:22.01",
+      "wanggeon:20.84",
+      "cheok:19.67",
+      "gwonyul:18.5",
       "yangeo:17.34",
       "jeon:16.17",
       "hong:15"
@@ -170,13 +170,13 @@
      "end": 513,
      "minPct": 15,
      "pcts": [
-      25.53,
-      24.36,
-      23.19,
-      22.02,
-      20.85,
-      19.68,
-      18.51,
+      25.51,
+      24.34,
+      23.17,
+      22.01,
+      20.84,
+      19.67,
+      18.5,
       17.34,
       16.17,
       15
@@ -260,13 +260,13 @@
     "ok": true,
     "detail": {
      "pcts": [
-      25.53,
-      24.36,
-      23.19,
-      22.02,
-      20.85,
-      19.68,
-      18.51,
+      25.51,
+      24.34,
+      23.17,
+      22.01,
+      20.84,
+      19.67,
+      18.5,
       17.34,
       16.17,
       15
@@ -291,7 +291,7 @@
     "ok": true,
     "detail": {
      "sh": {
-      "tick": 1215,
+      "tick": 1219,
       "hp": 15,
       "alive": true,
       "ult": 100,
@@ -313,7 +313,7 @@
     "ok": true,
     "detail": {
      "sh": {
-      "tick": 1215,
+      "tick": 1219,
       "hp": 15,
       "alive": true,
       "ult": 100,
@@ -372,7 +372,7 @@
     "name": "대그로기 중 주인공 공격이 들어간다(받는 피해 ×1.5)",
     "ok": true,
     "detail": {
-     "drop": 13017,
+     "drop": 12283,
      "dmgK": 1.5,
      "killed": true,
      "cache": {
@@ -386,7 +386,7 @@
     "name": "마지막 일격은 주인공이 — 주인공 공격으로 격파(시험 / 격파 연출로)",
     "ok": true,
     "detail": {
-     "drop": 13017,
+     "drop": 12283,
      "dmgK": 1.5,
      "killed": true,
      "cache": {
@@ -484,7 +484,7 @@
      "st": "summon",
      "trig": {
       "why": "hp",
-      "tick": 1488,
+      "tick": 1493,
       "bt": 69,
       "hp": 22
      }
@@ -504,7 +504,7 @@
     "caseW": 16.2,
     "caseH": 6.5,
     "caseDraw": 933,
-    "glint": 43,
+    "glint": 46,
     "casesAfter": 0
    },
    "scope": {
@@ -561,23 +561,23 @@
     "floorPct": 22,
     "dmgK": 0.15000000000000002,
     "barrier": 1,
-    "hitDrop": 403
+    "hitDrop": 401
    },
    "trig": {
     "why": "hold",
-    "tick": 746,
+    "tick": 750,
     "bt": 360,
-    "hp": 26.69
+    "hp": 26.68
    },
    "sum": {
     "strikes": [
-     "hunter:25.53",
-     "haemosu:24.36",
-     "yusin:23.19",
-     "joyeong:22.02",
-     "wanggeon:20.85",
-     "cheok:19.68",
-     "gwonyul:18.51",
+     "hunter:25.51",
+     "haemosu:24.34",
+     "yusin:23.17",
+     "joyeong:22.01",
+     "wanggeon:20.84",
+     "cheok:19.67",
+     "gwonyul:18.5",
      "yangeo:17.34",
      "jeon:16.17",
      "hong:15"
@@ -597,13 +597,13 @@
     "end": 513,
     "minPct": 15,
     "pcts": [
-     25.53,
-     24.36,
-     23.19,
-     22.02,
-     20.85,
-     19.68,
-     18.51,
+     25.51,
+     24.34,
+     23.17,
+     22.01,
+     20.84,
+     19.67,
+     18.5,
      17.34,
      16.17,
      15
@@ -653,7 +653,7 @@
    },
    "shatter": {
     "sh": {
-     "tick": 1215,
+     "tick": 1219,
      "hp": 15,
      "alive": true,
      "ult": 100,
@@ -670,7 +670,7 @@
     "shards": 1
    },
    "last": {
-    "drop": 13017,
+    "drop": 12283,
     "dmgK": 1.5,
     "killed": true,
     "cache": {
@@ -751,7 +751,7 @@
     "st": "summon",
     "trig": {
      "why": "hp",
-     "tick": 1488,
+     "tick": 1493,
      "bt": 69,
      "hp": 22
     }
@@ -764,5 +764,5 @@
  "failedRequests": [],
  "http4xx": [],
  "responses": 436,
- "sec": 66.2
+ "sec": 42.9
 }

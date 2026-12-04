@@ -318,7 +318,7 @@ await run("st9", async () => {
   ck("ST.9 동학: 화면 번호 9 · UI 표기 「우금치」(우금티 없음)", I.no === 9 && /우금치/.test(txt) && !/우금티/.test(txt), { no: I.no, zones: I.zones, bad: sweep(txt, /우금티/g).slice(0, 4) });
   await T.engage(3); park();
   await T.ticks(30);
-  ck("ST.9 우금치: 개틀링 진지 2 + 농민군 돌격 준비", g.enemies.filter((e) => e.unit === "GATLING").length === 2 && !!g.r41nong, { gat: g.enemies.filter((e) => e.unit === "GATLING").length, nong: D.r41nong() });
+  ck("ST.9 우금치: 개틀링 진지 3(P5-J · Z 위 · 가운데 · 아래) + 농민군 돌격 준비", g.enemies.filter((e) => e.unit === "GATLING").length === 3 && !!g.r41nong, { gat: g.enemies.filter((e) => e.unit === "GATLING").length, nong: D.r41nong() });
   // 농민군 돌격 웨이브(왼쪽에서 5~6명씩)
   const says = new Set(); let flips = 0, rapid = 0, lean = 0, run2 = 0, moved = 0; const lastFace = new Map(), lastFlip = new Map();
   const sm = await Q.sample(900, (gg) => { for (const e of gg.r40ents || []) { if (e.kind41 !== "nong" || !e.r41) continue; if (e.sayT > 0 && e.say) says.add(e.say); const f0 = lastFace.get(e); if (f0 !== undefined && f0 !== e.face) { flips++; if (gg.tick - (lastFlip.get(e) || -999) < 12) rapid++; lastFlip.set(e, gg.tick); } lastFace.set(e, e.face); if (e.mv > 0 && !(e.hurt > 0)) { moved++; if (e.rot > 0) lean++; } if (e.pose === "run2") run2++; } }); // 달리는 틱(피격으로 젖혀진 틱 제외)

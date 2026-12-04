@@ -594,3 +594,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_i(B)
+    # P5-J(아이폰 가로 실기 피드백 — 모바일 상단 바 · 터치 용어 · 소형 토스트 · 퀴즈 2열 · 성물 스테이지 매핑 · 합성음 대체 · 활 · 불 · 화살 · 500 K.O. · 엔딩 +10초 · 밸런스 · 대조영) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5j.py
+    spec = importlib.util.spec_from_file_location("r41_p5j", os.path.join(HERE, "r41_p5j.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_j(B)

@@ -370,6 +370,57 @@
   .r40-cap[data-testid="cinema-cap"],[data-r41ui] .r40-cap[data-testid="cinema-cap"]{word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;white-space:pre-line;line-height:1.6}
   /* [R41 P5] P5-H 최종 엔딩 · 감사(fin41) — 자막 상자를 숨기고 캔버스 하단 세이프존의 명조 타이포만(줄은 띄어쓰기에서만 = keep-all) */
   [data-testid="cinema"][data-fin41="1"] [data-testid="cinema-cap"]{display:none}
+  /* [R41 P5] P5-J 아이폰 가로(Safari) — 모바일 상단 바(data-r41mob: 터치 · 낮은 가로 화면): 스테이지 · 이름 · 지금 전투 · 하트만(SCORE · HI · 격파 · DEV 는 일시정지 창) */
+  [data-r41mob="1"] [data-r41j-row="score"],[data-r41mob="1"] [data-testid="timeline-bar"],[data-r41mob="1"] [data-r41j-dev]{display:none!important}
+  [data-r41mob="1"] [data-testid="top-header"]{width:min(540px,64vw)!important;padding-top:3px;padding-bottom:3px}
+  .r41j-zone{min-width:0;max-width:46%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fecaca;font-size:10px}
+  .r41j-hp{flex:none;color:#fb7185;letter-spacing:-.05em;font-size:11px}
+  .r41j-hp i{font-style:normal;color:#334155}
+  .r41j-pstat{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px 11px;margin-top:10px;padding:6px 8px;border:1px solid #334155;border-radius:12px;background:rgba(2,6,23,.6);font:900 10px/1.25 system-ui,sans-serif;color:#94a3b8;font-variant-numeric:tabular-nums}
+  .r41j-pstat b{color:#fff}
+  .r41j-pstat .r41j-hi{color:#fcd34d}
+  .r41j-pstat .r41j-kill{color:#7dd3fc}
+  .r41j-pdev{font:900 9px/1 system-ui,sans-serif;padding:3px 6px;border-radius:6px;border:1px solid #334155;color:#64748b;background:transparent}
+  .r41j-pdev.r41j-on{background:#c026d3;color:#fff;border-color:#f0abfc}
+  [data-r41j-pause]{max-height:94vh;max-height:94dvh;overflow-y:auto}
+  /* 터치 기기: 패드 버튼의 키보드 글자(J · K · L · E · I · U) 숨김 — 문구 속 키 표기는 r41jK 가 터치 용어로 바꾼다 */
+  [data-r41touch="1"] .hidden.sm\:block,[data-r41touch="1"] .hidden.sm\:inline{display:none!important}
+  /* 해금 알림 · 유물 / 기술 배너: 모바일에선 상단 12 ~ 16% 의 작은 토스트(약 58% · 1.3초) */
+  [data-r41mob="1"] .r24-bn{top:13%!important;transform-origin:50% 0;animation:r41jbnin .3s cubic-bezier(.18,1.35,.4,1) both,r41jbnout .28s ease-in 1.02s forwards}
+  [data-r41mob="1"] .r24-bn.r24-sk[data-r41j2="1"]{top:calc(13% + 58px)!important}
+  [data-r41mob="1"] .r24-bn::after{animation-duration:.7s;animation-delay:.15s}
+  @keyframes r41jbnin{0%{opacity:0;transform:translate(-50%,-10px) scale(.5)}100%{opacity:1;transform:translate(-50%,0) scale(.58)}}
+  @keyframes r41jbnout{to{opacity:0;transform:translate(-50%,-8px) scale(.56)}}
+  [data-r41mob="1"] .r41-call-unlock{top:13%;gap:3px;padding:7px 0 8px;transform-origin:50% 0;animation:r41jcall 1.3s cubic-bezier(.2,.8,.2,1) both}
+  [data-r41mob="1"] .r24-bn.r24-sk:has(~ [data-testid="unlock-callout"]){display:none} /* 같은 해금을 알리는 기술 배너는 토스트와 겹치지 않게 */
+  [data-r41mob="1"] .r41-call-unlock .r41-call-ink{animation-duration:1.3s}
+  @keyframes r41jcall{0%{opacity:0;transform:translateY(-6px) scale(.66)}12%{opacity:1;transform:translateY(0) scale(.58)}76%{opacity:1;transform:translateY(0) scale(.58)}100%{opacity:0;transform:translateY(-8px) scale(.56)}}
+  /* 퀴즈: 94dvh 안에서 스크롤 · 높이 450 이하(아이폰 가로)는 4지선다 2열 + 촘촘한 여백 · 셸 100dvh */
+  .max-h-\[94dvh\]{max-height:94vh;max-height:94dvh}
+  /* 전설 시험 · 부처님 시험 · 균열 시험(①~④ 4지선다)도 같은 창 규칙: 94dvh 안 스크롤(손가락 스크롤 허용) · 낮은 화면 2열 */
+  [data-testid="legend-trial"]>div,[data-testid="buddha-trial"]>div,[data-testid="crack-trial"]>div{max-height:94vh;max-height:94dvh;overflow-y:auto}
+  #root [data-testid$="-trial"]>div,#root [data-testid$="-trial"]>div *{touch-action:pan-x pan-y!important}
+  .min-h-screen{min-height:100vh;min-height:100dvh}
+  @media (max-height:450px){
+    [data-r41j-quiz]{padding:6px!important}
+    [data-r41j-quiz] [data-testid="quiz-box"]{max-width:min(760px,96vw);border-radius:16px}
+    .r41j-qopts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+    .r41j-qopts>button{padding:7px 9px!important;gap:7px!important;border-radius:12px!important}
+    .r41j-qopts>button>span:first-child{width:22px;height:22px;font-size:12px;border-radius:8px}
+    [data-r41j-quiz] [data-testid="quiz-box"] .p-4{padding:7px 10px}
+    [data-r41j-quiz] [data-testid="quiz-box"] .py-3{padding-top:5px;padding-bottom:5px}
+    [data-r41j-quiz] [data-testid="quiz-box"] .p-3\.5{padding:7px 9px}
+    [data-r41j-quiz] [data-testid="quiz-box"] .space-y-3>:not([hidden])~:not([hidden]){margin-top:6px}
+    [data-r41j-quiz] [data-testid="quiz-box"] .space-y-2>:not([hidden])~:not([hidden]){margin-top:3px}
+    [data-r41j-pause]{padding:12px!important}
+    [data-testid="legend-trial"],[data-testid="buddha-trial"],[data-testid="crack-trial"]{padding:6px!important}
+    [data-testid="legend-trial"]>div,[data-testid="buddha-trial"]>div,[data-testid="crack-trial"]>div{max-width:min(760px,96vw);border-radius:16px}
+    [data-testid$="-trial"] .grid.gap-1\.5{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+    [data-testid$="-trial"] .p-4{padding:7px 10px}
+    [data-testid$="-trial"] .py-3{padding-top:5px;padding-bottom:5px}
+    [data-testid$="-trial"] .p-3{padding:6px 8px}
+    [data-testid$="-trial"] .space-y-3>:not([hidden])~:not([hidden]){margin-top:6px}
+  }
 </style>
 <script id="ios-zoom-v2">
   ["gesturestart", "gesturechange", "gestureend"].forEach(function (ev) {
@@ -4591,9 +4642,9 @@
     6: { x: r38MapX(1640), obj: "brick", objName: "\uACBD\uC131 \uBCBD\uB3CC \uB2F4\uC7A5", relic: "\uD55C\uAD6D\uAD11\uBCF5\uAD70 \uC11C\uBA85 \uD0DC\uADF9\uAE30", icon: "\u{1F1F0}\u{1F1F7}", note: "\uAD11\uBCF5\uAD70 \uB300\uC6D0\uB4E4\uC774 \uC774\uB984\uC744 \uC801\uC5B4 \uB123\uC740 \uD0DC\uADF9\uAE30" }
   };
   var makeRelicObject = (era) => {
-    const R = RELIC_ROOMS[era];
+    const R = r41jRoom({ era, st: R39_CUR_STAGE }); // [R41 P5] P5-J 스테이지(내부 id)별 사당
     if (!R) return null;
-    return { era, x: R.x, z: 360, hits: 0, broken: false, shake: 0, cd: 0, brokenT: 0 };
+    return { era, st: R39_CUR_STAGE, x: R.x, z: 360, hits: 0, broken: false, shake: 0, cd: 0, brokenT: 0 };
   };
   var poly2 = (x, pts, fill, stroke = "#120e1a") => {
     x.beginPath();
@@ -4671,7 +4722,7 @@
   }
   function drawRelicObject(ctx, ro, tick) {
     if (!ro) return;
-    const R = RELIC_ROOMS[ro.era];
+    const R = r41jRoom(ro); /* [R41 P5] P5-J */
     ctx.save();
     ctx.translate(ro.x, ro.z);
     if (ro.broken) {
@@ -6261,6 +6312,7 @@
     const R = man && man.r41, files = man && man.files || {};
     if (!R) return;
     if (R.sync) for (const k of Object.keys(R.sync)) R41_SYNC[k] = Object.assign({}, R41_SYNC[k], R.sync[k]);
+    if (typeof r41jSyncFix === "function") r41jSyncFix(); // [R41 P5] P5-J 대조영 amp 9 → 6
     if (R.spec) for (const k of Object.keys(R.spec)) if (ACTOR_SPEC[k]) { ACTOR_SPEC[k].anchorX = R.spec[k].anchorX; ACTOR_SPEC[k].topY = R.spec[k].topY; }
     // 1시대 곰: 새 원화(era1_bear)가 오면 옛 era1_bear_mob 은 읽지 않는다
     if (files["assets/mob/era1_bear_idle.webp"]) { MOB_SPEC.bear_mob = Object.assign({}, MOB_SPEC.bear_mob, { skip: true }); MOB_SPEC.bear = { era: 1, role: "BEAR", h: 80, toned: true }; }
@@ -6345,14 +6397,14 @@
   var r41PropPath = (name) => "assets/prop/" + name + ".webp";
   var r41CrateImg = (cr, era) => r41Img(r41PropPath(R41_PROP.crate[era === 1 && cr.type === 1 && cr.x >= SEOKJANGRI_NEO_X ? 3 : cr.type] || R41_PROP.crate[0]));
   var r41PickImg = (pk) => pk.type === "MEAT" ? r41Img(r41PropPath("pickup_meat")) : pk.type === "GEM" ? r41Img(r41PropPath("pickup_gem")) : null;
-  var r41RelicObjImg = (ro) => r41Img(r41PropPath(ro.broken ? "relic_obj_broken" : R41_PROP.relic[ro.era] || R41_PROP.relic[1]));
+  var r41RelicObjImg = (ro) => r41Img(r41PropPath(ro.broken ? "relic_obj_broken" : R41_PROP.relic[r41jObjEra(ro)] || R41_PROP.relic[1]));
   var R41_PROPDRAW = { crate: 0, pick: 0, relic: 0 };
   var R41_RO = { v: null }; // 이번 프레임에 보이는 유적 오브젝트(몸 뒤 층이 원화로 그린다)
   // 스테이지에 들어갈 때 그 스테이지가 쓸 낱장을 미리 받아 둔다
   var r41WarmStage = (stage) => {
     const L = ["prop_crate_wood", "prop_crate_jar", "prop_barrel_fire", "prop_crate_comb", "pickup_meat", "pickup_gem", "relic_obj_broken"].map(r41PropPath);
     const S = R39_STAGES[stage];
-    if (S && R41_PROP.relic[S.era]) L.push(r41PropPath(R41_PROP.relic[S.era]));
+    const oe41 = S && r41jObjEra({ era: S.era, st: stage }); /* [R41 P5] P5-J */ if (oe41 && R41_PROP.relic[oe41]) L.push(r41PropPath(R41_PROP.relic[oe41]));
     if (R41_CUTIN[stage]) L.push("assets/fx/r41_cutin_" + R41_CUTIN[stage] + ".webp");
     const B = R41_BOSSIN[stage];
     if (B) for (const k of Object.keys(B)) L.push("assets/fx/r41_bossin_" + B[k] + ".webp");
@@ -6399,7 +6451,7 @@
     const L = r39MidQuizList0(era);
     const W = R41_WEAPON_REWARD[R39_CUR_STAGE];
     if (!W || !L) return L;
-    return L.map((q, i) => W[i] && RELIC_ARTS[W[i]] && r41Has("assets/relic/" + W[i] + ".webp") && q.upgradeReward ? Object.assign({}, q, { upgradeReward: Object.assign({}, q.upgradeReward, { relic: W[i], weaponLabel: RELIC_ARTS[W[i]].name }) }) : q);
+    return L.map((q, i) => W[i] && RELIC_ARTS[W[i]] && r41Has("assets/relic/" + r41jImg(W[i]) + ".webp") && q.upgradeReward ? Object.assign({}, q, { upgradeReward: Object.assign({}, q.upgradeReward, { relic: W[i], weaponLabel: RELIC_ARTS[W[i]].name }) }) : q);
   };
   var preloadRelicIcons0 = preloadRelicIcons;
   preloadRelicIcons = (era) => {
@@ -7721,6 +7773,377 @@
     }
     c.restore();
   };
+
+  // ═══════════ [R41 P5] P5-J 아이폰 가로(Safari) 실기 피드백 — 모듈 범위 ═══════════
+  //  ① 모바일 상단 바 · 키보드 표기 → 터치 용어 · 해금 알림 소형 토스트 · 퀴즈 2열(R41J_TOUCH · r41jK · r41jMs)
+  //  ② 성물 · 유물 스테이지 매핑(내부 스테이지 id 1:1 — 들판 사당 · 전설 성물 · 무기 보상 · 그림 별칭)
+  //  ③ 소리: 합성음(오실레이터) 발동 계측 R41J_SYN · 녹음 대체표 R41J_SND · 합성 징글 대체 · 활 당김 / 발사 분리 · 불 루프
+  //  ④ 이성계 화살(c40Arrow) · 500 K.O. 대형 깃발 · 엔딩 +10초 · ST.7 / 우금치 밸런스 · 대조영 달리기 보정
+  var R41J_Q = (k) => { try { return new URLSearchParams(location.search).get(k); } catch (e) { return null; } };
+  var R41J_STAT = { keys: 0, toast: 0, hdr: 0 };
+
+  // ── ① 터치 감지: pointer: coarse · (터치 점 + hover 없음) · ?touch=1 / 0(검증용)
+  var R41J_TOUCH = { on: false, why: "" };
+  var R41J_MOBILE = { on: false };
+  var r41jTouchDetect = () => {
+    let on = false, why = "";
+    try {
+      const q = R41J_Q("touch");
+      if (q === "1") { on = true; why = "query"; }
+      else if (q === "0") why = "query0";
+      else if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) { on = true; why = "coarse"; }
+      else if ((navigator.maxTouchPoints || 0) > 0 && window.matchMedia && window.matchMedia("(hover: none)").matches) { on = true; why = "touch"; }
+    } catch (e) {}
+    R41J_TOUCH.on = on; R41J_TOUCH.why = why;
+    return on;
+  };
+  r41jTouchDetect();
+  // 모바일 상단 바 = 터치 기기 또는 폭 좁은 가로 화면(높이 450 이하 · 폭 960 이하)
+  var r41jMob = (layout) => R41J_TOUCH.on || !!(layout && layout.wide && typeof window !== "undefined" && window.innerHeight <= 450 && window.innerWidth <= 960);
+  // 키보드 키 → 터치 용어(총기 주인공은 패드 이름 그대로)
+  var R41J_KEYRE = (() => { try { return new RegExp("(?<![A-Za-z0-9.])(WASD|J|K|L|E|C|U|F|I|V|Z|X|P|Space|Shift|ESC|Esc|Enter)(?![A-Za-z0-9.])", "g"); } catch (e) { return /\b(WASD|J|K|L|E|C|U|F|I|V|Z|X|P|Space|Shift|ESC|Esc|Enter)\b(?!\.)/g; } })();
+  var r41jKeyWord = (k) => {
+    const gk = typeof r41Gun === "function" ? r41Gun() : null, P = gk && R41_PAD[gk];
+    if (k === "J" || k === "Space") return P ? P[0] : "공격";
+    if (k === "K" || k === "Z") return P ? P[1] : "돌진";
+    if (k === "L" || k === "X") return P ? P[2] : "어퍼";
+    if (k === "E" || k === "Shift") return "막기";
+    if (k === "C") return "점프";
+    if (k === "U" || k === "F") return "각성";
+    if (k === "I" || k === "V") return "아이템";
+    if (k === "Enter") return "터치";
+    if (k === "WASD") return "이동 패드";
+    return "일시정지";
+  };
+  var r41jK = (s) => {
+    if (!R41J_TOUCH.on || typeof s !== "string" || !s) return s;
+    let t = s.replace(/\s*\((?:스페이스|Space)[^)]*\)/g, "").replace(/\s?\((?:[JKLECUIFVZX]|Space|Shift|ESC|Esc)(?:\s*·\s*(?:[JKLECUIFVZX]|Space|Shift))*\)/g, "");
+    t = t.replace(/\s*·\s*(?:스페이스|Space|Enter|ESC|Esc)(?=\s*(?:·|=|\/|$))/g, ""); // 「터치 · 스페이스 · Enter」 → 「터치」
+    t = t.replace(R41J_KEYRE, (m, k) => r41jKeyWord(k));
+    t = t.replace(/([가-힣]+)(?: · \1)+/g, "$1");
+    if (t !== s) R41J_STAT.keys++;
+    return t;
+  };
+  // 잡기 안내(보호 구간 drawHeroEnt 안의 캔버스 글자): 터치 기기에서 그 한 줄만 터치 용어로 바꿔 그린다
+  var R41J_GRAB = { src: "J 무릎치기 · ←/→+J 던지기", out: null, n: 0 };
+  (() => {
+    try {
+      const P = CanvasRenderingContext2D.prototype, f0 = P.fillText, s0 = P.strokeText;
+      const sw = (t) => { if (t !== R41J_GRAB.src || !R41J_TOUCH.on) return t; R41J_GRAB.n++; return R41J_GRAB.out || (R41J_GRAB.out = r41jK(t)); };
+      P.fillText = function (t, x, y, m) { return arguments.length > 3 ? f0.call(this, sw(t), x, y, m) : f0.call(this, sw(t), x, y); };
+      P.strokeText = function (t, x, y, m) { return arguments.length > 3 ? s0.call(this, sw(t), x, y, m) : s0.call(this, sw(t), x, y); };
+    } catch (e) {}
+  })();
+  // 해금 알림 · 유물 / 기술 배너 = 모바일에서 1.3초 소형 토스트(위치 · 크기는 r41_css.css)
+  var R41J_TOAST = { ms: 1300 };
+  var r41jMs = (ms) => { if (R41J_TOUCH.on || R41J_MOBILE.on) { R41J_STAT.toast++; return R41J_TOAST.ms; } return ms; };
+
+  // ── ② 성물 · 유물 스테이지 매핑(내부 id 1,2,3,4,5,6,7,11,12,8,9,10) — 옛 표는 시대(era 1~6) 묶음이라 발해(내부 4 = 3시대)에 백제 칠지도 ·
+  //  양요(내부 12 = 6시대)에 광복군 태극기 · 임시 정부 인장 · 호란(내부 11)에 임진왜란 무기가 나왔다. 그림은 기존 원화만(새 파일 없음 — 별칭으로 다시 쓴다)
+  var R41J_IMG = { r41j_st11_t2: "era4_byeolmuban_sword", r41j_st11_t3: "era4_hwatong_sword", r41j_lg04: "legend4_gwiju_flag", r41j_lg05: "legend4_gwiju_flag", r41j_lg11: "legend4_gwiju_flag", r41j_lg12: "legend4_gwiju_flag", r41j_lg08: "legend4_gwiju_flag" };
+  var R41J_PNG = { legend6_seal: true }; // R41 리터치 legend6_seal.webp 는 붓 한 획만 남은 깨진 그림 → 옛 PNG(태극 인장)로
+  var r41jImg = (id) => R41J_IMG[id] || id;
+  (() => {
+    const F = RELIC_ARTS.legend4_gwiju_flag;
+    Object.assign(RELIC_ARTS, {
+      r41j_st11_t2: Object.assign({}, RELIC_ARTS.era4_byeolmuban_sword, { name: "백마산성 수비대 환도", fxName: "백마산성 질풍 일섬", note: "1636년 병자호란 — 임경업이 지킨 의주 백마산성 수비대의 칼(게임 설정)" }),
+      r41j_st11_t3: Object.assign({}, RELIC_ARTS.era4_hwatong_sword, { name: "임경업 장군의 추련도", fxName: "추련도 화염 참격", note: "병자호란 때 청에 맞선 임경업 장군이 지녔다고 전하는 칼(추련도)" }),
+      r41j_lg04: Object.assign({}, F, { name: "천문령의 깃발", fxName: "천문령 질풍", note: "698년 천문령 — 대조영이 당나라 추격군을 물리치고 발해를 세운 싸움의 깃발(게임 설정)", mid: "#f97316", aura: "#fdba74" }),
+      r41j_lg05: Object.assign({}, F, { name: "일리천 통일의 깃발", fxName: "통일의 질풍", note: "936년 일리천 — 후삼국 통일을 이룬 고려군의 깃발(게임 설정)", mid: "#facc15", aura: "#fde047" }),
+      r41j_lg11: Object.assign({}, F, { name: "백마산성의 깃발", fxName: "설원의 질풍", note: "1636년 병자호란 — 임경업이 끝까지 지킨 의주 백마산성의 깃발(게임 설정)", mid: "#93c5fd", aura: "#bfdbfe" }),
+      r41j_lg12: Object.assign({}, F, { name: "광성보의 수자기(帥字旗)", fxName: "광성보 질풍", note: "1871년 신미양요 — 어재연 장군이 광성보에서 지킨 장수의 깃발(2007년 장기 대여로 돌아왔다)", mid: "#fde047", aura: "#fef08a" }),
+      r41j_lg08: Object.assign({}, F, { name: "보국안민의 깃발", fxName: "보국안민 질풍", note: "1894년 동학 농민군이 내건 깃발 — 나라를 돕고 백성을 편안하게(보국안민)", mid: "#14b8a6", aura: "#5eead4" })
+    });
+  })();
+  var r41jIcon0 = relicIconUrl; // 별칭 → 원래 그림 파일 · 깨진 legend6_seal.webp → PNG
+  relicIconUrl = (id) => { const f = r41jImg(id); return R41J_PNG[f] ? ASSET_BASE + "relic/" + f + ".png" : r41jIcon0(f); };
+  // 전설 성물(퍼펙트 시험 → 다음 스테이지 시작 때) — 키 = 그 성물을 받는 스테이지(내부 id)
+  var R41J_LEGEND = {
+    2: { art: "legend2_cheonbuin", icon: "🔱" }, 3: { art: "legend3_hyangno", icon: "🏮" }, 4: { art: "r41j_lg04", icon: "🚩" }, 5: { art: "r41j_lg05", icon: "🚩" },
+    6: { art: "legend4_gwiju_flag", icon: "🚩" }, 7: { art: "legend5_turtle_dragon", icon: "🐉" }, 11: { art: "r41j_lg11", icon: "🚩" }, 12: { art: "r41j_lg12", icon: "🚩" },
+    8: { art: "r41j_lg08", icon: "🚩" }, 9: { art: "legend6_seal", icon: "🇰🇷" }, 10: { art: "legend6_seal", icon: "🇰🇷" }
+  };
+  var R41J_LEGEND_OLD = { legend2_cheonbuin: 2, legend3_hyangno: 3, legend4_gwiju_flag: 4, legend5_turtle_dragon: 5, legend6_seal: 6 };
+  var r41jLegend = (st) => {
+    const L = R41J_LEGEND[st], A = L && RELIC_ARTS[L.art];
+    if (!A) return null;
+    const O = R41J_LEGEND_OLD[L.art] ? LEGEND_RELICS[R41J_LEGEND_OLD[L.art]] : null;
+    return { art: L.art, icon: O ? O.icon : L.icon, name: O ? O.name : A.name, note: O ? O.note : A.note, st };
+  };
+  // 들판 유물 사당(유적 부수기) — 시대 표 위에 스테이지별 바꿈(1 · 2 · 3 · 6 · 7 · 10 은 옛 표 그대로)
+  var R41J_ROOM = {
+    4: { obj: "lantern", objName: "상경성 석등 터", relic: "발해 이불병좌상", icon: "🪷", note: "두 부처가 나란히 앉은 발해의 불상 — 고구려 불교 미술을 이었다" },
+    5: { obj: "stele", objName: "개태사 터 석비", relic: "태조 왕건 청동상", icon: "🗿", note: "개성 현릉에서 나온 고려 태조 왕건의 청동 좌상" },
+    11: { obj: "brick", objName: "남한산성 성벽", relic: "수어장대 현판", icon: "🏯", note: "남한산성의 지휘소 수어장대 — 병자호란 때 장수들이 여기서 성을 지휘했다" },
+    12: { obj: "stele", objName: "외규장각 터 비석", relic: "외규장각 의궤", icon: "📚", note: "1866년 병인양요 때 프랑스군이 빼앗아 간 조선 왕실의 기록 — 145년 만인 2011년에 돌아왔다" },
+    8: { obj: "stele", objName: "황토현 전적비", relic: "사발통문", icon: "📜", note: "1893년 고부 — 주모자가 드러나지 않게 이름을 사발 모양으로 둥글게 적은 격문" },
+    9: { obj: "brick", objName: "만세 운동 거리 담장", relic: "3·1 독립 선언서", icon: "📜", note: "1919년 3월 1일 — 민족 대표 33인의 이름으로 발표한 독립 선언서" }
+  };
+  var R41J_ROOM_C = {};
+  var r41jRoom = (ro) => {
+    const st = ro && ro.st != null ? ro.st : R39_CUR_STAGE, era = ro && ro.era, base = RELIC_ROOMS[era];
+    if (!base) return null;
+    const o = R41J_ROOM[st];
+    if (!o) return base;
+    const k = st + ":" + era;
+    return R41J_ROOM_C[k] || (R41J_ROOM_C[k] = Object.assign({}, base, o));
+  };
+  var R41J_OBJ_ERA = { boulder: 1, dolmen: 2, stele: 3, pagoda: 4, lantern: 5, brick: 6 };
+  var r41jObjEra = (ro) => { const R = r41jRoom(ro); return R && R41J_OBJ_ERA[R.obj] || ro.era; };
+  // 무기 각성 보상: 내부 11(호란 · 임경업)만 시대 기본(임진왜란 비격진천뢰 · 행주 화차)이 나왔다
+  R41_WEAPON_REWARD[11] = ["r41j_st11_t2", "r41j_st11_t3"];
+
+  // ── ③ 소리 — 합성음 발동 계측(감사용) + 녹음 대체표
+  var R41J_SYN = { n: {}, by: {}, trace: false };
+  var r41jSyn = (name, via) => {
+    const k = via + ":" + name;
+    R41J_SYN.n[k] = (R41J_SYN.n[k] || 0) + 1;
+    if (!R41J_SYN.trace) return;
+    try {
+      const fr = String(new Error().stack || "").split("\n").map((l) => (/at (?:Object\.)?([\w$]+)/.exec(l) || [])[1]).filter((f) => f && !/^(r41jSyn|play|sfx|Error|bgm|eval|anonymous|r36Voice|r35HitSnd|r36Roar)$/.test(f));
+      const kk = k + " @ " + fr.slice(0, 3).join(" < ");
+      R41J_SYN.by[kk] = (R41J_SYN.by[kk] || 0) + 1;
+    } catch (e) {}
+  };
+  // 합성 DEFS 이름 → 이미 있는 녹음(SMP 키 = assets/sfx/*.wav). "" = 무음. ?r41jsnd=0 = 대체 끔(감사 비교용)
+  var R41J_SND_OFF = R41J_Q("r41jsnd") === "0";
+  var R41J_SND = R41J_SND_OFF ? {} : {
+    swing: { to: "whooshBlade", v: 0.75, r: 1 },
+    hit: { to: "thudHit1", v: 0.8, r: 1 },
+    crit: { to: "thudHeavy", v: 0.85, r: 1 },
+    counter: { to: "parryCounter", v: 0.85, r: 1 },
+    explosion: { to: "bombBlast", v: 0.8, r: 1 },
+    dash: { to: "whooshHeavy", v: 0.7, r: 1 },
+    jump: { to: "whooshBlade", v: 0.4, r: 1, fr: 0.85 },
+    hurt: { to: "thudHit2", v: 0.8, r: 1 },
+    heal: "",
+    ult: { to: "thunder1", v: 0.7, r: 1 },
+    ko: { to: "thudCrush", v: 0.9, r: 1, fr: 0.8 },
+    bossRoar: { to: "warCry", v: 0.8, r: 1 },
+    stomp: { to: "thudCrush", v: 0.85, r: 1, fr: 0.72 },
+    good: { to: "missionGong", v: 0.45, r: 1, fr: 1.25 },
+    break: { to: "thudCrush", v: 0.6, r: 1, fr: 1.1 },
+    pickup: { to: "whooshBlade", v: 0.35, r: 1, fr: 1.3 },
+    throw: { to: "whooshHeavy", v: 0.7, r: 1 },
+    guard: { to: "thudHit2", v: 0.6, r: 1, fr: 1.15 },
+    shot: { to: "gunRifle", v: 0.6, r: 1 },
+    megaCrash: { to: "bombBlast", v: 0.8, r: 1, fr: 0.85 },
+    gameover: ""
+  };
+  // 샘플이 아직 없을 때(받는 중)의 합성 폴백도 녹음 대체표로 — 녹음도 없으면 무음(삡 · 뚱 합성음 없음)
+  var R41J_FB = { n: 0, mute: 0 };
+  // 합성 징글(사각파 멜로디: 스테이지 클리어 · 승리 · 게임오버) → 녹음 [지연 ms, SMP 키, 옵션]
+  var R41J_JINGLE = R41J_SND_OFF ? {} : { clear: [[0, "missionGong", { v: 0.85 }], [220, "warHorn", { v: 0.45, r: 1.05 }]], victory: [[0, "missionGong", { v: 0.95 }], [260, "warHorn", { v: 0.6 }]], gameover: [[0, "thudHeavy", { v: 0.75, r: 0.6 }], [420, "thudHeavy", { v: 0.55, r: 0.5 }]] };
+  var R41J_JSTAT = { n: 0, by: {} };
+
+  // 활: 당김(sfx_bow_draw)은 핸들로 잡아 두고, 발사 순간 25ms 페이드로 끊은 뒤 발사음 + 바람 가르는 비행음(whoosh_heavy 0.62배 · 60ms 뒤)
+  var R41J_BOW = { buf: {}, st: "idle", draw: null, stat: { draw: 0, shoot: 0, stop: 0, fly: 0, miss: 0 } };
+  var R41J_BOW_F = { draw: "assets/sfx/sfx_bow_draw.mp3", shoot: "assets/sfx/sfx_bow_shoot_01.mp3", fly: "assets/sfx/whoosh_heavy.wav" };
+  var r41jBowLoad = (ac) => {
+    if (R41J_BOW.st !== "idle" || !ac || typeof fetch !== "function") return;
+    R41J_BOW.st = "loading";
+    const K = Object.keys(R41J_BOW_F);
+    let n = 0;
+    for (const k of K) fetch(R41J_BOW_F[k]).then((r) => r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))).then((ab) => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej))).then((b) => { R41J_BOW.buf[k] = b; }).catch(() => {}).then(() => { if (++n === K.length) R41J_BOW.st = "ready"; });
+  };
+  var r41jBowStop = (ac, fade) => {
+    const D = R41J_BOW.draw;
+    if (!D) return;
+    try { const t = ac.currentTime; D.g.gain.cancelScheduledValues(t); D.g.gain.setValueAtTime(D.g.gain.value, t); D.g.gain.linearRampToValueAtTime(0, t + fade); D.s.stop(t + fade + 0.02); } catch (e) {}
+    R41J_BOW.draw = null;
+    R41J_BOW.stat.stop++;
+  };
+  var r41jBowPlay = (ac, out, kind, o) => {
+    r41jBowLoad(ac);
+    if (kind === "load") return true;
+    const B = R41J_BOW.buf, t = ac.currentTime, v = o && o.v || 1;
+    const one = (b, vol, rate, delay) => { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.playbackRate.value = rate || 1; g.gain.value = vol; s.connect(g); g.connect(out); s.start(t + (delay || 0)); return { s, g }; };
+    if (kind === "stop") { r41jBowStop(ac, 0.04); return true; }
+    if (kind === "draw") { if (!B.draw) { R41J_BOW.stat.miss++; return false; } r41jBowStop(ac, 0.02); R41J_BOW.draw = one(B.draw, 0.55 * v, 1); R41J_BOW.stat.draw++; return true; }
+    if (kind === "shoot") {
+      if (!B.shoot) { R41J_BOW.stat.miss++; return false; }
+      r41jBowStop(ac, 0.025);
+      one(B.shoot, 0.95 * v, 1, 0.005);
+      if (B.fly) { one(B.fly, 0.8 * v, 0.62, 0.06); R41J_BOW.stat.fly++; }
+      R41J_BOW.stat.shoot++;
+      return true;
+    }
+    return false;
+  };
+  var r41jBowRoute = (S, name, o) => {
+    const kind = name === "sfx_bow_draw" ? "draw" : name === "sfx_bow_shoot" ? "shoot" : null;
+    return !!(kind && S && S.bow41 && S.bow41(kind, o));
+  };
+  // 불타는 전장 · 컷씬 = amb_fire_loop(체감 볼륨 보강: 0.26 → 0.42 · 컷씬 1.5배)
+  var R41J_FIRE = { cine: { imjin_despair: 1, open_st07: 1 }, capRe: /불태|불길|화염|불타|불바다|잿더미|불을 질|불길 속/, stage: { 7: 0.85 }, cineV: 1.5, playV: 1.3, stat: { cine: 0, play: 0 } };
+  var r41jAmb = (g, state, AW, R) => {
+    if (state === "CINEMA" && R && R.key) {
+      const sh = R.shots && R.shots[R.i];
+      if (R41J_FIRE.cine[R.key] || sh && R41J_FIRE.capRe.test(String(sh.cap || ""))) { R41J_FIRE.stat.cine++; return ["fire", R41J_FIRE.cineV]; }
+      return null;
+    }
+    if (state !== "PLAYING") return AW;
+    if (AW && AW[0] === "fire") { R41J_FIRE.stat.play++; return ["fire", Math.max(1, AW[1]) * R41J_FIRE.playV]; }
+    if (!AW && R41J_FIRE.stage[R39_CUR_STAGE]) { R41J_FIRE.stat.play++; return ["fire", R41J_FIRE.stage[R39_CUR_STAGE]]; }
+    return AW;
+  };
+
+  // ── ④-1 이성계 화살: 굵은 화살대(9px · 먹 외곽선) · 묵직한 철촉 · 깃털 · 고속 충격파 원뿔 · 황금빛 / 먹빛 잔상 궤적
+  var R41J_ARROW = { w: 9, n: 0 };
+  c40Arrow = (S, x, y, ang, len, col) => {
+    const L = len * 1.3, W = R41J_ARROW.w, miss = col === "#94a3b8";
+    S.save(); S.translate(x, y); S.rotate(ang);
+    // 잔상 궤적(뒤로 길게): 먹빛 → 황금빛
+    let G = S.createLinearGradient(-L - 300, 0, -L * 0.3, 0);
+    G.addColorStop(0, "rgba(8,6,4,0)"); G.addColorStop(0.45, "rgba(28,16,6,0.5)"); G.addColorStop(0.8, miss ? "rgba(148,163,184,0.45)" : "rgba(217,119,6,0.55)"); G.addColorStop(1, miss ? "rgba(203,213,225,0.55)" : "rgba(253,224,71,0.85)");
+    S.fillStyle = G; S.beginPath(); S.moveTo(-L - 300, -2); S.quadraticCurveTo(-L * 0.6, -W * 1.9, -L * 0.3, -W * 0.9); S.lineTo(-L * 0.3, W * 0.9); S.quadraticCurveTo(-L * 0.6, W * 1.9, -L - 300, 2); S.closePath(); S.fill();
+    S.globalAlpha = 0.75; S.strokeStyle = miss ? "rgba(226,232,240,0.7)" : "rgba(254,240,138,0.9)"; S.lineWidth = 3;
+    for (const s of [-1, 1]) { S.beginPath(); S.moveTo(-L * 0.2, s * W * 1.4); S.lineTo(-L - 180, s * W * 2.6); S.stroke(); }
+    // 고속 충격파 원뿔(촉 앞에서 뒤로 벌어진다)
+    S.globalAlpha = 1;
+    G = S.createLinearGradient(40, 0, -70, 0); G.addColorStop(0, "rgba(255,255,255,0.75)"); G.addColorStop(1, "rgba(255,255,255,0)");
+    S.fillStyle = G; S.beginPath(); S.moveTo(44, 0); S.lineTo(-70, -W * 3.4); S.quadraticCurveTo(-40, 0, -70, W * 3.4); S.closePath(); S.fill();
+    S.strokeStyle = "rgba(255,255,255,0.55)"; S.lineWidth = 1.6;
+    for (let k = 0; k < 3; k++) { S.beginPath(); S.ellipse(-10 - k * 20, 0, 5 + k * 3, W * (1.6 + k * 0.8), 0, -1.25, 1.25); S.stroke(); }
+    // 깃털(꼬리 셋 · 붉은 끝)
+    S.lineJoin = "round";
+    for (const s of [-1, 1]) {
+      S.fillStyle = "#0b0906"; S.beginPath(); S.moveTo(-L + 4, 0); S.lineTo(-L - 26, s * (W + 11)); S.lineTo(-L - 40, s * (W + 9)); S.lineTo(-L - 18, 0); S.closePath(); S.fill();
+      S.fillStyle = miss ? "#cbd5e1" : "#f1f5f9"; S.beginPath(); S.moveTo(-L + 1, s * 1.5); S.lineTo(-L - 24, s * (W + 8)); S.lineTo(-L - 34, s * (W + 6)); S.lineTo(-L - 16, s * 1.5); S.closePath(); S.fill();
+      S.fillStyle = "#b91c1c"; S.beginPath(); S.moveTo(-L - 26, s * (W + 7)); S.lineTo(-L - 34, s * (W + 6)); S.lineTo(-L - 24, s * (W + 1)); S.closePath(); S.fill();
+    }
+    // 화살대(먹 외곽선 + 대나무 빛 + 윗선 하이라이트)
+    S.lineCap = "round"; S.strokeStyle = "#0b0906"; S.lineWidth = W + 4; S.beginPath(); S.moveTo(-L, 0); S.lineTo(-4, 0); S.stroke();
+    S.strokeStyle = miss ? "#94a3b8" : "#c8a466"; S.lineWidth = W; S.beginPath(); S.moveTo(-L, 0); S.lineTo(-4, 0); S.stroke();
+    S.strokeStyle = col || "#f8fafc"; S.globalAlpha = 0.75; S.lineWidth = 2.2; S.beginPath(); S.moveTo(-L + 6, -W * 0.28); S.lineTo(-10, -W * 0.28); S.stroke();
+    S.globalAlpha = 1;
+    // 묵직한 철촉(검은 쇠 + 강철 날빛) · 촉 묶음
+    S.fillStyle = "#0b0906"; S.beginPath(); S.moveTo(40, 0); S.lineTo(-10, -W * 1.7); S.lineTo(-2, 0); S.lineTo(-10, W * 1.7); S.closePath(); S.fill();
+    S.fillStyle = "#475569"; S.beginPath(); S.moveTo(34, 0); S.lineTo(-6, -W * 1.25); S.lineTo(0, 0); S.closePath(); S.fill();
+    S.strokeStyle = "#f8fafc"; S.lineWidth = 1.6; S.beginPath(); S.moveTo(36, -0.5); S.lineTo(-4, -W * 1.2); S.stroke();
+    S.fillStyle = "#7c2d12"; S.fillRect(-14, -W * 0.7, 6, W * 1.4);
+    S.restore();
+    R41J_ARROW.n++;
+  };
+
+  // ── ④-2 500 K.O. 단위 대형 강조(500 · 1000 · 1500 … 무한): 금 · 혈홍 대형 깃발 + 화면 가장자리 붓질 파동 + 북 · 함성
+  var R41J_KO = { every: 500, ms: 2800, n: 0, drawn: 0, log: [] };
+  var r41jKoName = (n) => n === 500 ? "일기당천(一騎當千)" : n === 1000 ? "천인참(千人斬)" : n === 1500 ? "천하무적(天下無敵)" : n === 2000 ? "무쌍(無雙)" : "무쌍(無雙) · " + Math.round(n / 500) + "번째 깃발";
+  var r41jKoDraw = (g, c) => {
+    const M = g.r41jKo;
+    if (!M) return;
+    const u = (performance.now() - M.t0) / R41J_KO.ms;
+    if (u >= 1) { g.r41jKo = null; return; }
+    const W = VIEW_W, H = VIEW_H, a = u < 0.08 ? u / 0.08 : u > 0.8 ? (1 - u) / 0.2 : 1;
+    c.save();
+    // 가장자리 붓질 파동: 두 번 밀려 들어왔다 빠진다(금 · 혈홍 번갈아)
+    const wave = Math.pow(Math.sin(Math.min(1, u / 0.9) * Math.PI * 2 - Math.PI / 2) * 0.5 + 0.5, 0.8);
+    const seg = 26;
+    for (let side = 0; side < 4; side++) {
+      const horiz = side < 2, span = horiz ? W : H;
+      for (let i = 0; i < seg; i++) {
+        const p = (i + 0.5) / seg * span, j = c40Rnd(i, side + M.n), len = (34 + j * 62) * (0.45 + wave * 0.75) * (0.8 + 0.2 * Math.sin(u * 20 + i));
+        const w = span / seg * (1.2 + j * 0.6);
+        c.globalAlpha = a * (0.55 + 0.35 * j);
+        c.fillStyle = (i + side) % 3 === 0 ? "#fbbf24" : (i + side) % 3 === 1 ? "#b91c1c" : "#7f1d1d";
+        c.beginPath();
+        if (side === 0) { c.moveTo(p - w / 2, 0); c.quadraticCurveTo(p, len * 1.25, p + w / 2, 0); }
+        else if (side === 1) { c.moveTo(p - w / 2, H); c.quadraticCurveTo(p, H - len * 1.25, p + w / 2, H); }
+        else if (side === 2) { c.moveTo(0, p - w / 2); c.quadraticCurveTo(len * 1.25, p, 0, p + w / 2); }
+        else { c.moveTo(W, p - w / 2); c.quadraticCurveTo(W - len * 1.25, p, W, p + w / 2); }
+        c.closePath(); c.fill();
+      }
+    }
+    // 대형 깃발(제비꼬리 · 금테) — 화면 위쪽 가운데
+    const s = u < 0.1 ? 1.45 - 0.45 * (u / 0.1) : 1;
+    c.globalAlpha = a;
+    c.translate(W / 2, H * 0.3); c.scale(s, s); c.rotate(-0.03);
+    const fw = 560, fh = 128;
+    c.fillStyle = "rgba(10,4,6,0.6)"; c.fillRect(-fw / 2 + 8, -fh / 2 + 10, fw, fh);
+    c.fillStyle = "#7f1d1d";
+    c.beginPath(); c.moveTo(-fw / 2, -fh / 2); c.lineTo(fw / 2, -fh / 2); c.lineTo(fw / 2 - 34, 0); c.lineTo(fw / 2, fh / 2); c.lineTo(-fw / 2, fh / 2); c.lineTo(-fw / 2 + 34, 0); c.closePath(); c.fill();
+    c.strokeStyle = "#fbbf24"; c.lineWidth = 5; c.stroke();
+    c.strokeStyle = "rgba(253,230,138,0.55)"; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(-fw / 2 + 14, -fh / 2 + 10); c.lineTo(fw / 2 - 14, -fh / 2 + 10); c.moveTo(-fw / 2 + 14, fh / 2 - 10); c.lineTo(fw / 2 - 14, fh / 2 - 10); c.stroke();
+    c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
+    c.font = "italic 900 64px 'Gungsuh','GungSeo','Nanum Myeongjo','Batang','Times New Roman',serif";
+    c.lineWidth = 9; c.strokeStyle = "rgba(10,4,6,0.95)"; c.strokeText(M.n + " K.O.!", 0, -14);
+    c.fillStyle = "#fde68a"; c.fillText(M.n + " K.O.!", 0, -14);
+    c.font = "900 22px 'Nanum Myeongjo','Noto Serif KR','Batang',serif";
+    c.lineWidth = 5; c.strokeText(r41jKoName(M.n), 0, 38); c.fillStyle = "#fff7ed"; c.fillText(r41jKoName(M.n), 0, 38);
+    c.restore();
+    R41J_KO.drawn++;
+  };
+
+  // ── ④-3 최종 엔딩 +10초: 7샷(백범) 뒤 「다음 세대를 향한 다짐」 6초 샷 + 태극기 피날레 5.5 → 9.5초(39.5 → 49.5초)
+  var R41J_END = { vowD: 6000, taegukD: 9500, l1: "이제, 우리의 차례입니다.", l2: "우리도 다음 세대를 위해, 이 빛을 이어가겠습니다.", gap: 2.2, stat: { vow: 0, l2: 0, taeguk: 0 } };
+  var r41jVowPaint = (S, t, u, A) => {
+    const im = A(c41Art("end_seoul_day"));
+    if (im) r41hKB(S, im, t, R41J_END.vowD, [1.13, 1.02, 0.08, -0.08, -0.06, 0.06], null, "end_seoul_day"); else c41Ink(S, t, null, null);
+    // 새벽빛(금빛 사선 광) — 위로 천천히 차오른다
+    const k = r41gE(t / 3.2);
+    S.save(); S.globalCompositeOperation = "lighter";
+    const G = S.createLinearGradient(0, C40_H, C40_W * 0.4, 0); G.addColorStop(0, "rgba(253,186,116," + (0.2 * k).toFixed(3) + ")"); G.addColorStop(0.6, "rgba(253,230,138," + (0.1 * k).toFixed(3) + ")"); G.addColorStop(1, "rgba(253,230,138,0)");
+    S.fillStyle = G; S.fillRect(0, 0, C40_W, C40_H); S.restore();
+    r41hVig(S, 1);
+    r41gEmbers(S, t, 0.7);
+    const t1 = 0.6, t2 = t1 + R41J_END.gap, end = R41J_END.vowD / 1000;
+    r41hType(S, R41J_END.l1, t, t1, end, { y: C40_H * R41H.capY - 30 });
+    r41hType(S, R41J_END.l2, t, t2, end, { y: C40_H * R41H.capY + 22, px: 22, col: R41H.gold, sp: 3 });
+    R41J_END.stat.vow++;
+    if (t >= t2) R41J_END.stat.l2++;
+    return !!im;
+  };
+  var r41jTaeguk = (S, t, A) => {
+    const D = R41J_END.taegukD / 1000;
+    r41gInk(S, t);
+    const im = A(c41Art("tribute_taegeuk")), e = r41gE((t - 0.2) / 2.8);
+    if (im) { r41hKB(S, im, t, R41J_END.taegukD, [1.12, 1.0, 0, 0, -0.2, 0.05], e, "tribute_taegeuk"); R41H_STAT.taeguk++; }
+    r41hVig(S, 0.9);
+    r41gEmbers(S, t, 0.9 + 0.3 * r41gE((t - 4) / 3));
+    r41hType(S, "신시(神市) : 시공의 수호자들", t, 1.7, null, { px: 34, col: R41H.gold, sp: 6, wt: 800 });
+    const k = r41gE((t - (D - 1.6)) / 1.5); // 마지막 1.6초 먹빛으로 닫는다(옛 5.5초 샷의 3.9초 → 7.9초)
+    if (k > 0) { S.save(); S.globalAlpha = k; S.fillStyle = "#050507"; S.fillRect(0, 0, C40_W, C40_H); S.restore(); }
+    R41J_END.stat.taeguk++;
+    return !!im;
+  };
+  (() => {
+    const T = R40_CINE.tribute && R40_CINE.tribute.shots;
+    if (!T || T.length !== 4 || T.some((s) => s.vow41)) return;
+    T.splice(3, 0, { d: R41J_END.vowD, art41: c41Art("end_seoul_day"), cap: R41J_END.l1, sfx: [], vow41: true, paint41: r41jVowPaint });
+    T[4] = Object.assign({}, T[4], { d: R41J_END.taegukD, paint41: (S, t, u, A) => r41jTaeguk(S, t, A) });
+    R41_FIN.secs = Math.round([].concat(R40_CINE.liberation1945.shots, T).reduce((s, x) => s + x.d, 0) / 100) / 10; // 49.5
+  })();
+
+  // ── ④-4 밸런스: ST.7 임진왜란 드랍 ×0.70 · 동래성 수성 중 경험치 ×0.30 · 1막 동안 Lv.4 상한(2막 평양성 진입 때 권율 Lv.4 이하) / 우금치(내부 8) 첫 고정 진지 3(위 · 가운데 · 아래) + 뒤 진지 1 · 이동식 3대(420 · 840 · 1260틱)
+  var R41J_BAL = { st7Drop: 0.7, siegeExp: 0.3, st7Cap: { 0: 4 }, st8Nests: [[120, 372], [190, 420], [150, 468]], stat: { cut: 0, keep: 0, expIn: 0, expOut: 0, capped: 0 } };
+  var r41jDropK = () => R39_CUR_STAGE === 7 ? R41J_BAL.st7Drop : 1;
+  var r41jDropCut = (g) => {
+    if (R39_CUR_STAGE !== 7 || g._r41jKeep) return false;
+    if (Math.random() < R41J_BAL.st7Drop) { R41J_BAL.stat.keep++; return false; }
+    R41J_BAL.stat.cut++;
+    return true;
+  };
+  var r41jCap = (g) => R39_CUR_STAGE === 7 && !g.r40rush ? R41J_BAL.st7Cap[g.zoneIdx] || 0 : 0;
+  var r41jCapped = (g) => { const c = r41jCap(g); return c > 0 && g.stats.level >= c; };
+  var r41jExp = (g, n) => {
+    const st = g.stats;
+    let v = n;
+    if (r41fSiegeOn(g)) v = Math.round(n * R41J_BAL.siegeExp);
+    R41J_BAL.stat.expIn += n;
+    if (r41jCapped(g)) { st.exp = Math.min(st.exp, st.maxExp - 1); R41J_BAL.stat.capped++; v = 0; }
+    R41J_BAL.stat.expOut += v;
+    return v;
+  };
+  R41_GATX.mobileMax = 3;
+  R41_GATX.mobileAt = [420, 840, 1260];
+
+  // ── ④-5 대조영(st04_hero) 달리기: 몸통 정렬 poseDX(원화 몸통 가운데를 x 266 에 맞춤) + 보폭 동기 amp 9 → 6
+  //  (시뮬레이션: 몸통 앞뒤 출렁임 28 → 12px · 틱당 튐 10.5 → 2.9px · 디딘 발 미끄러짐 5.8 → 5.6px/틱)
+  var R41J_RUN = { amp: 6, pdx: { run: -2, run2: -3, run3: 2, run4: 10, run5: -2, run6: 1, run7: 2, run8: 18 }, pdx0: Object.assign({}, ACTOR_SPEC.st04_hero.poseDX) };
+  Object.assign(ACTOR_SPEC.st04_hero.poseDX, R41J_RUN.pdx);
+  var r41jSyncFix = () => { if (R41_SYNC.st04_hero) R41_SYNC.st04_hero = Object.assign({}, R41_SYNC.st04_hero, { amp: R41J_RUN.amp }); };
+  r41jSyncFix();
 
   // src/painters.js
   var _lightenCache = /* @__PURE__ */ new Map();
@@ -13273,6 +13696,7 @@
     // [R41 P5] P5-D 사각파 비프 / 박자음 제거 — 이 이름들은 합성음 대신: "" = 무음 · { to } = 녹음(차임 · 징 · 각성) · horn = 낮게 깔리는 짧은 나팔(gap ms 안에는 다시 울리지 않는다).
     //  녹음이 준비 전이거나 file:// · ?sfx=synth 면 무음이다(합성 폴백 없음). 전투 예고는 붉은 예고 표시가 주 신호 — 소리는 낮게 한 번만.
     const R41_SND = { alarm: { horn: 1, gap: 3600 }, levelup: { to: "thudHeavy", v: 0.5, r: 1, fr: 0.62 }, coin: { to: "whooshBlade", v: 0.6, r: 1, fr: 0.78 }, go: { to: "missionGong", v: 0.7, r: 1.12 }, orb: "", ui: "", bad: "", buddhaChime: "", relicAwaken: { to: "thudHeavy", v: 0.6, r: 1, fr: 0.56 } }; /* [R41 P5] P5-F 알림 벨(buddhaChime · relicAwaken) 제거 → 낮은 북 · 붓 스침 · 무음 */ // orb(정수 구슬 흡수 — 잦다) = 무음 · 기술 / 연격 해금은 그 자리에서 relicAwaken 을 직접 울린다
+    Object.assign(R41_SND, R41J_SND); // [R41 P5] P5-J 남은 합성음(오실레이터) → 이미 있는 녹음
     const r41snd = { asked: {}, sent: {}, mute: 0, horn: 0, t: {} };
     smpStat.r41 = r41snd;
     const r41Horn = (o) => { // war_horn 앞머리 1.1초를 피치 0.62 로(끝은 페이드) — warHorn 의 동시 발음 칸을 차지하지 않는다
@@ -13390,7 +13814,7 @@
         onFail: (era) => {
           if (!bgmWant || era !== bgmEra || bgmFileOn) return;
           bgmPend41 = 0;
-          if (bgmWant !== "ending" && bgmSeq) bgmSeq.play(bgmWant);
+          if (bgmWant !== "ending" && bgmSeq) { r41jSyn(String(bgmWant), "bgm-synth"); bgmSeq.play(bgmWant); }
         }
       });
     };
@@ -13521,7 +13945,7 @@
     // [R34] 환경음 — 끝과 처음이 이어지게 합성한 루프 WAV 4종(tools/r34/synth_audio.py)을 전선 · 날씨에 맞춰 약 1.6초 교차.
     //  마스터 볼륨 · 음소거를 그대로 따르고, 받기 · 디코딩에 실패하면 조용히 없음. ?amb=0 끄기 · ?amb=0.5~2 세기 조절(실기기 볼륨 맞춤용)
     const AMB = { rain: "amb_rain_loop", blizzard: "amb_blizzard_loop", wind: "amb_wind_loop", fire: "amb_fire_loop" };
-    const AMB_VOL = { rain: 0.24, blizzard: 0.28, wind: 0.28, fire: 0.26 };
+    const AMB_VOL = { rain: 0.24, blizzard: 0.28, wind: 0.28, fire: 0.42 }; // [R41 P5] P5-J 불 루프 0.26 → 0.42
     const AMB_K = (() => {
       try {
         const q = readQuery().get("amb");
@@ -13633,10 +14057,11 @@
             if (playSample(name, o)) return;
             const fb = SMP_FALLBACK[name];
             if (!fb) return;
-            DEFS[fb]();
+            r41jSyn(fb, "fb"); // [R41 P5] P5-J 샘플 받는 중: 합성 폴백 대신 무음(?r41jsnd=0 이면 예전처럼)
+            if (R41J_SND_OFF) DEFS[fb](); else R41J_FB.mute++;
             return;
           }
-          if (DEFS[name]) DEFS[name](); // [R41 P5] P5-D 표에 없는 이름은 무음(전에는 ui 삐 소리)
+          if (DEFS[name]) r41jSyn(name, "def"); if (DEFS[name]) DEFS[name](); // [R41 P5] P5-D 표에 없는 이름은 무음(전에는 ui 삐 소리)
         } catch (e) {
         }
       },
@@ -13683,7 +14108,7 @@
               bgmFile.stop(0.3);
               bgmFileOn = false;
             }
-            if (!end41) bgmSeq.play(arg);
+            if (!end41) { r41jSyn(String(arg), "bgm-synth"); bgmSeq.play(arg); }
             return;
           }
           if (cmd === "stop" || cmd === "jingle") {
@@ -13695,7 +14120,11 @@
           if (cmd === "pause") bgmHold = true;
           if (cmd === "resume") bgmHold = false;
           if (bgmFile && (cmd === "pause" || cmd === "resume" || cmd === "setTempo")) bgmFile[cmd](arg);
-          if (bgmSeq[cmd]) bgmSeq[cmd](arg);
+          if (cmd === "jingle" && R41J_JINGLE[arg]) { // [R41 P5] P5-J 사각파 징글 → 녹음(징 · 나팔 · 낮은 북)
+            if (bgmSeq.stop) bgmSeq.stop(0.12);
+            R41J_JSTAT.n++; R41J_JSTAT.by[arg] = (R41J_JSTAT.by[arg] || 0) + 1;
+            for (const J of R41J_JINGLE[arg]) setTimeout(() => { if (!muted && smpBuf[J[1]]) playSample(J[1], J[2]); }, J[0]);
+          } else if (bgmSeq[cmd]) { if (cmd === "jingle" || cmd === "play") r41jSyn(String(arg), "bgm-" + cmd); bgmSeq[cmd](arg); }
         } catch (e) {
         }
       },
@@ -13716,6 +14145,13 @@
       // [R27 2차] 샘플 효과음 상태(검증용)
       get sampleStats() {
         return { ...smpStat, off: smpOff, tried: smpTried, by: { ...smpStat.by } };
+      },
+      // [R41 P5] P5-J 활: draw = 당김(핸들 유지) · shoot = 당김을 25ms 페이드로 끊고 발사음 + 비행음 · load = 미리 받기
+      bow41(kind, o) {
+        if (!ensure()) return false;
+        if (kind !== "load" && muted) return true;
+        if (ac.state === "suspended") ac.resume();
+        return r41jBowPlay(ac, master, kind, o);
       },
       // [R37] 새 효과음 엔진(첫 입력 전에는 null) · 시대별 미리 받기
       get r37() {
@@ -16053,12 +16489,12 @@
     const [lockPing, setLockPing] = useState(0);
     useEffect(() => {
       if (!relicBanner) return;
-      const t = setTimeout(() => setRelicBanner(null), 3700);
+      const t = setTimeout(() => setRelicBanner(null), r41jMs(3700));
       return () => clearTimeout(t);
     }, [relicBanner]);
     useEffect(() => {
       if (!skillBanner) return;
-      const t = setTimeout(() => setSkillBanner(null), 3700);
+      const t = setTimeout(() => setSkillBanner(null), r41jMs(3700));
       return () => clearTimeout(t);
     }, [skillBanner]);
     useEffect(() => {
@@ -16665,6 +17101,7 @@
       if (power >= 1) sfx("explosion");
     };
     const addDamagePopup = (x, z, y, value, isCrit, badge = null, stackIdx = 0, customColor = null) => {
+      if (R41J_TOUCH.on) { value = r41jK(value); badge = r41jK(badge); } // [R41 P5] P5-J
       const g = gameRef.current;
       // [R31] 동시 피해 숫자 36 → 28(동시 7명 고밀도 전투 — 화면 가림 · 그리기 비용 ↓)
       // [R41 P1] 무쌍 물량에서는 화면이 숫자로 덮이지 않게 — 적이 10명을 넘으면 피해 숫자는 최대 14개 · 작게 · 짧게(기술 이름 · 안내 글자는 그대로)
@@ -16701,10 +17138,12 @@
       g.shockwaves.push({ x, z, y: 0, radius: Math.max(10, maxRadius * 0.14), maxRadius, color, life, maxLife: life });
     };
     const setPlayerBubble = (text, duration = 115) => {
+      text = r41jK(text); // [R41 P5] P5-J 터치 기기: 키 표기 → 터치 용어
       gameRef.current.player.bubbleText = text;
       gameRef.current.player.bubbleTimer = duration;
     };
     const setCompanionBubble = (text, duration = 105) => {
+      text = r41jK(text); // [R41 P5] P5-J
       gameRef.current.companion.bubbleText = text;
       gameRef.current.companion.bubbleTimer = duration;
     };
@@ -16888,7 +17327,8 @@
     };
     const spawnPickup = (x, z, type) => {
       const g = gameRef.current;
-      if (type === "MEAT" && r41fSiegeOn(g)) { R41F_STAT.siege.meat++; return; } // [R41 P5] P5-F 동래성 수성 중 고기 드랍 없음
+      if (type === "MEAT" && r41fSiegeOn(g)) { R41F_STAT.siege.meat++; return; }
+      if (r41jDropCut(g)) return; // [R41 P5] P5-J ST.7 임진왜란 아이템 드랍 ×0.70 // [R41 P5] P5-F 동래성 수성 중 고기 드랍 없음
       if (g.pickups.length > 14) g.pickups.shift();
       const icon = type === "BOMB" ? BOMB_INFO[g.era][0] : type === "HEAL" ? HEAL_INFO[g.era][0] : SUBW[g.era].icon;
       g.pickups.push({ x, z, y: 26, vy: 4.2, vx: rand(-1.5, 1.5), type, icon, seed: Math.random() * 10, life: 720 });
@@ -16939,7 +17379,7 @@
       spawnSparks(ro.x, ro.z, 46, 4, g.player.facing);
       spawnShards(ro.x, ro.z, 40, 3, g.player.facing);
       if (ro.hits < RELIC_HITS) return;
-      const R = RELIC_ROOMS[ro.era];
+      const R = r41jRoom(ro); /* [R41 P5] P5-J */
       const st = g.stats;
       ro.broken = true;
       ro.brokenT = 90;
@@ -20229,9 +20669,9 @@
       g.relicObj = makeRelicObject(targetEra);
       g.relicBuff = null;
       g.legend = null;
-      if (g.legendPending && LEGEND_RELICS[targetEra]) {
-        const LR = LEGEND_RELICS[targetEra];
-        g.legend = { era: targetEra, name: LR.name, icon: LR.icon, note: LR.note, art: LEGEND_ART[targetEra] };
+      if (g.legendPending && (r41jLegend(R39_CUR_STAGE) || LEGEND_RELICS[targetEra])) { // [R41 P5] P5-J 전설 성물 = 받는 스테이지(내부 id) 기준
+        const LR = r41jLegend(R39_CUR_STAGE) || LEGEND_RELICS[targetEra];
+        g.legend = { era: targetEra, name: LR.name, icon: LR.icon, note: LR.note, art: LR.art || LEGEND_ART[targetEra] };
         g.stats.items.heal = Math.max(g.stats.items.heal || 0, LEGEND_SUPPLY);
         g.stats.items.bomb = Math.max(g.stats.items.bomb || 0, LEGEND_SUPPLY);
         g.legendEquips = (g.legendEquips || 0) + 1;
@@ -21112,7 +21552,7 @@
     const r40SnipeFrame = (S, now) => {
       const R = r40CineRef.current;
       const N = R.snipe;
-      if (N.phase === "ready" && now >= N.t0) { N.phase = "run"; r41Bow("sfx_bow_draw", { v: 1.1 }); r40SnipeCap("⏱ 지금! 10.00초에 맞춰 터치! (스페이스 · Enter)", N); }
+      if (N.phase === "ready" && now >= N.t0) { N.phase = "run"; r41Bow("sfx_bow_draw", { v: 1.1 }); r40SnipeCap(r41jK("⏱ 지금! 10.00초에 맞춰 터치! (스페이스 · Enter)"), N); }
       else if (N.phase === "run" && (now - N.t0) / 1000 >= R40_SNIPE.timeout) r40SnipeJudge((now - N.t0) / 1000);
       else if (N.phase === "result" && now - N.tr > 1400) {
         if (N.res === "miss" && N.tries < 1) { N.tries++; N.phase = "ready"; N.res = null; N.t0 = now + R40_SNIPE.ready; r40SnipeCap("🏹 재도전 — 타이머가 10.00초일 때 터치!", N); }
@@ -21196,7 +21636,7 @@
       return H40("div", { className: "fixed inset-0 z-50 bg-black flex flex-col items-center justify-center", style: { pointerEvents: "auto" }, "data-testid": "cinema", "data-cine": V.key, "data-shot": V.i, "data-fin41": V.fin41 ? "1" : "0", onPointerDown: (e) => { e.preventDefault(); if (V.mode === "mini") r41MiniPointer(e); else if (sn) r40SnipePress(); else r40ShotNext(); } },
         H40("canvas", { ref: r40CineCanvasRef, width: 960, height: 540, "data-testid": "cinema-canvas", style: { width: "min(100vw, 177.78dvh)", maxHeight: "100dvh", aspectRatio: "16 / 9", display: "block" } }),
         H40("div", { className: "r40-cap bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-2 text-[13px] font-bold leading-snug text-slate-100 text-center", "data-testid": "cinema-cap" }, r41fCap(V.cap),
-          H40("div", { className: "text-[9px] font-bold text-slate-400 mt-1" }, V.mode === "mini" ? "카드를 터치하거나 숫자 1 · 2 · 3" : sn ? "화면 어디든 터치 · 스페이스 · Enter" : "터치 · Enter = 다음" + (V.n > 1 ? " (" + (V.i + 1) + "/" + V.n + ")" : ""))),
+          H40("div", { className: "text-[9px] font-bold text-slate-400 mt-1" }, V.mode === "mini" ? "카드를 터치하거나 숫자 1 · 2 · 3" : sn ? r41jK("화면 어디든 터치 · 스페이스 · Enter") : r41jK("터치 · Enter = 다음") + (V.n > 1 ? " (" + (V.i + 1) + "/" + V.n + ")" : ""))),
         V.mode === "mini" && V.cards ? H40("div", { className: "flex gap-2 mt-1", "data-testid": "mini-cards" }, V.cards.map((txt, i) => H40("button", { key: i, "data-mini": i, onPointerDown: (e) => { e.stopPropagation(); e.preventDefault(); r41MiniPick(i); }, className: "px-3 py-2 rounded-xl border font-black text-[11px] active:scale-95 " + (V.pick === i && V.phase !== "ask" ? "bg-amber-400 text-slate-950" : "bg-slate-800 border-slate-600 text-slate-200") }, (i + 1) + ". " + txt))) : null,
         H40("button", { onPointerDown: (e) => { e.stopPropagation(); e.preventDefault(); r40SeqSkip(); }, "data-testid": "cinema-skip", className: "absolute top-2 right-2 px-2 py-1 rounded-lg bg-slate-900/70 border border-slate-600 text-slate-300 text-[10px] font-black" }, "건너뛰기 ▶▶"));
     };
@@ -21573,8 +22013,7 @@
         X.charge = true;
         const L = ZONE_CAM[3], R = ZONE_CAM[3] + VIEW_W;
         addTimer(4, () => {
-          spawnEnemyAt(R - 120, 372, { unit: "GATLING", keepPos: true });
-          spawnEnemyAt(R - 150, 468, { unit: "GATLING", keepPos: true });
+          for (const N of R41J_BAL.st8Nests) spawnEnemyAt(R - N[0], N[1], { unit: "GATLING", keepPos: true }); // [R41 P5] P5-J 첫 진지 3(Z 위 · 가운데 · 아래)
         });
         g.r41nong = { t: 40, waves: 0, shout: 0 }; // [R41 P3] 죽창 농민군 연속 돌격(불사 좀비 6명 고정 배치 폐기)
         addTimer(40, () => setPlayerBubble("⚠️ 고개 위 기관포 진지! 농민군과 함께 올라가 진지를 부숴라!", 170));
@@ -21980,7 +22419,7 @@
         const px = x0 + (x1 - x0) * pts[k];
         if (p.x < px) continue;
         done[key] = true;
-        if (k === 0) { spawnPickup(px + 170, 424, "HEAL"); g.r41restDrops = (g.r41restDrops || 0) + 1; }
+        if (k === 0) { g._r41jKeep = 1; spawnPickup(px + 170, 424, "HEAL"); g._r41jKeep = 0; g.r41restDrops = (g.r41restDrops || 0) + 1; }
         (g.r38roamLog || (g.r38roamLog = [])).push({ era: g.era, zone: zi, k, x: Math.round(px), n: 0, tick: g.tick, r41: "rest" });
         if (g.r38roamLog.length > 50) g.r38roamLog.splice(0, g.r38roamLog.length - 50);
         const SS = r39Stage().story || R38B_STORY[g.era];
@@ -22009,6 +22448,7 @@
       g.r41koT = performance.now();
       R41_STAT.ko = st.ko;
       for (let i = 0; i < R41_KO_MILE.length; i++) if (st.ko === R41_KO_MILE[i]) { r41KoMilestone(g, st.ko); break; }
+      if (st.ko % R41J_KO.every === 0) r41jKoFire(g, st.ko); // [R41 P5] P5-J 500 K.O. 단위 대형 깃발 · 붓질 파동 · 북 · 함성(무한)
     };
     // ── 타격감: 셰이크(피크 12px) + 공격 방향 킥 + 미세 줌펀치. lvl 1 일반 · 2 강타 · 3 피니시/폭발
     const r41Punch = (g, dir, lvl) => {
@@ -23944,8 +24384,8 @@
     const r41CallEl = (C, state) => !C || state !== "PLAYING" ? null : C.kind === "unlock" ? React.createElement("div", { key: C.key, className: "r41-call r41-call-unlock", "data-testid": "unlock-callout", "data-kind": "unlock", "data-step": C.step }, // [P5-D] 4 · 5단 해금의 대형 콜아웃
       React.createElement("div", { className: "r41-call-ink" }),
       React.createElement("div", { className: "r41-call-title" }, C.title),
-      React.createElement("div", { className: "r41-call-keys" }, React.createElement("kbd", null, C.keys[0]), React.createElement("b", null, C.keys[1])),
-      React.createElement("div", { className: "r41-call-sub" }, C.sub)) : React.createElement("div", { key: C.key, className: "r41-call" + (C.kind === "stage" ? " r41-call-stage" : ""), "data-testid": "stage-callout", "data-kind": C.kind },
+      React.createElement("div", { className: "r41-call-keys" }, React.createElement("kbd", null, r41jK(C.keys[0])), React.createElement("b", null, C.keys[1])),
+      React.createElement("div", { className: "r41-call-sub" }, r41jK(C.sub))) : React.createElement("div", { key: C.key, className: "r41-call" + (C.kind === "stage" ? " r41-call-stage" : ""), "data-testid": "stage-callout", "data-kind": C.kind },
       React.createElement("div", { className: "r41-call-ink" }),
       React.createElement("div", { className: "r41-call-no" }, "STAGE ", React.createElement("b", null, C.no), C.leg ? React.createElement("i", null, C.leg) : null, C.year ? React.createElement("em", null, C.year) : null),
       React.createElement("div", { className: "r41-call-title" }, C.title),
@@ -24258,7 +24698,7 @@
       const U = R41_UNLOCK[step];
       if (!U) return false;
       const gun = !!r41Gun();
-      const C = { key: "u" + (g.r41callN = (g.r41callN || 0) + 1), kind: "unlock", step, ms: R41_UNLOCK.ms, title: gun ? U.title.replace("연격", "사격").replace("피니시", "마무리 사격") : U.title, keys: U.key, sub: gun ? U.gun : U.sub, how };
+      const C = { key: "u" + (g.r41callN = (g.r41callN || 0) + 1), kind: "unlock", step, ms: r41jMs(R41_UNLOCK.ms), title: gun ? U.title.replace("연격", "사격").replace("피니시", "마무리 사격") : U.title, keys: U.key, sub: gun ? U.gun : U.sub, how };
       (g.r41first || (g.r41first = {}))[step] = true;
       g.r41unlockT = performance.now();
       R41_UNLOCK_STAT.calls.push({ step, how, lv: g.stats.level, kills: g.stats.kills || 0, tick: g.tick });
@@ -24297,7 +24737,7 @@
     };
     // ═══════════ [R41 P5] P5-E 최종 통합(App 범위) ═══════════
     // ── 녹음 엔진(R37) 직접 재생 — 활시위 등 'sfx_' 녹음. 실패하면 조용히 넘어간다(합성 비프 폴백 없음)
-    const r41Bow = (name, o) => { try { const E = r37(); if (E) { E.play(name, o || {}); R41_BOW_STAT[name] = (R41_BOW_STAT[name] || 0) + 1; return true; } } catch (e) {} R41_BOW_STAT.mute++; return false; };
+    const r41Bow = (name, o) => { try { if (r41jBowRoute(sfxRef.current, name, o)) { R41_BOW_STAT[name] = (R41_BOW_STAT[name] || 0) + 1; return true; } /* [R41 P5] P5-J */ const E = r37(); if (E) { E.play(name, o || {}); R41_BOW_STAT[name] = (R41_BOW_STAT[name] || 0) + 1; return true; } } catch (e) {} R41_BOW_STAT.mute++; return false; };
     // ── 왕건 필살: 용 포효 대신 개국의 나팔 + 묵직한 내려찍기(thudCrush)
     const r41WgRoar = (ult) => { sfx("warHorn", { v: ult ? 0.95 : 0.7, r: ult ? 0.9 : 1.05 }); sfx("thudCrush", { v: ult ? 1 : 0.75, r: 0.82 }); R41_WG_STAT.roar++; };
     // ── 김원봉 총구 FX(절제된 섬광 · 은빛 탄궤 · 화약 연기) — 그 자세에 그려진 총구에서
@@ -24674,6 +25114,41 @@
         R41I_STAT.grog = { ticks: g.tick - I.sh, hp: +(b.hp / b.maxHp * 100).toFixed(2) };
       }
     };
+    // ═══════════ [R41 P5] P5-J 아이폰 가로(Safari) 실기 피드백 — App 범위 ═══════════
+    // 모바일 상단 바: 스테이지 번호 · 이름 옆에 지금 전투(구역 이름) · 하트 — SCORE · HI · 격파 · DEV 는 일시정지 창으로
+    const r41jHdr = (hud, stUi) => {
+      if (!R41J_MOBILE.on) return null;
+      const Z = r39ZoneLabels(stUi) || [], zo = Z.length ? Z[Math.max(0, Math.min(Z.length - 1, hud.zone | 0))] : null;
+      R41J_STAT.hdr++;
+      return React.createElement(React.Fragment, null,
+        zo ? React.createElement("span", { className: "r41j-zone", "data-testid": "hdr-zone" }, "⚔ ", zo.label) : null,
+        React.createElement("span", { className: "r41j-hp", "data-testid": "hdr-hp", "aria-label": "목숨 " + hud.lives }, "♥".repeat(Math.max(0, hud.lives)), React.createElement("i", null, "♥".repeat(Math.max(0, 3 - hud.lives)))));
+    };
+    const r41jPauseStats = (hud, hi, goal, dev, setDev) => React.createElement("div", { className: "r41j-pstat", "data-testid": "pause-stats" },
+      React.createElement("span", null, "SCORE ", React.createElement("b", null, hud.score.toLocaleString())),
+      React.createElement("span", null, "HI ", React.createElement("b", { className: "r41j-hi" }, hi.toLocaleString())),
+      React.createElement("span", null, "격파 ", React.createElement("b", { className: "r41j-kill" }, Math.min(hud.kills, goal), "/", goal)),
+      React.createElement("span", null, "K.O. ", React.createElement("b", null, hud.ko || 0)),
+      React.createElement("button", { className: "r41j-pdev" + (dev ? " r41j-on" : ""), onClick: () => setDev((v) => !v), "data-testid": "pause-dev", "aria-label": "개발자 바(일시정지 창)" }, "DEV"));
+    // 500 K.O. 단위(500 · 1000 · 1500 … 무한): 대형 깃발 + 가장자리 붓질 파동(r41jKoDraw) + 묵직한 북 세 번 + 함성
+    const r41jKoFire = (g, n) => {
+      g.r41jKo = { n, t0: performance.now() };
+      R41J_KO.n++;
+      R41J_KO.log.push({ n, tick: g.tick, stage: R39_CUR_STAGE });
+      if (R41J_KO.log.length > 8) R41J_KO.log.shift();
+      g.flashAlpha = Math.max(g.flashAlpha, 0.42);
+      g.flashColor = "#b91c1c";
+      g.trauma = Math.max(g.trauma, 1);
+      sfx("thudCrush", { v: 1, r: 0.6 });
+      setTimeout(() => sfx("thudHeavy", { v: 0.95, r: 0.52 }), 240);
+      setTimeout(() => sfx("thudCrush", { v: 1, r: 0.5 }), 480);
+      setTimeout(() => { if (!r37WarCry(8)) sfx("warCry", { v: 0.95 }); }, 300);
+    };
+    // 활 낱장(당김 · 발사 · 비행음)은 스테이지에 들어설 때 미리 받아 둔다(첫 당김이 비지 않게)
+    useEffect(() => {
+      const S = sfxRef.current;
+      if (S && S.bow41) S.bow41("load");
+    }, [r39StageUi]);
     const advanceToNextEraImmediate = () => {
       const g = gameRef.current;
       if (g.r40rush) { r40RushNext(g); return; } // [R40 P1] 보스러시: 다음 보스로
@@ -24905,12 +25380,12 @@
         spawnPickup(en.x - 20, en.z, "GEM");
         spawnPickup(en.x + 20, en.z, "MEAT");
         spawnPickup(en.x, en.z + 20, "SUB");
-      } else if (Math.random() < 0.6 * r39Mode().drop) { // [R39 P2] 정사 모드는 드롭 ×0.6(자원 관리)
+      } else if (Math.random() < 0.6 * r39Mode().drop * r41jDropK()) { /* [R41 P5] P5-J ST.7 ×0.7 */ // [R39 P2] 정사 모드는 드롭 ×0.6(자원 관리)
         g.buffOrbs.push({ x: en.x, z: en.z, anim: 0 });
       }
       spawnShards(en.x, en.z, 28, 12, -en.facing);
       st.kills += 1;
-      st.exp += 55;
+      st.exp += r41jExp(g, 55); // [R41 P5] P5-J 동래성 수성 ×0.3 · ST.7 1막 Lv.4 상한
       while (st.exp >= st.maxExp) {
         st.exp -= st.maxExp;
         st.level += 1;
@@ -29993,6 +30468,14 @@
           // [R41 P5] P5-I 검증(최종 사령관 강화 · 흑적 결계 · 신시 어셈블 · 김원봉 탄피 / 잔상)
           r41p5i: () => { const g = gameRef.current, b = g.boss, I = b && b._r41i, st = g.stats, p = g.player; return { stage: R39_CUR_STAGE, on: r41iOn(g), rush: !!g.r40rush, final: r41IsFinal(), boss: b ? { hp: b.hp, maxHp: b.maxHp, pct: +(b.hp / b.maxHp * 100).toFixed(2), phase: b.phase, phaseInv: b.phaseInv, stunT: b.stunT, dying: !!b.dying, quiz: !!b.quizTriggered, cdMult: b.atkCdMult, x: b.x, z: b.z, dmgK: r41iDmgK(b), active: !!g.bossActive } : null, I: I ? { hpBase: I.hpBase, cdBase: I.cdBase, st: I.st, bt: I.bt, floor: I.floor, k: I.k, hp0: I.hp0, hpT: I.hpT, t0: I.t0, sh: I.sh, vt: I.t0 != null ? g.tick - I.t0 : null, slots: I.slots } : null, tick: g.tick, em: R41I_EM.slice(), end: R41I_END, cfg: { hpK: R41I.hpK, cdK: R41I.cdK, bar: Object.assign({}, R41I.bar), grog: Object.assign({}, R41I.grog), endHp: R41I.endHp, heal: R41I.heal, gaps: R41I.gaps.slice(), heroes: R41I_HEROES.map((H) => H.name), pop: R41I.pop, line: R41I.line.slice() }, stat: JSON.parse(JSON.stringify(R41I_STAT)), cache: { on: R41I_C.on, own: R41I_C.own.length, st: r41iCacheState() }, kw: { alpha: Object.assign({}, R41G_KW.alpha), caseW: R41I_CASE.w, caseH: R41I_CASE.h, cases: R41G_CASE.filter((c) => c.on).length }, prot: r41iProt(g), player: { hp: st.hp, maxHp: st.maxHp, ult: st.ult, inv: p.invincibleTimer } }; },
           r41iRig: () => { const o = []; for (const H of R41I_HEROES) for (const F of H.figs) if (F.w) { const W = R41I_W[F.w]; o.push({ key: F.w, hero: H.name, pose: F.pose, img: W.img, gun: W.gun || null, fr: r41iRigFr(W) }); } return o; },
+          // [R41 P5] P5-J 검증(모바일 UI · 성물 매핑 · 합성음 감사 · 활 · 불 · 500 K.O. · 엔딩 +10초 · 밸런스 · 대조영)
+          r41p5j: () => ({ touch: Object.assign({}, R41J_TOUCH), mob: R41J_MOBILE.on, stat: Object.assign({}, R41J_STAT), syn: Object.assign({}, R41J_SYN.n), synBy: Object.assign({}, R41J_SYN.by), sndOff: R41J_SND_OFF, fb: Object.assign({}, R41J_FB), jingle: JSON.parse(JSON.stringify(R41J_JSTAT)), r41snd: sfxRef.current && sfxRef.current.sampleStats ? sfxRef.current.sampleStats.r41 : null, bow: Object.assign({ st: R41J_BOW.st, bufs: Object.keys(R41J_BOW.buf) }, R41J_BOW.stat), fire: Object.assign({}, R41J_FIRE.stat), amb: sfxRef.current && sfxRef.current.ambStats ? { want: sfxRef.current.ambStats.want, vol: sfxRef.current.ambStats.wantVol } : null, ko: { n: R41J_KO.n, drawn: R41J_KO.drawn, log: R41J_KO.log.slice(), live: !!gameRef.current.r41jKo }, end: Object.assign({ secs: R41_FIN.secs, trib: R40_CINE.tribute.shots.map((s) => s.d) }, R41J_END.stat), bal: Object.assign({ lv: gameRef.current.stats.level, cap: r41jCap(gameRef.current), gat: (gameRef.current.enemies || []).filter((e) => e.unit === "GATLING" && e.state !== "DYING").length, mobileMax: R41_GATX.mobileMax, mobileAt: R41_GATX.mobileAt.slice() }, R41J_BAL.stat), arrow: R41J_ARROW.n, run: { pdx: Object.assign({}, ACTOR_SPEC.st04_hero.poseDX), sync: R41_SYNC.st04_hero ? Object.assign({}, R41_SYNC.st04_hero) : null } }),
+          r41jTouch: (on) => { R41J_TOUCH.on = !!on; R41J_TOUCH.why = "dev"; return R41J_TOUCH.on; },
+          r41jSynTrace: (on) => { R41J_SYN.trace = !!on; R41J_SYN.n = {}; R41J_SYN.by = {}; return true; },
+          r41jKoAt: (n) => { const g = gameRef.current; g.stats.ko = n - 1; r41Ko(g, null); return !!g.r41jKo; },
+          r41jRelicMap: () => [1, 2, 3, 4, 5, 6, 7, 11, 12, 8, 9, 10].map((st) => { const S = R39_STAGES[st], R = r41jRoom({ era: S.era, st }), L = r41jLegend(st), W = R41_WEAPON_REWARD[st] || null; return { st, no: r41No(st), era: S.era, room: R ? R.relic : null, obj: R ? R.obj : null, objImg: R41_PROP.relic[r41jObjEra({ era: S.era, st })] || null, legend: L ? L.name : null, legendImg: L ? relicIconUrl(L.art) : null, weapon: W ? W.map((id) => RELIC_ARTS[id] ? RELIC_ARTS[id].name : "?" + id) : null, weaponImg: W ? W.map((id) => relicIconUrl(id)) : null }; }),
+          r41jKeys: (s) => r41jK(s),
+          r41jCineCues: () => { const o = {}; for (const k of Object.keys(R40_CINE)) for (const sh of R40_CINE[k].shots || []) for (const q of sh.sfx || []) { const n = String(q[1]); (o[n] || (o[n] = { n: 0, cines: [] })).n++; if (!o[n].cines.includes(k)) o[n].cines.push(k); } return o; },
           r41gCineAt: (i, sec) => { const R = r40CineRef.current; if (!R || !R.shots || !R.shots[i]) return false; R.i = i; R.t0 = performance.now() - (sec || 0) * 1000; R.fired = 99; setR40Cine(r40CineCap(R)); return true; },
           // [R41 P5] P5-F 검증(알림 벨 · 5단 녹음 · 졸라맨 · 자막 · 콤보 해금 · 동래성)
           r41p5f: () => { const g = gameRef.current, C = r41ComboSt(g); return { stage: R39_CUR_STAGE, stat: JSON.parse(JSON.stringify(R41F_STAT)), snd: { r37snd: Object.assign({}, g.r37snd || {}), r35snd: Object.assign({}, g.r35snd || {}) }, combo: C, gate: Object.assign({}, R41F_GATE), healK: R41_LV.healK, siege: { on: r41fSiegeOn(g), pressOn: R41F_SIEGE_ON.v, press: r41Press() ? r41Press().name : null, maxAtk: r41MaxAtk(g), cfg: Object.assign({}, R41F_SIEGE, { press: null }) }, hp: g.stats.hp, maxHp: g.stats.maxHp }; },
@@ -30499,7 +30982,7 @@
         if (!S) return;
         // [R34] 환경음 — 전투 중에만, 지금 날씨에 맞춰(일시정지 · 시험 · 타이틀에서는 천천히 끔). 부처님의 가호 동안은 낮춰서 범종 · 차임이 또렷하게
         if (S.amb) {
-          const AW = state2 === "PLAYING" && g.weatherMotes ? R34_AMB_BY_WEATHER[g.weatherMotes.wt] : null;
+          const AW = r41jAmb(g, state2, state2 === "PLAYING" && g.weatherMotes ? R34_AMB_BY_WEATHER[g.weatherMotes.wt] : null, r40CineRef.current); // [R41 P5] P5-J 불타는 전장 · 컷씬
           S.amb(AW ? AW[0] : null, AW ? AW[1] * (g.buddhaFx ? 0.35 : 1) : 1);
         }
         if (state2 === "PAUSED") {
@@ -33951,7 +34434,8 @@
         if (g.fx3d && g.fx3d.length) overlay.push((o) => drawFx3dPass(g, false, o));
         overlay.push((o) => drawR41Ink(g, o)); // [R41 P1] 수묵 리본 · 먹물 비산 · 바닥 빛
         overlay.push((o) => drawR41Gun(g, o)); // [R41 P2] 탄도 · 빔 · 총구 화염 · 연기 · 투척물
-        screenOverlay.push((c) => drawR41Hud(g, c)); // [R41 P1] K.O. · 달성 연출 · 필살기 화면 장악
+        screenOverlay.push((c) => drawR41Hud(g, c));
+        screenOverlay.push((c) => r41jKoDraw(g, c)); // [R41 P5] P5-J 500 K.O. 깃발 // [R41 P1] K.O. · 달성 연출 · 필살기 화면 장악
         if (g.r41banner) screenOverlay.push((c) => drawR41Banner(g, c)); // [R41 P5] 보스 경고 배너
         overlay.push((o) => drawR41P3(g, o)); // [R41 P3] 예약 원화가 없는 아군의 먹 실루엣 · 호랑이 오라 · 지휘 탄막
         overlay.push((o) => drawR41P5b(g, o)); // [R41 P5] 행주산성 백성의 투석
@@ -34235,7 +34719,9 @@
         "data-r41fight": gameState === "PLAYING" && hud.zoneState === "LOCKED" ? "1" : "0", /* [R41 P5] P5-D 전투 중: 상단 연표를 접는다 */
         "data-compact": compact ? "1" : "0",
         "data-calm": gameState === "PLAYING" ? "1" : "0",
-        "data-cine": hud.cine ? "1" : "0"
+        "data-cine": hud.cine ? "1" : "0",
+        "data-r41mob": (R41J_MOBILE.on = r41jMob({ wide })) ? "1" : "0", /* [R41 P5] P5-J 모바일 상단 바(터치 · 낮은 가로 화면) */
+        "data-r41touch": R41J_TOUCH.on ? "1" : "0"
       },
       /* @__PURE__ */ React.createElement("div", { className: wide ? "absolute inset-0" : "w-full max-w-2xl bg-slate-900 min-h-screen shadow-2xl flex flex-col relative overflow-hidden border-x border-slate-800" }, /* @__PURE__ */ React.createElement(
         "header",
@@ -34245,7 +34731,7 @@
           "data-testid": "top-header"
         },
         /* @__PURE__ */ React.createElement("style", null, '@keyframes rh-blink{0%,55%{opacity:1}56%,100%{opacity:.12}}.rh-blink{animation:rh-blink 1s steps(1) infinite}[data-calm="1"] .animate-pulse,[data-calm="1"] .animate-ping{animation:none!important}[data-cine="1"] [data-testid="top-header"],[data-cine="1"] [data-testid="urgent-banner"]{opacity:.12;transition:opacity .3s}[data-compact="1"] [data-testid="pad-action"] button{padding:4px!important;border-radius:12px!important}[data-compact="1"] [data-testid="pad-action"] svg{width:18px!important;height:18px!important}[data-compact="1"] [data-testid="pad-action"] .sm\\:block,[data-compact="1"] [data-testid="pad-items"] .sm\\:inline,[data-compact="1"] [data-testid="pad-items"] .sm\\:block{display:none!important}[data-compact="1"] [data-testid="pad-items"] button{padding-top:4px!important;padding-bottom:4px!important}[data-compact="1"] [data-testid="pad-dir"] button{padding-top:6px!important;padding-bottom:6px!important}'),
-        /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between gap-2" }, gameState === "TITLE" ? /* @__PURE__ */ React.createElement("div", { className: "text-xs font-black text-amber-300 tracking-tight truncate" }, BRAND_KO) : /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-1.5 min-w-0 text-[10px] font-black" }, /* @__PURE__ */ React.createElement("span", { className: "text-slate-950 px-1.5 py-0.5 rounded shrink-0", style: { background: (ERA_HUD[currentEra] || ERA_HUD[1]).frame } }, currentEra === 1 ? getSeokjangriStageConfig(hud.zone).code : `STAGE ${r41No(r39StageUi)}`), /* @__PURE__ */ React.createElement("span", { className: "text-amber-200 truncate" }, eraData.name)), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-1 shrink-0" }, devMode && /* @__PURE__ */ React.createElement("span", { className: "text-[9px] font-black text-emerald-400 bg-slate-900 border border-slate-800 px-1.5 py-0.5 rounded-lg tabular-nums" }, hud.fps, "fps \xB7 ", hud.q), (gameState === "PLAYING" || gameState === "PAUSED") && /* @__PURE__ */ React.createElement(
+        /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between gap-2" }, gameState === "TITLE" ? /* @__PURE__ */ React.createElement("div", { className: "text-xs font-black text-amber-300 tracking-tight truncate" }, BRAND_KO) : /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-1.5 min-w-0 text-[10px] font-black" }, /* @__PURE__ */ React.createElement("span", { className: "text-slate-950 px-1.5 py-0.5 rounded shrink-0", style: { background: (ERA_HUD[currentEra] || ERA_HUD[1]).frame } }, currentEra === 1 ? getSeokjangriStageConfig(hud.zone).code : `STAGE ${r41No(r39StageUi)}`), /* @__PURE__ */ React.createElement("span", { className: "text-amber-200 truncate" }, eraData.name), r41jHdr(hud, r39StageUi)), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-1 shrink-0" }, devMode && /* @__PURE__ */ React.createElement("span", { className: "text-[9px] font-black text-emerald-400 bg-slate-900 border border-slate-800 px-1.5 py-0.5 rounded-lg tabular-nums" }, hud.fps, "fps \xB7 ", hud.q), (gameState === "PLAYING" || gameState === "PAUSED") && /* @__PURE__ */ React.createElement(
           "button",
           {
             onClick: togglePause,
@@ -34269,11 +34755,12 @@
           {
             onClick: () => setDevMode((v) => !v),
             className: `text-[8px] font-black px-1 py-0.5 rounded border transition ${devMode ? "bg-fuchsia-600 text-white border-fuchsia-300" : "bg-transparent text-slate-600 border-slate-800 hover:text-slate-400"}`,
-            "aria-label": "\uAC1C\uBC1C\uC790 \uBC14"
+            "aria-label": "\uAC1C\uBC1C\uC790 \uBC14",
+            "data-r41j-dev": "1"
           },
           "DEV"
         ))),
-        gameState !== "TITLE" && /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1 text-[10px] font-black tabular-nums" }, /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "SCORE ", /* @__PURE__ */ React.createElement("span", { className: "text-white" }, hud.score.toLocaleString()), hud.continues > 0 && /* @__PURE__ */ React.createElement("span", { className: "ml-1 text-rose-300" }, "부활 ", hud.continues)), /* @__PURE__ */ React.createElement("span", { className: "text-[9px] px-1.5 rounded-full border", style: { color: r39Mode().color, borderColor: r39Mode().color }, "data-testid": "mode-tag" }, r39Mode().tag), r40RelicChips(), /* [R40 P2] */ /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "HI ", /* @__PURE__ */ React.createElement("span", { className: "text-amber-300" }, Math.max(hiScore, hud.score).toLocaleString())), /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "\uACA9\uD30C ", /* @__PURE__ */ React.createElement("span", { className: "text-sky-300" }, Math.min(hud.kills, hud.killGoal || eraData.requiredKills), "/", hud.killGoal || eraData.requiredKills)), /* @__PURE__ */ React.createElement("span", { className: "text-rose-400 tracking-tighter", "aria-label": `\uBAA9\uC228 ${hud.lives}` }, "\u2665".repeat(Math.max(0, hud.lives)), /* @__PURE__ */ React.createElement("span", { className: "text-slate-700" }, "\u2665".repeat(Math.max(0, 3 - hud.lives))))),
+        gameState !== "TITLE" && /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1 text-[10px] font-black tabular-nums", "data-r41j-row": "score" }, /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "SCORE ", /* @__PURE__ */ React.createElement("span", { className: "text-white" }, hud.score.toLocaleString()), hud.continues > 0 && /* @__PURE__ */ React.createElement("span", { className: "ml-1 text-rose-300" }, "부활 ", hud.continues)), /* @__PURE__ */ React.createElement("span", { className: "text-[9px] px-1.5 rounded-full border", style: { color: r39Mode().color, borderColor: r39Mode().color }, "data-testid": "mode-tag" }, r39Mode().tag), r40RelicChips(), /* [R40 P2] */ /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "HI ", /* @__PURE__ */ React.createElement("span", { className: "text-amber-300" }, Math.max(hiScore, hud.score).toLocaleString())), /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "\uACA9\uD30C ", /* @__PURE__ */ React.createElement("span", { className: "text-sky-300" }, Math.min(hud.kills, hud.killGoal || eraData.requiredKills), "/", hud.killGoal || eraData.requiredKills)), /* @__PURE__ */ React.createElement("span", { className: "text-rose-400 tracking-tighter", "aria-label": `\uBAA9\uC228 ${hud.lives}` }, "\u2665".repeat(Math.max(0, hud.lives)), /* @__PURE__ */ React.createElement("span", { className: "text-slate-700" }, "\u2665".repeat(Math.max(0, 3 - hud.lives))))),
         devMode && /* @__PURE__ */ React.createElement("div", { className: "space-y-1 bg-fuchsia-950/40 border border-fuchsia-500/40 rounded-lg p-1.5" }, /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-6 gap-1" }, ERAS_DATA.map((eItem) => /* @__PURE__ */ React.createElement(
           "button",
           {
@@ -34355,7 +34842,7 @@
           }
         ), /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0 flex pointer-events-none" }, [0, 1, 2].map((k) => /* @__PURE__ */ React.createElement("div", { key: k, className: "flex-1 border-r border-black/70" })), /* @__PURE__ */ React.createElement("div", { className: "flex-1" }))), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-1 mt-0.5" }, /* @__PURE__ */ React.createElement("span", { className: "text-[8px] font-black text-amber-400 shrink-0" }, "LV.", hud.level, (() => {
           const nx = nextSkillOf(hud.level, currentEra);
-          return nx ? /* @__PURE__ */ React.createElement("span", { className: "r24-hint", "data-testid": "next-skill" }, "\u25B8LV.", nx.lv, " ", nx.short) : null;
+          return nx ? /* @__PURE__ */ React.createElement("span", { className: "r24-hint", "data-testid": "next-skill" }, "\u25B8LV.", nx.lv, " ", r41jK(nx.short)) : null;
         })()), /* @__PURE__ */ React.createElement("div", { className: "flex-1 bg-slate-900 h-1 rounded-full overflow-hidden" }, /* @__PURE__ */ React.createElement(
           "div",
           {
@@ -34413,15 +34900,15 @@
         ),
         skillBanner && /* @__PURE__ */ React.createElement(
           "div",
-          { key: skillBanner.key, className: "r24-bn r24-sk", "data-testid": "skill-banner", style: { "--rc": skillBanner.color, "--rm": skillBanner.color2, top: (wide ? compact ? 66 : 102 : 10) + (relicBanner ? 104 : 0) } },
+          { key: skillBanner.key, className: "r24-bn r24-sk", "data-testid": "skill-banner", "data-r41j2": relicBanner ? "1" : "0", style: { "--rc": skillBanner.color, "--rm": skillBanner.color2, top: (wide ? compact ? 66 : 102 : 10) + (relicBanner ? 104 : 0) } },
           /* @__PURE__ */ React.createElement("div", { className: "r24-medal r24-lockicon" }, /* @__PURE__ */ React.createElement("span", null, skillBanner.kind === "AWAKEN" ? "\u771E" : "\u{1F513}")),
           /* @__PURE__ */ React.createElement(
             "div",
             { className: "r24-txt" },
             /* @__PURE__ */ React.createElement("div", { className: "r24-kick" }, skillBanner.kind === "UNLOCK" ? "\u2726 SKILL UNLOCK \xB7 \uAE30\uC220 \uD574\uAE08 \u2726" : skillBanner.kind === "EVOLVE" ? "\u2726 SKILL EVOLVE \xB7 \uAE30\uC220 \uC9C4\uD654 \u2726" : "\u2726 TRUE AWAKENING \xB7 \uC9C4(\u771E) \uAC01\uC131 \u2726"),
             /* @__PURE__ */ React.createElement("div", { className: "r24-name" }, skillBanner.title, /* @__PURE__ */ React.createElement("span", { className: "r24-tier" }, skillBanner.tag41 || "LV." + skillBanner.lv)),
-            /* @__PURE__ */ React.createElement("div", { className: "r24-fx" }, "\uC870\uC791 \xB7 ", skillBanner.keys),
-            /* @__PURE__ */ React.createElement("div", { className: "r24-note" }, skillBanner.desc)
+            /* @__PURE__ */ React.createElement("div", { className: "r24-fx" }, "\uC870\uC791 \xB7 ", r41jK(skillBanner.keys)),
+            /* @__PURE__ */ React.createElement("div", { className: "r24-note" }, r41jK(skillBanner.desc))
           )
         ),
         essenceToast && /* @__PURE__ */ React.createElement("div", { className: "absolute top-16 left-1/2 -translate-x-1/2 z-20 pointer-events-none bg-slate-950/90 border border-amber-400/80 px-4 py-1.5 rounded-full shadow-xl text-[11px] font-black text-amber-200 whitespace-nowrap" }, essenceToast.msg),
@@ -34693,14 +35180,14 @@
           /* @__PURE__ */ React.createElement("span", { className: "relative" }, "\uB9C9\uAE30"),
           /* @__PURE__ */ React.createElement("span", { className: "relative hidden sm:block text-[9px] opacity-60" }, "E")
         )
-      ), /* @__PURE__ */ React.createElement("div", { className: wide ? "hidden" : "flex items-center justify-between bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-1 text-[10px] font-black" }, /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "MAX COMBO ", /* @__PURE__ */ React.createElement("span", { className: "text-rose-400 tabular-nums" }, hud.maxCombo)), /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "ATK ", /* @__PURE__ */ React.createElement("span", { className: "text-sky-300 tabular-nums" }, hud.atk)), /* @__PURE__ */ React.createElement("span", { className: "text-slate-400 hidden sm:inline" }, "\uAC01\uC131 \uD2F0\uC5B4 ", /* @__PURE__ */ React.createElement("span", { className: "text-amber-300 tabular-nums" }, "x", gameRef.current.stats.awakenedTier.toFixed(2)))))), gameState === "SPEED_QUIZ" && activeSpeedQuiz && /* @__PURE__ */ React.createElement("div", { className: "fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4" }, /* @__PURE__ */ React.createElement("div", { className: "bg-slate-900 w-full max-w-md rounded-3xl border-2 border-amber-400 shadow-2xl overflow-hidden" }, /* @__PURE__ */ React.createElement("div", { className: "bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 text-slate-950 px-4 py-3 flex items-center justify-between" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-black uppercase tracking-wider" }, activeSpeedQuiz.badge), /* @__PURE__ */ React.createElement("div", { className: "text-sm font-black" }, activeSpeedQuiz.title)), /* @__PURE__ */ React.createElement("div", { className: "flex flex-col items-end gap-0.5 shrink-0" }, /* @__PURE__ */ React.createElement(
+      ), /* @__PURE__ */ React.createElement("div", { className: wide ? "hidden" : "flex items-center justify-between bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-1 text-[10px] font-black" }, /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "MAX COMBO ", /* @__PURE__ */ React.createElement("span", { className: "text-rose-400 tabular-nums" }, hud.maxCombo)), /* @__PURE__ */ React.createElement("span", { className: "text-slate-400" }, "ATK ", /* @__PURE__ */ React.createElement("span", { className: "text-sky-300 tabular-nums" }, hud.atk)), /* @__PURE__ */ React.createElement("span", { className: "text-slate-400 hidden sm:inline" }, "\uAC01\uC131 \uD2F0\uC5B4 ", /* @__PURE__ */ React.createElement("span", { className: "text-amber-300 tabular-nums" }, "x", gameRef.current.stats.awakenedTier.toFixed(2)))))), gameState === "SPEED_QUIZ" && activeSpeedQuiz && /* @__PURE__ */ React.createElement("div", { className: "fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4", "data-r41j-quiz": "1" }, /* @__PURE__ */ React.createElement("div", { className: "bg-slate-900 w-full max-w-md rounded-3xl border-2 border-amber-400 shadow-2xl max-h-[94dvh] overflow-y-auto", "data-r40-scroll": "1", "data-testid": "quiz-box" }, /* @__PURE__ */ React.createElement("div", { className: "bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-500 text-slate-950 px-4 py-3 flex items-center justify-between" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-black uppercase tracking-wider" }, activeSpeedQuiz.badge), /* @__PURE__ */ React.createElement("div", { className: "text-sm font-black" }, activeSpeedQuiz.title)), /* @__PURE__ */ React.createElement("div", { className: "flex flex-col items-end gap-0.5 shrink-0" }, /* @__PURE__ */ React.createElement(
         "button",
         {
           onClick: () => activeSpeedQuiz.upgradeReward ? closeMidQuiz(activeSpeedQuiz, false) : finishQuizAndAdvance(),
           className: "bg-slate-950/90 text-amber-300 text-[10px] font-black px-2.5 py-1 rounded-full hover:bg-slate-800"
         },
         "\uC2A4\uD0B5 \u25B6"
-      ), /* @__PURE__ */ React.createElement("span", { className: "text-[9px] font-black text-slate-900/80" }, activeSpeedQuiz.upgradeReward ? "\uC2A4\uD0B5 \uC2DC \uBB34\uAE30 \uAC15\uD654 \uC5C6\uC74C" : "\uC2A4\uD0B5 \uC2DC \uAC01\uC131 \uBCF4\uB108\uC2A4 \uC5C6\uC74C"))), /* @__PURE__ */ React.createElement("div", { className: "p-4 space-y-3 text-xs" }, /* @__PURE__ */ React.createElement("div", { className: "bg-slate-950 p-3.5 rounded-2xl border border-slate-800 space-y-2" }, /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-black text-amber-400" }, "\u26A1 \uD78C\uD2B8"), /* @__PURE__ */ React.createElement("p", { className: "text-slate-100 font-bold leading-relaxed text-xs" }, activeSpeedQuiz.oneLineSummary), /* @__PURE__ */ React.createElement("div", { className: "bg-amber-500/15 border border-amber-400/40 px-2.5 py-1.5 rounded-xl flex items-center gap-2" }, /* @__PURE__ */ React.createElement("span", { className: "bg-amber-300 text-slate-950 font-black px-2 py-0.5 rounded text-[11px] shrink-0" }, activeSpeedQuiz.keyword), /* @__PURE__ */ React.createElement("span", { className: "text-amber-100 text-[11px] font-semibold" }, activeSpeedQuiz.keywordMeaning))), activeSpeedQuiz.upgradeReward && /* @__PURE__ */ React.createElement("div", { className: "bg-emerald-500/10 border border-emerald-400/40 px-3 py-2 rounded-xl text-[11px] font-black text-emerald-200" }, "\u{1F381} \uC815\uB2F5 \uC2DC \uBB34\uAE30 \uAC15\uD654: ", activeSpeedQuiz.upgradeReward.weaponLabel, " (ATK +", activeSpeedQuiz.upgradeReward.atkBonus, ")"), /* @__PURE__ */ React.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React.createElement("div", { className: "text-xs font-black text-amber-300" }, "Q. ", activeSpeedQuiz.question), /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-1 gap-2" }, activeSpeedQuiz.options.map((opt, idx) => /* @__PURE__ */ React.createElement(
+      ), /* @__PURE__ */ React.createElement("span", { className: "text-[9px] font-black text-slate-900/80" }, activeSpeedQuiz.upgradeReward ? "\uC2A4\uD0B5 \uC2DC \uBB34\uAE30 \uAC15\uD654 \uC5C6\uC74C" : "\uC2A4\uD0B5 \uC2DC \uAC01\uC131 \uBCF4\uB108\uC2A4 \uC5C6\uC74C"))), /* @__PURE__ */ React.createElement("div", { className: "p-4 space-y-3 text-xs" }, /* @__PURE__ */ React.createElement("div", { className: "bg-slate-950 p-3.5 rounded-2xl border border-slate-800 space-y-2" }, /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-black text-amber-400" }, "\u26A1 \uD78C\uD2B8"), /* @__PURE__ */ React.createElement("p", { className: "text-slate-100 font-bold leading-relaxed text-xs" }, activeSpeedQuiz.oneLineSummary), /* @__PURE__ */ React.createElement("div", { className: "bg-amber-500/15 border border-amber-400/40 px-2.5 py-1.5 rounded-xl flex items-center gap-2" }, /* @__PURE__ */ React.createElement("span", { className: "bg-amber-300 text-slate-950 font-black px-2 py-0.5 rounded text-[11px] shrink-0" }, activeSpeedQuiz.keyword), /* @__PURE__ */ React.createElement("span", { className: "text-amber-100 text-[11px] font-semibold" }, activeSpeedQuiz.keywordMeaning))), activeSpeedQuiz.upgradeReward && /* @__PURE__ */ React.createElement("div", { className: "bg-emerald-500/10 border border-emerald-400/40 px-3 py-2 rounded-xl text-[11px] font-black text-emerald-200" }, "\u{1F381} \uC815\uB2F5 \uC2DC \uBB34\uAE30 \uAC15\uD654: ", activeSpeedQuiz.upgradeReward.weaponLabel, " (ATK +", activeSpeedQuiz.upgradeReward.atkBonus, ")"), /* @__PURE__ */ React.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React.createElement("div", { className: "text-xs font-black text-amber-300" }, "Q. ", activeSpeedQuiz.question), /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-1 gap-2 r41j-qopts", "data-testid": "quiz-opts" }, activeSpeedQuiz.options.map((opt, idx) => /* @__PURE__ */ React.createElement(
         "button",
         {
           key: `${activeSpeedQuiz.id || "q"}_${idx}`,
@@ -34717,7 +35204,7 @@
         },
         quizFeedback.isCorrect ? /* @__PURE__ */ React.createElement(CheckCircle2, { className: "w-4 h-4 text-emerald-400 shrink-0" }) : /* @__PURE__ */ React.createElement(XCircle, { className: "w-4 h-4 text-rose-400 shrink-0" }),
         /* @__PURE__ */ React.createElement("span", null, quizFeedback.msg)
-      )))), gameState === "PAUSED" && /* @__PURE__ */ React.createElement("div", { className: "fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4" }, /* @__PURE__ */ React.createElement("div", { className: "w-full max-w-sm bg-slate-900 border-2 border-sky-400/70 rounded-3xl p-5 text-center shadow-2xl" }, /* @__PURE__ */ React.createElement("div", { className: "text-[9px] font-black tracking-[0.25em] text-amber-300/90" }, BRAND_EN), /* @__PURE__ */ React.createElement("div", { className: "text-3xl font-black tracking-[0.35em] text-sky-300 mt-0.5" }, "PAUSE"), /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-bold text-slate-400" }, BRAND_KO), /* @__PURE__ */ React.createElement("table", { className: "w-full mt-4 text-[10px] font-bold text-left" }, /* @__PURE__ */ React.createElement("tbody", null, [
+      )))), gameState === "PAUSED" && /* @__PURE__ */ React.createElement("div", { className: "fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4" }, /* @__PURE__ */ React.createElement("div", { className: "w-full max-w-sm bg-slate-900 border-2 border-sky-400/70 rounded-3xl p-5 text-center shadow-2xl", "data-r41j-pause": "1", "data-r40-scroll": "1" }, /* @__PURE__ */ React.createElement("div", { className: "text-[9px] font-black tracking-[0.25em] text-amber-300/90" }, BRAND_EN), /* @__PURE__ */ React.createElement("div", { className: "text-3xl font-black tracking-[0.35em] text-sky-300 mt-0.5" }, "PAUSE"), /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-bold text-slate-400" }, BRAND_KO), r41jPauseStats(hud, Math.max(hiScore, hud.score), hud.killGoal || eraData.requiredKills, devMode, setDevMode), /* @__PURE__ */ React.createElement("table", { className: "w-full mt-4 text-[10px] font-bold text-left" }, /* @__PURE__ */ React.createElement("tbody", null, [
         ["\uC774\uB3D9", "WASD \xB7 \uBC29\uD5A5\uD0A4"],
         ["\uACF5\uACA9 / \uC810\uD504", "J \xB7 Space / C"],
         ["\uB9C9\uAE30 \xB7 \uC800\uC2A4\uD2B8 \uD328\uB9C1", "E \xB7 Shift"],
@@ -34726,7 +35213,7 @@
           ["기술 해금 (레벨)", r41SkillLine(hud)],
         ["\uAC01\uC131 / \uD22C\uCC99", "U \xB7 F / I \xB7 V"],
         ["\uC77C\uC2DC\uC815\uC9C0", "P \xB7 ESC"]
-      ].map(([a, k]) => /* @__PURE__ */ React.createElement("tr", { key: a, className: "border-b border-slate-800 last:border-0" }, /* @__PURE__ */ React.createElement("td", { className: "py-1 text-slate-300" }, a), /* @__PURE__ */ React.createElement("td", { className: "py-1 text-right text-amber-300 font-black" }, k))))), /* @__PURE__ */ React.createElement(
+      ].map(([a, k]) => /* @__PURE__ */ React.createElement("tr", { key: a, className: "border-b border-slate-800 last:border-0" }, /* @__PURE__ */ React.createElement("td", { className: "py-1 text-slate-300" }, a), /* @__PURE__ */ React.createElement("td", { className: "py-1 text-right text-amber-300 font-black" }, r41jK(k)))))), /* @__PURE__ */ React.createElement(
         "button",
         {
           onClick: togglePause,
@@ -34785,11 +35272,11 @@
         const lt = legendTrial;
         const q = lt.qs[lt.idx];
         const NUM = ["\u2460", "\u2461", "\u2462", "\u2463"];
-        const nextRelic = LEGEND_RELICS[lt.era + 1];
+        const nextRelic = r41jLegend(r41NextId(R39_CUR_STAGE)) || LEGEND_RELICS[lt.era + 1]; /* [R41 P5] P5-J */
         return /* @__PURE__ */ React.createElement("div", { className: "fixed inset-0 z-50 bg-slate-950/94 flex items-center justify-center p-3", "data-testid": "legend-trial" }, /* @__PURE__ */ React.createElement("div", { className: "w-full max-w-md bg-gradient-to-b from-zinc-900 to-slate-950 border-2 border-yellow-400/80 rounded-3xl overflow-hidden shadow-2xl" }, /* @__PURE__ */ React.createElement("div", { className: "px-4 py-3 bg-gradient-to-r from-yellow-700 via-amber-400 to-yellow-700 text-slate-950 text-center" }, /* @__PURE__ */ React.createElement("div", { className: "text-[13px] font-black leading-tight" }, "전설 성물 시험 — 한국사 기본 3문항"), /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-bold mt-1 leading-snug" }, "3\uBB38\uD56D \uBAA8\uB450 \uB9DE\uD788\uBA74 \uB2E4\uC74C \uC2A4\uD14C\uC774\uC9C0\uC5D0 [", nextRelic ? nextRelic.name : "\uC804\uC124 \uC131\uBB3C", "] \uC7A5\uCC29. \uD2C0\uB9AC\uAC70\uB098 \uAC74\uB108\uB6F0\uC5B4\uB3C4 \uC9C4\uD589\uC740 \uADF8\uB300\uB85C\uC785\uB2C8\uB2E4.")), /* @__PURE__ */ React.createElement("div", { className: "px-4 pt-3 flex items-center justify-between" }, /* @__PURE__ */ React.createElement("div", { className: "flex gap-1.5" }, [0, 1, 2].map((k) => {
           const r = lt.results[k];
           return /* @__PURE__ */ React.createElement("span", { key: k, className: `w-6 h-6 rounded-full flex items-center justify-center text-xs font-black border-2 ${r === true ? "bg-emerald-500 border-emerald-300 text-slate-950" : r === false ? "bg-rose-600 border-rose-300 text-white" : k === lt.idx && lt.phase === "ask" ? "border-amber-300 text-amber-300 animate-pulse" : "border-slate-600 text-slate-600"}` }, r === true ? "\u25CF" : r === false ? "\u2715" : "\u25CB");
-        })), lt.phase === "ask" && /* @__PURE__ */ React.createElement("button", { onClick: () => skipLegendRef.current && skipLegendRef.current(), className: "text-[10px] font-black text-slate-400 border border-slate-600 rounded-lg px-2 py-1 hover:text-white" }, "\uAC74\uB108\uB6F0\uAE30 (Esc)")), lt.phase === "pass" || lt.phase === "fail" ? /* @__PURE__ */ React.createElement("div", { className: "px-5 py-10 text-center" }, /* @__PURE__ */ React.createElement("div", { className: `text-2xl font-black ${lt.phase === "pass" ? "text-yellow-300" : "text-slate-300"}` }, lt.phase === "pass" ? "3/3 \uD37C\uD399\uD2B8! \uC804\uC124 \uC131\uBB3C \uD68D\uB4DD" : lt.skipped ? "\uC2DC\uD5D8\uC744 \uAC74\uB108\uB6F0\uC5C8\uC2B5\uB2C8\uB2E4" : "\uC544\uC27D\uAC8C\uB3C4 \uC131\uBB3C\uC740 \uB2E4\uC74C \uAE30\uD68C\uC5D0"), /* @__PURE__ */ React.createElement("div", { className: "mt-2 text-sm font-bold text-slate-200 leading-relaxed" }, lt.phase === "pass" && nextRelic ? `\uB2E4\uC74C \uC2A4\uD14C\uC774\uC9C0 \uC2DC\uC791\uACFC \uD568\uAED8 ${nextRelic.icon} ${nextRelic.name}\uC774(\uAC00) \uAE68\uC5B4\uB0A9\uB2C8\uB2E4.` : "\uB2E4\uC74C \uC2A4\uD14C\uC774\uC9C0\uB85C \uADF8\uB300\uB85C \uB098\uC544\uAC11\uB2C8\uB2E4.")) : /* @__PURE__ */ React.createElement("div", { className: "p-4 space-y-3" }, /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-black text-yellow-400" }, "\uBB38\uD56D ", lt.idx + 1, " / 3 \xB7 ", (ERAS_DATA[lt.era - 1] || ERAS_DATA[0]).name, " 기본"), /* @__PURE__ */ React.createElement("div", { className: "bg-amber-50 text-stone-800 border-l-4 border-yellow-600 rounded-lg p-3 text-[12px] font-semibold leading-relaxed" }, q.src), /* @__PURE__ */ React.createElement("div", { className: "text-[13px] font-black text-white" }, q.q), /* @__PURE__ */ React.createElement("div", { className: "grid gap-1.5" }, q.opts.map((o, i) => {
+        })), lt.phase === "ask" && /* @__PURE__ */ React.createElement("button", { onClick: () => skipLegendRef.current && skipLegendRef.current(), className: "text-[10px] font-black text-slate-400 border border-slate-600 rounded-lg px-2 py-1 hover:text-white" }, r41jK("\uAC74\uB108\uB6F0\uAE30 (Esc)"))), lt.phase === "pass" || lt.phase === "fail" ? /* @__PURE__ */ React.createElement("div", { className: "px-5 py-10 text-center" }, /* @__PURE__ */ React.createElement("div", { className: `text-2xl font-black ${lt.phase === "pass" ? "text-yellow-300" : "text-slate-300"}` }, lt.phase === "pass" ? "3/3 \uD37C\uD399\uD2B8! \uC804\uC124 \uC131\uBB3C \uD68D\uB4DD" : lt.skipped ? "\uC2DC\uD5D8\uC744 \uAC74\uB108\uB6F0\uC5C8\uC2B5\uB2C8\uB2E4" : "\uC544\uC27D\uAC8C\uB3C4 \uC131\uBB3C\uC740 \uB2E4\uC74C \uAE30\uD68C\uC5D0"), /* @__PURE__ */ React.createElement("div", { className: "mt-2 text-sm font-bold text-slate-200 leading-relaxed" }, lt.phase === "pass" && nextRelic ? `\uB2E4\uC74C \uC2A4\uD14C\uC774\uC9C0 \uC2DC\uC791\uACFC \uD568\uAED8 ${nextRelic.icon} ${nextRelic.name}\uC774(\uAC00) \uAE68\uC5B4\uB0A9\uB2C8\uB2E4.` : "\uB2E4\uC74C \uC2A4\uD14C\uC774\uC9C0\uB85C \uADF8\uB300\uB85C \uB098\uC544\uAC11\uB2C8\uB2E4.")) : /* @__PURE__ */ React.createElement("div", { className: "p-4 space-y-3" }, /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-black text-yellow-400" }, "\uBB38\uD56D ", lt.idx + 1, " / 3 \xB7 ", (ERAS_DATA[lt.era - 1] || ERAS_DATA[0]).name, " 기본"), /* @__PURE__ */ React.createElement("div", { className: "bg-amber-50 text-stone-800 border-l-4 border-yellow-600 rounded-lg p-3 text-[12px] font-semibold leading-relaxed" }, q.src), /* @__PURE__ */ React.createElement("div", { className: "text-[13px] font-black text-white" }, q.q), /* @__PURE__ */ React.createElement("div", { className: "grid gap-1.5" }, q.opts.map((o, i) => {
           const fb = lt.phase === "feedback";
           const isAns = i === q.a;
           const isPick = i === lt.picked;

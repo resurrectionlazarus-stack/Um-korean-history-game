@@ -66,7 +66,7 @@
     "name": "ST.5 중간 서사 원화: 공산(신숭겸) → 고창 → 귀부",
     "ok": true,
     "detail": {
-     "gongsan": 5,
+     "gongsan": 6,
      "gochang": 6,
      "gwibu": 5
     }
@@ -131,11 +131,15 @@
      "asked0": {
       "coin": 1,
       "relicAwaken": 5,
+      "ult": 1,
+      "explosion": 5,
       "ui": 3
      },
      "asked1": {
       "coin": 1,
       "relicAwaken": 5,
+      "ult": 1,
+      "explosion": 5,
       "ui": 5
      }
     }
@@ -204,7 +208,18 @@
        "z": 372,
        "mv": false,
        "set": -1,
-       "busy": 77,
+       "busy": 75,
+       "fire": null,
+       "frame": "idle",
+       "dead": false
+      },
+      {
+       "unit": "GATLING",
+       "x": 9410,
+       "z": 420,
+       "mv": false,
+       "set": -1,
+       "busy": 79,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -215,7 +230,7 @@
        "z": 468,
        "mv": false,
        "set": -1,
-       "busy": 81,
+       "busy": 83,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -230,14 +245,14 @@
     "detail": {
      "unit": "GATLING",
      "x": 9480,
-     "z": 359,
+     "z": 362,
      "mv": false,
      "set": -1,
-     "busy": 43,
+     "busy": 41,
      "fire": {
-      "n": 0,
-      "N": 17,
-      "T": 68,
+      "n": 1,
+      "N": 18,
+      "T": 72,
       "sw": true
      },
      "frame": "idle",
@@ -249,7 +264,7 @@
     "ok": true,
     "detail": {
      "bursts": 4,
-     "shots": 36,
+     "shots": 52,
      "stagger": 0,
      "hazard": 1,
      "nest3": 0,
@@ -275,12 +290,12 @@
     "ok": true,
     "detail": {
      "mg": {
-      "bursts": 4,
-      "shots": 42,
-      "stagger": 0,
+      "bursts": 6,
+      "shots": 61,
+      "stagger": 1,
       "hazard": 2,
       "nest3": 1,
-      "mobile": 2,
+      "mobile": 3,
       "set": 0,
       "cmd": 0
      },
@@ -288,14 +303,30 @@
       {
        "unit": "GATLING",
        "x": 9480,
-       "z": 359,
+       "z": 362,
        "mv": false,
        "set": -1,
-       "busy": 26,
+       "busy": 33,
        "fire": {
-        "n": 5,
+        "n": 3,
         "N": 16,
         "T": 64,
+        "sw": true
+       },
+       "frame": "fire",
+       "dead": false
+      },
+      {
+       "unit": "GATLING",
+       "x": 9410,
+       "z": 391,
+       "mv": false,
+       "set": -1,
+       "busy": 31,
+       "fire": {
+        "n": 3,
+        "N": 15,
+        "T": 60,
         "sw": true
        },
        "frame": "fire",
@@ -304,14 +335,14 @@
       {
        "unit": "GATLING",
        "x": 9450,
-       "z": 466,
+       "z": 468,
        "mv": false,
        "set": -1,
-       "busy": 30,
+       "busy": 32,
        "fire": {
-        "n": 4,
+        "n": 3,
         "N": 16,
-        "T": 64,
+        "T": 80,
         "sw": true
        },
        "frame": "fire",
@@ -319,8 +350,8 @@
       },
       {
        "unit": "GATLING",
-       "x": 9529,
-       "z": 440,
+       "x": 9527,
+       "z": 396,
        "mv": true,
        "set": 0,
        "busy": 1,
@@ -330,8 +361,19 @@
       },
       {
        "unit": "GATLING",
-       "x": 9390,
-       "z": 424,
+       "x": 9528,
+       "z": 436,
+       "mv": true,
+       "set": 0,
+       "busy": 1,
+       "fire": null,
+       "frame": "move1",
+       "dead": false
+      },
+      {
+       "unit": "GATLING",
+       "x": 9387,
+       "z": 437,
        "mv": false,
        "set": -1,
        "busy": 0,
@@ -341,8 +383,8 @@
       },
       {
        "unit": "GATLING",
-       "x": 9527,
-       "z": 396,
+       "x": 9530,
+       "z": 474,
        "mv": true,
        "set": 0,
        "busy": 1,
@@ -358,16 +400,17 @@
     "ok": true,
     "detail": {
      "mg": {
-      "bursts": 10,
-      "shots": 164,
-      "stagger": 4,
+      "bursts": 14,
+      "shots": 223,
+      "stagger": 9,
       "hazard": 5,
       "nest3": 1,
-      "mobile": 2,
-      "set": 2,
+      "mobile": 3,
+      "set": 3,
       "cmd": 0
      },
      "frames": [
+      "move1",
       "move1",
       "move1"
      ]
@@ -391,13 +434,13 @@
     "detail": {
      "cmd": true,
      "mg": {
-      "bursts": 11,
-      "shots": 166,
-      "stagger": 4,
+      "bursts": 15,
+      "shots": 225,
+      "stagger": 9,
       "hazard": 6,
       "nest3": 1,
-      "mobile": 2,
-      "set": 2,
+      "mobile": 3,
+      "set": 3,
       "cmd": 1
      }
     }
@@ -521,26 +564,6 @@
      [
       [
        "A",
-       false
-      ],
-      [
-       "B",
-       true
-      ]
-     ],
-     [
-      [
-       "A",
-       false
-      ],
-      [
-       "B",
-       true
-      ]
-     ],
-     [
-      [
-       "A",
        true
       ],
       [
@@ -556,6 +579,26 @@
       [
        "B",
        false
+      ]
+     ],
+     [
+      [
+       "A",
+       false
+      ],
+      [
+       "B",
+       true
+      ]
+     ],
+     [
+      [
+       "A",
+       false
+      ],
+      [
+       "B",
+       true
       ]
      ]
     ]
@@ -566,21 +609,21 @@
     "detail": {
      "m": [
       {
-       "id": "mid_6_1_s10_x1",
-       "question": "1945년 한국광복군이 미국 전략 정보국(OSS)과 함께 준비한 작전은?",
+       "id": "mid_6_1_s10",
+       "question": "1932년 상하이 훙커우 공원에서 일본군 수뇌부를 처단한 의사는?",
        "ok": 0,
        "reward": "st11_w_t2_mauser"
       },
       {
-       "id": "mid_6_2_s10_x0",
-       "question": "1919년 김원봉이 만주 길림에서 만든 항일 무장 단체는?",
+       "id": "mid_6_2_s10",
+       "question": "1940년 대한민국 임시정부가 충칭에서 창설한 군대는?",
        "ok": 0,
        "reward": "st11_w_t3_uibomb_dual"
       }
      ],
      "pick": [
-      3,
-      2
+      0,
+      1
      ]
     }
    },
@@ -654,20 +697,6 @@
        "kind": "mcq"
       },
       {
-       "id": "H3-06",
-       "n": 4,
-       "retry": false,
-       "kind": "mcq"
-      },
-      {
-       "id": "H3-04",
-       "n": 4,
-       "retry": false,
-       "kind": "mcq"
-      }
-     ],
-     "L2": [
-      {
        "id": "H3-03",
        "n": 4,
        "retry": false,
@@ -678,9 +707,23 @@
        "n": 4,
        "retry": false,
        "kind": "mcq"
+      }
+     ],
+     "L2": [
+      {
+       "id": "H3-06",
+       "n": 4,
+       "retry": false,
+       "kind": "mcq"
       },
       {
-       "id": "R41-OX-H3-04-o",
+       "id": "H3-04",
+       "n": 4,
+       "retry": false,
+       "kind": "mcq"
+      },
+      {
+       "id": "R41-OX-H3-02-o",
        "n": 2,
        "retry": false,
        "kind": "ox"
@@ -693,8 +736,8 @@
     "ok": true,
     "detail": {
      "L2": [
-      "H3-03",
-      "H3-02"
+      "H3-06",
+      "H3-04"
      ],
      "L3": [
       "H3-05",
@@ -720,7 +763,7 @@
     }
    },
    {
-    "name": "[P5-H] 컷씬 8샷 순서: 엔딩(수호자 · 투사들 · 미소 · 시공 반전 와이프) → 감사(항만 · 남산 야경 · 백범 풀프레임 · 태극기)",
+    "name": "[P5-J] 컷씬 9샷 순서: 엔딩(수호자 · 투사들 · 미소 · 시공 반전 와이프) → 감사(항만 · 남산 야경 · 백범 풀프레임 · 다음 세대를 향한 다짐 · 태극기)",
     "ok": true,
     "detail": [
      "liberation1945:0",
@@ -730,15 +773,16 @@
      "tribute:0",
      "tribute:1",
      "tribute:2",
-     "tribute:3"
+     "tribute:3",
+     "tribute:4"
     ]
    },
    {
-    "name": "[P5-H] 총 길이 ≈ 39.5초(엔딩 19.0 + 감사 20.5 · 원화 기다림 포함 45초 이내)",
+    "name": "[P5-J] 총 길이 ≈ 49.5초(엔딩 19.0 + 감사 30.5 · 원화 기다림 포함 55초 이내)",
     "ok": true,
     "detail": {
-     "ms": 39501,
-     "secs": 39.5
+     "ms": 49468,
+     "secs": 49.5
     }
    },
    {
@@ -759,20 +803,20 @@
     "ok": true,
     "detail": [
      "open_st01:0=5",
-     "open_st07:0=4",
-     "open_st11:0=5",
-     "open_st12:0=6",
+     "open_st07:0=6",
+     "open_st11:0=6",
+     "open_st12:0=5",
      "open_st08:0=6",
-     "open_st09:0=6",
-     "open_st10:0=5",
-     "end_st01:0=6",
-     "end_st02:0=6",
-     "end_st03:0=6",
-     "gongsan_sacrifice:0=5",
+     "open_st09:0=5",
+     "open_st10:0=6",
+     "end_st01:0=5",
+     "end_st02:0=5",
+     "end_st03:0=5",
+     "gongsan_sacrifice:0=6",
      "gochang:0=6",
      "gwibu:0=5",
-     "seohui_win:0=5",
-     "seohui_end:0=6",
+     "seohui_win:0=6",
+     "seohui_end:0=5",
      "bridge230:0=6",
      "liberation1945:0=240",
      "liberation1945:1=240",
@@ -781,7 +825,7 @@
      "tribute:0=270",
      "tribute:1=300",
      "tribute:2=330",
-     "tribute:3=330"
+     "tribute:3=360"
     ]
    }
   ]
@@ -791,6 +835,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1193,
- "sec": 187.5
+ "responses": 1206,
+ "sec": 143.1
 }

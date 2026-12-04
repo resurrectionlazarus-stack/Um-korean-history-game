@@ -1,0 +1,779 @@
+{
+ "script": "qa_p5j_smoke.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.89",
+ "result": {
+  "pass": 22,
+  "fail": 0,
+  "total": 22,
+  "checks": [
+   {
+    "name": "데스크톱(마우스 · 1280×720)은 그대로: 모바일 바 꺼짐 · SCORE 줄 보임 · 키 표기 유지",
+    "ok": true,
+    "detail": {
+     "mob": "0",
+     "score": true,
+     "keys": "J 4연타 · K"
+    }
+   },
+   {
+    "name": "터치 기기: 상단 바 = 스테이지 · 이름 · 지금 전투(⚔ 구역) · 하트만 — SCORE / HI / 격파 줄 · 연표 바 · DEV 숨김",
+    "ok": true,
+    "detail": {
+     "desk": {
+      "mob": "0",
+      "score": true,
+      "keys": "J 4연타 · K"
+     },
+     "mob": "1",
+     "touch": "1",
+     "zone": "⚔ [여] 여진 정벌 · 동북 9성",
+     "hp": "♥♥♥",
+     "score": false,
+     "tl": false,
+     "dev": false,
+     "k1": "공격 4연타 · 돌진",
+     "k2": "⏱ 지금! 10.00초에 맞춰 터치!",
+     "k3": "막기 막기 / K.O. 500",
+     "k4": "각성 · 공격",
+     "k5": "화면 어디든 터치",
+     "k6": "터치 = 다음"
+    }
+   },
+   {
+    "name": "터치 기기: 키 표기 → 터치 용어(J → 공격 · K → 돌진 · E/Shift → 막기 · U/F → 각성 · '(스페이스 · Enter)' 삭제 · K.O. 유지)",
+    "ok": true,
+    "detail": {
+     "desk": {
+      "mob": "0",
+      "score": true,
+      "keys": "J 4연타 · K"
+     },
+     "mob": "1",
+     "touch": "1",
+     "zone": "⚔ [여] 여진 정벌 · 동북 9성",
+     "hp": "♥♥♥",
+     "score": false,
+     "tl": false,
+     "dev": false,
+     "k1": "공격 4연타 · 돌진",
+     "k2": "⏱ 지금! 10.00초에 맞춰 터치!",
+     "k3": "막기 막기 / K.O. 500",
+     "k4": "각성 · 공격",
+     "k5": "화면 어디든 터치",
+     "k6": "터치 = 다음"
+    }
+   },
+   {
+    "name": "일시정지 창에 SCORE · HI · 격파 · K.O. · DEV 버튼",
+    "ok": true,
+    "detail": {
+     "state": "PAUSED",
+     "txt": "SCORE 0 HI 0 격파 0/215 K.O. 0 DEV",
+     "dev": true
+    }
+   },
+   {
+    "name": "해금 알림: 모바일에선 1.3초 소형 토스트(r41jcall · 상단 ~14%) · 키 대신 '공격'",
+    "ok": true,
+    "detail": {
+     "on": true,
+     "anim": "r41jcall",
+     "dur": "1.3s",
+     "kbd": "공격",
+     "top": 13,
+     "toast": 2
+    }
+   },
+   {
+    "name": "유물 · 기술 배너: 모바일에선 상단 12 ~ 16% 축소(r41jbnin · 약 58%) · 해금 토스트가 떠 있으면 숨김",
+    "ok": true,
+    "detail": {
+     "anim": "r41jbnin, r41jbnout",
+     "disp": "none",
+     "top": 0
+    }
+   },
+   {
+    "name": "퀴즈 창 = max-height 94dvh · overflow-y auto · data-r40-scroll(손가락 스크롤) · 4지선다 r41j-qopts(높이 450 이하 2열)",
+    "ok": true,
+    "detail": {
+     "box": true,
+     "maxH": "676.8px",
+     "ovf": "auto",
+     "scroll": "1",
+     "opts": "grid grid-cols-1 gap-2 r41j-qopts",
+     "n": 2
+    }
+   },
+   {
+    "name": "들판 유물 사당 = 스테이지별(발해 4 · 고려 건국 5 · 호란 11 · 양요 12 · 동학 8 · 독립전쟁 9) — 시대 묶음 해제",
+    "ok": true,
+    "detail": [
+     "1:석장리 주먹도끼",
+     "2:팔주령",
+     "3:칠지도",
+     "4:발해 이불병좌상",
+     "5:태조 왕건 청동상",
+     "6:팔만대장경 호부",
+     "7:충무공 장검",
+     "11:수어장대 현판",
+     "12:외규장각 의궤",
+     "8:사발통문",
+     "9:3·1 독립 선언서",
+     "10:한국광복군 서명 태극기"
+    ]
+   },
+   {
+    "name": "사당 그림은 사당 모양(obj)을 따른다(새 그림 없음 · relic_obj_* 재사용)",
+    "ok": true,
+    "detail": [
+     "1:relic_obj_era1_boulder",
+     "2:relic_obj_era2_dolmen",
+     "3:relic_obj_era3_stele",
+     "4:relic_obj_era5_lantern",
+     "5:relic_obj_era3_stele",
+     "6:relic_obj_era4_pagoda",
+     "7:relic_obj_era5_lantern",
+     "11:relic_obj_era6_brick",
+     "12:relic_obj_era3_stele",
+     "8:relic_obj_era3_stele",
+     "9:relic_obj_era6_brick",
+     "10:relic_obj_era6_brick"
+    ]
+   },
+   {
+    "name": "전설 성물 = 받는 스테이지 기준(발해 4 천문령 · 호란 11 백마산성 · 양요 12 수자기 · 9/10 임시 정부 인장 PNG) — 백제 · 임진 성물이 엉뚱한 스테이지에 안 나옴",
+    "ok": true,
+    "detail": [
+     "1:null:",
+     "2:천부인(天符印):legend2_cheonbuin.webp",
+     "3:백제 금동대향로의 불꽃:legend3_hyangno.webp",
+     "4:천문령의 깃발:legend4_gwiju_flag.webp",
+     "5:일리천 통일의 깃발:legend4_gwiju_flag.webp",
+     "6:귀주 대첩의 깃발:legend4_gwiju_flag.webp",
+     "7:거북선 용머리 화포:legend5_turtle_dragon.webp",
+     "11:백마산성의 깃발:legend4_gwiju_flag.webp",
+     "12:광성보의 수자기(帥字旗):legend4_gwiju_flag.webp",
+     "8:보국안민의 깃발:legend4_gwiju_flag.webp",
+     "9:대한민국 임시 정부 태극 인장:legend6_seal.png",
+     "10:대한민국 임시 정부 태극 인장:legend6_seal.png"
+    ]
+   },
+   {
+    "name": "호란(내부 11) 무기 보상 = 백마산성 수비대 환도 · 임경업 추련도(기존 원화 별칭) · 12스테이지 중 무기 보상 7",
+    "ok": true,
+    "detail": {
+     "st": 11,
+     "no": 8,
+     "era": 5,
+     "room": "수어장대 현판",
+     "obj": "brick",
+     "objImg": "relic_obj_era6_brick",
+     "legend": "백마산성의 깃발",
+     "legendImg": "assets/relic/legend4_gwiju_flag.webp",
+     "weapon": [
+      "백마산성 수비대 환도",
+      "임경업 장군의 추련도"
+     ],
+     "weaponImg": [
+      "assets/relic/era4_byeolmuban_sword.webp",
+      "assets/relic/era4_hwatong_sword.webp"
+     ]
+    }
+   },
+   {
+    "name": "ST.1 돌도끼 전투 420틱: 합성음(def · fb 경로) 0 — swing · hit · jump 등은 녹음으로",
+    "ok": true,
+    "detail": {
+     "d": {},
+     "fb": {
+      "n": 0,
+      "mute": 0
+     },
+     "sent": {
+      "whooshBlade": 1,
+      "thudHeavy": 38
+     }
+    }
+   },
+   {
+    "name": "활: 당김 = sfx_bow_draw 만(핸들 유지) · 발사 = 당김을 끊고(stop) 발사음 + 바람 가르는 비행음(whoosh_heavy 0.62배)",
+    "ok": true,
+    "detail": {
+     "w0": {
+      "st": "ready",
+      "bufs": [
+       "draw",
+       "fly",
+       "shoot"
+      ],
+      "draw": 0,
+      "shoot": 0,
+      "stop": 0,
+      "fly": 0,
+      "miss": 0
+     },
+     "w1": {
+      "st": "ready",
+      "bufs": [
+       "draw",
+       "fly",
+       "shoot"
+      ],
+      "draw": 1,
+      "shoot": 0,
+      "stop": 0,
+      "fly": 0,
+      "miss": 0
+     },
+     "w2": {
+      "st": "ready",
+      "bufs": [
+       "draw",
+       "fly",
+       "shoot"
+      ],
+      "draw": 1,
+      "shoot": 2,
+      "stop": 1,
+      "fly": 2,
+      "miss": 0
+     },
+     "arrow": 84
+    }
+   },
+   {
+    "name": "이성계 화살(c40Arrow): 저격 · 명중 컷씬에서 굵은 화살(9px · 철촉 · 깃털 · 충격파 · 잔상)로 그려진다",
+    "ok": true,
+    "detail": {
+     "w0": {
+      "st": "ready",
+      "bufs": [
+       "draw",
+       "fly",
+       "shoot"
+      ],
+      "draw": 0,
+      "shoot": 0,
+      "stop": 0,
+      "fly": 0,
+      "miss": 0
+     },
+     "w1": {
+      "st": "ready",
+      "bufs": [
+       "draw",
+       "fly",
+       "shoot"
+      ],
+      "draw": 1,
+      "shoot": 0,
+      "stop": 0,
+      "fly": 0,
+      "miss": 0
+     },
+     "w2": {
+      "st": "ready",
+      "bufs": [
+       "draw",
+       "fly",
+       "shoot"
+      ],
+      "draw": 1,
+      "shoot": 2,
+      "stop": 1,
+      "fly": 2,
+      "miss": 0
+     },
+     "arrow": 84
+    }
+   },
+   {
+    "name": "불타는 컷씬(imjin_despair) = amb_fire_loop ×1.5 · ST.7 전장 = 불 루프(볼륨 0.26 → 0.42)",
+    "ok": true,
+    "detail": {
+     "cine": {
+      "want": "fire",
+      "vol": 1.5
+     },
+     "play": {
+      "want": "fire",
+      "vol": 1.3
+     },
+     "stat": {
+      "cine": 32,
+      "play": 124
+     }
+    }
+   },
+   {
+    "name": "500 · 1500 · 2500(무한) K.O. 마다 대형 깃발 + 가장자리 붓질 파동(화면 오버레이) — 501 은 아님",
+    "ok": true,
+    "detail": {
+     "on500": true,
+     "on1500": true,
+     "on2500": true,
+     "off501": false,
+     "n": 3,
+     "drawn": 24,
+     "log": [
+      500,
+      1500,
+      2500
+     ]
+    }
+   },
+   {
+    "name": "엔딩 49.5초: 감사 4.5 · 5.0 · 5.5 · 6.0(다짐) · 9.5(태극기)",
+    "ok": true,
+    "detail": {
+     "secs": 49.5,
+     "trib": [
+      4500,
+      5000,
+      5500,
+      6000,
+      9500
+     ],
+     "vow": 0,
+     "l2": 0,
+     "taeguk": 0
+    }
+   },
+   {
+    "name": "ST.7 1막: Lv.4 상한(2막 평양성 진입 때 권율 Lv.4 이하) · 그 뒤 막은 상한 없음",
+    "ok": true,
+    "detail": {
+     "capLv": 4,
+     "cap": 4,
+     "capped": 6,
+     "exp": 0,
+     "maxExp": 100,
+     "act2": 7
+    }
+   },
+   {
+    "name": "2막(평양성)부터는 다시 레벨업",
+    "ok": true,
+    "detail": {
+     "capLv": 4,
+     "cap": 4,
+     "capped": 6,
+     "exp": 0,
+     "maxExp": 100,
+     "act2": 7
+    }
+   },
+   {
+    "name": "ST.7 임진왜란 아이템 드랍 ×0.70(난수 0.3: ST.4 = 20/20 · ST.7 = 0/20 · 난수 0.1: ST.7 = 20/20) · 상자 / 중간보스 드랍도 70%",
+    "ok": true,
+    "detail": {
+     "o4": 20,
+     "o7": 0,
+     "o7lo": 20
+    }
+   },
+   {
+    "name": "우금치 이동식 개틀링 최대 3대 · 등장 420 · 840 · 1260틱",
+    "ok": true,
+    "detail": {
+     "lv": 5,
+     "cap": 0,
+     "gat": 0,
+     "mobileMax": 3,
+     "mobileAt": [
+      420,
+      840,
+      1260
+     ],
+     "cut": 0,
+     "keep": 0,
+     "expIn": 5720,
+     "expOut": 5390,
+     "capped": 6
+    }
+   },
+   {
+    "name": "대조영(st04_hero) 달리기: 몸통 정렬 poseDX(run -2 · run2 -3 · run3 2 · run4 10 · run5 -2 · run6 1 · run7 2 · run8 18) · 보폭 동기 amp 9 → 6",
+    "ok": true,
+    "detail": {
+     "pdx": {
+      "run": -2,
+      "run2": -3,
+      "run3": 2,
+      "run4": 10,
+      "run5": -2,
+      "run6": 1,
+      "run7": 2,
+      "run8": 18
+     },
+     "sync": {
+      "cycle": 32,
+      "half": 16,
+      "stance": 5,
+      "amp": 6,
+      "t": [
+       0,
+       2,
+       5,
+       16,
+       18,
+       21
+      ],
+      "names": [
+       "run",
+       "run2",
+       "run4",
+       "run5",
+       "run2",
+       "run8"
+      ],
+      "slidePx": [
+       7.2,
+       7.2
+      ]
+     }
+    }
+   }
+  ],
+  "num": {
+   "mob": {
+    "desk": {
+     "mob": "0",
+     "score": true,
+     "keys": "J 4연타 · K"
+    },
+    "mob": "1",
+    "touch": "1",
+    "zone": "⚔ [여] 여진 정벌 · 동북 9성",
+    "hp": "♥♥♥",
+    "score": false,
+    "tl": false,
+    "dev": false,
+    "k1": "공격 4연타 · 돌진",
+    "k2": "⏱ 지금! 10.00초에 맞춰 터치!",
+    "k3": "막기 막기 / K.O. 500",
+    "k4": "각성 · 공격",
+    "k5": "화면 어디든 터치",
+    "k6": "터치 = 다음"
+   },
+   "pause": {
+    "state": "PAUSED",
+    "txt": "SCORE 0 HI 0 격파 0/215 K.O. 0 DEV",
+    "dev": true
+   },
+   "toast": {
+    "on": true,
+    "anim": "r41jcall",
+    "dur": "1.3s",
+    "kbd": "공격",
+    "top": 13,
+    "toast": 2
+   },
+   "bn": {
+    "anim": "r41jbnin, r41jbnout",
+    "disp": "none",
+    "top": 0
+   },
+   "quiz": {
+    "box": true,
+    "maxH": "676.8px",
+    "ovf": "auto",
+    "scroll": "1",
+    "opts": "grid grid-cols-1 gap-2 r41j-qopts",
+    "n": 2
+   },
+   "relic": [
+    {
+     "st": 1,
+     "no": 1,
+     "era": 1,
+     "room": "석장리 주먹도끼",
+     "obj": "boulder",
+     "objImg": "relic_obj_era1_boulder",
+     "legend": null,
+     "legendImg": null,
+     "weapon": null,
+     "weaponImg": null
+    },
+    {
+     "st": 2,
+     "no": 2,
+     "era": 2,
+     "room": "팔주령",
+     "obj": "dolmen",
+     "objImg": "relic_obj_era2_dolmen",
+     "legend": "천부인(天符印)",
+     "legendImg": "assets/relic/legend2_cheonbuin.webp",
+     "weapon": null,
+     "weaponImg": null
+    },
+    {
+     "st": 3,
+     "no": 3,
+     "era": 3,
+     "room": "칠지도",
+     "obj": "stele",
+     "objImg": "relic_obj_era3_stele",
+     "legend": "백제 금동대향로의 불꽃",
+     "legendImg": "assets/relic/legend3_hyangno.webp",
+     "weapon": null,
+     "weaponImg": null
+    },
+    {
+     "st": 4,
+     "no": 4,
+     "era": 3,
+     "room": "발해 이불병좌상",
+     "obj": "lantern",
+     "objImg": "relic_obj_era5_lantern",
+     "legend": "천문령의 깃발",
+     "legendImg": "assets/relic/legend4_gwiju_flag.webp",
+     "weapon": [
+      "천문령 승전검",
+      "해동성국 주작검"
+     ],
+     "weaponImg": [
+      "assets/relic/st04_w_t2_cheonmun.webp",
+      "assets/relic/st04_w_t3_jujak.webp"
+     ]
+    },
+    {
+     "st": 5,
+     "no": 5,
+     "era": 4,
+     "room": "태조 왕건 청동상",
+     "obj": "stele",
+     "objImg": "relic_obj_era3_stele",
+     "legend": "일리천 통일의 깃발",
+     "legendImg": "assets/relic/legend4_gwiju_flag.webp",
+     "weapon": [
+      "개국 공신의 충의검",
+      "태조 왕건의 통일검"
+     ],
+     "weaponImg": [
+      "assets/relic/st05_w_t2_chungui.webp",
+      "assets/relic/st05_w_t3_taejo.webp"
+     ]
+    },
+    {
+     "st": 6,
+     "no": 6,
+     "era": 4,
+     "room": "팔만대장경 호부",
+     "obj": "pagoda",
+     "objImg": "relic_obj_era4_pagoda",
+     "legend": "귀주 대첩의 깃발",
+     "legendImg": "assets/relic/legend4_gwiju_flag.webp",
+     "weapon": null,
+     "weaponImg": null
+    },
+    {
+     "st": 7,
+     "no": 7,
+     "era": 5,
+     "room": "충무공 장검",
+     "obj": "lantern",
+     "objImg": "relic_obj_era5_lantern",
+     "legend": "거북선 용머리 화포",
+     "legendImg": "assets/relic/legend5_turtle_dragon.webp",
+     "weapon": null,
+     "weaponImg": null
+    },
+    {
+     "st": 11,
+     "no": 8,
+     "era": 5,
+     "room": "수어장대 현판",
+     "obj": "brick",
+     "objImg": "relic_obj_era6_brick",
+     "legend": "백마산성의 깃발",
+     "legendImg": "assets/relic/legend4_gwiju_flag.webp",
+     "weapon": [
+      "백마산성 수비대 환도",
+      "임경업 장군의 추련도"
+     ],
+     "weaponImg": [
+      "assets/relic/era4_byeolmuban_sword.webp",
+      "assets/relic/era4_hwatong_sword.webp"
+     ]
+    },
+    {
+     "st": 12,
+     "no": 8,
+     "era": 6,
+     "room": "외규장각 의궤",
+     "obj": "stele",
+     "objImg": "relic_obj_era3_stele",
+     "legend": "광성보의 수자기(帥字旗)",
+     "legendImg": "assets/relic/legend4_gwiju_flag.webp",
+     "weapon": [
+      "산포수의 화승총",
+      "천보총"
+     ],
+     "weaponImg": [
+      "assets/relic/st08_w_t2_sanposu.webp",
+      "assets/relic/st08_w_t3_cheonbo.webp"
+     ]
+    },
+    {
+     "st": 8,
+     "no": 9,
+     "era": 5,
+     "room": "사발통문",
+     "obj": "stele",
+     "objImg": "relic_obj_era3_stele",
+     "legend": "보국안민의 깃발",
+     "legendImg": "assets/relic/legend4_gwiju_flag.webp",
+     "weapon": [
+      "황룡촌 장태 환도",
+      "보국안민의 검"
+     ],
+     "weaponImg": [
+      "assets/relic/st09_w_t2_jangtaesword.webp",
+      "assets/relic/st09_w_t3_boguk.webp"
+     ]
+    },
+    {
+     "st": 9,
+     "no": 10,
+     "era": 6,
+     "room": "3·1 독립 선언서",
+     "obj": "brick",
+     "objImg": "relic_obj_era6_brick",
+     "legend": "대한민국 임시 정부 태극 인장",
+     "legendImg": "assets/relic/legend6_seal.png",
+     "weapon": [
+      "모신나강 소총",
+      "체코 군단의 소총"
+     ],
+     "weaponImg": [
+      "assets/relic/st10_w_t2_mosin.webp",
+      "assets/relic/st10_w_t3_czech.webp"
+     ]
+    },
+    {
+     "st": 10,
+     "no": 11,
+     "era": 6,
+     "room": "한국광복군 서명 태극기",
+     "obj": "brick",
+     "objImg": "relic_obj_era6_brick",
+     "legend": "대한민국 임시 정부 태극 인장",
+     "legendImg": "assets/relic/legend6_seal.png",
+     "weapon": [
+      "모젤 쌍권총",
+      "의열단 폭탄과 쌍권총"
+     ],
+     "weaponImg": [
+      "assets/relic/st11_w_t2_mauser.webp",
+      "assets/relic/st11_w_t3_uibomb_dual.webp"
+     ]
+    }
+   ],
+   "syn": {
+    "d": {},
+    "fb": {
+     "n": 0,
+     "mute": 0
+    },
+    "sent": {
+     "whooshBlade": 1,
+     "thudHeavy": 38
+    }
+   },
+   "bow": {
+    "w0": {
+     "st": "ready",
+     "bufs": [
+      "draw",
+      "fly",
+      "shoot"
+     ],
+     "draw": 0,
+     "shoot": 0,
+     "stop": 0,
+     "fly": 0,
+     "miss": 0
+    },
+    "w1": {
+     "st": "ready",
+     "bufs": [
+      "draw",
+      "fly",
+      "shoot"
+     ],
+     "draw": 1,
+     "shoot": 0,
+     "stop": 0,
+     "fly": 0,
+     "miss": 0
+    },
+    "w2": {
+     "st": "ready",
+     "bufs": [
+      "draw",
+      "fly",
+      "shoot"
+     ],
+     "draw": 1,
+     "shoot": 2,
+     "stop": 1,
+     "fly": 2,
+     "miss": 0
+    },
+    "arrow": 84
+   },
+   "fire": {
+    "cine": {
+     "want": "fire",
+     "vol": 1.5
+    },
+    "play": {
+     "want": "fire",
+     "vol": 1.3
+    },
+    "stat": {
+     "cine": 32,
+     "play": 124
+    }
+   },
+   "ko": {
+    "on500": true,
+    "on1500": true,
+    "on2500": true,
+    "off501": false,
+    "n": 3,
+    "drawn": 24,
+    "log": [
+     500,
+     1500,
+     2500
+    ]
+   },
+   "bal": {
+    "capLv": 4,
+    "cap": 4,
+    "capped": 6,
+    "exp": 0,
+    "maxExp": 100,
+    "act2": 7
+   },
+   "drop": {
+    "o4": 20,
+    "o7": 0,
+    "o7lo": 20
+   }
+  }
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 1092,
+ "sec": 128.6
+}

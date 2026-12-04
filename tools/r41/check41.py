@@ -285,6 +285,17 @@ NEED = {
           r'hunter: \{ img: "assets/weapon/era1_t3\.png", rig: \(\) => R27_HUNTER_FRAMES, pose: "atk3_2"', r'haemosu: \{ img: "assets/weapon/era2_t3\.png", rig: \(\) => R26_HM_FRAMES, pose: "summon_sky"',
           r'cheok: \{ img: "assets/weapon/era4_t3\.png", rig: \(\) => R26_CJG_FRAMES, pose: "dragon_stance"', r'gun: "st08_yangheonsu", pose: "ult_cast"', r'gun: "st09_eojaeyeon_h", pose: "ult_cast", fix: \[370, 198, -16, 0\]', r'gun: "st10_hongbeomdo", pose: "ult_cast"',
           r"r41p5i: \(\) => \{", r"r41iRig: \(\) => \{"]),
+        # ── P5-J(아이폰 가로 실기 피드백 — tools/r41/r41_p5j.py · 새 에셋 없음)
+        ("P5-J 모바일 UI: 상단 바(data-r41mob · 구역 · 하트) · SCORE / HI / 격파 / DEV → 일시정지 창 · 터치 용어(r41jK) · 1.3초 소형 토스트 · 퀴즈 94dvh 스크롤 + 2열",
+         [r'"data-r41mob": \(R41J_MOBILE\.on = r41jMob\(\{ wide \}\)\)', r"eraData\.name\), r41jHdr\(hud, r39StageUi\)\)", r'"data-r41j-row": "score"', r"r41jPauseStats\(hud, Math\.max\(hiScore, hud\.score\)", r"ms: r41jMs\(R41_UNLOCK\.ms\)",
+          r"setTimeout\(\(\) => setSkillBanner\(null\), r41jMs\(3700\)\)", r'max-h-\[94dvh\] overflow-y-auto", "data-r40-scroll": "1"', r"grid grid-cols-1 gap-2 r41j-qopts", r"\.r41j-qopts\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important", r"\.min-h-screen\{min-height:100vh;min-height:100dvh\}", r"var R41J_GRAB = \{"]),
+        ("P5-J 성물 · 유물 스테이지 매핑(내부 id): 사당 R41J_ROOM · 전설 R41J_LEGEND · 호란 무기 별칭 · legend6_seal PNG",
+         [r"const R = r41jRoom\(\{ era, st: R39_CUR_STAGE \}\)", r"const LR = r41jLegend\(R39_CUR_STAGE\) \|\| LEGEND_RELICS\[targetEra\];", r'R41_WEAPON_REWARD\[11\] = \["r41j_st11_t2", "r41j_st11_t3"\];', r"var R41J_PNG = \{ legend6_seal: true \}", r"R41_PROP\.relic\[r41jObjEra\(ro\)\]"]),
+        ("P5-J 소리: 합성음 대체표(R41J_SND) · 합성 폴백 무음 · 징글 → 녹음 · 계측(r41jSyn) · 활 당김 / 발사 분리(bow41) · 불 루프 0.42 + 컷씬",
+         [r"Object\.assign\(R41_SND, R41J_SND\);", r'r41jSyn\(fb, "fb"\);', r'if \(DEFS\[name\]\) r41jSyn\(name, "def"\);', r'if \(cmd === "jingle" && R41J_JINGLE\[arg\]\)', r"bow41\(kind, o\) \{", r"if \(r41jBowRoute\(sfxRef\.current, name, o\)\)", r"fire: 0\.42 \};", r"const AW = r41jAmb\(g, state2,"]),
+        ("P5-J 화살 · 500 K.O. · 엔딩 49.5초 · ST.7 밸런스 · 우금치 진지 3 / 이동식 3 · 대조영 poseDX + amp 6",
+         [r"c40Arrow = \(S, x, y, ang, len, col\) => \{", r"if \(st\.ko % R41J_KO\.every === 0\) r41jKoFire\(g, st\.ko\);", r"screenOverlay\.push\(\(c\) => r41jKoDraw\(g, c\)\);", r"var R41J_END = \{ vowD: 6000, taegukD: 9500,", r"0\.6 \* r39Mode\(\)\.drop \* r41jDropK\(\)", r"st\.exp \+= r41jExp\(g, 55\);",
+          r"if \(r41jDropCut\(g\)\) return;", r"for \(const N of R41J_BAL\.st8Nests\) spawnEnemyAt", r"R41_GATX\.mobileAt = \[420, 840, 1260\];", r"var R41J_RUN = \{ amp: 6, pdx: \{ run: -2, run2: -3, run3: 2, run4: 10, run5: -2, run6: 1, run7: 2, run8: 18 \}", r"r41p5j: \(\) => \("]),
     ],
 }
 

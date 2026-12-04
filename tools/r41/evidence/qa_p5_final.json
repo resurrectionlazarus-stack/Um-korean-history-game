@@ -265,13 +265,13 @@
     "ok": true,
     "detail": {
      "hero": "st10_hongbeomdo",
-     "gun": 279,
+     "gun": 277,
      "muz": {
       "x": 89,
       "up": 78,
       "rig": true,
       "pose": "atk4_heavy",
-      "tick": 1357,
+      "tick": 1504,
       "dir": 1
      },
      "frames": [
@@ -357,28 +357,28 @@
       "r41_daeyaseong_01.webp": "ready",
       "r41_daeyaseong_02.webp": "ready",
       "r41_end_st03.webp": "ready",
+      "relic_obj_era5_lantern.webp": "ready",
       "r41_cutin_daejoyeong.webp": "ready",
       "r41_balhae_found_01.webp": "ready",
-      "relic_obj_era4_pagoda.webp": "ready",
       "r41_cutin_wanggeon.webp": "ready",
       "r41_bossin_gyeonhwon.webp": "ready",
       "r41_bossin_singeom.webp": "ready",
+      "relic_obj_era4_pagoda.webp": "ready",
       "r41_cutin_cheok.webp": "ready",
       "r41_bossin_ajibaldo.webp": "ready",
       "r41_snipe_ysg_aim.webp": "ready",
       "r41_snipe_ysg_fire.webp": "ready",
       "r41_seohui_01.webp": "ready",
       "r41_seohui_02.webp": "ready",
-      "relic_obj_era5_lantern.webp": "ready",
       "r41_cutin_gwonyul.webp": "ready",
       "r41_open_st07.webp": "ready",
       "r41_yisunsin_01.webp": "ready",
       "r41_yisunsin_02.webp": "ready",
       "r41_yisunsin_03.webp": "ready",
+      "relic_obj_era6_brick.webp": "ready",
       "r41_bossin_yonggoldae.webp": "ready",
       "r41_open_st11.webp": "ready",
       "r41_cine_bridge230.webp": "ready",
-      "relic_obj_era6_brick.webp": "ready",
       "r41_open_st12.webp": "ready",
       "r41_cutin_jeonbongjun.webp": "ready",
       "r41_bossin_ugeumchi.webp": "ready",
@@ -395,8 +395,8 @@
       "r41_end_korea_port.webp": "ready",
       "r41_end_seoul_night.webp": "ready",
       "r41_end_kimgu_smile.webp": "ready",
-      "r41_tribute_taegeuk.webp": "ready",
-      "r41_end_seoul_day.webp": "ready"
+      "r41_end_seoul_day.webp": "ready",
+      "r41_tribute_taegeuk.webp": "ready"
      }
     }
    },
@@ -751,7 +751,7 @@
     "name": "ST.7 3막 행주: 백성이 돌을 던진다(포물선 투사체 · atk 자세)",
     "ok": true,
     "detail": {
-     "thrown": 6,
+     "thrown": 5,
      "maxAir": 3,
      "seen": {
       "idle": 1,
@@ -764,8 +764,8 @@
     "name": "투석이 닿는 순간 피해 · 그려짐",
     "ok": true,
     "detail": {
-     "hits": 3,
-     "drawn": 114
+     "hits": 2,
+     "drawn": 89
     }
    },
    {
@@ -774,12 +774,12 @@
     "detail": {
      "poses": {
       "point": 115,
-      "idle": 36,
-      "shoot": 104,
-      "walk": 165
+      "shoot": 116,
+      "walk": 129,
+      "idle": 60
      },
-     "walk": 165,
-     "shots": 8
+     "walk": 129,
+     "shots": 7
     }
    },
    {
@@ -788,9 +788,9 @@
     "detail": {
      "poses": {
       "point": 115,
-      "idle": 36,
-      "shoot": 104,
-      "walk": 165
+      "shoot": 116,
+      "walk": 129,
+      "idle": 60
      },
      "volleys": 1
     }
@@ -851,7 +851,7 @@
     "name": "전용 연출(f45slash · f45shot · f45burst) 실행 · 전용 자세(slash · gun · burst) 사용",
     "ok": true,
     "detail": {
-     "fx": 18,
+     "fx": 19,
      "seenFx": [
       "none",
       "f45slash",
@@ -862,10 +862,10 @@
       "bullet"
      ],
      "pose": {
-      "idle": 286,
-      "hit": 14,
-      "slash": 220,
-      "gun": 278,
+      "idle": 328,
+      "hit": 26,
+      "slash": 238,
+      "gun": 206,
       "burst": 104
      }
     }
@@ -874,7 +874,6 @@
     "name": "보스 패턴 기록: 전용 패턴만",
     "ok": true,
     "detail": [
-     "f45slash",
      "f45cross",
      "f45cross",
      "f45aim",
@@ -883,6 +882,7 @@
      "f45shell",
      "f45burst",
      "f45burst",
+     "f45dash",
      "f45dash",
      "f45search",
      "f45search"
@@ -923,7 +923,7 @@
     "ok": true,
     "detail": {
      "started": true,
-     "n": 89,
+     "n": 84,
      "last": "aim"
     }
    },
@@ -931,8 +931,8 @@
     "name": "화살의 출발점 = 원화의 활(옛 실루엣 자리 300, 330 아님)",
     "ok": true,
     "detail": {
-     "x": 340.39781847000063,
-     "y": 293.46950159710684
+     "x": 340.43865262000054,
+     "y": 291.5096177770615
     }
    },
    {
@@ -1116,17 +1116,17 @@
     "name": "엇박자 마디: 원거리 → 근접 → 특수 순서로 돈다(132틱 한 마디)",
     "ok": true,
     "detail": {
-     "bars": 6,
+     "bars": 5,
      "beats": [
-      1,
-      2,
       0,
       1,
       2,
       0,
       1,
       2,
-      0
+      0,
+      1,
+      2
      ]
     }
    },
@@ -1136,17 +1136,17 @@
     "detail": {
      "cut": [
       5,
-      15,
-      7
+      17,
+      4
      ],
-     "held": 3,
+     "held": 12,
      "have": [
+      "ranged:0:0",
       "melee:0:0",
       "special:0:0",
       "ranged:0:0",
       "melee:0:0",
-      "special:0:0",
-      "ranged:0:0"
+      "special:0:0"
      ]
     }
    },
@@ -1155,7 +1155,7 @@
     "ok": true,
     "detail": {
      "surges": 1,
-     "surged": 28
+     "surged": 49
     }
    },
    {
@@ -1163,8 +1163,8 @@
     "ok": true,
     "detail": {
      "maxAlive": 28,
-     "avgAlive": 8.51,
-     "avgAtk": 0.88,
+     "avgAlive": 7.15,
+     "avgAtk": 0.33,
      "maxAtk": 6
     }
    },
@@ -1175,7 +1175,7 @@
      "siege": 1,
      "log": [
       {
-       "tick": 6864,
+       "tick": 6996,
        "beat": 0,
        "role": "ranged",
        "n": 0,
@@ -1183,17 +1183,17 @@
        "have": 0
       },
       {
-       "tick": 6901,
-       "siege": 1,
-       "n": 4
-      },
-      {
-       "tick": 6908,
+       "tick": 7040,
        "beat": 1,
        "role": "melee",
        "n": 4,
-       "held": 8,
-       "have": 12
+       "held": 5,
+       "have": 8
+      },
+      {
+       "tick": 7041,
+       "siege": 1,
+       "n": 5
       }
      ]
     }
@@ -1456,9 +1456,9 @@
     "name": "실제 처치로 K.O. 가 오른다(봇 전투) · 엠블럼 숫자 = 누계(HUD 갱신 주기 6틱 안에 반영)",
     "ok": true,
     "detail": {
-     "ko": 76,
-     "dom": "76",
-     "ticks": 17,
+     "ko": 73,
+     "dom": "73",
+     "ticks": 22,
      "state": "PLAYING"
     }
    },
@@ -1501,7 +1501,7 @@
      "title": "남북국 시대 — 발해",
      "sub": "696 영주 탈출 → 698 천문령 → 발해 건국 → 해동성국",
      "year": "696 ~ 698 ~ 926",
-     "tick": 9981
+     "tick": 10152
     }
    },
    {
@@ -1509,7 +1509,7 @@
     "ok": true,
     "detail": {
      "cy": 0.4,
-     "h": 108
+     "h": 109
     }
    },
    {
@@ -1522,7 +1522,7 @@
     "ok": true,
     "detail": {
      "pe": "none",
-     "hPct": 0.15
+     "hPct": 0.151
     }
    },
    {
@@ -1549,7 +1549,7 @@
      "title": "2막 · 당의 추격",
      "sub": "걸사비우가 쓰러졌다 — 흩어진 무리를 모아 천문령으로",
      "year": "697",
-     "tick": 10317
+     "tick": 10493
     }
    },
    {
@@ -1562,7 +1562,7 @@
      "title": "2막 · 1593. 1 평양성 탈환",
      "sub": "조선 · 명 연합군과 함께 성문을 넘어라",
      "year": "1593. 1",
-     "tick": 10492
+     "tick": 10669
     }
    },
    {
@@ -1575,7 +1575,7 @@
      "title": "호란과 양요",
      "sub": "정묘 · 병자호란 → 230년 뒤 병인 · 신미양요",
      "year": "1866. 9 ~ 1871. 4",
-     "tick": 10501
+     "tick": 10678
     }
    },
    {
@@ -1588,7 +1588,7 @@
      "title": "후삼국 통일",
      "sub": "[공-고-훤-신-일] 918 고려 건국에서 936 통일까지",
      "year": "927 ~ 936",
-     "tick": 10542
+     "tick": 10718
     }
    },
    {
@@ -1633,10 +1633,10 @@
     "detail": {
      "open": true,
      "cards": [
-      0,
-      3,
+      2,
       1,
-      2
+      3,
+      0
      ],
      "state": "SEAL_TRIAL"
     }
@@ -1699,7 +1699,7 @@
       "신라 땅만 있어도 충분합니다.",
       "땅을 드릴 테니 그만 돌아가 주세요."
      ],
-     "frames": 72,
+     "frames": 71,
      "key": "mini_seohui"
     }
    },
@@ -1736,6 +1736,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 3974,
- "sec": 495.1
+ "responses": 3982,
+ "sec": 491.6
 }

@@ -1,0 +1,498 @@
+{
+ "note": "P5-J 합성음(오실레이터) 감사 — 같은 플레이 스크립트(ST.1 돌도끼 600틱 · ST.1/3/6 보스 각 700틱 · ST.7 700틱)를 ?r41jsnd=0(대체 끔 = P5-I 동작)과 기본(대체 켬)으로 실행. syn = 합성 DEFS 발동(경로:이름), by = 호출 함수(스택 앞 3개)",
+ "build": "596f89592b9f2419",
+ "audit_off": {
+  "query": "?fx=lite&r41jsnd=0",
+  "phases": {
+   "st1_axe": {
+    "syn": {
+     "def:dash": 3,
+     "def:explosion": 4,
+     "def:jump": 1,
+     "def:break": 2,
+     "def:heal": 1
+    },
+    "by": {
+     "def:dash @ r36Branch < triggerEraWeaponCombo < onKeyDown": 3,
+     "def:explosion @ explode < stepUpdate < Array": 3,
+     "def:jump @ triggerEraWeaponCombo < onKeyDown < keyEv": 1,
+     "def:break @ breakCrate < hitCrate < checkMeleeHitbox": 2,
+     "def:explosion @ explode < breakCrate < hitCrate": 1,
+     "def:heal @ stepUpdate < Array < X": 1
+    },
+    "sent": {
+     "thudHeavy": 10
+    },
+    "asked": {
+     "levelup": 5,
+     "relicAwaken": 5,
+     "orb": 10,
+     "alarm": 3
+    }
+   },
+   "st1_boss": {
+    "syn": {
+     "def:dash": 7,
+     "def:explosion": 10,
+     "def:break": 1,
+     "def:heal": 1,
+     "def:counter": 8,
+     "def:swing": 5,
+     "def:stomp": 7,
+     "def:bossRoar": 3
+    },
+    "by": {
+     "def:dash @ r36Branch < triggerEraWeaponCombo < onKeyDown": 3,
+     "def:explosion @ explode < stepUpdate < Array": 10,
+     "def:break @ breakCrate < hitCrate < checkMeleeHitbox": 1,
+     "def:heal @ stepUpdate < Array < X": 1,
+     "def:counter @ applyDamageToEnemy < fn < stepUpdate": 2,
+     "def:swing @ resolveTeleFx < stepBossSignature < stepUpdate": 5,
+     "def:stomp @ resolveTeleFx < stepBossSignature < stepUpdate": 5,
+     "def:counter @ applyDamageToEnemy < areaSlash < fn": 2,
+     "def:bossRoar @ stepHardcoreFinalBoss < stepUpdate < Array": 2,
+     "def:counter @ applyDamageToEnemy < checkMeleeHitbox < fn": 4,
+     "def:dash @ stepBossSignature < stepUpdate < Array": 2,
+     "def:dash @ r36Branch < triggerEraWeaponCombo < stepUpdate": 2,
+     "def:stomp @ stepBossSignature < stepUpdate < Array": 2,
+     "def:bossRoar @ r39ComboBreak < r39PreHit < applyDamageToEnemy": 1
+    },
+    "sent": {},
+    "asked": {
+     "alarm": 6
+    }
+   },
+   "st3_boss": {
+    "syn": {
+     "def:dash": 5,
+     "def:explosion": 9,
+     "def:counter": 9,
+     "def:stomp": 3,
+     "def:bossRoar": 5
+    },
+    "by": {
+     "def:explosion @ explode < stepUpdate < Array": 1,
+     "def:counter @ applyDamageToEnemy < areaSlash < fn": 1,
+     "def:counter @ applyDamageToEnemy < checkMeleeHitbox < fn": 8,
+     "def:dash @ r36Branch < triggerEraWeaponCombo < stepUpdate": 5,
+     "def:stomp @ stepBossSignature < stepUpdate < Array": 2,
+     "def:bossRoar @ r39ComboBreak < r39PreHit < applyDamageToEnemy": 2,
+     "def:bossRoar @ fn < stepUpdate < Array": 1,
+     "def:bossRoar @ startBossSignature < stepUpdate < Array": 2,
+     "def:explosion @ explode < resolveTeleFx < stepBossSignature": 4,
+     "def:explosion @ resolveTeleFx < stepBossSignature < stepUpdate": 4,
+     "def:stomp @ stepUpdate < Array < X": 1
+    },
+    "sent": {
+     "thudHeavy": 2
+    },
+    "asked": {
+     "relicAwaken": 2,
+     "alarm": 9
+    }
+   },
+   "st6_boss": {
+    "syn": {
+     "def:dash": 13,
+     "def:explosion": 32,
+     "def:counter": 5,
+     "def:swing": 9,
+     "def:stomp": 3,
+     "def:bossRoar": 8,
+     "def:crit": 3,
+     "def:megaCrash": 1
+    },
+    "by": {
+     "def:dash @ r36Branch < triggerEraWeaponCombo < onKeyDown": 2,
+     "def:explosion @ explode < stepUpdate < Array": 16,
+     "def:swing @ resolveTeleFx < stepBossSignature < stepUpdate": 3,
+     "def:counter @ applyDamageToEnemy < checkMeleeHitbox < fn": 4,
+     "def:dash @ stepBossSignature < stepUpdate < Array": 2,
+     "def:dash @ r36Branch < triggerEraWeaponCombo < stepUpdate": 3,
+     "def:stomp @ stepBossSignature < stepUpdate < Array": 2,
+     "def:bossRoar @ r39ComboBreak < r39PreHit < applyDamageToEnemy": 4,
+     "def:bossRoar @ fn < stepUpdate < Array": 1,
+     "def:bossRoar @ startBossSignature < stepUpdate < Array": 2,
+     "def:explosion @ explode < resolveTeleFx < stepBossSignature": 6,
+     "def:explosion @ resolveTeleFx < stepBossSignature < stepUpdate": 6,
+     "def:stomp @ stepUpdate < Array < X": 1,
+     "def:swing @ fn < stepUpdate < Array": 6,
+     "def:dash @ startWaveDive < fn < stepUpdate": 6,
+     "def:crit @ resolveTeleFx < stepBossSignature < stepUpdate": 3,
+     "def:explosion @ explode < fn < stepUpdate": 3,
+     "def:counter @ applyDamageToEnemy < r41Aoe < fn": 1,
+     "def:explosion @ explode < r40BossPhaseStep < r40TickP6": 1,
+     "def:megaCrash @ r40BossPhaseStep < r40TickP6 < r39TickAll": 1,
+     "def:bossRoar @ r40BossPhaseStep < r40TickP6 < r39TickAll": 1
+    },
+    "sent": {
+     "thudHeavy": 4
+    },
+    "asked": {
+     "levelup": 1,
+     "relicAwaken": 3,
+     "alarm": 8
+    }
+   },
+   "st7_play": {
+    "syn": {
+     "def:dash": 8,
+     "def:explosion": 31,
+     "def:jump": 1,
+     "def:break": 4,
+     "def:counter": 5,
+     "def:swing": 18,
+     "def:shot": 3,
+     "def:hurt": 2,
+     "def:pickup": 1
+    },
+    "by": {
+     "def:jump @ triggerEraWeaponCombo < onKeyDown < keyEv": 1,
+     "def:break @ breakCrate < hitCrate < checkMeleeHitbox": 4,
+     "def:explosion @ explode < breakCrate < hitCrate": 1,
+     "def:counter @ applyDamageToEnemy < checkMeleeHitbox < fn": 1,
+     "def:dash @ r36Branch < triggerEraWeaponCombo < stepUpdate": 3,
+     "def:dash @ startWaveDive < fn < stepUpdate": 4,
+     "def:explosion @ explode < fn < stepUpdate": 20,
+     "def:shot @ fn < stepUpdate < Array": 3,
+     "def:swing @ resolveMobTele < stepMobTele < stepUpdate": 18,
+     "def:explosion @ explode < breathFX < fn": 10,
+     "def:counter @ applyDamageToEnemy < stepUpdate < Array": 2,
+     "def:hurt @ r41AllyFall < r41AllyHurt < r41TeleAllies": 2,
+     "def:counter @ applyDamageToEnemy < airRaidImpact < stepUpdate": 2,
+     "def:pickup @ stepUpdate < Array < X": 1,
+     "def:dash @ startWaveDive < triggerEraWeaponCombo < onKeyDown": 1
+    },
+    "sent": {
+     "thudHeavy": 3
+    },
+    "asked": {
+     "relicAwaken": 3,
+     "orb": 37
+    }
+   }
+  },
+  "total": {
+   "def:dash": 36,
+   "def:explosion": 86,
+   "def:jump": 2,
+   "def:break": 7,
+   "def:heal": 2,
+   "def:counter": 27,
+   "def:swing": 32,
+   "def:stomp": 13,
+   "def:bossRoar": 16,
+   "def:crit": 3,
+   "def:megaCrash": 1,
+   "def:shot": 3,
+   "def:hurt": 2,
+   "def:pickup": 1
+  },
+  "sum": 231
+ },
+ "audit_on": {
+  "query": "?fx=lite",
+  "phases": {
+   "st1_axe": {
+    "syn": {},
+    "by": {},
+    "sent": {
+     "whooshBlade": 1,
+     "thudHeavy": 10,
+     "whooshHeavy": 6,
+     "bombBlast": 4,
+     "thudCrush": 2
+    },
+    "asked": {
+     "levelup": 5,
+     "relicAwaken": 5,
+     "orb": 8,
+     "dash": 6,
+     "alarm": 3,
+     "explosion": 4,
+     "break": 2,
+     "heal": 1,
+     "jump": 1
+    }
+   },
+   "st1_boss": {
+    "syn": {},
+    "by": {},
+    "sent": {
+     "whooshBlade": 6,
+     "whooshHeavy": 6,
+     "bombBlast": 10,
+     "thudCrush": 10,
+     "parryCounter": 7,
+     "warCry": 3
+    },
+    "asked": {
+     "dash": 6,
+     "alarm": 6,
+     "explosion": 10,
+     "break": 3,
+     "heal": 2,
+     "counter": 7,
+     "swing": 5,
+     "stomp": 7,
+     "bossRoar": 3,
+     "pickup": 1
+    }
+   },
+   "st3_boss": {
+    "syn": {},
+    "by": {},
+    "sent": {
+     "thudHeavy": 2,
+     "whooshHeavy": 5,
+     "bombBlast": 9,
+     "thudCrush": 3,
+     "parryCounter": 9,
+     "warCry": 5
+    },
+    "asked": {
+     "relicAwaken": 2,
+     "dash": 5,
+     "alarm": 10,
+     "explosion": 9,
+     "counter": 9,
+     "stomp": 3,
+     "bossRoar": 5
+    }
+   },
+   "st6_boss": {
+    "syn": {},
+    "by": {},
+    "sent": {
+     "whooshBlade": 9,
+     "thudHeavy": 7,
+     "whooshHeavy": 11,
+     "bombBlast": 32,
+     "thudCrush": 3,
+     "parryCounter": 4,
+     "warCry": 9
+    },
+    "asked": {
+     "levelup": 1,
+     "relicAwaken": 3,
+     "dash": 11,
+     "alarm": 8,
+     "explosion": 31,
+     "counter": 4,
+     "swing": 9,
+     "stomp": 3,
+     "bossRoar": 9,
+     "crit": 3,
+     "megaCrash": 1
+    }
+   },
+   "st7_play": {
+    "syn": {},
+    "by": {},
+    "sent": {
+     "whooshBlade": 27,
+     "thudHeavy": 3,
+     "whooshHeavy": 7,
+     "bombBlast": 34,
+     "thudCrush": 5,
+     "parryCounter": 7,
+     "gunRifle": 2,
+     "thudHit2": 9
+    },
+    "asked": {
+     "relicAwaken": 3,
+     "orb": 38,
+     "dash": 7,
+     "explosion": 34,
+     "break": 5,
+     "jump": 1,
+     "counter": 7,
+     "swing": 25,
+     "pickup": 1,
+     "shot": 2,
+     "hurt": 9
+    }
+   }
+  },
+  "total": {},
+  "sum": 0
+ },
+ "cineCues": {
+  "bossRoar": {
+   "n": 2,
+   "cines": [
+    "gungye",
+    "ajibaldo"
+   ]
+  },
+  "missionGong": {
+   "n": 11,
+   "cines": [
+    "gungye",
+    "goryeo",
+    "wihwado",
+    "manbugyo",
+    "samgukyusa",
+    "balhae_found",
+    "gwibu",
+    "seohui",
+    "seohui_win",
+    "seohui_end",
+    "open_st10"
+   ]
+  },
+  "warHorn": {
+   "n": 19,
+   "cines": [
+    "gungye",
+    "goryeo",
+    "wihwado",
+    "samjeondo",
+    "gatling",
+    "sujagi",
+    "manbugyo",
+    "gando",
+    "daeyaseong",
+    "balhae_found",
+    "gochang",
+    "seohui",
+    "seohui_win",
+    "imjin_despair",
+    "yisunsin",
+    "open_st01",
+    "open_st07",
+    "open_st12",
+    "end_st03"
+   ]
+  },
+  "ko": {
+   "n": 4,
+   "cines": [
+    "goryeo",
+    "snipe_hit",
+    "snipe_dodge",
+    "sujagi"
+   ]
+  },
+  "breath": {
+   "n": 1,
+   "cines": [
+    "ajibaldo"
+   ]
+  },
+  "sfx_bow_draw": {
+   "n": 1,
+   "cines": [
+    "ajibaldo"
+   ]
+  },
+  "sfx_bow_shoot": {
+   "n": 2,
+   "cines": [
+    "snipe_hit",
+    "snipe_dodge"
+   ]
+  },
+  "killcam": {
+   "n": 1,
+   "cines": [
+    "snipe_hit"
+   ]
+  },
+  "crit": {
+   "n": 2,
+   "cines": [
+    "snipe_hit",
+    "snipe_dodge"
+   ]
+  },
+  "megaCrash": {
+   "n": 7,
+   "cines": [
+    "snipe_hit",
+    "samjeondo",
+    "sujagi",
+    "balhae",
+    "daeyaseong",
+    "imjin_despair"
+   ]
+  },
+  "swing": {
+   "n": 1,
+   "cines": [
+    "snipe_dodge"
+   ]
+  },
+  "thudHit2": {
+   "n": 4,
+   "cines": [
+    "samjeondo"
+   ]
+  },
+  "stomp": {
+   "n": 8,
+   "cines": [
+    "samjeondo",
+    "yisunsin"
+   ]
+  },
+  "buddhaBell": {
+   "n": 14,
+   "cines": [
+    "samjeondo",
+    "gatling",
+    "sujagi",
+    "balhae",
+    "gando",
+    "daeyaseong",
+    "imjin_despair",
+    "yisunsin",
+    "bridge230",
+    "open_st11",
+    "open_st09",
+    "end_st02",
+    "gongsan_sacrifice"
+   ]
+  },
+  "gunRifle": {
+   "n": 20,
+   "cines": [
+    "gatling"
+   ]
+  },
+  "bombBlast": {
+   "n": 5,
+   "cines": [
+    "sujagi",
+    "yisunsin",
+    "bridge230"
+   ]
+  },
+  "thunder1": {
+   "n": 3,
+   "cines": [
+    "balhae",
+    "samgukyusa",
+    "imjin_despair"
+   ]
+  },
+  "shot": {
+   "n": 1,
+   "cines": [
+    "yisunsin"
+   ]
+  },
+  "warCry": {
+   "n": 1,
+   "cines": [
+    "open_st08"
+   ]
+  },
+  "buddhaChime": {
+   "n": 1,
+   "cines": [
+    "end_st01"
+   ]
+  }
+ }
+}

@@ -40,10 +40,10 @@ await sec("엔딩 구성", async () => {
   const h = H(), L = h.lib, Tr = h.trib, sum = (a) => a.reduce((s, x) => s + x.d, 0);
   NUM.end = { lib: L.map((s) => s.d), trib: Tr.map((s) => s.d), libMs: sum(L), tribMs: sum(Tr), secs: h.secs, xf: h.xf, holdMs: h.holdMs, arts: L.concat(Tr).map((s) => (s.art || "").split("/").pop()), warm: h.warm.map((p) => p.split("/").pop()), gone: h.gone };
   ck("[P5-H] 엔딩 = 4.0 · 4.0 · 4.5 · 6.5초(와이프 · 마지막은 먹빛으로 닫지 않고 감사로 이어짐) · 전부 Ken Burns 그리기(paint41)", L.length === 4 && L.every((s) => s.paint) && NUM.end.lib.join() === "4000,4000,4500,6500" && L[3].wipe && L[3].carry && !L[3].cap, NUM.end);
-  ck("[P5-H] 감사 = 4.5 · 5.0 · 5.5 · 5.5초 · 첫 샷은 엔딩 마지막 장면 위로 크로스페이드(xin) · 둘째 = 남산 뒷모습 야경 · 셋째 = 수묵 백범 단독 풀프레임 · 넷째 = 태극기 · 총 39.5초", Tr.length === 4 && Tr.every((s) => s.paint) && NUM.end.trib.join() === "4500,5000,5500,5500" && Tr[0].xin && !Tr[1].kimgu && /end_seoul_night/.test(Tr[1].art || "") && Tr[2].kimgu && /end_kimgu_smile/.test(Tr[2].art || "") && /tribute_taegeuk/.test(Tr[3].art || "") && h.secs === 39.5, NUM.end);
+  ck("[P5-J] 감사 = 4.5 · 5.0 · 5.5 · 6.0 · 9.5초 · 첫 샷은 엔딩 마지막 장면 위로 크로스페이드(xin) · 둘째 = 남산 뒷모습 야경 · 셋째 = 수묵 백범 단독 풀프레임 · 넷째 = 다음 세대를 향한 다짐(2026 한강) · 다섯째 = 태극기(+4초) · 총 49.5초", Tr.length === 5 && Tr.every((s) => s.paint) && NUM.end.trib.join() === "4500,5000,5500,6000,9500" && Tr[0].xin && !Tr[1].kimgu && /end_seoul_night/.test(Tr[1].art || "") && Tr[2].kimgu && /end_kimgu_smile/.test(Tr[2].art || "") && /end_seoul_day/.test(Tr[3].art || "") && Tr[3].cap === "이제, 우리의 차례입니다." && /tribute_taegeuk/.test(Tr[4].art || "") && h.secs === 49.5, NUM.end);
   ck("[P5-H] 크로스페이드 0.8초 · 감사 첫 3초 건너뛰기 잠금(3000ms) 유지", h.xf === 0.8 && h.holdMs === 3000, { xf: h.xf, holdMs: h.holdMs });
   const want = ["r41_end_joseon_guardians.webp", "r41_end_martyrs_gaze.webp", "r41_end_martyr_smile.webp", "r41_end_ruins_1950.webp", "r41_end_seoul_day.webp", "r41_end_korea_port.webp", "r41_end_seoul_night.webp", "r41_end_kimgu_smile.webp", "r41_tribute_taegeuk.webp"];
-  ck("[P5-H] 새 엔딩 원화 8장(+ 태극기)을 r41WarmStage(10)이 미리 받는 목록에 · 샷 원화 연결", want.every((w) => NUM.end.warm.includes(w)) && NUM.end.arts.join() === "r41_end_joseon_guardians.webp,r41_end_martyrs_gaze.webp,r41_end_martyr_smile.webp,r41_end_ruins_1950.webp,r41_end_korea_port.webp,r41_end_seoul_night.webp,r41_end_kimgu_smile.webp,r41_tribute_taegeuk.webp", NUM.end);
+  ck("[P5-H] 새 엔딩 원화 8장(+ 태극기)을 r41WarmStage(10)이 미리 받는 목록에 · 샷 원화 연결", want.every((w) => NUM.end.warm.includes(w)) && NUM.end.arts.join() === "r41_end_joseon_guardians.webp,r41_end_martyrs_gaze.webp,r41_end_martyr_smile.webp,r41_end_ruins_1950.webp,r41_end_korea_port.webp,r41_end_seoul_night.webp,r41_end_kimgu_smile.webp,r41_end_seoul_day.webp,r41_tribute_taegeuk.webp", NUM.end);
   ck("[P5-H] 옛 엔딩 삭제: 초상 몽타주 · 호명 크레딧 · 영웅 표 · 호명 명단이 빌드에 없다", h.gone.length === 0, h.gone);
   ck("[P5-H] 백범 김구 선생 편입: 감사 셋째 샷 = r41_end_kimgu_smile 풀프레임(합성 오버레이 없음) · 「나의 소원」 문구 · 문구 3줄(옛 '김구 언급 0' 규칙 해제)", Tr.filter((s) => s.kimgu).length === 1 && Tr[2].kimgu && NUM.end.warm.includes("r41_end_kimgu_smile.webp") && /높은 문화의 힘/.test(Tr[0].cap) && Tr[1].cap === "보고 계십니까." && Tr[2].cap === "우리가, 이렇게 지켜 냈습니다.", { cap0: Tr[0].cap, cap1: Tr[1].cap, cap2: Tr[2].cap });
 });
@@ -78,13 +78,13 @@ await sec("엔딩 재생", async () => {
   const hn = H().stat;
   D.r41gCineAt(2, 2.0); await T.sleep(600);
   const hk = H().stat;
-  D.r41gCineAt(3, 2.4); await T.sleep(900);
+  D.r41gCineAt(4, 2.4); await T.sleep(900); // [P5-J] 태극기 = 다섯째 샷
   const s2 = P().stat, h2 = H().stat, seen = D.r41cine().seen;
   for (let i = 0; i < 40 && T.state() !== "PLAYING"; i++) { D.r41finSkip(); await T.sleep(80); }
   NUM.play = { kbGrow: kb1 - kb0, xf: s2.xf - s0.xf, xfFirst: xfA - s0.xf, type: typeA - h0.type, capShown: capA.capShown, fin41: capA.fin41,
     wipeMid: hw.wipeMid - h0.wipeMid, years: Object.keys(hw.years), yearEnd: hw2.year, wipeMidAfter: hw2.wipeMid - hw.wipeMid, xin: hx.xin - h0.xin,
     night: hn.kb - hx.kb, kimgu: hk.kimgu - hn.kimgu, taeguk: h2.taeguk - h0.taeguk, ember: s2.ember - s0.ember, mark: h2.mark - h0.mark, kb41h: h2.kb - h0.kb,
-    seen: { l0: seen["liberation1945:0"] || 0, l3: seen["liberation1945:3"] || 0, t0: seen["tribute:0"] || 0, t1: seen["tribute:1"] || 0, t2: seen["tribute:2"] || 0, t3: seen["tribute:3"] || 0 }, state: T.state() };
+    seen: { l0: seen["liberation1945:0"] || 0, l3: seen["liberation1945:3"] || 0, t0: seen["tribute:0"] || 0, t1: seen["tribute:1"] || 0, t2: seen["tribute:2"] || 0, t3: seen["tribute:4"] || 0 }, state: T.state() };
   ck("[P5-H] 원화 샷: Ken Burns 로 매 프레임 다시 그림 · 샷 사이 크로스페이드(검은 화면 없이)", NUM.play.kbGrow > 10 && NUM.play.xfFirst > 3 && NUM.play.xf > 10, NUM.play);
   ck("[P5-H] 자막 상자 숨김(data-fin41 = 1) · 글은 캔버스 하단 명조 타이포만", NUM.play.capShown === false && NUM.play.fin41 === "1" && NUM.play.type > 5, NUM.play);
   ck("[P5-H] 시공 반전 와이프: 붓질 반전이 실제로 그려지고 연도 1945 → 1953 → 1970 → 1988 → 2002 → 2026 · 4.8초 뒤엔 2026 한강 풀프레임(와이프 끝)", NUM.play.wipeMid > 20 && ["1945", "1953", "1970", "1988", "2002", "2026"].every((y) => NUM.play.years.includes(y)) && NUM.play.yearEnd === "2026" && NUM.play.wipeMidAfter === 0 && NUM.play.seen.l3 > 0, NUM.play);

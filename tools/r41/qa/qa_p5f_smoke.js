@@ -111,6 +111,7 @@ await sec("동래성", async () => {
     if (t === 870) half.push({ sec: 15, dmg: T.hits.dmg - h0 });
   }
   // 수성 중 레벨업 · 고기
+  if (g.stats.level >= 4) g.stats.level = 3; // P5-J: ST.7 1막 Lv.4 상한 아래에서 레벨업
   const hpA = g.stats.hp; D.r41levelup(); await T.ticks(2);
   const healBlocked = g.stats.hp <= hpA;
   const s1 = F().stat.siege, dmg30 = T.hits.dmg - h0;
