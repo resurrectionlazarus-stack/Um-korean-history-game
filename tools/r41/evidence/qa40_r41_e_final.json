@@ -9,7 +9,7 @@
    "e": {
     "items": 7,
     "fails": [],
-    "ms": 40129
+    "ms": 46261
    }
   },
   "detail": {
@@ -22,7 +22,7 @@
     "clearText": true,
     "backToLibrary": true,
     "fails": [],
-    "ms": 40129
+    "ms": 46261
    }
   }
  },
@@ -31,6 +31,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 270,
- "sec": 49.7
+ "responses": 293,
+ "sec": 59.4
 }

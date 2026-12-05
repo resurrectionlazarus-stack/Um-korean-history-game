@@ -112,23 +112,30 @@ def commit(m, pack):
     old = r40_files()
     ret = sorted(k for k in pack["files"] if k in old)
     n_bgm = sum(1 for k in pack["files"] if k.startswith("assets/bgm/"))
-    n_art = len(pack["files"]) - n_bgm
+    # [P5-M] 효과음(assets/sfx/ — 마감 MP3 22 + 키 표 sfx_manifest.json)은 아트 장수 · 리터치 장수에 넣지 않는다(guard38 효과음 승인 목록으로 따로 통과)
+    sfx41 = sorted(k for k in pack["files"] if k.startswith("assets/sfx/"))
+    ret_art = [k for k in ret if not k.startswith("assets/sfx/")]
+    n_art = len(pack["files"]) - n_bgm - len(sfx41)
     # 패치 묶음(R41-Patch-24 …): patch 표식이 있는 파일 · 그 가운데 was 가 있으면 교체, 없으면 새 파일
-    pt = [k for k, e in pack["files"].items() if e.get("patch")]
+    pt = [k for k, e in pack["files"].items() if e.get("patch") and not k.startswith("assets/sfx/")]
     pt_rep = [k for k in pt if pack["files"][k].get("was")]
     pt_new = len(pt) - len(pt_rep)
     # [P5-E] 패치가 R40 원화 자리에 넣은 교체(김좌진 idle)는 pack41 에는 새 항목이다 — 마스터 묶음 장수(289)에서 뺀다
     # [P5-K] 패치가 넣은 원화를 다음 패치가 다시 바꾼 자리(was = 앞 패치 · 척준경 컷인 · 김좌진 atk1)도 마스터 묶음 밖이다 — 마스터(R41-Ultimate-289) 원화를 바꾼 자리만 뺀다
     pt_newpack = [k for k in pt if not pack["files"][k].get("was") or not str(pack["files"][k]["was"].get("pack", "")).startswith("R41-Ultimate")]
     base = n_art - len(pt_newpack)  # 마스터 아트 묶음의 장수(289)
-    ret_base = [k for k in ret if not pack["files"][k].get("patch")]
+    ret_base = [k for k in ret_art if not pack["files"][k].get("patch")]
     pnames = [p["name"] for p in pack.get("patches") or []]
     R = m.get("r41") if isinstance(m.get("r41"), dict) else {}
     note = "R41 AAA — 미술팀 R41 마스터 아트 %d장(새 파일 %d + R40 리터치 %d)" % (base, base - len(ret_base), len(ret_base))
     if pt:
         note += " + 패치 %s %d장(원화 교체 %d + 새 파일 %d) = 아트 %d장" % (" · ".join(pnames), len(pt), len(pt_rep), pt_new, n_art)
     note += " + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json"
-    R.update({"note": note, "pack": PACK_NAME, "bgm": n_bgm, "art": n_art, "artNew": n_art - len(ret), "retouched": len(ret), "totalFiles": len(m["files"])})
+    R.update({"note": note, "pack": PACK_NAME, "bgm": n_bgm, "art": n_art, "artNew": n_art - len(ret_art), "retouched": len(ret_art), "totalFiles": len(m["files"])})
+    if sfx41:
+        R["sfx"] = {"files": len(sfx41), "mp3": sum(1 for k in sfx41 if k.endswith(".mp3")), "table": "assets/sfx/sfx_manifest.json" in sfx41}
+    elif "sfx" in R:
+        del R["sfx"]
     if pt:
         R["patch"] = {"name": " · ".join(pnames), "files": len(pt), "replaced": len(pt_rep), "added": pt_new, "base": base}
     elif "patch" in R:
@@ -142,6 +149,9 @@ def commit(m, pack):
         "manifest": {"removed": [], "retouched": ret, "pack": "tools/r41/pack41.json",
                      "why": "PHASE 5 STEP 1: 289장 + BGM 12곡 병합. retouched = 대조영 달리기 8장 · 보스 하단선 제거 3장(신검 · 우키타 · 용골대) · 개틀링 진지 3장 · 어재연 idle(빈손 포수) — 정식 개선본으로 덮어씀" + (" / P5-C: 패치 %d장(교체 %d · 추가 %d)은 pack41.json 의 patch · was 로 추적" % (len(pt), len(pt_rep), pt_new) if pt else "")},
     }
+    if sfx41:  # [P5-M] guard38 ③ 효과음 폴더: 바뀐 파일 = pack41 의 assets/sfx 항목 그대로(새 MP3 + 키 표)
+        allow["sfx"] = {"changed": [k.split("/")[-1] for k in sfx41], "pack": "tools/r41/pack41.json",
+                        "why": "P5-M 오너 발주(R41_P5M_SFX_ORDER.md): 일레븐랩스 원본 33개 → 마감 MP3 %d개(tools/r41/build_sfx41.py) + sfx_manifest.json 키 병합(옛 키 · 옛 파일 바이트 그대로)" % sum(1 for k in sfx41 if k.endswith(".mp3"))}
     if hero_new:
         allow["heroSprites"] = {"keep": hero_old, "new": hero_new, "pack": "tools/r41/pack41.json", "why": "PHASE 5 STEP 2-3: 권율 새 전투 자세 6장(atk_prep · atk3 · atk4_heavy · atk5_fin · air_atk · ult_cast) 추가 — 옛 12장은 바이트 그대로"}
     wjson(ALLOW, allow)

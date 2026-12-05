@@ -69,7 +69,7 @@ if phase >= 4:
         rr = run([os.path.join(here, "..", "r38", "guard38.py"), os.path.join(repo, "shinsi-R40"), root, "--allow", allow41])
         a = json.load(open(allow41, encoding="utf-8"))
         # [R41 P5] 승인 목록: 추가 + 발주로 승인된 리터치 15장(옛 원화 덮어쓰기) + 권율 새 자세 6장. 삭제는 여전히 0
-        return rr.returncode == 0 and a.get("manifest", {}).get("removed") == [] and len(a.get("manifest", {}).get("retouched", [])) in (0, 21) and set(a.keys()) <= {"note", "manifest", "heroSprites"}  # [P5-H] 김좌진 atk1 / point 리터치 2장 승인 → 18 · [P5-K] 궁예 컷씬 3장(R41-Grand-Finale-26) → 21
+        return rr.returncode == 0 and a.get("manifest", {}).get("removed") == [] and len(a.get("manifest", {}).get("retouched", [])) in (0, 30) and set(a.keys()) <= {"note", "manifest", "heroSprites", "sfx"}  # [P5-M] 왕건 달리기 8장 리터치 + sfx_manifest.json(새 녹음 22 표 병합) → 30 · sfx 폴더 변경 = allow["sfx"]  # [P5-H] 김좌진 atk1 / point 리터치 2장 승인 → 18 · [P5-K] 궁예 컷씬 3장(R41-Grand-Finale-26) → 21
 
     SUPERSEDED.update({
         "P8 guard38(오너 승인 목록 기준": ("R41 P4 — MANIFEST 에 R41 파일 추가(BGM 2곡 · 아트팩). R40 ↔ R41 guard38 + R41 승인 목록(추가만 · 삭제 0 · 구간 변경 0)으로 대체", _guard41_ok),
@@ -93,11 +93,11 @@ if phase >= 5:
                 same += 1
             elif p41.get(f, {}).get("retouch") and h == p41[f]["sha256"]:
                 ret += 1
-        return len(p220) == 220 and ret == 21 and same == 199  # [P5-K] 궁예 컷씬 3장 리터치(R41-Grand-Finale-26) = 21  # [P5-E] 김좌진 idle 교체(R41-Final-Art-30) = 리터치 16 · [P5-H] 김좌진 atk1 / point(R41-Ending-8) = 18
+        return len(p220) == 220 and ret == 29 and same == 191  # [P5-M] 왕건 달리기 8장(R41-P5M-Final-22) 리터치 = 29  # [P5-K] 궁예 컷씬 3장 리터치(R41-Grand-Finale-26) = 21  # [P5-E] 김좌진 idle 교체(R41-Final-Art-30) = 리터치 16 · [P5-H] 김좌진 atk1 / point(R41-Ending-8) = 18
 
     SUPERSEDED.update({
         "P4 성물 아이콘 12종이 발주서에 있음": ("R41 P5 — 성물 13종(옛 12종 그대로 + 「의열단 폭탄」 신설) · 13종 모두 R41 아트팩의 r41_holy_* 원화", _relic13_ok),
-        "P5 220장 규격 감사": ("R41 P5 — R40 220장 가운데 199장은 바이트 그대로 · 21장은 발주로 승인된 리터치(pack41 sha256 과 일치 · P5-E 김좌진 idle · P5-H 김좌진 atk1 / point · P5-K 궁예 3장 포함)", _audit220_ok),
+        "P5 220장 규격 감사": ("R41 P5 — R40 220장 가운데 191장은 바이트 그대로 · 29장은 발주로 승인된 리터치(pack41 sha256 과 일치 · P5-E 김좌진 idle · P5-H 김좌진 atk1 / point · P5-K 궁예 3장 · P5-M 왕건 달리기 8장 포함)", _audit220_ok),
     })
 r40 = run([os.path.join(here, "..", "r40", "check40.py"), root, "8"])
 lines40 = [ln for ln in r40.stdout.splitlines() if ln.startswith(("PASS", "FAIL"))]
@@ -195,7 +195,7 @@ NEED = {
         ("콤보 FX · 필살 컷인 / 대형 FX(몸 뒤 층) · 보스 배너(시계 시간으로 지움 · 입력 잠금 없음)", [r"r41ComboFx\(g, p, step\);", r"r41FinFx\(g2, pp\);", r"if \(drawR41Cutin\(g\)\) return;", r"r41BackFx\(g, R41_RO\.v, visL, visR\);", r"var R41_BANNER = \{ ms: 1500, slide: 600, guard: 2600 \};", r"drawR41Banner\(g, c\)"]),
         ("ST.11 최종 사령관(alignWalk) · 새 배경 · 병종 갈래 · 개틀링 통째 스왑", [r'st11_boss_final1945: \{ role: "boss", kind: "mech", poses: \["idle", "slash", "gun", "burst", "hit"\], extra: \["walk"\],[^\n]*alignWalk: true', r"BOSS_POSE\.mech = r41FinalPose\(BOSS_POSE\.mech\);", r'"st04_bg_cheonmun"', r'"st05_bg_geumsansa"', r'"st08_bg_jeongmyo"', r'"st09_bg_jeonju"', r'var R41_MOB_ACT = \{ 4: \{ 3: "khitan" \} \};', r"const f41 = mv41 \? [^\n]*R41_GAT\.full && firing"]),
         ("타이틀 키아트 · HUD 초상화 · 프롭 원화 · 성물 13 / 유물 webp · 무기 보상 12", [r"bg/title_keyart_r41\.webp", r'"data-testid": "hud-face"', r'"data-testid": "hud-danbi"', r"var R41_PROP = \{", r'\{ id: "uibomb", n: 13,', r'relicIconUrl = \(id\) => ASSET_BASE \+ "relic/" \+ id \+ \(r41Has\(', r'var R41_WEAPON_REWARD = \{ 4: \["st04_w_t2_cheonmun", "st04_w_t3_jujak"\]']),
-        ("아트 351장(마스터 289 + 패치 24장 + 최종 30장 − 대체 1 + 엔딩 10장 + 그랜드 피날레 새 10장 · 교체 15장) + BGM 12곡: pack41 = 디스크 = MANIFEST · 리터치 21 · 고아 파일 0 · 원본 정리 · 파생 수치(r41)", lambda: _p5_assets_ok()),
+        ("아트 373장(마스터 289 + 패치 24장 + 최종 30장 − 대체 1 + 엔딩 10장 + 그랜드 피날레 새 10장 + P5-M 새 14장 · 교체 26장) + BGM 12곡 + P5-M 녹음 22: pack41 = 디스크 = MANIFEST · 리터치 29 · 고아 파일 0 · 원본 정리 · 파생 수치(r41)", lambda: _p5_assets_ok()),
         # ── P5-B(최종 통합 마감 · tools/r41/r41_p5b.py)
         ("P5-B 레벨 기반 콤보 단수(3단 → Lv.6 4단 → Lv.10 5단 — P5-D 에서 12 → 10) · 무기 등급 선행 해금(TI.2 / TI.3) · 공명 ×1.12", [r"var R41_COMBO = \{ lv4: 6, lv5: 10, tier4: 2, tier5: 3, resoK: 1\.12 \};", r"r41Lv = \(g\) => \{ const m = r41ComboSt\(g\)\.max;", r"dmgRatio = r9\.ratio \* r41ResoK\(g\);", r"SKILL_UNLOCKS\[R41_COMBO\.lv4\] = \{", r"SKILL_UNLOCKS\[R41_COMBO\.lv5\] = \{", r"delete SKILL_UNLOCKS\[4\];", r"const r41ComboWatch = \(g\) => \{"]),
         ("P5-B 콤보 3 · 4 · 5단 타격 계층(히트스톱 5.4 / 7.2 / 9f = 90 / 120 / 150ms · 셰이크 · 킥 · 줌 · 수묵 굵기 / 겹)", [r"3: \{ stop: 5\.4, trauma: 0\.62, kick: 6,", r"4: \{ stop: 7\.2, trauma: 0\.9, kick: 9,", r"5: \{ stop: 9, trauma: 1, kick: 12,", r"r41StepPunch\(g, p, p\.facing, finHit, heavyHit\);", r"r41StepFeel\(g, p, step, hitAny\);", r"const SK41 = r41StepInk\(g, p\);", r"r41InkEcho\(g, p, o, e, SK41, now\);", r"p\._r41fin5 = last;"]),
@@ -296,6 +296,18 @@ NEED = {
         ("P5-J 화살 · 500 K.O. · 엔딩 49.5초 · ST.7 밸런스 · 우금치 진지 3 / 이동식 3 · 대조영 poseDX + amp 6",
          [r"c40Arrow = \(S, x, y, ang, len, col\) => \{", r"if \(st\.ko % R41J_KO\.every === 0\) r41jKoFire\(g, st\.ko\);", r"screenOverlay\.push\(\(c\) => r41jKoDraw\(g, c\)\);", r"var R41J_END = \{ vowD: 6000, taegukD: 9500,", r"0\.6 \* r39Mode\(\)\.drop \* r41jDropK\(\)", r"st\.exp \+= r41jExp\(g, 55\);",
           r"if \(r41jDropCut\(g\)\) return;", r"for \(const N of R41J_BAL\.st8Nests\) spawnEnemyAt", r"R41_GATX\.mobileAt = \[420, 840, 1260\];", r"var R41J_RUN = \{ amp: 6, pdx: \{ run: -2, run2: -3, run3: 2, run4: 10, run5: -2, run6: 1, run7: 2, run8: 18 \}", r"r41p5j: \(\) => \("]),
+        # ── P5-M(본편 최종 — tools/r41/r41_p5m.py · 새 녹음 22 · 원화 22 · 송상현 정렬)
+        ("P5-M 새 녹음 22(MP3 · build_sfx41 · sfx_manifest r41p5m 14역할 22파일) · 로더 .mp3 · 변주 / 연타 감쇠 · 갑옷(방패 · 가드 · 결계) / 쇳날(막기 · 저스트 패링) 구분 · 숨결 = 정기 폭발 · 활 = 팽팽한 시위 + 우는살",
+         lambda: _p5m_sfx_ok()),
+        ("P5-M 연결: 성물 현현 / 검기 / 문화 파동 / 불꽃 파편 / 인장 / 적장 띠 녹음 · 개틀링 연사 · 군민 위기 · 단비 포탈 2종 · 저격 draw1 ~ 3 · 화살 스프라이트 · 우금치 진지 · 수묵 UI · 엔딩 60.3초 · 송상현 228 · 왕건 보폭",
+         [r"Object\.assign\(SMP, R41M_SMP\);", r"fetch\(`assets/sfx/\$\{r41mSmpFile\(SMP\[key\]\)\}`\)", r"if \(Q41\.vs\) \{ const M41 = r41mPick\(Q41, smpBuf, o\);", r'sfx\("parryJust"\);', r'sfx\("guardDeflect"\);',
+          r'sfx\("relicManifest", \{ v: 1 \}\);', r'sfx\("swordWave", \{ v: 1 \}\);', r'sfx\("fireShard", \{ v: 1, r: 0\.88 \+ Math\.random\(\) \* 0\.3 \}\);', r'sfx\("sealShield", \{ v: 1 \}\);', r'sfx\("culturePulse", \{ v: 1 \}\);', r'sfx\("generalBand", \{ v: boss \? 1 : 0\.75',
+          r"if \(tl\.mg && r41mMgShot\(g, o, tl\)\) ;", r"r41mTick\(g\); // \[R41 P5\] P5-M", r'sfx\("portalOpen1", \{ v: 1 \}\);', r'sfx\("portalOpen2", \{ v: 1 \}\);', r"if \(!r41mSnipeFg\(S, N, now, pull\)\) r41SnipeFg\(S, N, now, pull\);",
+          r"const si41 = r41Img\(R41M_UI\.seal\);", r"const bg41 = r41mBandBg\(c, y, h, w, env\);", r'R41J_BOW_F\.draw = "assets/sfx/sfx_bow_draw_taut\.mp3";', r'R41J_BOW_F\.fly = "assets/sfx/sfx_r41_arrow_whistle\.mp3";', r'"assets/mob/st08_mg_nest_" \+ p \+ "\.webp"',
+          r"R41L_SONG_FC\.idle = 228; R41L_SONG_FC\.rally = 228; R41L_SONG_FC\.defend = 228;", r"Object\.assign\(ACTOR_SPEC\.st05_hero\.poseDX, R41M_RUN\.pdx\);", r"var R41M_END = \{ d: 2900, semicon: \"폐허 위에 세운 기술 — 무역 1조 달러, 세계를 움직이는 K-반도체\.\", kpop: \"우리의 노래가 세계의 함성이 되어 울려 퍼진다\.\" \};",
+          r"R41H_MARK\.end_semicon_2026 = \[", r"R41H_MARK\.end_kpop_2026 = \[", r"\.r41l-ht\{background:url\(assets/ui/r41_heart_ruby\.webp\)", r"\.r41l-shi\{background:url\(assets/ui/r41_badge_shi\.webp\)", r"r41p5m: \(\) => \{"]),
+        ("P5-M 원화 22 · 송상현 정렬 3 · 녹음 22: pack41 sha256 = 디스크 · MANIFEST(r41 = R41-P5M-Final-22 / B1-Align-3 / SFX-22) · 왕건 run 8장 발끝 469 · 송상현 두 발 가운데 228 ± 2 · 발끝 469",
+         lambda: _p5m_assets_ok()),
     ],
 }
 
@@ -514,30 +526,102 @@ def _css41_ok():
         return False
 
 
+def _p5m_sfx_ok():
+    """P5-M 새 녹음: 22 MP3 가 디스크 · pack41 · MANIFEST · sfx_manifest(r41p5m) 에 있고, 빌드 표가 그 이름을 쓴다"""
+    try:
+        sm = json.load(open(os.path.join(root, "assets", "sfx", "sfx_manifest.json"), encoding="utf-8"))
+        keys = [k for k, e in sm.get("keys", {}).items() if isinstance(e, dict) and e.get("cat") == "r41p5m"]
+        kf = sorted(f for k in keys for f in sm["keys"][k].get("files", []))
+        man = json.load(open(os.path.join(root, "assets", "MANIFEST.json"), encoding="utf-8"))["files"]
+        mp3 = sorted(k for k in man if k.startswith("assets/sfx/") and k.endswith(".mp3") and man[k].get("r41") == "R41-P5M-SFX-22")
+        want = ["sfx_armor_hit_01", "sfx_armor_hit_02", "sfx_guard_deflect_01", "sfx_guard_deflect_02", "sfx_combo5_burst_01", "sfx_combo5_burst_02", "sfx_bow_draw_taut", "sfx_r41_relic_manifest", "sfx_r41_sword_wave_01", "sfx_r41_sword_wave_02", "sfx_r41_culture_pulse",
+                "sfx_r41_fire_shard", "sfx_r41_seal_shield_01", "sfx_r41_seal_shield_02", "sfx_r41_general_band", "sfx_r41_gatling_burst_01", "sfx_r41_gatling_burst_02", "sfx_r41_civilian_panic_01", "sfx_r41_civilian_panic_02", "sfx_r41_arrow_whistle", "sfx_r41_portal_open_01", "sfx_r41_portal_open_02"]
+        files = ["assets/sfx/%s.mp3" % w for w in want]
+        ok_disk = all(os.path.exists(os.path.join(root, f.replace("/", os.sep))) for f in files)
+        used = all(('"%s.mp3"' % w) in t or ("assets/sfx/%s.mp3" % w) in t for w in want)
+        table = all(k in t for k in ['guard: { to: "armorHit1", vs: ["armorHit1", "armorHit2"]', 'guardDeflect: { to: "guardDeflect1"', 'parryJust: { to: "guardDeflect2"', 'breath: { to: "combo5Burst1", vs: ["combo5Burst1", "combo5Burst2"]',
+                                     'gatlingBurst: { to: "gatlingBurst1"', 'civilianPanic: { to: "civilianPanic1", vs: ["civilianPanic1", "civilianPanic2"], v: 0.5, r: 1, gap: 6000 }'])
+        return len(keys) == 14 and kf == sorted(f.split("/")[-1] for f in files) and (sm.get("r41p5m") or {}).get("count") == 22 and mp3 == sorted(files) and ok_disk and used and table and "Object.assign(R41_SND, R41M_SND);" in t
+    except Exception:
+        return False
+
+
+def _p5m_assets_ok():
+    import hashlib
+    try:
+        import numpy as np
+        from PIL import Image
+        man = json.load(open(os.path.join(root, "assets", "MANIFEST.json"), encoding="utf-8"))["files"]
+        pack = json.load(open(os.path.join(here, "pack41.json"), encoding="utf-8"))["files"]
+        F = [k for k, e in pack.items() if e.get("patch") == "R41-P5M-Final-22"]
+        A = [k for k, e in pack.items() if e.get("patch") == "R41-P5M-B1-Align-3"]
+        S = [k for k, e in pack.items() if k.startswith("assets/sfx/") and k.endswith(".mp3") and man.get(k, {}).get("r41") == "R41-P5M-SFX-22"]
+        if len(F) != 22 or len(A) != 3 or len(S) != 22:
+            return False
+        for k in F + A + S:
+            b = open(os.path.join(root, k.replace("/", os.sep)), "rb").read()
+            if hashlib.sha256(b).hexdigest() != pack[k]["sha256"] or man[k].get("bytes") != len(b):
+                return False
+        if any(man[k].get("r41") != pack[k]["patch"] for k in F + A):
+            return False
+        for n in ["run", "run2", "run3", "run4", "run5", "run6", "run7", "run8"]:
+            a = np.asarray(Image.open(os.path.join(root, "assets", "hero", "st05_hero_%s.webp" % n)).convert("RGBA"))[..., 3]
+            if int(np.where((a > 24).any(axis=1))[0].max()) != 469:
+                return False
+        for n in ["idle", "rally", "defend"]:
+            a = np.asarray(Image.open(os.path.join(root, "assets", "npc", "st07_songsanghyeon_%s.webp" % n)).convert("RGBA"))[..., 3] > 24
+            ys = np.where(a.any(axis=1))[0]
+            if int(ys.max()) != 469:
+                return False
+            from scipy import ndimage
+            low = a.copy(); low[:425] = False
+            lab, nn = ndimage.label(low)
+            if nn < 1:
+                return False
+            sz = ndimage.sum(low, lab, range(1, nn + 1))
+            big = [i + 1 for i in np.argsort(sz)[::-1][:2]]
+            cx = []
+            for i in big:
+                yy, xx = np.where(lab == i)
+                b = yy.max()
+                cx.append(xx[yy >= b - 5].mean())
+            if abs(sum(cx) / len(cx) - 228) > 2:
+                return False
+        return True
+    except Exception:
+        return False
+
+
 def _p5_assets_ok():
     import hashlib
     try:
         M = json.load(open(os.path.join(root, "assets", "MANIFEST.json"), encoding="utf-8"))
         man, R = M["files"], M.get("r41") or {}
         pack = json.load(open(os.path.join(here, "pack41.json"), encoding="utf-8"))["files"]
-        art = [k for k in pack if not k.startswith("assets/bgm/")]
+        art = [k for k in pack if not k.startswith("assets/bgm/") and not k.startswith("assets/sfx/")]  # [P5-M] 새 녹음 22 + 표(sfx_manifest.json)는 아트가 아니다
         # [R41 P5-C] R41-Patch-24: 아트 289 → 299(새 FX 10) · pack41 301 → 311. 교체 14장은 pack41 의 patch · was 로, MANIFEST 의 r41 표식으로 추적한다
         # [R41 P5-E] R41-Final-Art-30: 아트 299 → 328(새 29 + 김좌진 idle 교체 1 − 대체된 왕건 용 FX 1) · pack41 311 → 340 · 리터치 16(김좌진 idle = R40 원화 교체)
         # [R41 P5-H] R41-Ending-8: 아트 328 → 338(새 엔딩 원화 8 + 김좌진 atk1 / point R40 리터치 2) · pack41 340 → 350 · 리터치 16 → 18 · MANIFEST 1056 → 1064
         # [R41 P5-K] R41-Grand-Finale-26: 아트 338 → 351(새 10 + 궁예 컷씬 3 R40 리터치) · 교체 15(앞 패치 · 마스터 자리) · pack41 350 → 363 · 리터치 18 → 21 · MANIFEST 1064 → 1074
-        if len(pack) != 363 or len(art) != 351 or R.get("art") != 351 or R.get("bgm") != 12 or R.get("retouched") != 21 or sum(1 for e in pack.values() if e.get("retouch")) != 21:
+        # [R41 P5-M] R41-P5M-Final-22 · B1-Align-3 · SFX-22: 아트 351 → 373(새 14 + 왕건 run 8 R40 리터치) · 송상현 3장 재정렬(그랜드 피날레 자리) · pack41 363 → 408(+ 녹음 22 · 표 1) · 리터치 21 → 29 · MANIFEST 1074 → 1110
+        sfx = [k for k in pack if k.startswith("assets/sfx/")]
+        if len(sfx) != 23 or (R.get("sfx") or {}).get("mp3") != 22:
+            return False
+        if len(pack) != 408 or len(art) != 373 or R.get("art") != 373 or R.get("bgm") != 12 or R.get("retouched") != 29 or sum(1 for e in pack.values() if e.get("retouch")) != 29:
             return False
         pt = [k for k in pack if pack[k].get("patch")]
         rep = [k for k in pt if pack[k].get("was")]
         P = R.get("patch") or {}
         gfw = lambda n: sum(1 for k in pt if pack[k]["patch"] == "R41-Grand-Finale-26" and (pack[k].get("was") or {}).get("pack") == n)  # 앞 패치 원화를 다시 바꾼 자리
-        if (len(pt) != 86 or len(rep) != 31 or P.get("files") != 86 or P.get("replaced") != 31 or P.get("added") != 55 or P.get("base") != 289
+        gmw = lambda n: sum(1 for k in pt if pack[k]["patch"].startswith("R41-P5M-") and (pack[k].get("was") or {}).get("pack") == n)  # [P5-M] 송상현 3장 = 그랜드 피날레 자리 재정렬
+        if (len(pt) != 108 or len(rep) != 42 or P.get("files") != 108 or P.get("replaced") != 42 or P.get("added") != 66 or P.get("base") != 289
+                or sum(1 for k in pt if pack[k]["patch"] == "R41-P5M-Final-22") != 22 or sum(1 for k in pt if pack[k]["patch"] == "R41-P5M-B1-Align-3") != 3
                 or sum(1 for k in pt if pack[k]["patch"] == "R41-Final-Art-30") + gfw("R41-Final-Art-30") != 30 or sum(1 for k in pt if pack[k]["patch"] == "R41-Ending-8") + gfw("R41-Ending-8") != 10
-                or sum(1 for k in pt if pack[k]["patch"] == "R41-Grand-Finale-26") != 25):
+                or sum(1 for k in pt if pack[k]["patch"] == "R41-Grand-Finale-26") + gmw("R41-Grand-Finale-26") != 25):
             return False
         if any(pack[k]["was"].get("sha256") == pack[k]["sha256"] for k in rep) or any(man[k].get("r41") != pack[k]["patch"] for k in pt):
             return False
-        if sum(1 for k in man if man[k].get("r41") == "R41-Ultimate-289") != 265 or len(man) != R.get("totalFiles") or len(man) != 1074:  # [P5-K] 마스터 자리 10장(대조영 run 8 · 김원봉 컷인 · 전설 6 인장)이 R41-Grand-Finale-26 으로
+        if sum(1 for k in man if man[k].get("r41") == "R41-Ultimate-289") != 265 or len(man) != R.get("totalFiles") or len(man) != 1110:  # [P5-M] 1074 → 1110(원화 새 14 · 녹음 22)  # [P5-K] 마스터 자리 10장(대조영 run 8 · 김원봉 컷인 · 전설 6 인장)이 R41-Grand-Finale-26 으로
             return False
         for f, e in pack.items():
             b = open(os.path.join(root, f.replace("/", os.sep)), "rb").read()

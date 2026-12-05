@@ -17,7 +17,7 @@ X.auto = true;
 await sec("정적 구성", async () => {
   const k = K();
   NUM.end = k.end; NUM.sujagi = k.sujagi; NUM.hk = k.hk;
-  ck("[P5-K] 엔딩 54.5초: 감사 4.5 · 5.0 · 5.5 · 8.5(2026 수호자들) · 12(2026 태극)", k.end.secs === 54.5 && k.end.trib.join() === "4500,5000,5500,8500,12000" && /end_guardians_2026/.test(k.end.arts[3] || "") && /end_taegeuk_2026/.test(k.end.arts[4] || ""), k.end);
+  ck("[P5-K] 엔딩 54.5초: 감사 4.5 · 5.0 · 5.5 · 8.5(2026 수호자들) · 12(2026 태극)", k.end.secs === 60.3 /* [P5-M] 엔딩 2026 두 컷 +5.8초 */ && k.end.trib.join() === "4500,5000,5500,8500,12000" && /end_guardians_2026/.test(k.end.arts[3] || "") && /end_taegeuk_2026/.test(k.end.arts[4] || ""), k.end);
   const caps = k.sujagi.map((s) => s.cap || "").join(" | ");
   ck("[P5-K → P5-L] 수자기: 1920 봉오동 없음 · 원래 먹 그림 3장(척화비 · 고부 캔버스 샷 삭제) · 2007 귀환 → 1894 동학 · 우금치 다리 자막", k.sujagi.length === 3 && !/봉오동|1920/.test(caps) && /2007/.test(caps) && /1894/.test(k.sujagi[2].cap || "") && /우금치/.test(k.sujagi[2].cap || "") && k.sujagi.every((s) => !s.k), k.sujagi);
   ck("[P5-K → P5-L] 대조영 달리기 = MANIFEST poseDX(run 7 · run4 -4 · run8 -8) · 사이클 32 · [P5-L] 몸통 흔들림 amp 11 → 5 · 접지 4틱", k.run.pdx.run === 7 && k.run.pdx.run4 === -4 && k.run.pdx.run8 === -8 && k.run.sync && k.run.sync.amp === 5 && k.run.sync.stance === 4 && k.run.sync.cycle === 32, k.run);
@@ -25,7 +25,7 @@ await sec("정적 구성", async () => {
   ck("[P5-K] 임시 정부 인장 = 새 webp 원화(옛 PNG 대체 없음)", !k.png.legend6_seal && /legend6_seal\.webp$/.test(k.seal || ""), { png: Object.keys(k.png), seal: k.seal });
   ck("[P5-K] 단비 10영웅 크기 ×1.2(1.08 → 1.296)", Math.abs(k.hk - 1.296) < 1e-6, k.hk);
   const d = k.snd.dash, g = k.snd.guard, r = k.snd.guardRock;
-  ck("[P5-K] 소리 표: 돌진 = 칼바람(whooshBlade) · 막기 = 쇠(parryCounter) · 비금속 막기 = 돌(rock_hit) · 새 녹음 키 3", d && /whooshBlade/.test(JSON.stringify(d)) && g && /parryCounter/.test(JSON.stringify(g)) && r && /rockHit1/.test(JSON.stringify(r)) && k.snd.smp.length === 3 && !k.sndOff, k.snd);
+  ck("[P5-K → P5-M] 소리 표: 돌진 = 칼바람(whooshBlade) · 막기 = 갑옷 타격 녹음(armor_hit 01 / 02 · P5-M) · 비금속 막기 = 돌(rock_hit) · 새 녹음 키 3", d && /whooshBlade/.test(JSON.stringify(d)) && g && /armorHit1/.test(JSON.stringify(g)) && r && /rockHit1/.test(JSON.stringify(r)) && k.snd.smp.length === 3 && !k.sndOff, k.snd);
 });
 
 // ── ② 일반 타격음: 2시대 이후 = sfx_sword_cut_hit · 1시대 = 돌도끼

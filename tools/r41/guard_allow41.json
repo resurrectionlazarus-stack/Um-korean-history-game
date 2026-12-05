@@ -1,5 +1,5 @@
 {
- "note": "R41 PHASE 5 [FINAL CONSOLIDATION ORDER]로 명시 승인된 변경만 통과시킨다: 미술팀 R41 마스터 아트 289장(새 파일 + 아래 retouched 의 R40 원화 리터치 15장) · 풀트랙 BGM 10곡 · PHASE 4 합성 BGM 2곡 · 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26(R41 이 들여온 원화 31장 교체 + 새 파일 55장). 그 밖의 보존 구간 · 에셋 · 상수는 shinsi-R40 과 그대로 비교한다. · [P5-H 오너 승인] 김좌진 R40 원화 리터치 3장(idle = R41-Final-Art-30 · atk1 / point = R41-Ending-8 — 남색 코트 통일 · 접지선 470)은 retouched 로 통과시킨다. · [P5-K 오너 승인] R41-Grand-Finale-26: 궁예 컷씬 3장(R40 원화 · 승려 민머리 고증) · 김좌진 atk1(남색 모자 · 코트) · 대조영 달리기 8장(8프레임 풀세트) 리터치와 척준경 ult_cast(새 자세) · 개틀링 유닛 3 · 송상현 NPC 3(assets/npc) · 2026 엔딩 2 · HUD 권총 추가를 통과시킨다.",
+ "note": "R41 PHASE 5 [FINAL CONSOLIDATION ORDER]로 명시 승인된 변경만 통과시킨다: 미술팀 R41 마스터 아트 289장(새 파일 + 아래 retouched 의 R40 원화 리터치 15장) · 풀트랙 BGM 10곡 · PHASE 4 합성 BGM 2곡 · 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26 · R41-P5M-Final-22 · R41-P5M-B1-Align-3(R41 이 들여온 원화 42장 교체 + 새 파일 66장). 그 밖의 보존 구간 · 에셋 · 상수는 shinsi-R40 과 그대로 비교한다. · [P5-H 오너 승인] 김좌진 R40 원화 리터치 3장(idle = R41-Final-Art-30 · atk1 / point = R41-Ending-8 — 남색 코트 통일 · 접지선 470)은 retouched 로 통과시킨다. · [P5-K 오너 승인] R41-Grand-Finale-26: 궁예 컷씬 3장(R40 원화 · 승려 민머리 고증) · 김좌진 atk1(남색 모자 · 코트) · 대조영 달리기 8장(8프레임 풀세트) 리터치와 척준경 ult_cast(새 자세) · 개틀링 유닛 3 · 송상현 NPC 3(assets/npc) · 2026 엔딩 2 · HUD 권총 추가를 통과시킨다. · [P5-M 오너 승인] R41-P5M-Final-22: 왕건 달리기 8장(R40 원화 · 8프레임 재작화) 리터치와 이성계 활 당김 3 · 화살 2 · 우금치 개틀링 진지 3 · 수묵 UI 4 · 2026 엔딩 2 추가 · 송상현 3포즈 중심 정렬(R41-P5M-B1-Align-3) · 마감 효과음 MP3 22 + sfx_manifest.json 키 병합을 통과시킨다.",
  "manifest": {
   "removed": [],
   "retouched": [
@@ -18,15 +18,53 @@
    "assets/hero/st04_hero_run6.webp",
    "assets/hero/st04_hero_run7.webp",
    "assets/hero/st04_hero_run8.webp",
+   "assets/hero/st05_hero_run.webp",
+   "assets/hero/st05_hero_run2.webp",
+   "assets/hero/st05_hero_run3.webp",
+   "assets/hero/st05_hero_run4.webp",
+   "assets/hero/st05_hero_run5.webp",
+   "assets/hero/st05_hero_run6.webp",
+   "assets/hero/st05_hero_run7.webp",
+   "assets/hero/st05_hero_run8.webp",
    "assets/hero/st09_eojaeyeon_idle.webp",
    "assets/hero/st09_kimjwajin_atk1.webp",
    "assets/hero/st09_kimjwajin_idle.webp",
    "assets/hero/st09_kimjwajin_point.webp",
    "assets/mob/st08_gatling_fire1.webp",
-   "assets/mob/st08_gatling_fire2.webp"
+   "assets/mob/st08_gatling_fire2.webp",
+   "assets/sfx/sfx_manifest.json"
   ],
   "pack": "tools/r41/pack41.json",
-  "why": "PHASE 5 STEP 1: 289장 + BGM 12곡 병합. retouched = 대조영 달리기 8장 · 보스 하단선 제거 3장(신검 · 우키타 · 용골대) · 개틀링 진지 3장 · 어재연 idle(빈손 포수) — 정식 개선본으로 덮어씀 / P5-C: 패치 86장(교체 31 · 추가 55)은 pack41.json 의 patch · was 로 추적 / P5-H: 김좌진 atk1 · point(R41-Ending-8)를 retouched 에 더함(R40 원화 리터치 18장) / P5-K: 궁예 컷씬 3장(R41-Grand-Finale-26)을 retouched 에 더함(R40 원화 리터치 21장) · 대조영 달리기 8장 · 김좌진 atk1 은 같은 묶음으로 다시 교체"
+  "why": "PHASE 5 STEP 1: 289장 + BGM 12곡 병합. retouched = 대조영 달리기 8장 · 보스 하단선 제거 3장(신검 · 우키타 · 용골대) · 개틀링 진지 3장 · 어재연 idle(빈손 포수) — 정식 개선본으로 덮어씀 / P5-C: 패치 108장(교체 42 · 추가 66)은 pack41.json 의 patch · was 로 추적 / P5-H: 김좌진 atk1 · point(R41-Ending-8)를 retouched 에 더함(R40 원화 리터치 18장) / P5-K: 궁예 컷씬 3장(R41-Grand-Finale-26)을 retouched 에 더함(R40 원화 리터치 21장) · 대조영 달리기 8장 · 김좌진 atk1 은 같은 묶음으로 다시 교체 / P5-M: 왕건 달리기 8장(R41-P5M-Final-22)을 retouched 에 더함(R40 원화 리터치 29장) · 효과음 키 표 sfx_manifest.json 은 pack41 sha256 으로 통과"
+ },
+ "sfx": {
+  "changed": [
+   "sfx_armor_hit_01.mp3",
+   "sfx_armor_hit_02.mp3",
+   "sfx_bow_draw_taut.mp3",
+   "sfx_combo5_burst_01.mp3",
+   "sfx_combo5_burst_02.mp3",
+   "sfx_guard_deflect_01.mp3",
+   "sfx_guard_deflect_02.mp3",
+   "sfx_manifest.json",
+   "sfx_r41_arrow_whistle.mp3",
+   "sfx_r41_civilian_panic_01.mp3",
+   "sfx_r41_civilian_panic_02.mp3",
+   "sfx_r41_culture_pulse.mp3",
+   "sfx_r41_fire_shard.mp3",
+   "sfx_r41_gatling_burst_01.mp3",
+   "sfx_r41_gatling_burst_02.mp3",
+   "sfx_r41_general_band.mp3",
+   "sfx_r41_portal_open_01.mp3",
+   "sfx_r41_portal_open_02.mp3",
+   "sfx_r41_relic_manifest.mp3",
+   "sfx_r41_seal_shield_01.mp3",
+   "sfx_r41_seal_shield_02.mp3",
+   "sfx_r41_sword_wave_01.mp3",
+   "sfx_r41_sword_wave_02.mp3"
+  ],
+  "pack": "tools/r41/pack41.json",
+  "why": "P5-M 오너 발주(R41_P5M_SFX_ORDER.md): 일레븐랩스 원본 33개 → 마감 MP3 22개(tools/r41/build_sfx41.py) + sfx_manifest.json 키 병합(옛 키 · 옛 파일 바이트 그대로)"
  },
  "heroSprites": {
   "keep": [

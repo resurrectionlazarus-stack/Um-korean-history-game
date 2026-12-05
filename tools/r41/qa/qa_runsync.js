@@ -1,10 +1,10 @@
-// Dae Jo-yeong run: planted-foot slip per stance transition, measured tick by tick in the engine.
+// Run sync (Dae Jo-yeong ST.4 by default · Wang Geon with ARG.stage = 5): planted-foot slip per stance transition, measured tick by tick in the engine.
 // ARG.feet = { frame: planted-foot centre x in the 512px source } (from tools/r41/run_sync.py). Run once normally and once with --query "&r41sync=0".
 const Q = X.Q;
-await Q.stage(4);
+await Q.stage(ARG.stage || 4); // [P5-M] ARG.stage 5 = 왕건 새 달리기 8장
 T.safe(true, true);
 const g = G();
-T.clearEnemies(); g.waves = []; g.zoneState = "GO"; g.zoneIdx = 1; g.bossActive = false;
+T.clearEnemies(); g.waves = []; g.zoneState = "GO"; g.zoneIdx = ARG.zone == null ? 1 : ARG.zone; g.bossActive = false;
 g.player.x = 1500; g.player.z = 420; g.player.facing = 1;
 await T.frames(10);
 const feet = ARG.feet;
@@ -46,4 +46,4 @@ for (let i = 0; i < rows.length; i++) {
 const abs = trans.map((t) => Math.abs(t.slip));
 const speed = (rows[rows.length - 1].x - rows[0].x) / (rows[rows.length - 1].tick - rows[0].tick);
 const unitPerTick = (rows[rows.length - 1].stepT - rows[0].stepT) / (rows[rows.length - 1].tick - rows[0].tick);
-return { syncOn: D.r41syncOut().on, actor: D.r41syncOut().actor, k: D.r41syncOut().k, ticks: rows.length, pxPerTick: +speed.toFixed(3), stepTPerTick: +unitPerTick.toFixed(3), frames: [...new Set(rows.map((r) => r.name))], transitions: trans.length, avgAbsSlipPx: abs.length ? +(abs.reduce((s, v) => s + v, 0) / abs.length).toFixed(2) : null, maxAbsSlipPx: abs.length ? Math.max(...abs) : null, sampleTransitions: trans.slice(0, 8), maxStanceDriftPx: stance.length ? +Math.max(...stance).toFixed(2) : null, bodyOffsetRange: [Math.min(...rows.map((r) => r.dx)), Math.max(...rows.map((r) => r.dx))], sample: rows.slice(0, 20) };
+return { syncOn: D.r41syncOut().on, actor: D.r41syncOut().actor, k: D.r41syncOut().k, ticks: rows.length, pxPerTick: +speed.toFixed(3), stepTPerTick: +unitPerTick.toFixed(3), frames: [...new Set(rows.map((r) => r.name))], transitions: trans.length, avgAbsSlipPx: abs.length ? +(abs.reduce((s, v) => s + v, 0) / abs.length).toFixed(2) : null, maxAbsSlipPx: abs.length ? Math.max(...abs) : null, sampleTransitions: trans.slice(0, 8), maxStanceDriftPx: stance.length ? +Math.max(...stance).toFixed(2) : null, bodyOffsetRange: [Math.min(...rows.map((r) => r.dx)), Math.max(...rows.map((r) => r.dx))], checks: ARG.maxDrift != null ? [{ name: "[P5-M] planted contact foot drift <= " + ARG.maxDrift + " px (" + D.r41syncOut().actor + ")", ok: stance.length > 0 && Math.max(...stance) <= ARG.maxDrift, detail: { maxStanceDriftPx: stance.length ? +Math.max(...stance).toFixed(2) : null, pxPerTick: +speed.toFixed(3) } }] : undefined, sample: rows.slice(0, 20), rows: ARG.rows ? rows.map((r) => [r.tick, r.x, r.stepT, r.name, r.dx]) : undefined };

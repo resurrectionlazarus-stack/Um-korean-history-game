@@ -4750,9 +4750,10 @@
    "r37": "from short_sharp_masculin #1 (sound director's take) via tools/r37/build_sfx.py — trimmed/normalized/EQ'd"
   },
   "assets/sfx/sfx_manifest.json": {
-   "bytes": 17944,
+   "bytes": 25487,
    "kind": "meta",
-   "r37": "key → file table for the R37 realistic SFX engine (createR37Sfx reads it at first input)"
+   "r37": "key → file table for the R37 realistic SFX engine (createR37Sfx reads it at first input)",
+   "r41": "R41-P5M-SFX-22 — 새 키 14 병합(옛 키 37 · 파일 64 그대로)"
   },
   "assets/sfx/sfx_nomad_ambush_cry_01.mp3": {
    "bytes": 39706,
@@ -6363,7 +6364,7 @@
   },
   "assets/hero/st05_hero_run.webp": {
    "size": "512x512",
-   "bytes": 41158,
+   "bytes": 53562,
    "kind": "hero",
    "pose": "run",
    "alpha": true,
@@ -6371,11 +6372,16 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "tone": "hero_vivid",
-   "r40": "R40-Final-Master-220"
+   "r40": "R40-Final-Master-220",
+   "category": "hero",
+   "purpose": "왕건 달리기 8프레임 재작화 1 — 접지(앞발)",
+   "src": "R41-P5M-Final-22",
+   "replaces": "R40-Final-Master-220",
+   "r41": "R41-P5M-Final-22"
   },
   "assets/hero/st05_hero_run2.webp": {
    "size": "512x512",
-   "bytes": 40020,
+   "bytes": 50762,
    "kind": "hero",
    "pose": "run2",
    "alpha": true,
@@ -6383,11 +6389,16 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "tone": "hero_vivid",
-   "r40": "R40-Final-Master-220"
+   "r40": "R40-Final-Master-220",
+   "category": "hero",
+   "purpose": "왕건 달리기 2 — 디딤",
+   "src": "R41-P5M-Final-22",
+   "replaces": "R40-Final-Master-220",
+   "r41": "R41-P5M-Final-22"
   },
   "assets/hero/st05_hero_run3.webp": {
    "size": "512x512",
-   "bytes": 39812,
+   "bytes": 46306,
    "kind": "hero",
    "pose": "run3",
    "alpha": true,
@@ -6395,23 +6406,33 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "tone": "hero_vivid",
-   "r40": "R40-Final-Master-220"
+   "r40": "R40-Final-Master-220",
+   "category": "hero",
+   "purpose": "왕건 달리기 3 — 밀기",
+   "src": "R41-P5M-Final-22",
+   "replaces": "R40-Final-Master-220",
+   "r41": "R41-P5M-Final-22"
   },
   "assets/hero/st05_hero_run4.webp": {
    "size": "512x512",
-   "bytes": 42630,
+   "bytes": 47606,
    "kind": "hero",
    "pose": "run4",
    "alpha": true,
    "groundY": 470,
-   "bottomOpaqueY": 453,
+   "bottomOpaqueY": 469,
    "facing": "right",
    "tone": "hero_vivid",
-   "r40": "R40-Final-Master-220"
+   "r40": "R40-Final-Master-220",
+   "category": "hero",
+   "purpose": "왕건 달리기 4 — 밀기 끝",
+   "src": "R41-P5M-Final-22",
+   "replaces": "R40-Final-Master-220",
+   "r41": "R41-P5M-Final-22"
   },
   "assets/hero/st05_hero_run5.webp": {
    "size": "512x512",
-   "bytes": 40408,
+   "bytes": 48932,
    "kind": "hero",
    "pose": "run5",
    "alpha": true,
@@ -6419,11 +6440,16 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "tone": "hero_vivid",
-   "r40": "R40-Final-Master-220"
+   "r40": "R40-Final-Master-220",
+   "category": "hero",
+   "purpose": "왕건 달리기 5 — 접지(반대발)",
+   "src": "R41-P5M-Final-22",
+   "replaces": "R40-Final-Master-220",
+   "r41": "R41-P5M-Final-22"
   },
   "assets/hero/st05_hero_run6.webp": {
    "size": "512x512",
-   "bytes": 41338,
+   "bytes": 47768,
    "kind": "hero",
    "pose": "run6",
    "alpha": true,
@@ -6431,11 +6457,16 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "tone": "hero_vivid",
-   "r40": "R40-Final-Master-220"
+   "r40": "R40-Final-Master-220",
+   "category": "hero",
+   "purpose": "왕건 달리기 6 — 디딤",
+   "src": "R41-P5M-Final-22",
+   "replaces": "R40-Final-Master-220",
+   "r41": "R41-P5M-Final-22"
   },
   "assets/hero/st05_hero_run7.webp": {
    "size": "512x512",
-   "bytes": 41374,
+   "bytes": 47462,
    "kind": "hero",
    "pose": "run7",
    "alpha": true,
@@ -6443,19 +6474,29 @@
    "bottomOpaqueY": 469,
    "facing": "right",
    "tone": "hero_vivid",
-   "r40": "R40-Final-Master-220"
+   "r40": "R40-Final-Master-220",
+   "category": "hero",
+   "purpose": "왕건 달리기 7 — 밀기",
+   "src": "R41-P5M-Final-22",
+   "replaces": "R40-Final-Master-220",
+   "r41": "R41-P5M-Final-22"
   },
   "assets/hero/st05_hero_run8.webp": {
    "size": "512x512",
-   "bytes": 41116,
+   "bytes": 48124,
    "kind": "hero",
    "pose": "run8",
    "alpha": true,
    "groundY": 470,
-   "bottomOpaqueY": 453,
+   "bottomOpaqueY": 469,
    "facing": "right",
    "tone": "hero_vivid",
-   "r40": "R40-Final-Master-220"
+   "r40": "R40-Final-Master-220",
+   "category": "hero",
+   "purpose": "왕건 달리기 8 — 밀기 끝",
+   "src": "R41-P5M-Final-22",
+   "replaces": "R40-Final-Master-220",
+   "r41": "R41-P5M-Final-22"
   },
   "assets/hero/st05_shinsunggyeom_fight.webp": {
    "size": "512x512",
@@ -12108,12 +12149,15 @@
    "kind": "npc",
    "purpose": "동래성(1592) 부사 송상현 — 대기",
    "size": "512x512",
-   "bytes": 30776,
+   "bytes": 87828,
    "alpha": true,
    "groundY": 470,
    "bottomOpaqueY": 469,
    "src": "R41-Grand-Finale",
-   "r41": "R41-Grand-Finale-26"
+   "r41": "R41-P5M-B1-Align-3",
+   "anchorX": 228,
+   "align": "B1 — 두 발 밑창 가운데 x 228 · 맨 아래 불투명 줄 469(그림 그대로 · 가로 이동만 · 무손실 WebP)",
+   "replaces": "R41-Grand-Finale-26"
   },
   "assets/npc/st07_songsanghyeon_rally.webp": {
    "category": "npc",
@@ -12121,12 +12165,15 @@
    "kind": "npc",
    "purpose": "동래성(1592) 부사 송상현 — 독려(전사이 가도난)",
    "size": "512x512",
-   "bytes": 36052,
+   "bytes": 97582,
    "alpha": true,
    "groundY": 470,
    "bottomOpaqueY": 469,
    "src": "R41-Grand-Finale",
-   "r41": "R41-Grand-Finale-26"
+   "r41": "R41-P5M-B1-Align-3",
+   "anchorX": 228,
+   "align": "B1 — 두 발 밑창 가운데 x 228 · 맨 아래 불투명 줄 469(그림 그대로 · 가로 이동만 · 무손실 WebP)",
+   "replaces": "R41-Grand-Finale-26"
   },
   "assets/npc/st07_songsanghyeon_defend.webp": {
    "category": "npc",
@@ -12134,12 +12181,15 @@
    "kind": "npc",
    "purpose": "동래성(1592) 부사 송상현 — 방어",
    "size": "512x512",
-   "bytes": 40914,
+   "bytes": 118134,
    "alpha": true,
    "groundY": 470,
    "bottomOpaqueY": 469,
    "src": "R41-Grand-Finale",
-   "r41": "R41-Grand-Finale-26"
+   "r41": "R41-P5M-B1-Align-3",
+   "anchorX": 228,
+   "align": "B1 — 두 발 밑창 가운데 x 228 · 맨 아래 불투명 줄 469(그림 그대로 · 가로 이동만 · 무손실 WebP)",
+   "replaces": "R41-Grand-Finale-26"
   },
   "assets/cine/r41_end_guardians_2026.webp": {
    "category": "cine",
@@ -12162,6 +12212,420 @@
    "style": "shinsi-dark-sumie-graphic-novel",
    "src": "R41-Grand-Finale",
    "r41": "R41-Grand-Finale-26"
+  },
+  "assets/fx/r41_snipe_ysg_draw1.webp": {
+   "category": "fx",
+   "facing": "right",
+   "kind": "fx",
+   "purpose": "이성계 저격 활 당김 1 — 시위에 화살 걸기",
+   "size": "512x512",
+   "bytes": 56890,
+   "alpha": true,
+   "bottomOpaqueY": 503,
+   "src": "R41-P5M-Final-22",
+   "r41": "R41-P5M-Final-22"
+  },
+  "assets/fx/r41_snipe_ysg_draw2.webp": {
+   "category": "fx",
+   "facing": "right",
+   "kind": "fx",
+   "purpose": "이성계 저격 활 당김 2 — 반쯤 당김",
+   "size": "512x512",
+   "bytes": 59192,
+   "alpha": true,
+   "bottomOpaqueY": 503,
+   "src": "R41-P5M-Final-22",
+   "r41": "R41-P5M-Final-22"
+  },
+  "assets/fx/r41_snipe_ysg_draw3.webp": {
+   "category": "fx",
+   "facing": "right",
+   "kind": "fx",
+   "purpose": "이성계 저격 활 당김 3 — 만작(귀 뒤까지)",
+   "size": "512x512",
+   "bytes": 64640,
+   "alpha": true,
+   "bottomOpaqueY": 503,
+   "src": "R41-P5M-Final-22",
+   "r41": "R41-P5M-Final-22"
+  },
+  "assets/fx/r41_arrow_ysg.webp": {
+   "category": "fx",
+   "facing": "right",
+   "kind": "fx",
+   "purpose": "이성계 화살 스프라이트(256×64 · 오른쪽 · 화살대 y 32 · 철촉 · 꿩 깃 · 우는살)",
+   "size": "256x64",
+   "bytes": 5586,
+   "alpha": true,
+   "bottomOpaqueY": 47,
+   "src": "R41-P5M-Final-22",
+   "r41": "R41-P5M-Final-22"
+  },
+  "assets/fx/r41_arrow_ysg_trail.webp": {
+   "category": "fx",
+   "facing": "right",
+   "kind": "fx",
+   "purpose": "이성계 화살 잔상(512×64 · 먹빛 → 금빛 · 가산 합성)",
+   "size": "512x64",
+   "bytes": 23546,
+   "alpha": true,
+   "bottomOpaqueY": 57,
+   "src": "R41-P5M-Final-22",
+   "r41": "R41-P5M-Final-22"
+  },
+  "assets/mob/st08_mg_nest_idle.webp": {
+   "category": "mob",
+   "facing": "right",
+   "kind": "mob",
+   "purpose": "우금치(1894) 일본군 개틀링 포 진지 — 대기",
+   "size": "512x512",
+   "bytes": 44012,
+   "alpha": true,
+   "groundY": 470,
+   "bottomOpaqueY": 469,
+   "tone": "low_sat_dark_12pct",
+   "src": "R41-P5M-Final-22",
+   "r41": "R41-P5M-Final-22"
+  },
+  "assets/mob/st08_mg_nest_walk.webp": {
+   "category": "mob",
+   "facing": "right",
+   "kind": "mob",
+   "purpose": "우금치(1894) 개틀링 포 진지 — 총열 회전 준비",
+   "size": "512x512",
+   "bytes": 45666,
+   "alpha": true,
+   "groundY": 470,
+   "bottomOpaqueY": 469,
+   "tone": "low_sat_dark_12pct",
+   "src": "R41-P5M-Final-22",
+   "r41": "R41-P5M-Final-22"
+  },
+  "assets/mob/st08_mg_nest_atk.webp": {
+   "category": "mob",
+   "facing": "right",
+   "kind": "mob",
+   "purpose": "우금치(1894) 개틀링 포 진지 — 연사(총구 불꽃은 엔진)",
+   "size": "512x512",
+   "bytes": 46518,
+   "alpha": true,
+   "groundY": 470,
+   "bottomOpaqueY": 469,
+   "tone": "low_sat_dark_12pct",
+   "src": "R41-P5M-Final-22",
+   "r41": "R41-P5M-Final-22"
+  },
+  "assets/ui/r41_seal_in.webp": {
+   "category": "ui",
+   "facing": "right",
+   "kind": "ui",
+   "purpose": "성물 현현 붉은 印 도장(256×256)",
+   "size": "256x256",
+   "bytes": 31356,
+   "alpha": true,
+   "bottomOpaqueY": 241,
+   "src": "R41-P5M-Final-22",
+   "r41": "R41-P5M-Final-22"
+  },
+  "assets/ui/r41_badge_shi.webp": {
+   "category": "ui",
+   "facing": "right",
+   "kind": "ui",
+   "purpose": "역사 해설 [史] 낙관(64×64)",
+   "size": "64x64",
+   "bytes": 3400,
+   "alpha": true,
+   "bottomOpaqueY": 59,
+   "src": "R41-P5M-Final-22",
+   "r41": "R41-P5M-Final-22"
+  },
+  "assets/ui/r41_heart_ruby.webp": {
+   "category": "ui",
+   "facing": "right",
+   "kind": "ui",
+   "purpose": "캡슐 루비 하트(64×64 · 빈 하트는 엔진이 회색 처리)",
+   "size": "64x64",
+   "bytes": 1852,
+   "alpha": true,
+   "bottomOpaqueY": 58,
+   "src": "R41-P5M-Final-22",
+   "r41": "R41-P5M-Final-22"
+  },
+  "assets/ui/r41_band_brush.webp": {
+   "category": "ui",
+   "facing": "right",
+   "kind": "ui",
+   "purpose": "'적장 OOO!' 붓 띠 바탕(1600×200)",
+   "size": "1600x200",
+   "bytes": 79728,
+   "alpha": true,
+   "bottomOpaqueY": 183,
+   "src": "R41-P5M-Final-22",
+   "r41": "R41-P5M-Final-22"
+  },
+  "assets/cine/r41_end_semicon_2026.webp": {
+   "category": "cine",
+   "facing": "scene",
+   "kind": "cine",
+   "purpose": "최종 엔딩 — 폐허 위에 세운 기술 · K-반도체(2026)",
+   "size": "1920x1080",
+   "bytes": 428314,
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-P5M-Final-22",
+   "r41": "R41-P5M-Final-22"
+  },
+  "assets/cine/r41_end_kpop_2026.webp": {
+   "category": "cine",
+   "facing": "scene",
+   "kind": "cine",
+   "purpose": "최종 엔딩 — 우리의 노래가 세계의 함성으로(2026)",
+   "size": "1920x1080",
+   "bytes": 524524,
+   "style": "shinsi-dark-sumie-graphic-novel",
+   "src": "R41-P5M-Final-22",
+   "r41": "R41-P5M-Final-22"
+  },
+  "assets/sfx/sfx_armor_hit_01.mp3": {
+   "bytes": 6583,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz mono 112kbps",
+   "dur": 0.42,
+   "rms": -13.5,
+   "peak": -2.1,
+   "src": "Heavy_sword_hitting_ #2",
+   "use": "적 방패 정면 가드 · 적 가드 칩 · 보스 결계(R41K_SND.guard · guardShield)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_armor_hit_02.mp3": {
+   "bytes": 5851,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz mono 112kbps",
+   "dur": 0.373,
+   "rms": -13.8,
+   "peak": -1.0,
+   "src": "Heavy_sword_hitting_ #3",
+   "use": "적 방패 정면 가드 · 적 가드 칩 · 보스 결계(R41K_SND.guard · guardShield)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_guard_deflect_01.mp3": {
+   "bytes": 4388,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz mono 112kbps",
+   "dur": 0.283,
+   "rms": -14.7,
+   "peak": -1.0,
+   "src": "Sharp_steel_sword_bl #1",
+   "use": "주인공 능동 막기 · 저스트 패링(guardDeflect · justParry)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_guard_deflect_02.mp3": {
+   "bytes": 5485,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz mono 112kbps",
+   "dur": 0.36,
+   "rms": -14.0,
+   "peak": -1.0,
+   "src": "Sharp_steel_sword_bl #2",
+   "use": "주인공 능동 막기 · 저스트 패링(guardDeflect · justParry)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_combo5_burst_01.mp3": {
+   "bytes": 10031,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz stereo 128kbps",
+   "dur": 0.6,
+   "rms": -13.5,
+   "peak": -1.2,
+   "src": "A_powerful_sword_fin #2",
+   "use": "5단 마무리 · 숨결 피니셔 · 김유신 영웅 효과(R41L_SND.breath)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_combo5_burst_02.mp3": {
+   "bytes": 10031,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz stereo 128kbps",
+   "dur": 0.6,
+   "rms": -13.5,
+   "peak": -2.4,
+   "src": "A_powerful_sword_fin #3",
+   "use": "5단 마무리 · 숨결 피니셔 · 김유신 영웅 효과(R41L_SND.breath)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_bow_draw_taut.mp3": {
+   "bytes": 14628,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz mono 112kbps",
+   "dur": 1.0,
+   "rms": -16.9,
+   "peak": -1.0,
+   "src": "Heavy_wooden_longbow #3",
+   "use": "이성계 활 당김(R41J_BOW_F.draw · 저격 draw1 ~ 3)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_relic_manifest.mp3": {
+   "bytes": 22987,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz stereo 128kbps",
+   "dur": 1.4,
+   "rms": -18.4,
+   "peak": -1.0,
+   "src": "Single_resonant_anci #4",
+   "use": "성물 현현(r41lGain)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_sword_wave_01.mp3": {
+   "bytes": 6583,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz mono 96kbps",
+   "dur": 0.5,
+   "rms": -15.5,
+   "peak": -6.0,
+   "src": "Fast_sharp_crescent_ #1",
+   "use": "무기 성물 4타 검기(r41lOnHit)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_sword_wave_02.mp3": {
+   "bytes": 6583,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz mono 96kbps",
+   "dur": 0.5,
+   "rms": -15.5,
+   "peak": -3.8,
+   "src": "Fast_sharp_crescent_ #3",
+   "use": "무기 성물 4타 검기(r41lOnHit)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_culture_pulse.mp3": {
+   "bytes": 16718,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz stereo 128kbps",
+   "dur": 1.0,
+   "rms": -15.5,
+   "peak": -7.3,
+   "src": "Warm_radiant_wave_of #1",
+   "use": "문화 성물 12초 파동(r41lTick)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_fire_shard.mp3": {
+   "bytes": 5329,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz mono 96kbps",
+   "dur": 0.4,
+   "rms": -15.5,
+   "peak": -2.2,
+   "src": "Tiny_black_powder_sp #4",
+   "use": "화약 성물 불꽃 파편(r41lFire)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_seal_shield_01.mp3": {
+   "bytes": 8777,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz mono 112kbps",
+   "dur": 0.6,
+   "rms": -15.5,
+   "peak": -6.9,
+   "src": "Mystical_protective_ #1",
+   "use": "독립 · 인장 성물 결계(r41lSeal)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_seal_shield_02.mp3": {
+   "bytes": 8777,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz mono 112kbps",
+   "dur": 0.6,
+   "rms": -15.5,
+   "peak": -9.9,
+   "src": "Mystical_protective_ #4",
+   "use": "독립 · 인장 성물 결계(r41lSeal)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_general_band.mp3": {
+   "bytes": 26331,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz stereo 128kbps",
+   "dur": 1.6,
+   "rms": -13.5,
+   "peak": -2.9,
+   "src": "Single_massive_Korea #2",
+   "use": "적장 · 보스 등장 붓 띠(r41lBand)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_gatling_burst_01.mp3": {
+   "bytes": 20114,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz mono 112kbps",
+   "dur": 1.4,
+   "rms": -13.5,
+   "peak": -1.0,
+   "src": "19th_century_hand-cr #1",
+   "use": "우금치 · 청산리 개틀링 진지 · 개틀링 병사 연사(쿨다운)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_gatling_burst_02.mp3": {
+   "bytes": 20114,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz mono 112kbps",
+   "dur": 1.4,
+   "rms": -14.4,
+   "peak": -1.0,
+   "src": "19th_century_hand-cr #4",
+   "use": "우금치 · 청산리 개틀링 진지 · 개틀링 병사 연사(쿨다운)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_civilian_panic_01.mp3": {
+   "bytes": 35944,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz stereo 128kbps",
+   "dur": 2.2,
+   "rms": -18.0,
+   "peak": -2.2,
+   "src": "Distant_historical_v #1",
+   "use": "동래성 1막 · 병자호란 · 우금치 전란 위기 배경(쿨다운)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_civilian_panic_02.mp3": {
+   "bytes": 35944,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz stereo 128kbps",
+   "dur": 2.2,
+   "rms": -18.0,
+   "peak": -3.8,
+   "src": "Distant_historical_v #4",
+   "use": "동래성 1막 · 병자호란 · 우금치 전란 위기 배경(쿨다운)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_arrow_whistle.mp3": {
+   "bytes": 13165,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz mono 112kbps",
+   "dur": 0.9,
+   "rms": -15.5,
+   "peak": -3.2,
+   "src": "Heavy_traditional_wh #1",
+   "use": "이성계 저격 · 강궁 화살 비행(R41J_BOW_F.fly)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_portal_open_01.mp3": {
+   "bytes": 29257,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz stereo 128kbps",
+   "dur": 1.8,
+   "rms": -15.5,
+   "peak": -5.5,
+   "src": "Reverse_swelling_dee #3",
+   "use": "ST.11 단비 신시 어셈블 포탈 개방(01) · 10영웅 릴레이 소환(02)",
+   "r41": "R41-P5M-SFX-22"
+  },
+  "assets/sfx/sfx_r41_portal_open_02.mp3": {
+   "bytes": 19644,
+   "kind": "sfx",
+   "format": "mp3 44.1kHz stereo 128kbps",
+   "dur": 1.2,
+   "rms": -15.5,
+   "peak": -5.7,
+   "src": "Powerful_vortex_of_r #4",
+   "use": "ST.11 단비 신시 어셈블 포탈 개방(01) · 10영웅 릴레이 소환(02)",
+   "r41": "R41-P5M-SFX-22"
   }
  },
  "r24HeroFileCount": 14,
@@ -12348,13 +12812,13 @@
   "naming": "st{NN}_ = 스테이지 전용(tools/r40 R40_STAGE_ART 가 읽는다) · r40_ = 공통 컷신/이펙트 · era5_hero_run* = 권율 달리기"
  },
  "r41": {
-  "note": "R41 AAA — 미술팀 R41 마스터 아트 289장(새 파일 282 + R40 리터치 7) + 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26 86장(원화 교체 31 + 새 파일 55) = 아트 351장 + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json",
+  "note": "R41 AAA — 미술팀 R41 마스터 아트 289장(새 파일 282 + R40 리터치 7) + 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26 · R41-P5M-Final-22 · R41-P5M-B1-Align-3 108장(원화 교체 42 + 새 파일 66) = 아트 373장 + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json · P5-M R41-P5M-Final-22 22장(교체 8 · 새 14 — 왕건 달리기 8 R40 리터치 · 이성계 활 3 + 화살 2 · 우금치 진지 3 · 수묵 UI 4 · 2026 엔딩 2) + 송상현 정렬 3 + 효과음 MP3 22",
   "pack": "R41-Ultimate-289",
   "bgm": 12,
-  "art": 351,
-  "totalFiles": 1074,
-  "artNew": 330,
-  "retouched": 21,
+  "art": 373,
+  "totalFiles": 1110,
+  "artNew": 344,
+  "retouched": 29,
   "poseDX": {
    "era3_hero": {
     "atk_prep": 1,
@@ -13248,10 +13712,10 @@
    }
   },
   "patch": {
-   "name": "R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26",
-   "files": 86,
-   "replaced": 31,
-   "added": 55,
+   "name": "R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26 · R41-P5M-Final-22 · R41-P5M-B1-Align-3",
+   "files": 108,
+   "replaced": 42,
+   "added": 66,
    "base": 289
   },
   "final": {
@@ -13298,6 +13762,43 @@
     "assets/hero/st04_hero_run8.webp",
     "assets/hero/st09_kimjwajin_atk1.webp"
    ]
+  },
+  "sfx": {
+   "files": 23,
+   "mp3": 22,
+   "table": true
+  },
+  "p5m": {
+   "art": "R41-P5M-Final-22",
+   "files": 22,
+   "replaced": 8,
+   "added": 14,
+   "retouch": [
+    "assets/hero/st05_hero_run.webp",
+    "assets/hero/st05_hero_run2.webp",
+    "assets/hero/st05_hero_run3.webp",
+    "assets/hero/st05_hero_run4.webp",
+    "assets/hero/st05_hero_run5.webp",
+    "assets/hero/st05_hero_run6.webp",
+    "assets/hero/st05_hero_run7.webp",
+    "assets/hero/st05_hero_run8.webp"
+   ],
+   "align": {
+    "name": "R41-P5M-B1-Align-3",
+    "files": [
+     "assets/npc/st07_songsanghyeon_idle.webp",
+     "assets/npc/st07_songsanghyeon_rally.webp",
+     "assets/npc/st07_songsanghyeon_defend.webp"
+    ],
+    "anchorX": 228,
+    "bottomOpaqueY": 469
+   },
+   "sfx": {
+    "name": "R41-P5M-SFX-22",
+    "mp3": 22,
+    "tool": "tools/r41/build_sfx41.py",
+    "table": "assets/sfx/sfx_manifest.json"
+   }
   }
  }
 }

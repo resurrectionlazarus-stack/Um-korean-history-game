@@ -1,0 +1,162 @@
+{
+ "shots": {
+  "m01_wang_run_contact": {
+   "bytes": 220949,
+   "ret": {
+    "on": true,
+    "name": "run",
+    "dx": 0,
+    "pose": "run",
+    "stepT": 2,
+    "x": 1506.51168,
+    "state": "RUN",
+    "actor": "st05_hero",
+    "k": 0.295,
+    "anchorX": 266,
+    "poseDX": {
+     "run": -4,
+     "run2": -6,
+     "run3": -22,
+     "run4": -8,
+     "run5": 16,
+     "run6": -3,
+     "run7": 5,
+     "run8": 20,
+     "atk_prep": 12,
+     "atk3": 14,
+     "atk4_heavy": 28,
+     "atk5_fin": 11,
+     "air_atk": -78,
+     "ult_cast": 14
+    }
+   }
+  },
+  "m01b_wang_run5_contact": {
+   "bytes": 206730,
+   "ret": {
+    "on": true,
+    "name": "run5",
+    "dx": 3.166,
+    "pose": "run5",
+    "stepT": 17.29647597632227,
+    "x": 1601.2416470041105,
+    "state": "RUN",
+    "actor": "st05_hero",
+    "k": 0.295,
+    "anchorX": 266,
+    "poseDX": {
+     "run": -4,
+     "run2": -6,
+     "run3": -22,
+     "run4": -8,
+     "run5": 16,
+     "run6": -3,
+     "run7": 5,
+     "run8": 20,
+     "atk_prep": 12,
+     "atk3": 14,
+     "atk4_heavy": 28,
+     "atk5_fin": 11,
+     "air_atk": -78,
+     "ult_cast": 14
+    }
+   }
+  },
+  "m02a_snipe_aim": {
+   "bytes": 199410,
+   "ret": "aim"
+  },
+  "m02b_snipe_draw1": {
+   "bytes": 198951,
+   "ret": "draw1"
+  },
+  "m02c_snipe_draw2": {
+   "bytes": 198417,
+   "ret": "draw2"
+  },
+  "m02d_snipe_draw3": {
+   "bytes": 199304,
+   "ret": "draw3"
+  },
+  "m02e_snipe_release_arrow": {
+   "bytes": 205946,
+   "ret": {
+    "fg": "fire",
+    "arrow": {
+     "sprite": 18,
+     "trail": 18,
+     "fb": 0
+    }
+   }
+  },
+  "m03_song_dongnae": {
+   "bytes": 225104,
+   "ret": {
+    "song": {
+     "mode": "rally",
+     "x": 870
+    },
+    "fc": {
+     "idle": 228,
+     "rally": 228,
+     "defend": 228
+    }
+   }
+  },
+  "m04_ugeumchi_gatling_nest": {
+   "bytes": 264277,
+   "ret": {
+    "mg": {
+     "burst": 10,
+     "hold": 143
+    },
+    "res": []
+   }
+  },
+  "m05a_ui_seal_hearts": {
+   "bytes": 170956,
+   "ret": {
+    "seal": 14,
+    "band": 102
+   }
+  },
+  "m05b_ui_band_brush": {
+   "bytes": 132768,
+   "ret": {
+    "seal": 16,
+    "band": 102
+   }
+  },
+  "m05c_ui_pause_box": {
+   "bytes": 66440,
+   "ret": true
+  },
+  "m05d_ui_badge_hearts_probe": {
+   "bytes": 138101,
+   "ret": true
+  },
+  "m06a_wipe_2026_han": {
+   "bytes": 205892,
+   "ret": true
+  },
+  "m06b_end_semicon_2026": {
+   "bytes": 179150,
+   "ret": {
+    "semicon": 3,
+    "kpop": 0
+   }
+  },
+  "m06c_end_kpop_2026": {
+   "bytes": 206967,
+   "ret": {
+    "semicon": 3,
+    "kpop": 3
+   }
+  }
+ },
+ "errors": {},
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "http4xx": []
+}

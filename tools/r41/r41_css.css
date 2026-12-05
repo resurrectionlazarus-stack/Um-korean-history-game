@@ -311,3 +311,8 @@
   .r41l-end-h{flex:none;color:#fbbf24;font-weight:900;font-size:10px}
   .r41l-end-l{display:flex;flex-wrap:wrap;gap:3px}
   @media (max-height:450px){[data-r41j-pause] .r41l-box-l{max-height:30vh}}
+  /* ═══ [R41 P5] P5-M 수묵 UI 원화: [史] 낙관 · 루비 하트(빈 하트 = 회색 · 옅게) · 성물함 머리 = 印 도장 ═══ */
+  .r41l-shi{background:url(assets/ui/r41_badge_shi.webp) center/contain no-repeat;color:transparent;border:0;box-shadow:none;text-shadow:none;overflow:hidden}
+  .r41l-box-h .r41l-shi{background-image:url(assets/ui/r41_seal_in.webp)}
+  .r41l-ht{background:url(assets/ui/r41_heart_ruby.webp) center/contain no-repeat;-webkit-mask:none;mask:none;width:.9em;height:.9em;vertical-align:-.1em}
+  i .r41l-ht,.r41k-hp i .r41l-ht{background:url(assets/ui/r41_heart_ruby.webp) center/contain no-repeat;filter:grayscale(1) brightness(.8);opacity:.36}

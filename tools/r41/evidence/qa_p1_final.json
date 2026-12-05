@@ -47,7 +47,7 @@
    {
     "name": "ST.7 average alive in zone battles >= 10 (R40: 3.94)",
     "ok": true,
-    "info": 18.99
+    "info": 19.01
    },
    {
     "name": "K.O. counter increases with kills",
@@ -58,11 +58,11 @@
     "name": "K.O. HUD drawn (top-right emblem shows the count)",
     "ok": true,
     "info": {
-     "koDrawn": 2234,
+     "koDrawn": 2201,
      "dom": "471",
      "ko": 471,
      "atSampleEnd": 471,
-     "ticks": 19,
+     "ticks": 22,
      "state": "PLAYING"
     }
    },
@@ -70,8 +70,8 @@
     "name": "ink ribbons drawn",
     "ok": true,
     "info": {
-     "ink": 124,
-     "drawn": 3930
+     "ink": 123,
+     "drawn": 3913
     }
    },
    {
@@ -188,7 +188,7 @@
     "ok": true,
     "info": {
      "ok": true,
-     "ms": 782,
+     "ms": 781,
      "tried": 2,
      "recovered": 1,
      "giveUp": false,
@@ -221,10 +221,10 @@
       4,
       2
      ],
-     "rushes": 12,
+     "rushes": 11,
      "sig": {
       "kind": "hwangryong",
-      "tick": 4720,
+      "tick": 4738,
       "stage": 3
      },
      "sigLog": [
@@ -242,7 +242,7 @@
      ],
      "punch": {
       "lvl": 3,
-      "tick": 4720
+      "tick": 4738
      },
      "poolDrawn": 714
     }
@@ -259,7 +259,7 @@
     "name": "K.O. milestones 50 / 100 / 200 / 300",
     "ok": true,
     "info": {
-     "ko": 519,
+     "ko": 521,
      "mile": [
       50,
       100,
@@ -299,20 +299,20 @@
   "st7": {
    "ko": 471,
    "waves": [
-    12,
-    9
+    11,
+    12
    ],
-   "hits": 2,
+   "hits": 5,
    "ticks": 1500,
    "samples": 1500,
    "maxAlive": 28,
-   "avgAlive": 18.99,
-   "maxAttackers": 10,
-   "avgAttackers": 1.76,
+   "avgAlive": 19.01,
+   "maxAttackers": 7,
+   "avgAttackers": 1.63,
    "emptyPct": 2.1,
    "battleTicks": 1500,
-   "battleAvgAlive": 18.99,
-   "battleAvgAttackers": 1.76
+   "battleAvgAlive": 19.01,
+   "battleAvgAttackers": 1.63
   },
   "scaling": {
    "before": {
@@ -390,7 +390,7 @@
      "k": 0,
      "x": 2330,
      "n": 0,
-     "tick": 1736,
+     "tick": 1745,
      "r41": "rest"
     },
     {
@@ -399,7 +399,7 @@
      "k": 1,
      "x": 2739,
      "n": 0,
-     "tick": 1744,
+     "tick": 1753,
      "r41": "rest"
     }
    ],
@@ -410,7 +410,7 @@
     "k": 1,
     "warn": null,
     "text": "📜 660년 황산벌 — 김유신의 신라군과 계백의 백제 결사대 5천이 맞섰어요. 화랑 관창의 용기가 신라군을 일으켰지요.",
-    "tick": 1744,
+    "tick": 1753,
     "r41": "rest"
    }
   },
@@ -503,7 +503,7 @@
   },
   "retry": {
    "ok": true,
-   "ms": 782,
+   "ms": 781,
    "tried": 2,
    "recovered": 1,
    "giveUp": false,
@@ -523,10 +523,10 @@
     4,
     2
    ],
-   "rushes": 12,
+   "rushes": 11,
    "sig": {
     "kind": "hwangryong",
-    "tick": 4720,
+    "tick": 4738,
     "stage": 3
    },
    "sigLog": [
@@ -544,7 +544,7 @@
    ],
    "punch": {
     "lvl": 3,
-    "tick": 4720
+    "tick": 4738
    },
    "poolDrawn": 714
   },
@@ -553,7 +553,7 @@
    "drawn": 85
   },
   "ko": {
-   "ko": 519,
+   "ko": 521,
    "mile": [
     50,
     100,
@@ -571,6 +571,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1455,
- "sec": 204.2
+ "responses": 1485,
+ "sec": 241.2
 }

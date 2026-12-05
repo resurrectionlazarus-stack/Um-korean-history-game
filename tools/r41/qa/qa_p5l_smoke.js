@@ -30,8 +30,8 @@ await sec("정적 구성", async () => {
   ck("[P5-L] 짧은 이름 예: 석장리 · 황산벌 · 일리천 · 귀주대첩 · 동래성 · 광성보 · 우금치 · 청산리 · 경성 결전", S(1, 0) === "석장리" && S(3, 1) === "황산벌" && S(5, 3) === "일리천" && S(6, 0) === "귀주대첩" && S(7, 0) === "동래성" && S(12, 3) === "광성보" && S(8, 3) === "우금치" && S(9, 2) === "청산리" && S(10, 3) === "경성 결전", NUM.static.short);
   ck("[P5-L] 단비 10영웅 컷인: 0.12초(7틱) 돌출 → 일격 → 31틱(0.52초) 잔상 소멸 · 영웅 연출 끝 478틱", k.sum.strikeAt === 7 && k.sum.life === 31 && k.sum.end === k.sum.em9 + 31 && k.sum.end >= 470 && k.sum.end <= 490, k.sum);
   ck("[P5-L] 김원봉 탄피 1/4(16.2 × 6.5 → 4.1 × 1.6)", k.cas.w === 4.1 && k.cas.h === 1.6, k.cas);
-  ck("[P5-L] 대조영 · 왕건 달리기: 8장 4틱(15fps) · 사이클 32 · 접지 4 · amp 5", ["st04", "st05"].every((h) => k.run[h] && k.run[h].amp === 5 && k.run[h].stance === 4 && k.run[h].cycle === 32 && k.run[h].names.length === 8 && k.run[h].t.join() === "0,4,8,12,16,20,24,28"), k.run);
-  ck("[P5-L] 숨결 '뚭'(breath_finisher) → 밝은 칼 녹음 cut_sever(P5-M 전 임시)", k.snd && k.snd.breath && k.snd.breath.to === "cutSever", k.snd);
+  ck("[P5-L → P5-M] 대조영 · 왕건 달리기: 8장 4틱(15fps) · 사이클 32 · 접지 4 · amp 5(왕건 새 원화 = 9 · qa_runsync)", ["st04", "st05"].every((h) => k.run[h] && k.run[h].amp === (h === "st05" ? 9 : 5) && k.run[h].stance === 4 && k.run[h].cycle === 32 && k.run[h].names.length === 8 && k.run[h].t.join() === "0,4,8,12,16,20,24,28"), k.run);
+  ck("[P5-L → P5-M] 숨결 '뚭'(breath_finisher) → P5-L 임시 cut_sever 표는 남고 실제 소리는 P5-M 정기 폭발 녹음(combo5_burst 01 / 02)", k.snd && k.snd.breath && k.snd.breath.to === "cutSever" && D.r41p5m().live.breath.to === "combo5Burst1", { l: k.snd, m: D.r41p5m().live.breath });
 });
 
 // ── ② 아이폰 가로 HUD: 일시정지 / 음소거 · 캡슐 · 막기 · 보스 체력바
@@ -154,7 +154,7 @@ await sec("NPC · 몹", async () => {
   const g2 = G(), k3 = L();
   const mg = g2.enemies.filter((e) => e.unit === "MG_NEST" && e.state !== "DYING").map((e) => ({ af: e._assetFrame || null, x: Math.round(e.x - g2.cameraX) }));
   NUM.mg = { plan: k3.mgPlan, spawn: k3.stat.mg.spawn, mg, gat: g2.enemies.filter((e) => e.unit === "GATLING").length };
-  ck("[P5-L] 우금치(내부 8 · 4구역) 기관총 진지 = 청산리 원화(era6_mg_nest) · 증원 ≥ 2 · 절차 픽셀 0", k3.stat.mg.spawn >= 2 && mg.length >= 1 && mg.every((m) => !!m.af), NUM.mg);
+  ck("[P5-L → P5-M] 우금치(내부 8 · 4구역) 기관총 진지 = 1894 개틀링 포 진지 원화(st08_mg_nest) · 증원 ≥ 2 · 절차 픽셀 0", k3.stat.mg.spawn >= 2 && mg.length >= 1 && mg.every((m) => !!m.af), NUM.mg);
 });
 
 X.auto = false;

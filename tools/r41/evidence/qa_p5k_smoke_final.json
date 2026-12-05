@@ -13,7 +13,7 @@
     "name": "[P5-K] 엔딩 54.5초: 감사 4.5 · 5.0 · 5.5 · 8.5(2026 수호자들) · 12(2026 태극)",
     "ok": true,
     "detail": {
-     "secs": 54.5,
+     "secs": 60.3,
      "trib": [
       4500,
       5000,
@@ -126,7 +126,7 @@
     "detail": 1.296
    },
    {
-    "name": "[P5-K] 소리 표: 돌진 = 칼바람(whooshBlade) · 막기 = 쇠(parryCounter) · 비금속 막기 = 돌(rock_hit) · 새 녹음 키 3",
+    "name": "[P5-K → P5-M] 소리 표: 돌진 = 칼바람(whooshBlade) · 막기 = 갑옷 타격 녹음(armor_hit 01 / 02 · P5-M) · 비금속 막기 = 돌(rock_hit) · 새 녹음 키 3",
     "ok": true,
     "detail": {
      "dash": {
@@ -136,10 +136,18 @@
       "fr": 0.92
      },
      "guard": {
-      "to": "parryCounter",
-      "v": 0.6,
+      "to": "armorHit1",
+      "vs": [
+       "armorHit1",
+       "armorHit2"
+      ],
+      "v": 0.85,
       "r": 1,
-      "fr": 0.9
+      "gap": 60,
+      "soft": [
+       280,
+       0.5
+      ]
      },
      "guardRock": {
       "to": "rockHit1",
@@ -169,7 +177,7 @@
       "cut": 1,
       "axe": 0,
       "metal": 0,
-      "hurt": 1,
+      "hurt": 0,
       "skip": 0
      }
     }
@@ -183,14 +191,14 @@
       "cut": 1,
       "axe": 0,
       "metal": 0,
-      "hurt": 1,
+      "hurt": 0,
       "skip": 0
      },
      "after": {
       "cut": 1,
       "axe": 1,
       "metal": 0,
-      "hurt": 1,
+      "hurt": 0,
       "skip": 0
      }
     }
@@ -202,11 +210,11 @@
      "desk": false,
      "txt": "6-2 · 동북 9성",
      "cap": [
-      584,
-      696
+      583,
+      697
      ],
      "ctl": [
-      718,
+      719,
       3
      ],
      "w": 1280
@@ -219,11 +227,11 @@
      "desk": false,
      "txt": "6-2 · 동북 9성",
      "cap": [
-      584,
-      696
+      583,
+      697
      ],
      "ctl": [
-      718,
+      719,
       3
      ],
      "w": 1280
@@ -244,7 +252,7 @@
       "u_hit"
      ],
      "stat": {
-      "u_idle": 150,
+      "u_idle": 165,
       "u_fire": 6,
       "u_hit": 0
      }
@@ -273,14 +281,14 @@
       "rally": 24,
       "defend": 0,
       "line": 1,
-      "drawn": 53
+      "drawn": 49
      }
     }
    }
   ],
   "num": {
    "end": {
-    "secs": 54.5,
+    "secs": 60.3,
     "trib": [
      4500,
      5000,
@@ -328,7 +336,7 @@
       "cut": 1,
       "axe": 0,
       "metal": 0,
-      "hurt": 1,
+      "hurt": 0,
       "skip": 0
      }
     },
@@ -338,14 +346,14 @@
       "cut": 1,
       "axe": 0,
       "metal": 0,
-      "hurt": 1,
+      "hurt": 0,
       "skip": 0
      },
      "after": {
       "cut": 1,
       "axe": 1,
       "metal": 0,
-      "hurt": 1,
+      "hurt": 0,
       "skip": 0
      }
     }
@@ -354,11 +362,11 @@
     "desk": false,
     "txt": "6-2 · 동북 9성",
     "cap": [
-     584,
-     696
+     583,
+     697
     ],
     "ctl": [
-     718,
+     719,
      3
     ],
     "w": 1280
@@ -375,7 +383,7 @@
      "u_hit"
     ],
     "stat": {
-     "u_idle": 150,
+     "u_idle": 165,
      "u_fire": 6,
      "u_hit": 0
     }
@@ -400,7 +408,7 @@
      "rally": 24,
      "defend": 0,
      "line": 1,
-     "drawn": 53
+     "drawn": 49
     }
    }
   }
@@ -410,6 +418,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 691,
- "sec": 71.3
+ "responses": 721,
+ "sec": 70.5
 }

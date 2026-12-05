@@ -1,0 +1,239 @@
+{
+ "name": "R41-P5M-Final-22",
+ "files": 22,
+ "diskOk": 22,
+ "manifestOk": 22,
+ "specOk": 22,
+ "retouch": 8,
+ "song": {
+  "st07_songsanghyeon_idle.webp": {
+   "mid": 228.4,
+   "bottom": 469,
+   "feet": [
+    181.3,
+    275.5
+   ],
+   "ok": true,
+   "align": {
+    "dx": -30,
+    "dy": 0,
+    "midBefore": 258.4,
+    "midAfter": 228.4
+   }
+  },
+  "st07_songsanghyeon_rally.webp": {
+   "mid": 228.5,
+   "bottom": 469,
+   "feet": [
+    183.8,
+    273.2
+   ],
+   "ok": true,
+   "align": {
+    "dx": -36,
+    "dy": 0,
+    "midBefore": 264.5,
+    "midAfter": 228.5
+   }
+  },
+  "st07_songsanghyeon_defend.webp": {
+   "mid": 228.3,
+   "bottom": 469,
+   "feet": [
+    96.8,
+    359.9
+   ],
+   "ok": true,
+   "align": {
+    "dx": -34,
+    "dy": 0,
+    "midBefore": 262.4,
+    "midAfter": 228.3
+   }
+  }
+ },
+ "sfx": 23,
+ "star": {
+  "assets/cine/r41_end_semicon_2026.webp": {
+   "mark": {
+    "maxContrast": 108.0,
+    "at": [
+     1775,
+     882
+    ],
+    "p99": 94.0,
+    "meanLum": 16.8
+   },
+   "corner": {
+    "maxContrast": 167.0,
+    "at": [
+     1575,
+     880
+    ],
+    "p99": 147.0,
+    "meanLum": 13.4
+   },
+   "star": false
+  },
+  "assets/cine/r41_end_kpop_2026.webp": {
+   "mark": {
+    "maxContrast": 71.0,
+    "at": [
+     1780,
+     953
+    ],
+    "p99": 66.0,
+    "meanLum": 19.7
+   },
+   "corner": {
+    "maxContrast": 148.0,
+    "at": [
+     1569,
+     836
+    ],
+    "p99": 93.0,
+    "meanLum": 11.2
+   },
+   "star": false
+  }
+ },
+ "run": {
+  "st05_hero_run.webp": {
+   "bottomOpaqueY": 469,
+   "feet": [
+    {
+     "x": 60.9,
+     "bot": 417,
+     "n": 321
+    },
+    {
+     "x": 405.8,
+     "bot": 469,
+     "n": 3357
+    }
+   ]
+  },
+  "st05_hero_run2.webp": {
+   "bottomOpaqueY": 469,
+   "feet": [
+    {
+     "x": 65.8,
+     "bot": 413,
+     "n": 240
+    },
+    {
+     "x": 384.7,
+     "bot": 469,
+     "n": 3065
+    }
+   ]
+  },
+  "st05_hero_run3.webp": {
+   "bottomOpaqueY": 469,
+   "feet": [
+    {
+     "x": 127.4,
+     "bot": 469,
+     "n": 2792
+    },
+    {
+     "x": 338.5,
+     "bot": 415,
+     "n": 327
+    }
+   ]
+  },
+  "st05_hero_run4.webp": {
+   "bottomOpaqueY": 469,
+   "feet": [
+    {
+     "x": 101.3,
+     "bot": 469,
+     "n": 2623
+    },
+    {
+     "x": 299.9,
+     "bot": 445,
+     "n": 981
+    }
+   ]
+  },
+  "st05_hero_run5.webp": {
+   "bottomOpaqueY": 469,
+   "feet": [
+    {
+     "x": 68.6,
+     "bot": 469,
+     "n": 3041
+    },
+    {
+     "x": 216.7,
+     "bot": 420,
+     "n": 928
+    },
+    {
+     "x": 382.0,
+     "bot": 468,
+     "n": 2898
+    }
+   ]
+  },
+  "st05_hero_run6.webp": {
+   "bottomOpaqueY": 469,
+   "feet": [
+    {
+     "x": 345.9,
+     "bot": 469,
+     "n": 3285
+    }
+   ]
+  },
+  "st05_hero_run7.webp": {
+   "bottomOpaqueY": 469,
+   "feet": [
+    {
+     "x": 113.0,
+     "bot": 469,
+     "n": 2550
+    },
+    {
+     "x": 318.6,
+     "bot": 422,
+     "n": 445
+    }
+   ]
+  },
+  "st05_hero_run8.webp": {
+   "bottomOpaqueY": 469,
+   "feet": [
+    {
+     "x": 99.8,
+     "bot": 469,
+     "n": 2516
+    },
+    {
+     "x": 311.3,
+     "bot": 430,
+     "n": 700
+    }
+   ]
+  }
+ },
+ "bad": [],
+ "art": 373,
+ "pack": 408,
+ "manifestFiles": 1110,
+ "retouchedTotal": 29,
+ "patch": {
+  "name": "R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26 · R41-P5M-Final-22 · R41-P5M-B1-Align-3",
+  "files": 108,
+  "replaced": 42,
+  "added": 66,
+  "base": 289
+ },
+ "sfxSummary": {
+  "files": 23,
+  "mp3": 22,
+  "table": true
+ }
+}

@@ -73,7 +73,7 @@
     "ok": true,
     "detail": {
      "state": "PAUSED",
-     "txt": "SCORE 0 HI 12,600 격파 0/215 K.O. 0 DEV",
+     "txt": "SCORE 0 HI 0 격파 0/215 K.O. 0 DEV",
      "dev": true
     }
    },
@@ -196,9 +196,15 @@
       "mute": 0
      },
      "sent": {
-      "whooshBlade": 1,
-      "thudHeavy": 22,
-      "parryCounter": 1
+      "whooshBlade": 7,
+      "thudHeavy": 33,
+      "armorHit1": 1,
+      "missionGong": 2,
+      "bombBlast": 5,
+      "relicManifest": 1,
+      "swordWave2": 2,
+      "thudCrush": 1,
+      "swordWave1": 2
      }
     }
    },
@@ -209,8 +215,8 @@
      "w0": {
       "st": "ready",
       "bufs": [
-       "draw",
        "fly",
+       "draw",
        "shoot"
       ],
       "draw": 0,
@@ -222,8 +228,8 @@
      "w1": {
       "st": "ready",
       "bufs": [
-       "draw",
        "fly",
+       "draw",
        "shoot"
       ],
       "draw": 1,
@@ -235,8 +241,8 @@
      "w2": {
       "st": "ready",
       "bufs": [
-       "draw",
        "fly",
+       "draw",
        "shoot"
       ],
       "draw": 1,
@@ -255,8 +261,8 @@
      "w0": {
       "st": "ready",
       "bufs": [
-       "draw",
        "fly",
+       "draw",
        "shoot"
       ],
       "draw": 0,
@@ -268,8 +274,8 @@
      "w1": {
       "st": "ready",
       "bufs": [
-       "draw",
        "fly",
+       "draw",
        "shoot"
       ],
       "draw": 1,
@@ -281,8 +287,8 @@
      "w2": {
       "st": "ready",
       "bufs": [
-       "draw",
        "fly",
+       "draw",
        "shoot"
       ],
       "draw": 1,
@@ -307,8 +313,8 @@
       "vol": 1.3
      },
      "stat": {
-      "cine": 36,
-      "play": 123
+      "cine": 37,
+      "play": 126
      }
     }
    },
@@ -333,7 +339,7 @@
     "name": "[P5-K] 엔딩 54.5초: 감사 4.5 · 5.0 · 5.5 · 8.5(다짐 2026) · 12(태극 2026)",
     "ok": true,
     "detail": {
-     "secs": 54.5,
+     "secs": 60.3,
      "trib": [
       4500,
       5000,
@@ -394,8 +400,8 @@
      ],
      "cut": 0,
      "keep": 0,
-     "expIn": 5720,
-     "expOut": 5390,
+     "expIn": 6710,
+     "expOut": 6380,
      "capped": 6
     }
    },
@@ -476,7 +482,7 @@
    },
    "pause": {
     "state": "PAUSED",
-    "txt": "SCORE 0 HI 12,600 격파 0/215 K.O. 0 DEV",
+    "txt": "SCORE 0 HI 0 격파 0/215 K.O. 0 DEV",
     "dev": true
    },
    "toast": {
@@ -695,17 +701,23 @@
      "mute": 0
     },
     "sent": {
-     "whooshBlade": 1,
-     "thudHeavy": 22,
-     "parryCounter": 1
+     "whooshBlade": 7,
+     "thudHeavy": 33,
+     "armorHit1": 1,
+     "missionGong": 2,
+     "bombBlast": 5,
+     "relicManifest": 1,
+     "swordWave2": 2,
+     "thudCrush": 1,
+     "swordWave1": 2
     }
    },
    "bow": {
     "w0": {
      "st": "ready",
      "bufs": [
-      "draw",
       "fly",
+      "draw",
       "shoot"
      ],
      "draw": 0,
@@ -717,8 +729,8 @@
     "w1": {
      "st": "ready",
      "bufs": [
-      "draw",
       "fly",
+      "draw",
       "shoot"
      ],
      "draw": 1,
@@ -730,8 +742,8 @@
     "w2": {
      "st": "ready",
      "bufs": [
-      "draw",
       "fly",
+      "draw",
       "shoot"
      ],
      "draw": 1,
@@ -752,8 +764,8 @@
      "vol": 1.3
     },
     "stat": {
-     "cine": 36,
-     "play": 123
+     "cine": 37,
+     "play": 126
     }
    },
    "ko": {
@@ -789,6 +801,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1109,
- "sec": 169.2
+ "responses": 1139,
+ "sec": 158.4
 }

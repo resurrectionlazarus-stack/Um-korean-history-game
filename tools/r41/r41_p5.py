@@ -609,3 +609,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_l(B)
+    # P5-M(본편 최종 — 새 녹음 22(음향추가 33 WAV → MP3) · 원화 22 이관(왕건 달리기 · 이성계 활 / 화살 · 우금치 개틀링 진지 · 수묵 UI 4 · 엔딩 2026 두 컷) · 송상현 3포즈 정렬 · 연출 연결) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5m.py
+    spec = importlib.util.spec_from_file_location("r41_p5m", os.path.join(HERE, "r41_p5m.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_m(B)

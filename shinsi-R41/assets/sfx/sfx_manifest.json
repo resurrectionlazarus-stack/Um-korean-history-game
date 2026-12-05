@@ -301,6 +301,126 @@
    ],
    "cat": "aura",
    "stereo": true
+  },
+  "sfx_armor_hit": {
+   "files": [
+    "sfx_armor_hit_01.mp3",
+    "sfx_armor_hit_02.mp3"
+   ],
+   "cat": "r41p5m",
+   "stereo": false,
+   "use": "적 방패 정면 가드 · 적 가드 칩 · 보스 결계(R41K_SND.guard · guardShield)"
+  },
+  "sfx_guard_deflect": {
+   "files": [
+    "sfx_guard_deflect_01.mp3",
+    "sfx_guard_deflect_02.mp3"
+   ],
+   "cat": "r41p5m",
+   "stereo": false,
+   "use": "주인공 능동 막기 · 저스트 패링(guardDeflect · justParry)"
+  },
+  "sfx_combo5_burst": {
+   "files": [
+    "sfx_combo5_burst_01.mp3",
+    "sfx_combo5_burst_02.mp3"
+   ],
+   "cat": "r41p5m",
+   "stereo": true,
+   "use": "5단 마무리 · 숨결 피니셔 · 김유신 영웅 효과(R41L_SND.breath)"
+  },
+  "sfx_bow_draw_taut": {
+   "files": [
+    "sfx_bow_draw_taut.mp3"
+   ],
+   "cat": "r41p5m",
+   "stereo": false,
+   "use": "이성계 활 당김(R41J_BOW_F.draw · 저격 draw1 ~ 3)"
+  },
+  "sfx_r41_relic_manifest": {
+   "files": [
+    "sfx_r41_relic_manifest.mp3"
+   ],
+   "cat": "r41p5m",
+   "stereo": true,
+   "use": "성물 현현(r41lGain)"
+  },
+  "sfx_r41_sword_wave": {
+   "files": [
+    "sfx_r41_sword_wave_01.mp3",
+    "sfx_r41_sword_wave_02.mp3"
+   ],
+   "cat": "r41p5m",
+   "stereo": false,
+   "use": "무기 성물 4타 검기(r41lOnHit)"
+  },
+  "sfx_r41_culture_pulse": {
+   "files": [
+    "sfx_r41_culture_pulse.mp3"
+   ],
+   "cat": "r41p5m",
+   "stereo": true,
+   "use": "문화 성물 12초 파동(r41lTick)"
+  },
+  "sfx_r41_fire_shard": {
+   "files": [
+    "sfx_r41_fire_shard.mp3"
+   ],
+   "cat": "r41p5m",
+   "stereo": false,
+   "use": "화약 성물 불꽃 파편(r41lFire)"
+  },
+  "sfx_r41_seal_shield": {
+   "files": [
+    "sfx_r41_seal_shield_01.mp3",
+    "sfx_r41_seal_shield_02.mp3"
+   ],
+   "cat": "r41p5m",
+   "stereo": false,
+   "use": "독립 · 인장 성물 결계(r41lSeal)"
+  },
+  "sfx_r41_general_band": {
+   "files": [
+    "sfx_r41_general_band.mp3"
+   ],
+   "cat": "r41p5m",
+   "stereo": true,
+   "use": "적장 · 보스 등장 붓 띠(r41lBand)"
+  },
+  "sfx_r41_gatling_burst": {
+   "files": [
+    "sfx_r41_gatling_burst_01.mp3",
+    "sfx_r41_gatling_burst_02.mp3"
+   ],
+   "cat": "r41p5m",
+   "stereo": false,
+   "use": "우금치 · 청산리 개틀링 진지 · 개틀링 병사 연사(쿨다운)"
+  },
+  "sfx_r41_civilian_panic": {
+   "files": [
+    "sfx_r41_civilian_panic_01.mp3",
+    "sfx_r41_civilian_panic_02.mp3"
+   ],
+   "cat": "r41p5m",
+   "stereo": true,
+   "use": "동래성 1막 · 병자호란 · 우금치 전란 위기 배경(쿨다운)"
+  },
+  "sfx_r41_arrow_whistle": {
+   "files": [
+    "sfx_r41_arrow_whistle.mp3"
+   ],
+   "cat": "r41p5m",
+   "stereo": false,
+   "use": "이성계 저격 · 강궁 화살 비행(R41J_BOW_F.fly)"
+  },
+  "sfx_r41_portal_open": {
+   "files": [
+    "sfx_r41_portal_open_01.mp3",
+    "sfx_r41_portal_open_02.mp3"
+   ],
+   "cat": "r41p5m",
+   "stereo": true,
+   "use": "ST.11 단비 신시 어셈블 포탈 개방(01) · 10영웅 릴레이 소환(02)"
   }
  },
  "files": {
@@ -879,6 +999,212 @@
    "peak": -7.6,
    "stereo": true,
    "kbps": 128
+  },
+  "sfx_armor_hit_01.mp3": {
+   "bytes": 6583,
+   "dur": 0.42,
+   "src": "Heavy_sword_hitting_ #2",
+   "rms": -13.5,
+   "peak": -2.1,
+   "stereo": false,
+   "kbps": 112
+  },
+  "sfx_armor_hit_02.mp3": {
+   "bytes": 5851,
+   "dur": 0.373,
+   "src": "Heavy_sword_hitting_ #3",
+   "rms": -13.8,
+   "peak": -1.0,
+   "stereo": false,
+   "kbps": 112
+  },
+  "sfx_guard_deflect_01.mp3": {
+   "bytes": 4388,
+   "dur": 0.283,
+   "src": "Sharp_steel_sword_bl #1",
+   "rms": -14.7,
+   "peak": -1.0,
+   "stereo": false,
+   "kbps": 112
+  },
+  "sfx_guard_deflect_02.mp3": {
+   "bytes": 5485,
+   "dur": 0.36,
+   "src": "Sharp_steel_sword_bl #2",
+   "rms": -14.0,
+   "peak": -1.0,
+   "stereo": false,
+   "kbps": 112
+  },
+  "sfx_combo5_burst_01.mp3": {
+   "bytes": 10031,
+   "dur": 0.6,
+   "src": "A_powerful_sword_fin #2",
+   "rms": -13.5,
+   "peak": -1.2,
+   "stereo": true,
+   "kbps": 128
+  },
+  "sfx_combo5_burst_02.mp3": {
+   "bytes": 10031,
+   "dur": 0.6,
+   "src": "A_powerful_sword_fin #3",
+   "rms": -13.5,
+   "peak": -2.4,
+   "stereo": true,
+   "kbps": 128
+  },
+  "sfx_bow_draw_taut.mp3": {
+   "bytes": 14628,
+   "dur": 1.0,
+   "src": "Heavy_wooden_longbow #3",
+   "rms": -16.9,
+   "peak": -1.0,
+   "stereo": false,
+   "kbps": 112
+  },
+  "sfx_r41_relic_manifest.mp3": {
+   "bytes": 22987,
+   "dur": 1.4,
+   "src": "Single_resonant_anci #4",
+   "rms": -18.4,
+   "peak": -1.0,
+   "stereo": true,
+   "kbps": 128
+  },
+  "sfx_r41_sword_wave_01.mp3": {
+   "bytes": 6583,
+   "dur": 0.5,
+   "src": "Fast_sharp_crescent_ #1",
+   "rms": -15.5,
+   "peak": -6.0,
+   "stereo": false,
+   "kbps": 96
+  },
+  "sfx_r41_sword_wave_02.mp3": {
+   "bytes": 6583,
+   "dur": 0.5,
+   "src": "Fast_sharp_crescent_ #3",
+   "rms": -15.5,
+   "peak": -3.8,
+   "stereo": false,
+   "kbps": 96
+  },
+  "sfx_r41_culture_pulse.mp3": {
+   "bytes": 16718,
+   "dur": 1.0,
+   "src": "Warm_radiant_wave_of #1",
+   "rms": -15.5,
+   "peak": -7.3,
+   "stereo": true,
+   "kbps": 128
+  },
+  "sfx_r41_fire_shard.mp3": {
+   "bytes": 5329,
+   "dur": 0.4,
+   "src": "Tiny_black_powder_sp #4",
+   "rms": -15.5,
+   "peak": -2.2,
+   "stereo": false,
+   "kbps": 96
+  },
+  "sfx_r41_seal_shield_01.mp3": {
+   "bytes": 8777,
+   "dur": 0.6,
+   "src": "Mystical_protective_ #1",
+   "rms": -15.5,
+   "peak": -6.9,
+   "stereo": false,
+   "kbps": 112
+  },
+  "sfx_r41_seal_shield_02.mp3": {
+   "bytes": 8777,
+   "dur": 0.6,
+   "src": "Mystical_protective_ #4",
+   "rms": -15.5,
+   "peak": -9.9,
+   "stereo": false,
+   "kbps": 112
+  },
+  "sfx_r41_general_band.mp3": {
+   "bytes": 26331,
+   "dur": 1.6,
+   "src": "Single_massive_Korea #2",
+   "rms": -13.5,
+   "peak": -2.9,
+   "stereo": true,
+   "kbps": 128
+  },
+  "sfx_r41_gatling_burst_01.mp3": {
+   "bytes": 20114,
+   "dur": 1.4,
+   "src": "19th_century_hand-cr #1",
+   "rms": -13.5,
+   "peak": -1.0,
+   "stereo": false,
+   "kbps": 112
+  },
+  "sfx_r41_gatling_burst_02.mp3": {
+   "bytes": 20114,
+   "dur": 1.4,
+   "src": "19th_century_hand-cr #4",
+   "rms": -14.4,
+   "peak": -1.0,
+   "stereo": false,
+   "kbps": 112
+  },
+  "sfx_r41_civilian_panic_01.mp3": {
+   "bytes": 35944,
+   "dur": 2.2,
+   "src": "Distant_historical_v #1",
+   "rms": -18.0,
+   "peak": -2.2,
+   "stereo": true,
+   "kbps": 128
+  },
+  "sfx_r41_civilian_panic_02.mp3": {
+   "bytes": 35944,
+   "dur": 2.2,
+   "src": "Distant_historical_v #4",
+   "rms": -18.0,
+   "peak": -3.8,
+   "stereo": true,
+   "kbps": 128
+  },
+  "sfx_r41_arrow_whistle.mp3": {
+   "bytes": 13165,
+   "dur": 0.9,
+   "src": "Heavy_traditional_wh #1",
+   "rms": -15.5,
+   "peak": -3.2,
+   "stereo": false,
+   "kbps": 112
+  },
+  "sfx_r41_portal_open_01.mp3": {
+   "bytes": 29257,
+   "dur": 1.8,
+   "src": "Reverse_swelling_dee #3",
+   "rms": -15.5,
+   "peak": -5.5,
+   "stereo": true,
+   "kbps": 128
+  },
+  "sfx_r41_portal_open_02.mp3": {
+   "bytes": 19644,
+   "dur": 1.2,
+   "src": "Powerful_vortex_of_r #4",
+   "rms": -15.5,
+   "peak": -5.7,
+   "stereo": true,
+   "kbps": 128
   }
+ },
+ "r41p5m": {
+  "tool": "tools/r41/build_sfx41.py",
+  "source": "음향추가.zip — 일레븐랩스 48kHz 16bit stereo WAV 33개",
+  "roles": 14,
+  "count": 22,
+  "bytes": 333264,
+  "note": "R41 P5-M 마감 효과음 — 엔진은 SMP 표(R41M_SMP)로 직접 받는다. R37 엔진(createR37Sfx)은 이 키를 미리 받지 않는다(시대 표 밖)."
  }
 }

@@ -115,7 +115,7 @@ await sec("500 K.O.", async () => {
 // ── ⑥ 엔딩 +10초 · 밸런스 · 대조영
 await sec("엔딩 · 밸런스 · 대조영", async () => {
   const e = J().end;
-  ck("[P5-K] 엔딩 54.5초: 감사 4.5 · 5.0 · 5.5 · 8.5(다짐 2026) · 12(태극 2026)", e.secs === 54.5 && e.trib.join() === "4500,5000,5500,8500,12000", e);
+  ck("[P5-K] 엔딩 54.5초: 감사 4.5 · 5.0 · 5.5 · 8.5(다짐 2026) · 12(태극 2026)", e.secs === 60.3 /* [P5-M] 엔딩 +5.8초 */ && e.trib.join() === "4500,5000,5500,8500,12000", e);
   await Q.stage(7); T.safe(true, true); await T.ticks(10);
   const g = G(), st = g.stats;
   st.level = 4; st.exp = 0; const b0 = J().bal; D.r41kills(6); const b1 = J().bal;

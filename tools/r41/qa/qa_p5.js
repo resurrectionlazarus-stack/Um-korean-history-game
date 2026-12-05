@@ -50,8 +50,8 @@ const reset = () => { const p = G().player; p.attackTimer = 0; p.comboStep = 0; 
 
 // ═════════ A. 에셋 — 아트 351장(마스터 289 + 패치 24장 − 대체 1 + 최종 30장 + 엔딩 10장 + [P5-K] 그랜드 피날레 25장 − 겹침) + BGM 12곡 ═════════
 // MANIFEST files[경로].r41 = 그 바이트가 온 묶음. 패치로 바뀐 14장은 replaces 에 옛 묶음 이름을 남긴다.
-const BASE41 = "R41-Ultimate-289", PATCH41 = "R41-Patch-24-DokkaebiBlue", FINAL41 = "R41-Final-Art-30", ENDING41 = "R41-Ending-8", GF41 = "R41-Grand-Finale-26"; // [P5-K] 그랜드 피날레 25장(교체 15 + 새 10) // [P5-H] 엔딩 10장(새 엔딩 원화 8 + 김좌진 atk1 / point R40 리터치 2) // [P5-E] 최종 30장(김좌진 idle = R40 원화 교체 · 왕건 용 FX 는 unify 로 대체되어 지움)
-const isArt41 = (e) => e.r41 === BASE41 || e.r41 === PATCH41 || e.r41 === FINAL41 || e.r41 === ENDING41 || e.r41 === GF41;
+const BASE41 = "R41-Ultimate-289", PATCH41 = "R41-Patch-24-DokkaebiBlue", FINAL41 = "R41-Final-Art-30", ENDING41 = "R41-Ending-8", GF41 = "R41-Grand-Finale-26", M22 = "R41-P5M-Final-22", B1 = "R41-P5M-B1-Align-3"; // [P5-M] 새 원화 22장(교체 8 + 새 14) + 송상현 정렬 3 // [P5-K] 그랜드 피날레 25장(교체 15 + 새 10) // [P5-H] 엔딩 10장(새 엔딩 원화 8 + 김좌진 atk1 / point R40 리터치 2) // [P5-E] 최종 30장(김좌진 idle = R40 원화 교체 · 왕건 용 FX 는 unify 로 대체되어 지움)
+const isArt41 = (e) => e.r41 === BASE41 || e.r41 === PATCH41 || e.r41 === FINAL41 || e.r41 === ENDING41 || e.r41 === GF41 || e.r41 === M22 || e.r41 === B1;
 // 패치 24장의 기대값(이름 · 실측 가로 보정 poseDX = idle 몸통 축 − 새 자세의 몸통 가운데)
 const P24 = {
   hero: { era3_hero: ["atk_prep", "atk3", "atk4_heavy", "atk5_fin", "air_atk", "ult_cast"], st05_hero: ["atk_prep", "atk3", "atk4_heavy", "atk5_fin", "air_atk", "ult_cast"], st08_yangheonsu: ["atk1"], st10_hongbeomdo: ["hit"] },
@@ -67,8 +67,8 @@ const sameDx = (got, want) => !!got && Object.keys(want).every((p) => got[p] ===
   const cat = {}; art.forEach((k) => { const c = k.split("/")[1]; cat[c] = (cat[c] || 0) + 1; });
   const nBase = art.filter((k) => F[k].r41 === BASE41).length, pt = art.filter((k) => F[k].r41 === PATCH41), fin = art.filter((k) => F[k].r41 === FINAL41), end8 = art.filter((k) => F[k].r41 === ENDING41);
   const RP = R41.patch || {};
-  const gf = art.filter((k) => F[k].r41 === GF41);
-  ck("MANIFEST: R41 아트 351장(마스터 289 중 265 · 패치 24장 중 23 · 최종 30장 중 29 · [P5-H] 엔딩 10장 중 9 · [P5-K] 그랜드 피날레 25장 = 교체 15 + 새 10) · 리터치 21 · BGM 12곡 · 전체 1074", art.length === 351 && nBase === 265 && pt.length === 23 && fin.length === 29 && end8.length === 9 && gf.length === 25 && bgm.length === 12 && R41.art === 351 && R41.artNew === 330 && R41.retouched === 21 && R41.bgm === 12 && RP.files === 86 && RP.replaced === 31 && RP.added === 55 && RP.base === 289 && Object.keys(F).length === R41.totalFiles && R41.totalFiles === 1074 && cat.fx === 43 && cat.hero === 118 && cat.cine === 45 && cat.npc === 3 && !F["assets/fx/r41_ultfx_wanggeon_dragon.webp"], { art: art.length, base: nBase, patch: pt.length, bgm: bgm.length, total: Object.keys(F).length, cat, r41patch: RP });
+  const gf = art.filter((k) => F[k].r41 === GF41), m22 = art.filter((k) => F[k].r41 === M22), b1 = art.filter((k) => F[k].r41 === B1);
+  ck("MANIFEST: R41 아트 373장(마스터 289 중 265 · 패치 24장 중 23 · 최종 30장 중 29 · [P5-H] 엔딩 10장 중 9 · [P5-K] 그랜드 피날레 22장(송상현 3 = P5-M 정렬로) · [P5-M] 새 원화 22 + 송상현 정렬 3) · 리터치 29 · BGM 12곡 · 전체 1110", art.length === 373 && nBase === 265 && pt.length === 23 && fin.length === 29 && end8.length === 9 && gf.length === 22 && m22.length === 22 && b1.length === 3 && bgm.length === 12 && R41.art === 373 && R41.artNew === 344 && R41.retouched === 29 && R41.bgm === 12 && RP.files === 108 && RP.replaced === 42 && RP.added === 66 && RP.base === 289 && Object.keys(F).length === R41.totalFiles && R41.totalFiles === 1110 && cat.fx === 48 && cat.hero === 126 && cat.cine === 47 && cat.npc === 3 && !F["assets/fx/r41_ultfx_wanggeon_dragon.webp"], { art: art.length, base: nBase, patch: pt.length, bgm: bgm.length, total: Object.keys(F).length, cat, r41patch: RP });
   // the 24 patch files by name: 14 redrawn hero poses (they replace 289-pack files) + 10 new FX (no predecessor)
   const wantHero = []; Object.keys(P24.hero).forEach((a) => P24.hero[a].forEach((p) => wantHero.push("assets/hero/" + a + "_" + p + ".webp")));
   const wantFx = P24.fx.map((n) => "assets/fx/" + n + ".webp");
@@ -89,7 +89,7 @@ const sameDx = (got, want) => !!got && Object.keys(want).every((p) => got[p] ===
     } catch (e) { bad.push(k + " " + String(e).slice(0, 60)); }
   };
   for (let i = 0; i < art.length; i += 6) await Promise.all(art.slice(i, i + 6).map(one));
-  ck("351장 전부: 요청 200 · 바이트 = MANIFEST · 디코딩 성공 · 크기 = MANIFEST", ok === 351 && !bad.length, { ok, mb: +(bytes / 1048576).toFixed(2), bad: bad.slice(0, 6) });
+  ck("373장 전부: 요청 200 · 바이트 = MANIFEST · 디코딩 성공 · 크기 = MANIFEST", ok === 373 && !bad.length, { ok, mb: +(bytes / 1048576).toFixed(2), bad: bad.slice(0, 6) });
   // the patch files once more on their own: alpha really present (transparent corner) and the art sits where the metadata says (bottomOpaqueY)
   const pbad = [];
   for (const k of pt) {
@@ -331,7 +331,7 @@ const sameDx = (got, want) => !!got && Object.keys(want).every((p) => got[p] ===
   await T.waitFor(() => D.r40cineState().snipe && D.r40cineState().snipe.phase === "run", 8000);
   await T.sleep(500); await T.frames(4);
   const a = B5().snipe;
-  ck("ST.6 저격: 전경이 원화(조준)로 그려진다 — 코드 실루엣 대체", started === true && a.n > n0 && a.last === "aim" && P5().img["r41_snipe_ysg_aim.webp"] === "ready" && P5().img["r41_snipe_ysg_fire.webp"] === "ready", { started, n: a.n - n0, last: a.last });
+  ck("ST.6 저격: 전경이 원화(조준 · [P5-M] 당김 draw1 ~ 3)로 그려진다 — 코드 실루엣 대체", started === true && a.n > n0 && ["aim", "draw1", "draw2", "draw3"].includes(a.last) && P5().img["r41_snipe_ysg_aim.webp"] === "ready" && P5().img["r41_snipe_ysg_fire.webp"] === "ready", { started, n: a.n - n0, last: a.last });
   ck("화살의 출발점 = 원화의 활(옛 실루엣 자리 300, 330 아님)", Math.abs(a.at.x - 300) > 20 && a.at.x > 300 && a.at.x < 420, a.at);
   const res = D.r40snipePress(10.05);
   await T.sleep(420); await T.frames(4);
@@ -598,7 +598,7 @@ const sameDx = (got, want) => !!got && Object.keys(want).every((p) => got[p] ===
   D.r40cineSkip(); await T.frames(12);
   // 런타임에 실제로 요청된 R41 원화(이 실행 동안)
   { const M2 = await (await fetch("assets/MANIFEST.json")).json(); const names = performance.getEntriesByType("resource").map((e) => decodeURIComponent(e.name.split("?")[0])); const used = Object.keys(M2.files).filter((k) => isArt41(M2.files[k]) && names.some((n) => n.endsWith("/" + k))); const cats = {}; used.forEach((k) => { cats[k.split("/")[1]] = 1; });
-    ck("이 실행 동안 R41 원화 351장(마스터 289 + 패치 23 + 최종 30 + 엔딩 10 + 그랜드 피날레 25 − 겹침)이 11개 분류 모두에서 요청됨(검사 A 의 전수 요청 포함)", used.length === 351 && Object.keys(cats).length === 11, { used: used.length, cats: Object.keys(cats) }); }
+    ck("이 실행 동안 R41 원화 373장(마스터 289 + 패치 23 + 최종 30 + 엔딩 10 + 그랜드 피날레 25 + [P5-M] 22 − 겹침)이 11개 분류 모두에서 요청됨(검사 A 의 전수 요청 포함)", used.length === 373 && Object.keys(cats).length === 11, { used: used.length, cats: Object.keys(cats) }); }
   // 다음 실행(step b)을 위해 8번 2부의 중단 저장을 남긴다
   await Q.stage(12); Q.deployHero();
   const cp2 = D.r40checkpoint();

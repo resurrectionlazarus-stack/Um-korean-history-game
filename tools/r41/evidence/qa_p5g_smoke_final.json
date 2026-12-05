@@ -83,7 +83,9 @@
       4000,
       4000,
       4500,
-      6500
+      6500,
+      2900,
+      2900
      ],
      "trib": [
       4500,
@@ -92,9 +94,9 @@
       8500,
       12000
      ],
-     "libMs": 19000,
+     "libMs": 24800,
      "tribMs": 35500,
-     "secs": 54.5,
+     "secs": 60.3,
      "xf": 0.8,
      "holdMs": 3000,
      "arts": [
@@ -102,6 +104,8 @@
       "r41_end_martyrs_gaze.webp",
       "r41_end_martyr_smile.webp",
       "r41_end_ruins_1950.webp",
+      "r41_end_semicon_2026.webp",
+      "r41_end_kpop_2026.webp",
       "r41_end_korea_port.webp",
       "r41_end_seoul_night.webp",
       "r41_end_kimgu_smile.webp",
@@ -119,7 +123,9 @@
       "r41_end_kimgu_smile.webp",
       "r41_tribute_taegeuk.webp",
       "r41_end_guardians_2026.webp",
-      "r41_end_taegeuk_2026.webp"
+      "r41_end_taegeuk_2026.webp",
+      "r41_end_semicon_2026.webp",
+      "r41_end_kpop_2026.webp"
      ],
      "gone": []
     }
@@ -132,7 +138,9 @@
       4000,
       4000,
       4500,
-      6500
+      6500,
+      2900,
+      2900
      ],
      "trib": [
       4500,
@@ -141,9 +149,9 @@
       8500,
       12000
      ],
-     "libMs": 19000,
+     "libMs": 24800,
      "tribMs": 35500,
-     "secs": 54.5,
+     "secs": 60.3,
      "xf": 0.8,
      "holdMs": 3000,
      "arts": [
@@ -151,6 +159,8 @@
       "r41_end_martyrs_gaze.webp",
       "r41_end_martyr_smile.webp",
       "r41_end_ruins_1950.webp",
+      "r41_end_semicon_2026.webp",
+      "r41_end_kpop_2026.webp",
       "r41_end_korea_port.webp",
       "r41_end_seoul_night.webp",
       "r41_end_kimgu_smile.webp",
@@ -168,7 +178,9 @@
       "r41_end_kimgu_smile.webp",
       "r41_tribute_taegeuk.webp",
       "r41_end_guardians_2026.webp",
-      "r41_end_taegeuk_2026.webp"
+      "r41_end_taegeuk_2026.webp",
+      "r41_end_semicon_2026.webp",
+      "r41_end_kpop_2026.webp"
      ],
      "gone": []
     }
@@ -189,7 +201,9 @@
       4000,
       4000,
       4500,
-      6500
+      6500,
+      2900,
+      2900
      ],
      "trib": [
       4500,
@@ -198,9 +212,9 @@
       8500,
       12000
      ],
-     "libMs": 19000,
+     "libMs": 24800,
      "tribMs": 35500,
-     "secs": 54.5,
+     "secs": 60.3,
      "xf": 0.8,
      "holdMs": 3000,
      "arts": [
@@ -208,6 +222,8 @@
       "r41_end_martyrs_gaze.webp",
       "r41_end_martyr_smile.webp",
       "r41_end_ruins_1950.webp",
+      "r41_end_semicon_2026.webp",
+      "r41_end_kpop_2026.webp",
       "r41_end_korea_port.webp",
       "r41_end_seoul_night.webp",
       "r41_end_kimgu_smile.webp",
@@ -225,7 +241,9 @@
       "r41_end_kimgu_smile.webp",
       "r41_tribute_taegeuk.webp",
       "r41_end_guardians_2026.webp",
-      "r41_end_taegeuk_2026.webp"
+      "r41_end_taegeuk_2026.webp",
+      "r41_end_semicon_2026.webp",
+      "r41_end_kpop_2026.webp"
      ],
      "gone": []
     }
@@ -258,20 +276,22 @@
      "r41_end_kimgu_smile.webp:ready",
      "r41_tribute_taegeuk.webp:ready",
      "r41_end_guardians_2026.webp:ready",
-     "r41_end_taegeuk_2026.webp:ready"
+     "r41_end_taegeuk_2026.webp:ready",
+     "r41_end_semicon_2026.webp:ready",
+     "r41_end_kpop_2026.webp:ready"
     ]
    },
    {
     "name": "[P5-H] 원화 샷: Ken Burns 로 매 프레임 다시 그림 · 샷 사이 크로스페이드(검은 화면 없이)",
     "ok": true,
     "detail": {
-     "kbGrow": 51,
-     "xf": 63,
-     "xfFirst": 27,
-     "type": 43,
+     "kbGrow": 48,
+     "xf": 57,
+     "xfFirst": 29,
+     "type": 33,
      "capShown": false,
      "fin41": "1",
-     "wipeMid": 216,
+     "wipeMid": 184,
      "years": [
       "1945",
       "1953",
@@ -282,20 +302,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 36,
-     "night": 37,
+     "xin": 28,
+     "night": 36,
      "kimgu": 37,
-     "taeguk": 55,
-     "ember": 55,
-     "mark": 1486,
-     "kb41h": 1486,
+     "taeguk": 50,
+     "ember": 50,
+     "mark": 1257,
+     "kb41h": 1257,
      "seen": {
-      "l0": 57,
-      "l3": 285,
-      "t0": 36,
-      "t1": 37,
+      "l0": 53,
+      "l3": 212,
+      "t0": 28,
+      "t1": 36,
       "t2": 37,
-      "t3": 55
+      "t3": 50
      },
      "state": "PLAYING"
     }
@@ -304,13 +324,13 @@
     "name": "[P5-H] 자막 상자 숨김(data-fin41 = 1) · 글은 캔버스 하단 명조 타이포만",
     "ok": true,
     "detail": {
-     "kbGrow": 51,
-     "xf": 63,
-     "xfFirst": 27,
-     "type": 43,
+     "kbGrow": 48,
+     "xf": 57,
+     "xfFirst": 29,
+     "type": 33,
      "capShown": false,
      "fin41": "1",
-     "wipeMid": 216,
+     "wipeMid": 184,
      "years": [
       "1945",
       "1953",
@@ -321,20 +341,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 36,
-     "night": 37,
+     "xin": 28,
+     "night": 36,
      "kimgu": 37,
-     "taeguk": 55,
-     "ember": 55,
-     "mark": 1486,
-     "kb41h": 1486,
+     "taeguk": 50,
+     "ember": 50,
+     "mark": 1257,
+     "kb41h": 1257,
      "seen": {
-      "l0": 57,
-      "l3": 285,
-      "t0": 36,
-      "t1": 37,
+      "l0": 53,
+      "l3": 212,
+      "t0": 28,
+      "t1": 36,
       "t2": 37,
-      "t3": 55
+      "t3": 50
      },
      "state": "PLAYING"
     }
@@ -343,13 +363,13 @@
     "name": "[P5-H] 시공 반전 와이프: 붓질 반전이 실제로 그려지고 연도 1945 → 1953 → 1970 → 1988 → 2002 → 2026 · 4.8초 뒤엔 2026 한강 풀프레임(와이프 끝)",
     "ok": true,
     "detail": {
-     "kbGrow": 51,
-     "xf": 63,
-     "xfFirst": 27,
-     "type": 43,
+     "kbGrow": 48,
+     "xf": 57,
+     "xfFirst": 29,
+     "type": 33,
      "capShown": false,
      "fin41": "1",
-     "wipeMid": 216,
+     "wipeMid": 184,
      "years": [
       "1945",
       "1953",
@@ -360,20 +380,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 36,
-     "night": 37,
+     "xin": 28,
+     "night": 36,
      "kimgu": 37,
-     "taeguk": 55,
-     "ember": 55,
-     "mark": 1486,
-     "kb41h": 1486,
+     "taeguk": 50,
+     "ember": 50,
+     "mark": 1257,
+     "kb41h": 1257,
      "seen": {
-      "l0": 57,
-      "l3": 285,
-      "t0": 36,
-      "t1": 37,
+      "l0": 53,
+      "l3": 212,
+      "t0": 28,
+      "t1": 36,
       "t2": 37,
-      "t3": 55
+      "t3": 50
      },
      "state": "PLAYING"
     }
@@ -382,13 +402,13 @@
     "name": "[P5-H] 엔딩 → 감사: 검은 화면 없이 크로스페이드(xin)",
     "ok": true,
     "detail": {
-     "kbGrow": 51,
-     "xf": 63,
-     "xfFirst": 27,
-     "type": 43,
+     "kbGrow": 48,
+     "xf": 57,
+     "xfFirst": 29,
+     "type": 33,
      "capShown": false,
      "fin41": "1",
-     "wipeMid": 216,
+     "wipeMid": 184,
      "years": [
       "1945",
       "1953",
@@ -399,20 +419,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 36,
-     "night": 37,
+     "xin": 28,
+     "night": 36,
      "kimgu": 37,
-     "taeguk": 55,
-     "ember": 55,
-     "mark": 1486,
-     "kb41h": 1486,
+     "taeguk": 50,
+     "ember": 50,
+     "mark": 1257,
+     "kb41h": 1257,
      "seen": {
-      "l0": 57,
-      "l3": 285,
-      "t0": 36,
-      "t1": 37,
+      "l0": 53,
+      "l3": 212,
+      "t0": 28,
+      "t1": 36,
       "t2": 37,
-      "t3": 55
+      "t3": 50
      },
      "state": "PLAYING"
     }
@@ -421,13 +441,13 @@
     "name": "[P5-H] 남산 뒷모습 야경(6) → 수묵 백범 단독 풀프레임(7)이 원화로 그려진다(합성 오버레이 없음)",
     "ok": true,
     "detail": {
-     "kbGrow": 51,
-     "xf": 63,
-     "xfFirst": 27,
-     "type": 43,
+     "kbGrow": 48,
+     "xf": 57,
+     "xfFirst": 29,
+     "type": 33,
      "capShown": false,
      "fin41": "1",
-     "wipeMid": 216,
+     "wipeMid": 184,
      "years": [
       "1945",
       "1953",
@@ -438,20 +458,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 36,
-     "night": 37,
+     "xin": 28,
+     "night": 36,
      "kimgu": 37,
-     "taeguk": 55,
-     "ember": 55,
-     "mark": 1486,
-     "kb41h": 1486,
+     "taeguk": 50,
+     "ember": 50,
+     "mark": 1257,
+     "kb41h": 1257,
      "seen": {
-      "l0": 57,
-      "l3": 285,
-      "t0": 36,
-      "t1": 37,
+      "l0": 53,
+      "l3": 212,
+      "t0": 28,
+      "t1": 36,
       "t2": 37,
-      "t3": 55
+      "t3": 50
      },
      "state": "PLAYING"
     }
@@ -460,13 +480,13 @@
     "name": "[P5-H] 태극기(8): 먹빛에서 밝아지는 원화 · 금빛 불티",
     "ok": true,
     "detail": {
-     "kbGrow": 51,
-     "xf": 63,
-     "xfFirst": 27,
-     "type": 43,
+     "kbGrow": 48,
+     "xf": 57,
+     "xfFirst": 29,
+     "type": 33,
      "capShown": false,
      "fin41": "1",
-     "wipeMid": 216,
+     "wipeMid": 184,
      "years": [
       "1945",
       "1953",
@@ -477,20 +497,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 36,
-     "night": 37,
+     "xin": 28,
+     "night": 36,
      "kimgu": 37,
-     "taeguk": 55,
-     "ember": 55,
-     "mark": 1486,
-     "kb41h": 1486,
+     "taeguk": 50,
+     "ember": 50,
+     "mark": 1257,
+     "kb41h": 1257,
      "seen": {
-      "l0": 57,
-      "l3": 285,
-      "t0": 36,
-      "t1": 37,
+      "l0": 53,
+      "l3": 212,
+      "t0": 28,
+      "t1": 36,
       "t2": 37,
-      "t3": 55
+      "t3": 50
      },
      "state": "PLAYING"
     }
@@ -499,13 +519,13 @@
     "name": "[P5-H] ✦ 가림: 원화를 그릴 때마다 오버스캔 Ken Burns(r41hKB) 와 함께 모서리 먹빛(r41hMark)이 따라간다",
     "ok": true,
     "detail": {
-     "kbGrow": 51,
-     "xf": 63,
-     "xfFirst": 27,
-     "type": 43,
+     "kbGrow": 48,
+     "xf": 57,
+     "xfFirst": 29,
+     "type": 33,
      "capShown": false,
      "fin41": "1",
-     "wipeMid": 216,
+     "wipeMid": 184,
      "years": [
       "1945",
       "1953",
@@ -516,20 +536,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 36,
-     "night": 37,
+     "xin": 28,
+     "night": 36,
      "kimgu": 37,
-     "taeguk": 55,
-     "ember": 55,
-     "mark": 1486,
-     "kb41h": 1486,
+     "taeguk": 50,
+     "ember": 50,
+     "mark": 1257,
+     "kb41h": 1257,
      "seen": {
-      "l0": 57,
-      "l3": 285,
-      "t0": 36,
-      "t1": 37,
+      "l0": 53,
+      "l3": 212,
+      "t0": 28,
+      "t1": 36,
       "t2": 37,
-      "t3": 55
+      "t3": 50
      },
      "state": "PLAYING"
     }
@@ -554,7 +574,9 @@
      4000,
      4000,
      4500,
-     6500
+     6500,
+     2900,
+     2900
     ],
     "trib": [
      4500,
@@ -563,9 +585,9 @@
      8500,
      12000
     ],
-    "libMs": 19000,
+    "libMs": 24800,
     "tribMs": 35500,
-    "secs": 54.5,
+    "secs": 60.3,
     "xf": 0.8,
     "holdMs": 3000,
     "arts": [
@@ -573,6 +595,8 @@
      "r41_end_martyrs_gaze.webp",
      "r41_end_martyr_smile.webp",
      "r41_end_ruins_1950.webp",
+     "r41_end_semicon_2026.webp",
+     "r41_end_kpop_2026.webp",
      "r41_end_korea_port.webp",
      "r41_end_seoul_night.webp",
      "r41_end_kimgu_smile.webp",
@@ -590,7 +614,9 @@
      "r41_end_kimgu_smile.webp",
      "r41_tribute_taegeuk.webp",
      "r41_end_guardians_2026.webp",
-     "r41_end_taegeuk_2026.webp"
+     "r41_end_taegeuk_2026.webp",
+     "r41_end_semicon_2026.webp",
+     "r41_end_kpop_2026.webp"
     ],
     "gone": []
    },
@@ -605,16 +631,18 @@
     "r41_end_kimgu_smile.webp:ready",
     "r41_tribute_taegeuk.webp:ready",
     "r41_end_guardians_2026.webp:ready",
-    "r41_end_taegeuk_2026.webp:ready"
+    "r41_end_taegeuk_2026.webp:ready",
+    "r41_end_semicon_2026.webp:ready",
+    "r41_end_kpop_2026.webp:ready"
    ],
    "play": {
-    "kbGrow": 51,
-    "xf": 63,
-    "xfFirst": 27,
-    "type": 43,
+    "kbGrow": 48,
+    "xf": 57,
+    "xfFirst": 29,
+    "type": 33,
     "capShown": false,
     "fin41": "1",
-    "wipeMid": 216,
+    "wipeMid": 184,
     "years": [
      "1945",
      "1953",
@@ -625,20 +653,20 @@
     ],
     "yearEnd": "2026",
     "wipeMidAfter": 0,
-    "xin": 36,
-    "night": 37,
+    "xin": 28,
+    "night": 36,
     "kimgu": 37,
-    "taeguk": 55,
-    "ember": 55,
-    "mark": 1486,
-    "kb41h": 1486,
+    "taeguk": 50,
+    "ember": 50,
+    "mark": 1257,
+    "kb41h": 1257,
     "seen": {
-     "l0": 57,
-     "l3": 285,
-     "t0": 36,
-     "t1": 37,
+     "l0": 53,
+     "l3": 212,
+     "t0": 28,
+     "t1": 36,
      "t2": 37,
-     "t3": 55
+     "t3": 50
     },
     "state": "PLAYING"
    }
@@ -649,6 +677,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 386,
- "sec": 36.1
+ "responses": 411,
+ "sec": 62.5
 }

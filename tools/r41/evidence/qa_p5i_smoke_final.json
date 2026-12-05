@@ -103,7 +103,7 @@
      "floorPct": 22,
      "dmgK": 0.15000000000000002,
      "barrier": 1,
-     "hitDrop": 191
+     "hitDrop": 193
     }
    },
    {
@@ -116,7 +116,7 @@
      "floorPct": 22,
      "dmgK": 0.15000000000000002,
      "barrier": 1,
-     "hitDrop": 191
+     "hitDrop": 193
     }
    },
    {
@@ -124,9 +124,9 @@
     "ok": true,
     "detail": {
      "why": "hold",
-     "tick": 2715,
+     "tick": 747,
      "bt": 360,
-     "hp": 26.68
+     "hp": 26.69
     }
    },
    {
@@ -144,13 +144,13 @@
     "ok": true,
     "detail": {
      "strikes": [
-      "hunter:25.51",
-      "haemosu:24.34",
-      "yusin:23.17",
+      "hunter:25.52",
+      "haemosu:24.35",
+      "yusin:23.18",
       "joyeong:22.01",
       "wanggeon:20.84",
-      "cheok:19.67",
-      "gwonyul:18.5",
+      "cheok:19.68",
+      "gwonyul:18.51",
       "yangeo:17.34",
       "jeon:16.17",
       "hong:15"
@@ -170,13 +170,13 @@
      "end": 478,
      "minPct": 15,
      "pcts": [
-      25.51,
-      24.34,
-      23.17,
+      25.52,
+      24.35,
+      23.18,
       22.01,
       20.84,
-      19.67,
-      18.5,
+      19.68,
+      18.51,
       17.34,
       16.17,
       15
@@ -258,13 +258,13 @@
     "ok": true,
     "detail": {
      "pcts": [
-      25.51,
-      24.34,
-      23.17,
+      25.52,
+      24.35,
+      23.18,
       22.01,
       20.84,
-      19.67,
-      18.5,
+      19.68,
+      18.51,
       17.34,
       16.17,
       15
@@ -289,7 +289,7 @@
     "ok": true,
     "detail": {
      "sh": {
-      "tick": 3169,
+      "tick": 1201,
       "hp": 15,
       "alive": true,
       "ult": 100,
@@ -311,7 +311,7 @@
     "ok": true,
     "detail": {
      "sh": {
-      "tick": 3169,
+      "tick": 1201,
       "hp": 15,
       "alive": true,
       "ult": 100,
@@ -370,7 +370,7 @@
     "name": "대그로기 중 주인공 공격이 들어간다(받는 피해 ×1.5)",
     "ok": true,
     "detail": {
-     "drop": 13988,
+     "drop": 18068,
      "dmgK": 1.5,
      "killed": true,
      "cache": {
@@ -384,7 +384,7 @@
     "name": "마지막 일격은 주인공이 — 주인공 공격으로 격파(시험 / 격파 연출로)",
     "ok": true,
     "detail": {
-     "drop": 13988,
+     "drop": 18068,
      "dmgK": 1.5,
      "killed": true,
      "cache": {
@@ -472,7 +472,7 @@
      "st": "summon",
      "trig": {
       "why": "hp",
-      "tick": 3443,
+      "tick": 1465,
       "bt": 69,
       "hp": 22
      }
@@ -548,23 +548,23 @@
     "floorPct": 22,
     "dmgK": 0.15000000000000002,
     "barrier": 1,
-    "hitDrop": 191
+    "hitDrop": 193
    },
    "trig": {
     "why": "hold",
-    "tick": 2715,
+    "tick": 747,
     "bt": 360,
-    "hp": 26.68
+    "hp": 26.69
    },
    "sum": {
     "strikes": [
-     "hunter:25.51",
-     "haemosu:24.34",
-     "yusin:23.17",
+     "hunter:25.52",
+     "haemosu:24.35",
+     "yusin:23.18",
      "joyeong:22.01",
      "wanggeon:20.84",
-     "cheok:19.67",
-     "gwonyul:18.5",
+     "cheok:19.68",
+     "gwonyul:18.51",
      "yangeo:17.34",
      "jeon:16.17",
      "hong:15"
@@ -584,13 +584,13 @@
     "end": 478,
     "minPct": 15,
     "pcts": [
-     25.51,
-     24.34,
-     23.17,
+     25.52,
+     24.35,
+     23.18,
      22.01,
      20.84,
-     19.67,
-     18.5,
+     19.68,
+     18.51,
      17.34,
      16.17,
      15
@@ -639,7 +639,7 @@
    },
    "shatter": {
     "sh": {
-     "tick": 3169,
+     "tick": 1201,
      "hp": 15,
      "alive": true,
      "ult": 100,
@@ -656,7 +656,7 @@
     "shards": 1
    },
    "last": {
-    "drop": 13988,
+    "drop": 18068,
     "dmgK": 1.5,
     "killed": true,
     "cache": {
@@ -727,7 +727,7 @@
     "st": "summon",
     "trig": {
      "why": "hp",
-     "tick": 3443,
+     "tick": 1465,
      "bt": 69,
      "hp": 22
     }
@@ -739,6 +739,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 444,
- "sec": 216.9
+ "responses": 465,
+ "sec": 86.3
 }

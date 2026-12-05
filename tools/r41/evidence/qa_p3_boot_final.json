@@ -358,6 +358,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1082,
- "sec": 104.3
+ "responses": 1122,
+ "sec": 148.3
 }

@@ -1,0 +1,264 @@
+{
+ "script": "qa_runsync.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.108",
+ "result": {
+  "syncOn": true,
+  "actor": "st05_hero",
+  "k": 0.295,
+  "ticks": 200,
+  "pxPerTick": 7.2,
+  "stepTPerTick": 1.143,
+  "frames": [
+   "run4",
+   "run5",
+   "run6",
+   "run7",
+   "run8",
+   "run",
+   "run2",
+   "run3"
+  ],
+  "transitions": 14,
+  "avgAbsSlipPx": 5.24,
+  "maxAbsSlipPx": 5.44,
+  "sampleTransitions": [
+   {
+    "from": "run5",
+    "to": "run6",
+    "slip": -5.44
+   },
+   {
+    "from": "run",
+    "to": "run2",
+    "slip": 5.03
+   },
+   {
+    "from": "run5",
+    "to": "run6",
+    "slip": -5.44
+   },
+   {
+    "from": "run",
+    "to": "run2",
+    "slip": 5.03
+   },
+   {
+    "from": "run5",
+    "to": "run6",
+    "slip": -5.44
+   },
+   {
+    "from": "run",
+    "to": "run2",
+    "slip": 5.03
+   },
+   {
+    "from": "run5",
+    "to": "run6",
+    "slip": -5.44
+   },
+   {
+    "from": "run",
+    "to": "run2",
+    "slip": 5.03
+   }
+  ],
+  "maxStanceDriftPx": 22.07,
+  "bodyOffsetRange": [
+   -8.812,
+   8.651
+  ],
+  "sample": [
+   {
+    "tick": 105,
+    "x": 1781.2235299698482,
+    "stepT": 45.87,
+    "name": "run4",
+    "dx": 7.493,
+    "foot": null,
+    "state": "RUN"
+   },
+   {
+    "tick": 106,
+    "x": 1788.4235297801,
+    "stepT": 47.01,
+    "name": "run4",
+    "dx": 8.651,
+    "foot": null,
+    "state": "RUN"
+   },
+   {
+    "tick": 107,
+    "x": 1795.6235296548662,
+    "stepT": 48.15,
+    "name": "run5",
+    "dx": 8.322,
+    "foot": 1842.44,
+    "state": "RUN"
+   },
+   {
+    "tick": 108,
+    "x": 1802.8235295722118,
+    "stepT": 49.29,
+    "name": "run5",
+    "dx": 3.179,
+    "foot": 1844.5,
+    "state": "RUN"
+   },
+   {
+    "tick": 109,
+    "x": 1810.0235295176599,
+    "stepT": 50.44,
+    "name": "run5",
+    "dx": -1.964,
+    "foot": 1846.56,
+    "state": "RUN"
+   },
+   {
+    "tick": 110,
+    "x": 1817.2235294816558,
+    "stepT": 51.58,
+    "name": "run5",
+    "dx": -7.107,
+    "foot": 1848.61,
+    "state": "RUN"
+   },
+   {
+    "tick": 111,
+    "x": 1824.423529457893,
+    "stepT": 52.72,
+    "name": "run6",
+    "dx": -8.812,
+    "foot": 1837,
+    "state": "RUN"
+   },
+   {
+    "tick": 112,
+    "x": 1831.6235294422095,
+    "stepT": 53.87,
+    "name": "run6",
+    "dx": -7.831,
+    "foot": 1845.18,
+    "state": "RUN"
+   },
+   {
+    "tick": 113,
+    "x": 1838.8235294318583,
+    "stepT": 55.01,
+    "name": "run6",
+    "dx": -6.174,
+    "foot": 1854.04,
+    "state": "RUN"
+   },
+   {
+    "tick": 114,
+    "x": 1846.0235294250267,
+    "stepT": 56.15,
+    "name": "run7",
+    "dx": -4.029,
+    "foot": null,
+    "state": "RUN"
+   },
+   {
+    "tick": 115,
+    "x": 1853.2235294205177,
+    "stepT": 57.29,
+    "name": "run7",
+    "dx": -1.582,
+    "foot": null,
+    "state": "RUN"
+   },
+   {
+    "tick": 116,
+    "x": 1860.4235294175419,
+    "stepT": 58.44,
+    "name": "run7",
+    "dx": 0.98,
+    "foot": null,
+    "state": "RUN"
+   },
+   {
+    "tick": 117,
+    "x": 1867.6235294155779,
+    "stepT": 59.58,
+    "name": "run7",
+    "dx": 3.471,
+    "foot": null,
+    "state": "RUN"
+   },
+   {
+    "tick": 118,
+    "x": 1874.8235294142817,
+    "stepT": 60.72,
+    "name": "run8",
+    "dx": 5.705,
+    "foot": null,
+    "state": "RUN"
+   },
+   {
+    "tick": 119,
+    "x": 1882.023529413426,
+    "stepT": 61.87,
+    "name": "run8",
+    "dx": 7.493,
+    "foot": null,
+    "state": "RUN"
+   },
+   {
+    "tick": 120,
+    "x": 1889.2235294128614,
+    "stepT": 63.01,
+    "name": "run8",
+    "dx": 8.651,
+    "foot": null,
+    "state": "RUN"
+   },
+   {
+    "tick": 121,
+    "x": 1896.4235294124887,
+    "stepT": 64.15,
+    "name": "run",
+    "dx": 8.322,
+    "foot": 1945.01,
+    "state": "RUN"
+   },
+   {
+    "tick": 122,
+    "x": 1903.6235294122428,
+    "stepT": 65.29,
+    "name": "run",
+    "dx": 3.179,
+    "foot": 1947.07,
+    "state": "RUN"
+   },
+   {
+    "tick": 123,
+    "x": 1910.8235294120805,
+    "stepT": 66.44,
+    "name": "run",
+    "dx": -1.964,
+    "foot": 1949.13,
+    "state": "RUN"
+   },
+   {
+    "tick": 124,
+    "x": 1918.0235294119734,
+    "stepT": 67.58,
+    "name": "run",
+    "dx": -7.107,
+    "foot": 1951.18,
+    "state": "RUN"
+   }
+  ]
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 374,
+ "sec": 48.4
+}
