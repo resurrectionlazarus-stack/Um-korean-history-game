@@ -1,6 +1,6 @@
 {
- "note": "R41 마스터 아트 — 영웅 9명의 몸통 축(원본 512 픽셀의 x). axis = idle 의 몸통 축(= ACTOR_SPEC anchorX) · center = 새 자세의 몸통 가운데(어깨선 가운데와 허리 가운데의 평균). 격자 시트(32px)로 눈으로 읽은 값이다 — 망토 · 검기 · 긴 코트가 있는 그림은 불투명 영역의 평균으로는 몸통을 잡을 수 없다(자동값이 60~100px 어긋남). tools/r41/measure41.py 가 poseDX = axis − center 로 바꿔 MANIFEST.json r41.poseDX 에 싣는다. 달리기 8장은 여기 없다(윗몸 마스크 정렬로 자동 측정). [R41-Patch-24] 다시 그린 14장의 center 를 다시 읽었다: era3_hero 6장 · st05_hero 6장(16px 격자 2배 시트) · st08_yangheonsu atk1(옛 그림과 겹쳐 재니 몸이 왼쪽으로 10px) · st10_hongbeomdo hit(몸통이 왼쪽으로 26px).",
- "axis": { "era3_hero": 282, "st04_hero": 274, "st05_hero": 266, "era5_hero": 228, "st08_hero": 278, "st08_yangheonsu": 230, "st09_eojaeyeon_h": 230, "st10_hongbeomdo": 244, "st11_kimwonbong": 238 },
+ "note": "R41 마스터 아트 — 영웅 9명의 몸통 축(원본 512 픽셀의 x). axis = idle 의 몸통 축(= ACTOR_SPEC anchorX) · center = 새 자세의 몸통 가운데(어깨선 가운데와 허리 가운데의 평균). 격자 시트(32px)로 눈으로 읽은 값이다 — 망토 · 검기 · 긴 코트가 있는 그림은 불투명 영역의 평균으로는 몸통을 잡을 수 없다(자동값이 60~100px 어긋남). tools/r41/measure41.py 가 poseDX = axis − center 로 바꿔 MANIFEST.json r41.poseDX 에 싣는다. 달리기 8장은 여기 없다(윗몸 마스크 정렬로 자동 측정). [R41-Patch-24] 다시 그린 14장의 center 를 다시 읽었다: era3_hero 6장 · st05_hero 6장(16px 격자 2배 시트) · st08_yangheonsu atk1(옛 그림과 겹쳐 재니 몸이 왼쪽으로 10px) · st10_hongbeomdo hit(몸통이 왼쪽으로 26px). [P5-O] 김원봉 = 골드마스터 원화 20장(R41-P5O-HeroGM · 미술팀이 몸통 축을 한 선에 맞춰 그림) — 16px 격자 시트 판독: idle 축 260 · 자세 가운데 ±5px 안은 260 으로 묶고 hit 250 · air_atk 275 만 따로 둔다(옛 축 238 · 옛 가운데는 git 기록).",
+ "axis": { "era3_hero": 282, "st04_hero": 274, "st05_hero": 266, "era5_hero": 228, "st08_hero": 278, "st08_yangheonsu": 230, "st09_eojaeyeon_h": 230, "st10_hongbeomdo": 244, "st11_kimwonbong": 260 },
  "center": {
   "era3_hero": { "atk_prep": 281, "atk3": 238, "atk4_heavy": 243, "atk5_fin": 220, "air_atk": 342, "ult_cast": 270 },
   "st04_hero": { "atk_prep": 265, "atk3": 358, "atk4_heavy": 256, "atk5_fin": 320, "air_atk": 318, "ult_cast": 305 },
@@ -10,7 +10,7 @@
   "st08_yangheonsu": { "atk1": 232, "atk2": 222, "hit": 245, "atk_prep": 205, "atk3": 228, "atk4_heavy": 225, "atk5_fin": 262, "air_atk": 285, "ult_cast": 222 },
   "st09_eojaeyeon_h": { "atk1": 255, "atk2": 233, "hit": 233, "atk_prep": 224, "atk3": 225, "atk4_heavy": 255, "atk5_fin": 206, "air_atk": 268, "ult_cast": 237 },
   "st10_hongbeomdo": { "atk1": 175, "atk2": 355, "hit": 229, "atk_prep": 220, "atk3": 255, "atk4_heavy": 310, "atk5_fin": 210, "air_atk": 300, "ult_cast": 242 },
-  "st11_kimwonbong": { "atk1": 264, "atk2": 275, "hit": 235, "atk_prep": 256, "atk3": 252, "atk4_heavy": 242, "atk5_fin": 255, "air_atk": 292, "ult_cast": 253, "slide": 225, "crossfire": 245 }
+  "st11_kimwonbong": { "atk1": 260, "atk2": 260, "hit": 250, "atk_prep": 260, "atk3": 260, "atk4_heavy": 260, "atk5_fin": 260, "air_atk": 275, "ult_cast": 260, "slide": 260, "crossfire": 260 }
  },
  "fix": {
   "note": "원화 조각이 이웃 그림에 들어가 있을 때 굽는 순간 제자리에 붙이는 표(원본 파일은 그대로). src = 조각이 들어 있는 그림의 사각형 [x, y, w, h] · dst = 붙일 자리 [x, y] · under = 몸 그림 아래에 깐다. 289장 묶음의 2건(홍범도 hit 의 머리 · 양헌수 atk1 의 앞팔)은 R41-Patch-24 가 온전한 그림으로 바꿔 보내 지웠다(붙이면 머리 · 팔이 두 겹이 된다). 이웃 그림(홍범도 atk1 · 양헌수 atk2)에 남은 조각은 measure41.py 의 ERASE_FILES 가 계속 지운다."

@@ -131,8 +131,10 @@ for (const C of CASES) {
   // sets where atk1 = standing aimed shot, drawn with the separate gun rig — so the rule is now "only gun-set poses, and the rig is on every frame".
   { const P5 = typeof D.r41p5 === "function" ? D.r41p5() : null; const rig = !!(P5 && P5.hero && P5.hero.gun && P5.hero.tiers === 3);
     // P5-E: Kim Won-bong's slide / crossfire carry the pistols inside the art itself (R41-Final-Art-30) — the rig is hidden on purpose there
-    const OWN = C.kind === "ssang" ? ["slide", "crossfire"] : [];
-    const GUNSET = ["idle", "run", "run2", "run3", "run4", "run5", "run6", "run7", "run8", "atk1", "atk2", "atk3", "atk_prep", "atk4_heavy", "atk5_fin", "air_atk", "ult_cast", "hit"].concat(OWN);
+    // P5-O: the gold-master Kim Won-bong art (R41-P5O-HeroGM) draws both Mausers in every pose — the rig is hidden on every frame (muzzles = MANIFEST muz41)
+    const GUN18 = ["idle", "run", "run2", "run3", "run4", "run5", "run6", "run7", "run8", "atk1", "atk2", "atk3", "atk_prep", "atk4_heavy", "atk5_fin", "air_atk", "ult_cast", "hit"];
+    const OWN = C.kind === "ssang" ? GUN18.concat(["slide", "crossfire"]) : [];
+    const GUNSET = GUN18.concat(OWN.filter((k) => !GUN18.includes(k)));
     const stray = Object.keys(W.poses).filter((k) => !GUNSET.includes(k));
     const own = OWN.reduce((n, k) => n + (W.poses[k] || 0), 0);
     chk(tag + ": only gun-set poses are drawn (atk1 = aimed shot with the gun rig; no sword frame)", rig ? stray.length === 0 && P5.gun.n > 0 && P5.gun.hidden <= own + P5.gun.n * 0.2 : W.atk1Frames === 0, { rig, stray, own, gun: P5 && P5.gun && { n: P5.gun.n, hidden: P5.gun.hidden }, poses: W.poses }); }

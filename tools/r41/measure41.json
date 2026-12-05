@@ -4,45 +4,9 @@
   "assets/hero/st08_yangheonsu_atk2.webp": [
    [
     112,
-    43,
-    203,
-    120
-   ],
-   [
-    112,
     356,
     135,
     383
-   ]
-  ],
-  "assets/hero/st10_hongbeomdo_atk1.webp": [
-   [
-    345,
-    386,
-    465,
-    473
-   ]
-  ],
-  "assets/hero/st10_hongbeomdo_atk2.webp": [
-   [
-    5,
-    186,
-    48,
-    214
-   ],
-   [
-    123,
-    186,
-    189,
-    206
-   ]
-  ],
-  "assets/hero/st09_eojaeyeon_atk1.webp": [
-   [
-    213,
-    457,
-    247,
-    473
    ]
   ],
   "assets/mob/st04_khitan_cav_atk.webp": [
@@ -101,14 +65,14 @@
    "atk5_fin": -46,
    "air_atk": -44,
    "ult_cast": -31,
-   "run": 7,
-   "run2": -6,
-   "run3": 2,
-   "run4": -4,
-   "run5": 8,
-   "run6": 8,
-   "run7": -6,
-   "run8": -8
+   "run": 19,
+   "run2": -4,
+   "run3": -2,
+   "run4": -2,
+   "run5": -17,
+   "run6": -3,
+   "run7": 8,
+   "run8": 4
   },
   "st05_hero": {
    "atk_prep": 12,
@@ -144,14 +108,14 @@
    "atk5_fin": -32,
    "air_atk": -55,
    "ult_cast": 8,
-   "run": 4,
-   "run2": 15,
-   "run3": 0,
-   "run4": -17,
-   "run5": 3,
-   "run6": 12,
-   "run7": -1,
-   "run8": -15
+   "run": 25,
+   "run2": -12,
+   "run3": -17,
+   "run4": -23,
+   "run5": 13,
+   "run6": -23,
+   "run7": 15,
+   "run8": 19
   },
   "st09_eojaeyeon_h": {
    "atk1": -25,
@@ -163,14 +127,14 @@
    "atk5_fin": 24,
    "air_atk": -38,
    "ult_cast": -7,
-   "run": 5,
-   "run2": 0,
-   "run3": 4,
-   "run4": 0,
-   "run5": 1,
-   "run6": 1,
-   "run7": -5,
-   "run8": -6
+   "run": 1,
+   "run2": -2,
+   "run3": -21,
+   "run4": -9,
+   "run5": 8,
+   "run6": 7,
+   "run7": 13,
+   "run8": 4
   },
   "st10_hongbeomdo": {
    "atk1": 69,
@@ -182,35 +146,35 @@
    "atk5_fin": 34,
    "air_atk": -56,
    "ult_cast": 2,
-   "run": 0,
-   "run2": -4,
+   "run": 2,
+   "run2": -6,
    "run3": 1,
-   "run4": -1,
+   "run4": 2,
    "run5": -1,
-   "run6": 1,
-   "run7": 1,
-   "run8": 0
+   "run6": -1,
+   "run7": 0,
+   "run8": 1
   },
   "st11_kimwonbong": {
-   "atk1": -26,
-   "atk2": -37,
-   "hit": 3,
-   "atk_prep": -18,
-   "atk3": -14,
-   "atk4_heavy": -4,
-   "atk5_fin": -17,
-   "air_atk": -54,
-   "ult_cast": -15,
-   "slide": 13,
-   "crossfire": -7,
-   "run": 0,
-   "run2": 5,
-   "run3": 5,
-   "run4": -10,
-   "run5": -10,
-   "run6": 4,
-   "run7": 3,
-   "run8": 1
+   "atk1": 0,
+   "atk2": 0,
+   "hit": 10,
+   "atk_prep": 0,
+   "atk3": 0,
+   "atk4_heavy": 0,
+   "atk5_fin": 0,
+   "air_atk": -15,
+   "ult_cast": 0,
+   "slide": 0,
+   "crossfire": 0,
+   "run": 1,
+   "run2": 18,
+   "run3": -11,
+   "run4": -21,
+   "run5": 7,
+   "run6": -4,
+   "run7": 8,
+   "run8": 0
   }
  },
  "spec": {
@@ -247,8 +211,8 @@
    "topY": 35,
    "idleFeet": [
     [
-     121,
-     124
+     116,
+     125
     ],
     [
      137,
@@ -261,16 +225,16 @@
    ]
   },
   "st11_kimwonbong": {
-   "anchorX": 238,
-   "topY": 35,
+   "anchorX": 260,
+   "topY": 34,
    "idleFeet": [
     [
-     135,
-     172
+     149,
+     185
     ],
     [
-     284,
-     352
+     325,
+     394
     ]
    ]
   }
@@ -309,93 +273,93 @@
    "soles": {
     "run": [
      [
-      66,
-      98,
-      466
+      100,
+      135,
+      469
      ],
      [
-      425,
-      446,
-      469
+      309,
+      380,
+      461
      ]
     ],
     "run2": [
      [
-      80,
-      112,
+      144,
+      177,
       469
      ],
      [
-      271,
-      286,
-      443
+      291,
+      364,
+      469
      ]
     ],
     "run3": [
      [
-      64,
-      101,
-      466
+      175,
+      208,
+      469
      ],
      [
-      337,
-      356,
-      447
+      293,
+      311,
+      453
      ]
     ],
     "run4": [
      [
-      71,
-      88,
-      456
-     ],
-     [
-      287,
-      302,
-      435
+      143,
+      176,
+      468
      ]
     ],
     "run5": [
      [
-      66,
-      98,
-      466
+      73,
+      110,
+      469
      ],
      [
-      422,
-      446,
-      468
+      342,
+      416,
+      466
      ]
     ],
     "run6": [
      [
-      428,
-      443,
-      469
+      91,
+      123,
+      468
+     ],
+     [
+      229,
+      242,
+      433
      ]
     ],
     "run7": [
      [
-      74,
-      109,
-      466
+      95,
+      129,
+      468
      ],
      [
-      307,
-      322,
-      450
+      259,
+      275,
+      442
      ]
     ],
     "run8": [
      [
-      77,
-      110,
-      456
+      89,
+      123,
+      468
      ],
      [
-      282,
-      297,
-      441
+      273,
+      289,
+      443
      ]
     ]
    }
@@ -403,19 +367,19 @@
  },
  "info": {
   "st04_hero": {
-   "runWobblePx": 16
+   "runWobblePx": 36
   },
   "st08_yangheonsu": {
-   "runWobblePx": 32
+   "runWobblePx": 48
   },
   "st09_eojaeyeon_h": {
-   "runWobblePx": 11
+   "runWobblePx": 34
   },
   "st10_hongbeomdo": {
-   "runWobblePx": 5
+   "runWobblePx": 8
   },
   "st11_kimwonbong": {
-   "runWobblePx": 15
+   "runWobblePx": 39
   }
  }
 }

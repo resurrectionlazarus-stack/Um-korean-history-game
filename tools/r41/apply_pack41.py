@@ -142,8 +142,9 @@ def commit(m, pack):
         del R["patch"]
     m["r41"] = R
     save_manifest(m)
-    hero_old = sorted(os.path.basename(k) for k in old if k.startswith("assets/hero/era5_hero_"))
-    hero_new = sorted(os.path.basename(k) for k in pack["files"] if k.startswith("assets/hero/era5_hero_") and k not in old)
+    # [P5-O] 권율 원화도 골드마스터에서 리터치될 수 있다 → keep = pack41 에 없는 R40 권율 원화(바이트 동일) · new = pack41 에 있는 권율 원화(sha256 대조 — 새 자세 6 + 리터치)
+    hero_old = sorted(os.path.basename(k) for k in old if k.startswith("assets/hero/era5_hero_") and k not in pack["files"])
+    hero_new = sorted(os.path.basename(k) for k in pack["files"] if k.startswith("assets/hero/era5_hero_"))
     allow = {
         "note": "R41 PHASE 5 [FINAL CONSOLIDATION ORDER]로 명시 승인된 변경만 통과시킨다: 미술팀 R41 마스터 아트 289장(새 파일 + 아래 retouched 의 R40 원화 리터치 15장) · 풀트랙 BGM 10곡 · PHASE 4 합성 BGM 2곡" + (" · 패치 %s(R41 이 들여온 원화 %d장 교체 + 새 파일 %d장 — R40 원화는 건드리지 않는다)" % (" · ".join(pnames), len(pt_rep), pt_new) if pt else "") + ". 그 밖의 보존 구간 · 에셋 · 상수는 shinsi-R40 과 그대로 비교한다.",
         "manifest": {"removed": [], "retouched": ret, "pack": "tools/r41/pack41.json",
@@ -153,7 +154,7 @@ def commit(m, pack):
         allow["sfx"] = {"changed": [k.split("/")[-1] for k in sfx41], "pack": "tools/r41/pack41.json",
                         "why": "P5-M 오너 발주(R41_P5M_SFX_ORDER.md): 일레븐랩스 원본 33개 → 마감 MP3 %d개(tools/r41/build_sfx41.py) + sfx_manifest.json 키 병합(옛 키 · 옛 파일 바이트 그대로)" % sum(1 for k in sfx41 if k.endswith(".mp3"))}
     if hero_new:
-        allow["heroSprites"] = {"keep": hero_old, "new": hero_new, "pack": "tools/r41/pack41.json", "why": "PHASE 5 STEP 2-3: 권율 새 전투 자세 6장(atk_prep · atk3 · atk4_heavy · atk5_fin · air_atk · ult_cast) 추가 — 옛 12장은 바이트 그대로"}
+        allow["heroSprites"] = {"keep": hero_old, "new": hero_new, "pack": "tools/r41/pack41.json", "why": "PHASE 5 STEP 2-3: 권율 새 전투 자세 6장(atk_prep · atk3 · atk4_heavy · atk5_fin · air_atk · ult_cast) 추가" + (" · P5-O 골드마스터 리터치 %d장(pack41 sha256)" % sum(1 for h in hero_new if "assets/hero/" + h in old) if any("assets/hero/" + h in old for h in hero_new) else " — 옛 12장은 바이트 그대로")}
     wjson(ALLOW, allow)
     return ret
 

@@ -67,8 +67,8 @@
     "ok": true,
     "detail": {
      "gongsan": 6,
-     "gochang": 6,
-     "gwibu": 5
+     "gochang": 5,
+     "gwibu": 6
     }
    },
    {
@@ -209,7 +209,7 @@
        "z": 372,
        "mv": false,
        "set": -1,
-       "busy": 79,
+       "busy": 73,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -220,7 +220,7 @@
        "z": 420,
        "mv": false,
        "set": -1,
-       "busy": 125,
+       "busy": 119,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -231,7 +231,7 @@
        "z": 468,
        "mv": false,
        "set": -1,
-       "busy": 0,
+       "busy": 165,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -246,14 +246,14 @@
     "detail": {
      "unit": "GATLING",
      "x": 9480,
-     "z": 376,
+     "z": 364,
      "mv": false,
      "set": -1,
      "busy": 40,
      "fire": {
       "n": 1,
-      "N": 16,
-      "T": 64,
+      "N": 18,
+      "T": 72,
       "sw": true
      },
      "frame": "fire",
@@ -265,8 +265,8 @@
     "ok": true,
     "detail": {
      "bursts": 3,
-     "shots": 31,
-     "stagger": 1,
+     "shots": 33,
+     "stagger": 2,
      "hazard": 1,
      "nest3": 0,
      "mobile": 0,
@@ -292,8 +292,8 @@
     "detail": {
      "mg": {
       "bursts": 3,
-      "shots": 37,
-      "stagger": 1,
+      "shots": 39,
+      "stagger": 2,
       "hazard": 2,
       "nest3": 1,
       "mobile": 3,
@@ -304,10 +304,10 @@
       {
        "unit": "GATLING",
        "x": 9480,
-       "z": 367,
+       "z": 359,
        "mv": false,
        "set": -1,
-       "busy": 76,
+       "busy": 0,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -315,14 +315,14 @@
       {
        "unit": "GATLING",
        "x": 9410,
-       "z": 447,
+       "z": 382,
        "mv": false,
        "set": -1,
-       "busy": 168,
+       "busy": 0,
        "fire": {
         "n": 16,
-        "N": 17,
-        "T": 68,
+        "N": 16,
+        "T": 64,
         "sw": true
        },
        "frame": "idle",
@@ -331,7 +331,7 @@
       {
        "unit": "GATLING",
        "x": 9450,
-       "z": 479,
+       "z": 469,
        "mv": false,
        "set": -1,
        "busy": 30,
@@ -345,20 +345,31 @@
        "dead": false
       },
       {
+       "unit": "GATLING",
+       "x": 9530,
+       "z": 474,
+       "mv": true,
+       "set": 0,
+       "busy": 1,
+       "fire": null,
+       "frame": "move1",
+       "dead": false
+      },
+      {
        "unit": "MG_NEST",
        "x": 9448,
-       "z": 387,
+       "z": 379,
        "mv": false,
        "set": -1,
-       "busy": 124,
+       "busy": 78,
        "fire": null,
        "frame": "atk",
        "dead": false
       },
       {
        "unit": "GATLING",
-       "x": 9390,
-       "z": 415,
+       "x": 9389,
+       "z": 437,
        "mv": false,
        "set": -1,
        "busy": 0,
@@ -387,17 +398,6 @@
        "fire": null,
        "frame": "move1",
        "dead": false
-      },
-      {
-       "unit": "GATLING",
-       "x": 9530,
-       "z": 474,
-       "mv": true,
-       "set": 0,
-       "busy": 1,
-       "fire": null,
-       "frame": "move1",
-       "dead": false
       }
      ]
     }
@@ -408,8 +408,8 @@
     "detail": {
      "mg": {
       "bursts": 10,
-      "shots": 143,
-      "stagger": 7,
+      "shots": 147,
+      "stagger": 13,
       "hazard": 5,
       "nest3": 1,
       "mobile": 3,
@@ -442,8 +442,8 @@
      "cmd": true,
      "mg": {
       "bursts": 10,
-      "shots": 143,
-      "stagger": 7,
+      "shots": 147,
+      "stagger": 13,
       "hazard": 6,
       "nest3": 1,
       "mobile": 3,
@@ -465,24 +465,74 @@
       "crossfire"
      ],
      "muzT": {
-      "slide": [
+      "idle": [
        [
-        435,
-        189
+        434,
+        307
        ],
        [
-        367,
-        193
+        254,
+        342
+       ]
+      ],
+      "atk1": [
+       [
+        492,
+        92
+       ],
+       [
+        265,
+        345
+       ]
+      ],
+      "atk2": [
+       [
+        452,
+        86
+       ],
+       [
+        426,
+        308
+       ]
+      ],
+      "hit": [
+       [
+        452,
+        223
+       ],
+       [
+        403,
+        250
+       ]
+      ],
+      "atk3": [
+       [
+        466,
+        116
+       ],
+       [
+        473,
+        135
+       ]
+      ],
+      "slide": [
+       [
+        475,
+        210
+       ],
+       [
+        408,
+        230
        ]
       ],
       "crossfire": [
        [
-        388,
-        98
+        471,
+        90
        ],
        [
-        191,
-        165
+        77,
+        207
        ]
       ]
      },
@@ -504,24 +554,74 @@
        "crossfire"
       ],
       "muzT": {
-       "slide": [
+       "idle": [
         [
-         435,
-         189
+         434,
+         307
         ],
         [
-         367,
-         193
+         254,
+         342
+        ]
+       ],
+       "atk1": [
+        [
+         492,
+         92
+        ],
+        [
+         265,
+         345
+        ]
+       ],
+       "atk2": [
+        [
+         452,
+         86
+        ],
+        [
+         426,
+         308
+        ]
+       ],
+       "hit": [
+        [
+         452,
+         223
+        ],
+        [
+         403,
+         250
+        ]
+       ],
+       "atk3": [
+        [
+         466,
+         116
+        ],
+        [
+         473,
+         135
+        ]
+       ],
+       "slide": [
+        [
+         475,
+         210
+        ],
+        [
+         408,
+         230
         ]
        ],
        "crossfire": [
         [
-         388,
-         98
+         471,
+         90
         ],
         [
-         191,
-         165
+         77,
+         207
         ]
        ]
       },
@@ -538,24 +638,74 @@
        "crossfire"
       ],
       "muzT": {
-       "slide": [
+       "idle": [
         [
-         435,
-         189
+         434,
+         307
         ],
         [
-         367,
-         193
+         254,
+         342
+        ]
+       ],
+       "atk1": [
+        [
+         492,
+         92
+        ],
+        [
+         265,
+         345
+        ]
+       ],
+       "atk2": [
+        [
+         452,
+         86
+        ],
+        [
+         426,
+         308
+        ]
+       ],
+       "hit": [
+        [
+         452,
+         223
+        ],
+        [
+         403,
+         250
+        ]
+       ],
+       "atk3": [
+        [
+         466,
+         116
+        ],
+        [
+         473,
+         135
+        ]
+       ],
+       "slide": [
+        [
+         475,
+         210
+        ],
+        [
+         408,
+         230
         ]
        ],
        "crossfire": [
         [
-         388,
-         98
+         471,
+         90
         ],
         [
-         191,
-         165
+         77,
+         207
         ]
        ]
       },
@@ -581,21 +731,11 @@
      [
       [
        "A",
-       true
+       false
       ],
       [
        "B",
-       false
-      ]
-     ],
-     [
-      [
-       "A",
        true
-      ],
-      [
-       "B",
-       false
       ]
      ],
      [
@@ -606,6 +746,16 @@
       [
        "B",
        true
+      ]
+     ],
+     [
+      [
+       "A",
+       true
+      ],
+      [
+       "B",
+       false
       ]
      ]
     ]
@@ -622,15 +772,15 @@
        "reward": "st11_w_t2_mauser"
       },
       {
-       "id": "mid_6_2_s10_x1",
-       "question": "1945년 한국광복군이 미국 전략 정보국(OSS)과 함께 준비한 작전은?",
+       "id": "mid_6_2_s10",
+       "question": "1940년 대한민국 임시정부가 충칭에서 창설한 군대는?",
        "ok": 0,
        "reward": "st11_w_t3_uibomb_dual"
       }
      ],
      "pick": [
       0,
-      3
+      1
      ]
     }
    },
@@ -704,13 +854,13 @@
        "kind": "mcq"
       },
       {
-       "id": "H3-04",
+       "id": "H3-02",
        "n": 4,
        "retry": false,
        "kind": "mcq"
       },
       {
-       "id": "H3-02",
+       "id": "H3-04",
        "n": 4,
        "retry": false,
        "kind": "mcq"
@@ -718,19 +868,19 @@
      ],
      "L2": [
       {
-       "id": "H3-06",
-       "n": 4,
-       "retry": false,
-       "kind": "mcq"
-      },
-      {
        "id": "H3-03",
        "n": 4,
        "retry": false,
        "kind": "mcq"
       },
       {
-       "id": "R41-OX-H3-04-o",
+       "id": "H3-06",
+       "n": 4,
+       "retry": false,
+       "kind": "mcq"
+      },
+      {
+       "id": "R41-OX-H3-02-x",
        "n": 2,
        "retry": false,
        "kind": "ox"
@@ -743,12 +893,12 @@
     "ok": true,
     "detail": {
      "L2": [
-      "H3-06",
-      "H3-03"
+      "H3-03",
+      "H3-06"
      ],
      "L3": [
-      "H3-05",
-      "H3-01"
+      "H3-01",
+      "H3-05"
      ],
      "overlap": 0
     }
@@ -790,7 +940,7 @@
     "name": "[P5-M] 총 길이 ≈ 60.3초(엔딩 24.8 = 19.0 + 2026 두 컷 5.8 · 감사 35.5 · 원화 기다림 포함 66초 이내)",
     "ok": true,
     "detail": {
-     "ms": 64668,
+     "ms": 64685,
      "secs": 64.6
     }
    },
@@ -811,9 +961,9 @@
     "name": "컷씬 원화(P5-E 16장 + P5-H 새 엔딩 8샷)가 모두 화면에 그려졌다(샷별 원화 프레임 > 0)",
     "ok": true,
     "detail": [
-     "open_st01:0=3",
-     "open_st07:0=6",
-     "open_st11:0=3",
+     "open_st01:0=6",
+     "open_st07:0=5",
+     "open_st11:0=6",
      "open_st12:0=6",
      "open_st08:0=6",
      "open_st09:0=6",
@@ -822,11 +972,11 @@
      "end_st02:0=6",
      "end_st03:0=6",
      "gongsan_sacrifice:0=6",
-     "gochang:0=6",
-     "gwibu:0=5",
+     "gochang:0=5",
+     "gwibu:0=6",
      "seohui_win:0=6",
-     "seohui_end:0=6",
-     "bridge230:0=6",
+     "seohui_end:0=7",
+     "bridge230:0=5",
      "liberation1945:0=257",
      "liberation1945:1=257",
      "liberation1945:2=281",
@@ -844,6 +994,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1246,
- "sec": 232.8
+ "responses": 1243,
+ "sec": 186.5
 }

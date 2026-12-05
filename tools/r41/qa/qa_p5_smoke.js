@@ -22,13 +22,13 @@ ck("ST.10 홍범도: 총기 리그(18자세 · 분리 총기 3등급)", s.hero &
 const f9 = await watch(60, 16);
 s = P5();
 // P5-C: the patched hit art has its own head -> nothing is pasted any more; the stray head left inside atk1 is still erased
-ck("ST.10 사격: 총이 그려지고 총구 원점이 리그에서 나온다 · 굽기 보정(atk1 의 파편 지우기 · hit 는 온전한 새 원화)", s.gun.n > 0 && s.muz && s.muz.rig && f9.includes("atk1") && s.fixed["assets/hero/st10_hongbeomdo_atk1.webp"] === "erase" && s.fixed["assets/hero/st10_hongbeomdo_hit.webp"] === undefined, { gun: s.gun, muz: s.muz, frames: f9, fixed: s.fixed });
+ck("ST.10 사격: 총이 그려지고 총구 원점이 리그에서 나온다 · 굽기 보정([P5-O] atk1 파편은 원화에서 지움 · hit 는 온전한 새 원화)", s.gun.n > 0 && s.muz && s.muz.rig && f9.includes("atk1") && s.fixed["assets/hero/st10_hongbeomdo_atk1.webp"] === undefined && s.fixed["assets/hero/st10_hongbeomdo_hit.webp"] === undefined, { gun: s.gun, muz: s.muz, frames: f9, fixed: s.fixed });
 // dual pistols (stage 11 internal 10) + final boss art
 await Q.stage(10); Q.deployHero(2);
 await T.ticks(20); await T.frames(6);
 const f10 = await watch(60, 12);
 s = P5();
-ck("ST.11 김원봉: 쌍권총(2단계 = 두 손) · 무기 보상 = 모젤 / 의열 폭탄", s.hero && s.hero.gun && s.gun.dual > 0 && s.reward[0] === "st11_w_t2_mauser" && s.reward[1] === "st11_w_t3_uibomb_dual" && s.relics === 13, { gun: s.gun, reward: s.reward, frames: f10 });
+ck("ST.11 김원봉: 쌍권총 = [P5-O] 그림에 그려진 모젤 두 자루(분리 총기 숨김) · 무기 보상 = 모젤 / 의열 폭탄", s.hero && s.hero.gun && s.gun.hidden > 0 && s.gun.last && s.gun.last.actor === "st11_kimwonbong" && s.gun.last.hidden === true && s.reward[0] === "st11_w_t2_mauser" && s.reward[1] === "st11_w_t3_uibomb_dual" && s.relics === 13, { gun: s.gun, reward: s.reward, frames: f10 });
 await Q.toBoss(); await T.ticks(40); await T.frames(10);
 s = P5();
 ck("ST.11 최종 보스: 보스 배너(final1945) · HUD 보스명", s.banners.some((b) => /final1945/.test(b)) && /사령관/.test(String(T.bossHud() || "")), { banners: s.banners, drawn: s.bannerDrawn, hud: T.bossHud() });

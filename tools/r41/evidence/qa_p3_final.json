@@ -79,7 +79,7 @@
     "ok": true,
     "detail": {
      "used": true,
-     "hits": 45
+     "hits": 44
     }
    },
    {
@@ -217,14 +217,14 @@
    {
     "name": "ST.5 최종 보스 HUD 이름 = 후백제 왕 신검",
     "ok": true,
-    "detail": "ERA BOSS 후백제 왕 신검 HP 1,413,403"
+    "detail": "ERA BOSS 후백제 왕 신검 HP 1,443,919"
    },
    {
     "name": "ST.5 일리천: 견훤이 최종 보스 신검을 타격(r40Near 에 보스 포함)",
     "ok": true,
     "detail": {
      "bossHits": 3,
-     "bossDmg": 14865,
+     "bossDmg": 15177,
      "hp": 99
     }
    },
@@ -240,7 +240,7 @@
     "name": "ST.5 실제 플레이 중 화면 글(토스트 · 보스 HUD) 잔재 0건",
     "ok": true,
     "detail": {
-     "captured": 16,
+     "captured": 18,
      "sample": [],
      "all": [
       "1막 · 927 공산 전투 | 후삼국 통일 | 팔공산 — 견훤의 대군이 왕건을 에워싼다",
@@ -251,10 +251,10 @@
       "최종막 · 936 일리천 전투 | 후삼국 통일 | 일리천(구미) — 신검의 후백제군과 마지막 결전",
       "최종막 · 936 후삼국 통일 | 후삼국 통일 | 신검의 본진을 무너뜨려라",
       "차원의 그림자 군단 · 시대 보스 강림 | 후백제 왕 신검 | 936년 일리천에서 고려군과 마지막 결전을 벌인 후백제의 왕 — 936년 후삼국 통일",
-      "ERA BOSS 후백제 왕 신검 HP 1,415,851",
-      "ERA BOSS 후백제 왕 신검 HP 1,413,403",
-      "ERA BOSS 후백제 왕 신검 HP 1,408,448",
-      "ERA BOSS 후백제 왕 신검 HP 1,407,118"
+      "ERA BOSS 후백제 왕 신검 HP 1,445,290",
+      "ERA BOSS 후백제 왕 신검 HP 1,443,919",
+      "ERA BOSS 후백제 왕 신검 HP 1,438,860",
+      "ERA BOSS 후백제 왕 신검 HP 1,437,509"
      ]
     }
    },
@@ -291,12 +291,12 @@
     "detail": {
      "round": 0,
      "phase": "ask",
-     "okAt": 0,
+     "okAt": 1,
      "wrong": 0,
      "cards": [
+      "땅을 드릴 테니 그만 돌아가 주세요.",
       "우리는 고구려를 이은 나라다!",
-      "신라 땅만 있어도 충분합니다.",
-      "땅을 드릴 테니 그만 돌아가 주세요."
+      "신라 땅만 있어도 충분합니다."
      ],
      "frames": 10,
      "key": "mini_seohui"
@@ -311,7 +311,7 @@
      "log": [
       {
        "kind": "seohui",
-       "tick": 2352,
+       "tick": 2365,
        "win": false,
        "wrong": 1
       }
@@ -340,13 +340,13 @@
      "log": [
       {
        "kind": "seohui",
-       "tick": 2352,
+       "tick": 2365,
        "win": false,
        "wrong": 1
       },
       {
        "kind": "seohui",
-       "tick": 2402,
+       "tick": 2415,
        "win": true,
        "wrong": 0
       }
@@ -388,7 +388,7 @@
     "detail": {
      "cd": 598,
      "n": 1,
-     "hits": 25
+     "hits": 27
     }
    },
    {
@@ -447,7 +447,7 @@
       },
       {
        "ev": "shatter",
-       "blast": 58739,
+       "blast": 59522,
        "hp": 10
       }
      ],
@@ -467,15 +467,15 @@
     "name": "ST.6 최종막: 최무선의 진포 화포 지원",
     "ok": true,
     "detail": {
-     "cd": 96,
+     "cd": 56,
      "n": 1,
-     "hits": 13
+     "hits": 5
     }
    },
    {
     "name": "ST.6 최종 보스 HUD = 홍건적 대장 파두반",
     "ok": true,
-    "detail": "ERA BOSS 홍건적 대장 파두반 HP 1,470,473"
+    "detail": "ERA BOSS 홍건적 대장 파두반 HP 1,456,349"
    },
    {
     "name": "ST.6 최종 보스에게는 결계가 없다(가호는 3막 전용)",
@@ -539,8 +539,8 @@
     "ok": true,
     "detail": {
      "maxAlive": 28,
-     "avgAlive": 19.8,
-     "maxAttackers": 11,
+     "avgAlive": 19.54,
+     "maxAttackers": 7,
      "waves": [
       11,
       12
@@ -551,37 +551,37 @@
     "name": "ST.7 아군 실제 피격: 맞고(피격 수) · 밀리고(넉백) · 쓰러진다(fall)",
     "ok": true,
     "detail": {
-     "hits": 37,
+     "hits": 25,
      "by": {
-      "shot": 13,
-      "melee": 53
+      "melee": 48,
+      "shot": 12
      },
-     "falls": 11,
+     "falls": 8,
      "byKind": {
-      "uib": 17,
-      "women": 1,
-      "ming": 2
+      "uib": 14,
+      "women": 2,
+      "ming": 4
      },
-     "kbTicks": 291,
-     "hurtTicks": 312,
-     "enemyTargetTicks": 3765
+     "kbTicks": 198,
+     "hurtTicks": 204,
+     "enemyTargetTicks": 5133
     }
    },
    {
     "name": "ST.7 쓰러진 군민 = fall 자세 · 다시 일어나지 않음",
     "ok": true,
     "detail": {
-     "downTicks": 3345,
+     "downTicks": 2359,
      "notFallTicks": 0,
-     "maxDownAtOnce": 10,
-     "falls": 11
+     "maxDownAtOnce": 7,
+     "falls": 8
     }
    },
    {
     "name": "ST.7 수성전 HUD(남은 시간) 표시 · K.O. 증가",
     "ok": true,
     "detail": {
-     "hud": 1396,
+     "hud": 1405,
      "ko": [
       347,
       596
@@ -597,12 +597,12 @@
      "n": 3,
      "siege": [
       {
-       "tick": 4954,
+       "tick": 5007,
        "t": 3600,
-       "falls": 11,
-       "hits": 37,
-       "ko": 597,
-       "alive": 21,
+       "falls": 8,
+       "hits": 25,
+       "ko": 596,
+       "alive": 22,
        "maxAlive": 28
       }
      ]
@@ -677,16 +677,16 @@
     "detail": {
      "cd": 500,
      "n": 1,
-     "hits": 15
+     "hits": 27
     }
    },
    {
     "name": "ST.7 최종 보스 = 우키타 히데이에(HUD 이름 · 6자세 원화)",
     "ok": true,
     "detail": {
-     "hud": "ERA BOSS 왜군 총대장 우키타 히데이에 HP 2,177,999",
+     "hud": "ERA BOSS 왜군 총대장 우키타 히데이에 HP 2,113,903",
      "art": "st07_boss_ukita_b",
-     "frame": "walk1",
+     "frame": "idle",
      "pat": [
       "slash",
       "arrowfan",
@@ -733,7 +733,7 @@
     "name": "ST.8 1부 보스 HUD = 용골대 · 연표 봉인은 2부 보스 앞에서",
     "ok": true,
     "detail": {
-     "hud": "ERA BOSS 청 팔기군 대장 용골대 HP 1,425,728",
+     "hud": "ERA BOSS 청 팔기군 대장 용골대 HP 1,425,070",
      "seal": true
     }
    },
@@ -769,13 +769,13 @@
      "leg": 2,
      "era": 6,
      "clears": [
-      13,
-      13
+      14,
+      14
      ],
      "legLog": [
       {
        "to": 12,
-       "tick": 6274
+       "tick": 6328
       }
      ],
      "run": 12
@@ -811,21 +811,21 @@
     "name": "ST.8 2부 양헌수: 근접 0 · 검기 0 · 조준 사격 명중",
     "ok": true,
     "detail": {
-     "shots": 32,
-     "hits": 59,
-     "aimed": 31,
-     "straight": 1,
-     "aimedHits": 48,
+     "shots": 23,
+     "hits": 44,
+     "aimed": 23,
+     "straight": 0,
+     "aimedHits": 29,
      "nades": 0,
      "blasts": 0,
      "melee": 0,
      "slash": 0,
      "slides": 0,
      "air": 0,
-     "snipes": 3,
+     "snipes": 2,
      "timeBombs": 0,
      "live": 0,
-     "beams": 3
+     "beams": 2
     }
    },
    {
@@ -840,28 +840,28 @@
     "name": "ST.8 2부 어재연: 근접 0 · 조준 사격 명중",
     "ok": true,
     "detail": {
-     "shots": 42,
-     "hits": 68,
-     "aimed": 41,
+     "shots": 32,
+     "hits": 56,
+     "aimed": 31,
      "straight": 1,
-     "aimedHits": 57,
+     "aimedHits": 39,
      "nades": 0,
      "blasts": 0,
      "melee": 0,
      "slash": 0,
      "slides": 0,
      "air": 0,
-     "snipes": 4,
+     "snipes": 3,
      "timeBombs": 0,
-     "live": 1,
-     "beams": 4
+     "live": 0,
+     "beams": 3
     }
    },
    {
     "name": "ST.8 2부 보스 = 미군 상륙 부대 지휘관(6자세 원화) · 광성보의 수자기",
     "ok": true,
     "detail": {
-     "hud": "ERA BOSS 미군 상륙 부대 지휘관 HP 2,330,038",
+     "hud": "ERA BOSS 미군 상륙 부대 지휘관 HP 2,223,206",
      "art": "st08_boss_us",
      "ents": [
       "sujagi"
@@ -874,15 +874,15 @@
     "detail": {
      "id": 8,
      "clears": [
-      13,
-      14
+      14,
+      15
      ],
      "next": true,
      "last": {
       "stage": 11,
       "mode": "jeongsa",
       "grade": "A",
-      "t": 1796463652513
+      "t": 1796476245505
      }
     }
    },
@@ -943,30 +943,30 @@
       "nong": 17
      },
      "by": {
-      "shot": 15,
-      "melee": 31
+      "shot": 19,
+      "melee": 23
      },
      "down": 6,
      "log": [
       {
        "kind": "nong",
        "how": "melee",
-       "tick": 8377
+       "tick": 8421
       },
       {
        "kind": "nong",
-       "how": "melee",
-       "tick": 8377
+       "how": "shot",
+       "tick": 8438
       },
       {
        "kind": "nong",
-       "how": "melee",
-       "tick": 8379
+       "how": "shot",
+       "tick": 8442
       },
       {
        "kind": "nong",
-       "how": "melee",
-       "tick": 8393
+       "how": "shot",
+       "tick": 8480
       }
      ]
     }
@@ -975,25 +975,25 @@
     "name": "ST.9 농민군 자세: 앞으로 기운 몸 · 제자리 뒤집힘(12틱 안 급반전) 0회",
     "ok": true,
     "detail": {
-     "movedTicks": 1458,
-     "leanTicks": 1458,
+     "movedTicks": 1378,
+     "leanTicks": 1378,
      "rapidFlips": 0,
-     "faceTurns": 6,
+     "faceTurns": 1,
      "sent": 17,
-     "run2Ticks": 552
+     "run2Ticks": 556
     }
    },
    {
     "name": "ST.9 농민군이 적을 실제로 친다",
     "ok": true,
     "detail": {
-     "strikes": 32
+     "strikes": 28
     }
    },
    {
     "name": "ST.9 최종 보스 HUD = 우금치의 일본군 지휘관",
     "ok": true,
-    "detail": "ERA BOSS 우금치의 일본군 지휘관 HP 1,982,640"
+    "detail": "ERA BOSS 우금치의 일본군 지휘관 HP 1,908,658"
    },
    {
     "name": "ST.9 싸움이 끝나면 농민군 돌격 종료(무한 대기 좀비 없음)",
@@ -1014,11 +1014,11 @@
        "idle"
       ],
       "hp": [
-       1,
        2,
-       1,
        3,
-       1
+       2,
+       3,
+       2
       ],
       "faces": [
        -1,
@@ -1087,12 +1087,12 @@
     "ok": true,
     "detail": {
      "shots": 15,
-     "volleys": 2,
-     "volleyHits": 14,
+     "volleys": 1,
+     "volleyHits": 7,
      "poses": {
-      "idle": 120,
+      "idle": 129,
       "atk1": 0,
-      "point": 72,
+      "point": 63,
       "n": 720
      }
     }
@@ -1104,20 +1104,20 @@
      "fightTicks": 560,
      "idleTicks": 0,
      "idlePct": 0,
-     "aimPct": 99.3,
-     "poseIdlePct": 16.7
+     "aimPct": 97.1,
+     "poseIdlePct": 17.9
     }
    },
    {
     "name": "ST.10 보스전: 김좌진이 보스를 사격(보스 타격) + 일제사격 호출",
     "ok": true,
     "detail": {
-     "bossShots": 12,
+     "bossShots": 13,
      "volleys": 2,
      "bossVolley": 2,
-     "bossHits": 14,
-     "inRangePct": 87.4,
-     "hud": "ERA BOSS 일본군 간도 토벌대장 HP 1,369,614"
+     "bossHits": 15,
+     "inRangePct": 83.7,
+     "hud": "ERA BOSS 일본군 간도 토벌대장 HP 1,361,489"
     }
    },
    {
@@ -1185,6 +1185,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1081,
- "sec": 394.9
+ "responses": 1082,
+ "sec": 365.9
 }

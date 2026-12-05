@@ -69,7 +69,7 @@ if phase >= 4:
         rr = run([os.path.join(here, "..", "r38", "guard38.py"), os.path.join(repo, "shinsi-R40"), root, "--allow", allow41])
         a = json.load(open(allow41, encoding="utf-8"))
         # [R41 P5] 승인 목록: 추가 + 발주로 승인된 리터치 15장(옛 원화 덮어쓰기) + 권율 새 자세 6장. 삭제는 여전히 0
-        return rr.returncode == 0 and a.get("manifest", {}).get("removed") == [] and len(a.get("manifest", {}).get("retouched", [])) in (0, 30) and set(a.keys()) <= {"note", "manifest", "heroSprites", "sfx"}  # [P5-M] 왕건 달리기 8장 리터치 + sfx_manifest.json(새 녹음 22 표 병합) → 30 · sfx 폴더 변경 = allow["sfx"]  # [P5-H] 김좌진 atk1 / point 리터치 2장 승인 → 18 · [P5-K] 궁예 컷씬 3장(R41-Grand-Finale-26) → 21
+        return rr.returncode == 0 and a.get("manifest", {}).get("removed") == [] and len(a.get("manifest", {}).get("retouched", [])) in (0, 163) and set(a.keys()) <= {"note", "manifest", "heroSprites", "sfx"}  # [P5-O] 골드마스터 영웅 원화가 R40 원화 133장을 더 리터치 → 163  # [P5-M] 왕건 달리기 8장 리터치 + sfx_manifest.json(새 녹음 22 표 병합) → 30 · sfx 폴더 변경 = allow["sfx"]  # [P5-H] 김좌진 atk1 / point 리터치 2장 승인 → 18 · [P5-K] 궁예 컷씬 3장(R41-Grand-Finale-26) → 21
 
     SUPERSEDED.update({
         "P8 guard38(오너 승인 목록 기준": ("R41 P4 — MANIFEST 에 R41 파일 추가(BGM 2곡 · 아트팩). R40 ↔ R41 guard38 + R41 승인 목록(추가만 · 삭제 0 · 구간 변경 0)으로 대체", _guard41_ok),
@@ -93,11 +93,11 @@ if phase >= 5:
                 same += 1
             elif p41.get(f, {}).get("retouch") and h == p41[f]["sha256"]:
                 ret += 1
-        return len(p220) == 220 and ret == 29 and same == 191  # [P5-M] 왕건 달리기 8장(R41-P5M-Final-22) 리터치 = 29  # [P5-K] 궁예 컷씬 3장 리터치(R41-Grand-Finale-26) = 21  # [P5-E] 김좌진 idle 교체(R41-Final-Art-30) = 리터치 16 · [P5-H] 김좌진 atk1 / point(R41-Ending-8) = 18
+        return len(p220) == 220 and ret == 68 and same == 152  # [P5-O] 골드마스터 영웅 원화(R41-P5O-HeroGM)가 220장 가운데 39장을 더 리터치 = 68  # [P5-M] 왕건 달리기 8장(R41-P5M-Final-22) 리터치 = 29  # [P5-K] 궁예 컷씬 3장 리터치(R41-Grand-Finale-26) = 21  # [P5-E] 김좌진 idle 교체(R41-Final-Art-30) = 리터치 16 · [P5-H] 김좌진 atk1 / point(R41-Ending-8) = 18
 
     SUPERSEDED.update({
         "P4 성물 아이콘 12종이 발주서에 있음": ("R41 P5 — 성물 13종(옛 12종 그대로 + 「의열단 폭탄」 신설) · 13종 모두 R41 아트팩의 r41_holy_* 원화", _relic13_ok),
-        "P5 220장 규격 감사": ("R41 P5 — R40 220장 가운데 191장은 바이트 그대로 · 29장은 발주로 승인된 리터치(pack41 sha256 과 일치 · P5-E 김좌진 idle · P5-H 김좌진 atk1 / point · P5-K 궁예 3장 · P5-M 왕건 달리기 8장 포함)", _audit220_ok),
+        "P5 220장 규격 감사": ("R41 P5 — R40 220장 가운데 152장은 바이트 그대로 · 68장은 발주로 승인된 리터치(pack41 sha256 과 일치 · P5-E 김좌진 idle · P5-H 김좌진 atk1 / point · P5-K 궁예 3장 · P5-M 왕건 달리기 8장 · P5-O 골드마스터 영웅 39장 포함)", _audit220_ok),
     })
 r40 = run([os.path.join(here, "..", "r40", "check40.py"), root, "8"])
 lines40 = [ln for ln in r40.stdout.splitlines() if ln.startswith(("PASS", "FAIL"))]
@@ -308,8 +308,41 @@ NEED = {
           r"R41H_MARK\.end_semicon_2026 = \[", r"R41H_MARK\.end_kpop_2026 = \[", r"\.r41l-ht\{background:url\(assets/ui/r41_heart_ruby\.webp\)", r"\.r41l-shi\{background:url\(assets/ui/r41_badge_shi\.webp\)", r"r41p5m: \(\) => \{"]),
         ("P5-M 원화 22 · 송상현 정렬 3 · 녹음 22: pack41 sha256 = 디스크 · MANIFEST(r41 = R41-P5M-Final-22 / B1-Align-3 / SFX-22) · 왕건 run 8장 발끝 469 · 송상현 두 발 가운데 228 ± 2 · 발끝 469",
          lambda: _p5m_assets_ok()),
+        ("P5-O 골드마스터 영웅 원화(R41-P5O-HeroGM 233장 = hero_fixed → FINAL_36 → GAIT_24): 디스크 = pack41 = MANIFEST · 파편 14장 0 · 김원봉 run / run5 키 405 ~ 412 · 발끝 469 · 잘림 0 · 분리 총기 숨김 + muz41 · 대조영 run poseDX 0 · hero 21MB대 이하",
+         lambda: _p5o_ok()),
+        ("P5-O 코드: 대사냥꾼 · 해모수 · 척준경 달리기 쥔 자리 이동(R41O_RUN_SHIFT) · DEV r41p5o",
+         [r"var R41O_RUN_SHIFT = \{", r"\[\[R27_HUNTER_FRAMES, R41O_RUN_SHIFT\.hunter\], \[R26_HM_FRAMES, R41O_RUN_SHIFT\.haemosu\], \[R26_CJG_FRAMES, R41O_RUN_SHIFT\.cheok\]\]", r"r41p5o: \(\) => \{"]),
     ],
 }
+
+P5O = "R41-P5O-HeroGM"
+
+
+def _p5o_view(files):
+    """[P5-O] 골드마스터 영웅 원화가 다시 바꾼 자리: 옛 패치 점검은 앞 항목(prev)으로 보고(_p5o 표시), 디스크 대조는 P5-O 점검(_p5o_ok)이 맡는다.
+    앞 항목이 없는 자리(R40 원화를 처음 바꾼 것)는 옛 장부에서 빠진다."""
+    out = {}
+    for k, e in files.items():
+        sup = False
+        while e is not None and e.get("patch") == P5O:
+            sup = True
+            e = e.get("prev")
+        if e is not None:
+            out[k] = dict(e, _p5o=sup)
+    return out
+
+
+def _p5o_ok():
+    try:
+        import importlib.util
+        sp = importlib.util.spec_from_file_location("apply_o41", os.path.join(here, "apply_o41.py"))
+        mod = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(mod)
+        import contextlib, io as _io
+        with contextlib.redirect_stdout(_io.StringIO()):
+            return bool(mod.verify())
+    except Exception:
+        return False
 
 
 def _p5d_beep_ok():
@@ -345,10 +378,13 @@ def _p5e_final_ok():
         M = json.load(open(os.path.join(root, "assets", "MANIFEST.json"), encoding="utf-8"))
         man = M["files"]
         pack = json.load(open(os.path.join(here, "pack41.json"), encoding="utf-8"))
-        F = {k: e for k, e in pack["files"].items() if e.get("patch") == "R41-Final-Art-30" or (e.get("patch") == "R41-Grand-Finale-26" and (e.get("was") or {}).get("pack") == "R41-Final-Art-30")}  # [P5-K] 척준경 컷인 = 그랜드 피날레 교체
+        V = _p5o_view(pack["files"])  # [P5-O] 김원봉 slide / crossfire = 골드마스터 원화로 다시 바뀜(옛 장부로 센다)
+        F = {k: e for k, e in V.items() if e.get("patch") == "R41-Final-Art-30" or (e.get("patch") == "R41-Grand-Finale-26" and (e.get("was") or {}).get("pack") == "R41-Final-Art-30")}  # [P5-K] 척준경 컷인 = 그랜드 피날레 교체
         if len(F) != 30 or (M["r41"].get("final") or {}).get("files") != 30:
             return False
         for k, e in F.items():
+            if e["_p5o"]:
+                continue
             b = open(os.path.join(root, k.replace("/", os.sep)), "rb").read()
             if hashlib.sha256(b).hexdigest() != e["sha256"] or man[k].get("r41") != e["patch"] or man[k].get("bytes") != len(b):
                 return False
@@ -414,12 +450,14 @@ def _p5h_art_ok():
         man = M["files"]
         pack = json.load(open(os.path.join(here, "pack41.json"), encoding="utf-8"))
         allow = json.load(open(os.path.join(here, "guard_allow41.json"), encoding="utf-8"))["manifest"]["retouched"]
-        F = {k: e for k, e in pack["files"].items() if e.get("patch") == "R41-Ending-8" or (e.get("patch") == "R41-Grand-Finale-26" and (e.get("was") or {}).get("pack") == "R41-Ending-8")}  # [P5-K] 김좌진 atk1 = 그랜드 피날레 교체
+        F = {k: e for k, e in _p5o_view(pack["files"]).items() if e.get("patch") == "R41-Ending-8" or (e.get("patch") == "R41-Grand-Finale-26" and (e.get("was") or {}).get("pack") == "R41-Ending-8")}  # [P5-K] 김좌진 atk1 = 그랜드 피날레 교체 · [P5-O] 김좌진 point = 골드마스터 티끌 정리(옛 장부로 센다)
         cine = ["assets/cine/r41_%s.webp" % a for a in P5H_ART]
         hero = ["assets/hero/st09_kimjwajin_atk1.webp", "assets/hero/st09_kimjwajin_point.webp"]
         if sorted(F) != sorted(cine + hero) or (M["r41"].get("ending") or {}).get("files") != 10:
             return False
         for k, e in F.items():
+            if e["_p5o"]:
+                continue
             b = open(os.path.join(root, k.replace("/", os.sep)), "rb").read()
             if hashlib.sha256(b).hexdigest() != e["sha256"] or man[k].get("r41") != e["patch"] or man[k].get("bytes") != len(b):
                 return False
@@ -553,8 +591,9 @@ def _p5m_assets_ok():
         from PIL import Image
         man = json.load(open(os.path.join(root, "assets", "MANIFEST.json"), encoding="utf-8"))["files"]
         pack = json.load(open(os.path.join(here, "pack41.json"), encoding="utf-8"))["files"]
-        F = [k for k, e in pack.items() if e.get("patch") == "R41-P5M-Final-22"]
-        A = [k for k, e in pack.items() if e.get("patch") == "R41-P5M-B1-Align-3"]
+        V = _p5o_view(pack)  # [P5-O] 왕건 달리기 8장 = FINAL_36 으로 다시 바뀜(옛 장부로 센다 · 발끝 469 는 새 원화에서 잰다)
+        F = [k for k, e in V.items() if e.get("patch") == "R41-P5M-Final-22"]
+        A = [k for k, e in V.items() if e.get("patch") == "R41-P5M-B1-Align-3"]
         S = [k for k, e in pack.items() if k.startswith("assets/sfx/") and k.endswith(".mp3") and man.get(k, {}).get("r41") == "R41-P5M-SFX-22"]
         if len(F) != 22 or len(A) != 3 or len(S) != 22:
             return False
@@ -562,7 +601,7 @@ def _p5m_assets_ok():
             b = open(os.path.join(root, k.replace("/", os.sep)), "rb").read()
             if hashlib.sha256(b).hexdigest() != pack[k]["sha256"] or man[k].get("bytes") != len(b):
                 return False
-        if any(man[k].get("r41") != pack[k]["patch"] for k in F + A):
+        if any(man[k].get("r41") != (P5O if V[k]["_p5o"] else V[k]["patch"]) for k in F + A):
             return False
         for n in ["run", "run2", "run3", "run4", "run5", "run6", "run7", "run8"]:
             a = np.asarray(Image.open(os.path.join(root, "assets", "hero", "st05_hero_%s.webp" % n)).convert("RGBA"))[..., 3]
@@ -607,11 +646,19 @@ def _p5_assets_ok():
         sfx = [k for k in pack if k.startswith("assets/sfx/")]
         if len(sfx) != 23 or (R.get("sfx") or {}).get("mp3") != 22:
             return False
-        if len(pack) != 408 or len(art) != 373 or R.get("art") != 373 or R.get("bgm") != 12 or R.get("retouched") != 29 or sum(1 for e in pack.values() if e.get("retouch")) != 29:
+        # [R41 P5-O] R41-P5O-HeroGM: 영웅 원화 233장 교체(앞 패치 · 마스터 자리 100 + R40 원화 133 리터치 — 새 파일 0) · pack41 408 → 541 · 아트 373 → 506(장부 항목) · 리터치 29 → 162 · MANIFEST 1110 그대로
+        if len(pack) != 541 or len(art) != 506 or R.get("art") != 506 or R.get("bgm") != 12 or R.get("retouched") != 162 or sum(1 for e in pack.values() if e.get("retouch")) != 162:
             return False
+        o5 = [k for k in pack if pack[k].get("patch") == P5O]
+        if len(o5) != 233 or any(not pack[k].get("was") for k in o5) or (R.get("p5o") or {}).get("files") != 233:
+            return False
+        P = R.get("patch") or {}
+        if P.get("files") != 316 or P.get("replaced") != 253 or P.get("added") != 63 or P.get("base") != 289:
+            return False
+        pack = _p5o_view(pack)  # 아래는 P5-O 앞의 패치 장부(108장)를 옛 기준 그대로 센다
         pt = [k for k in pack if pack[k].get("patch")]
         rep = [k for k in pt if pack[k].get("was")]
-        P = R.get("patch") or {}
+        P = {"files": 108, "replaced": 42, "added": 66, "base": 289}
         gfw = lambda n: sum(1 for k in pt if pack[k]["patch"] == "R41-Grand-Finale-26" and (pack[k].get("was") or {}).get("pack") == n)  # 앞 패치 원화를 다시 바꾼 자리
         gmw = lambda n: sum(1 for k in pt if pack[k]["patch"].startswith("R41-P5M-") and (pack[k].get("was") or {}).get("pack") == n)  # [P5-M] 송상현 3장 = 그랜드 피날레 자리 재정렬
         if (len(pt) != 108 or len(rep) != 42 or P.get("files") != 108 or P.get("replaced") != 42 or P.get("added") != 66 or P.get("base") != 289
@@ -619,9 +666,10 @@ def _p5_assets_ok():
                 or sum(1 for k in pt if pack[k]["patch"] == "R41-Final-Art-30") + gfw("R41-Final-Art-30") != 30 or sum(1 for k in pt if pack[k]["patch"] == "R41-Ending-8") + gfw("R41-Ending-8") != 10
                 or sum(1 for k in pt if pack[k]["patch"] == "R41-Grand-Finale-26") + gmw("R41-Grand-Finale-26") != 25):
             return False
-        if any(pack[k]["was"].get("sha256") == pack[k]["sha256"] for k in rep) or any(man[k].get("r41") != pack[k]["patch"] for k in pt):
+        if any(pack[k]["was"].get("sha256") == pack[k]["sha256"] for k in rep) or any(man[k].get("r41") != (P5O if pack[k]["_p5o"] else pack[k]["patch"]) for k in pt):
             return False
-        if sum(1 for k in man if man[k].get("r41") == "R41-Ultimate-289") != 265 or len(man) != R.get("totalFiles") or len(man) != 1110:  # [P5-M] 1074 → 1110(원화 새 14 · 녹음 22)  # [P5-K] 마스터 자리 10장(대조영 run 8 · 김원봉 컷인 · 전설 6 인장)이 R41-Grand-Finale-26 으로
+        pack = json.load(open(os.path.join(here, "pack41.json"), encoding="utf-8"))["files"]
+        if sum(1 for k in man if man[k].get("r41") == "R41-Ultimate-289") != 190 or len(man) != R.get("totalFiles") or len(man) != 1110:  # [P5-O] 마스터 자리 75장이 R41-P5O-HeroGM 으로 → 190  # [P5-M] 1074 → 1110(원화 새 14 · 녹음 22)  # [P5-K] 마스터 자리 10장(대조영 run 8 · 김원봉 컷인 · 전설 6 인장)이 R41-Grand-Finale-26 으로
             return False
         for f, e in pack.items():
             b = open(os.path.join(root, f.replace("/", os.sep)), "rb").read()
@@ -629,7 +677,7 @@ def _p5_assets_ok():
                 return False
         if any("_h_idle" in k for k in man) or any(os.path.exists(os.path.join(root, d)) for d in ("_incoming_r41", "_incoming_bgm", "_incoming_patch24", "_incoming_final30", "SHINSI_R41_FINAL_ART.zip")) or "assets/fx/r41_ultfx_wanggeon_dragon.webp" in man or "assets/fx/r41_ultfx_wanggeon_dragon.webp" in pack:
             return False
-        return len(R.get("gun") or {}) == 4 and len(R.get("poseDX") or {}) == 9 and len(R.get("erase") or {}) == 8 and len(R.get("fix") or {}) == 0 and max(R["sync"]["st04_hero"]["slidePx"]) <= 8
+        return len(R.get("gun") or {}) == 4 and len(R.get("poseDX") or {}) == 9 and len(R.get("erase") or {}) == 5 and len(R.get("fix") or {}) == 0 and max(R["sync"]["st04_hero"]["slidePx"]) <= 8
     except Exception:
         return False
 

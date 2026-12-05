@@ -31,9 +31,9 @@
     "name": "ST.7 임진왜란: 적 공격 시작(분당)이 압박 off 대비 1.1배 이상",
     "ok": true,
     "detail": {
-     "off": 318,
-     "on": 422,
-     "x": 1.33
+     "off": 334,
+     "on": 410,
+     "x": 1.23
     }
    },
    {
@@ -49,8 +49,8 @@
       8
      ],
      "avg": [
-      3.4,
-      4.3
+      3.7,
+      4.18
      ]
     }
    },
@@ -59,8 +59,8 @@
     "ok": true,
     "detail": {
      "off": 324,
-     "on": 444,
-     "x": 1.37
+     "on": 464,
+     "x": 1.43
     }
    },
    {
@@ -77,7 +77,7 @@
      ],
      "avg": [
       3.28,
-      4.37
+      4.51
      ]
     }
    },
@@ -86,12 +86,12 @@
     "ok": true,
     "detail": {
      "st7": {
-      "off": 222,
-      "on": 351
+      "off": 198,
+      "on": 294
      },
      "st6": {
-      "off": 93,
-      "on": 147
+      "off": 102,
+      "on": 132
      },
      "maxAttackers": {
       "st7_off": 7,
@@ -105,8 +105,8 @@
    "controlled": {
     "st7_off": {
      "on": false,
-     "startsPerMin": 318,
-     "avgTokens": 3.4,
+     "startsPerMin": 334,
+     "avgTokens": 3.7,
      "maxTokens": 7,
      "cap": 7,
      "alive": 10,
@@ -115,8 +115,8 @@
     },
     "st7_on": {
      "on": true,
-     "startsPerMin": 422,
-     "avgTokens": 4.3,
+     "startsPerMin": 410,
+     "avgTokens": 4.18,
      "maxTokens": 8,
      "cap": 8,
      "alive": 10,
@@ -135,8 +135,8 @@
     },
     "st6_on": {
      "on": true,
-     "startsPerMin": 444,
-     "avgTokens": 4.37,
+     "startsPerMin": 464,
+     "avgTokens": 4.51,
      "maxTokens": 8,
      "cap": 8,
      "alive": 10,
@@ -147,38 +147,38 @@
    "battle": {
     "st7_off": {
      "on": false,
-     "startsPerMin": 222,
-     "hitsPerMin": 3,
-     "avgAttackers": 1.43,
+     "startsPerMin": 198,
+     "hitsPerMin": 9,
+     "avgAttackers": 1.15,
      "maxAttackers": 7,
-     "avgAlive": 17.27,
+     "avgAlive": 17.82,
      "maxAlive": 28
     },
     "st7_on": {
      "on": true,
-     "startsPerMin": 351,
-     "hitsPerMin": 12,
-     "avgAttackers": 1.82,
+     "startsPerMin": 294,
+     "hitsPerMin": 21,
+     "avgAttackers": 1.79,
      "maxAttackers": 11,
-     "avgAlive": 19.09,
+     "avgAlive": 19.49,
      "maxAlive": 28
     },
     "st6_off": {
      "on": false,
-     "startsPerMin": 93,
-     "hitsPerMin": 9,
-     "avgAttackers": 1.07,
+     "startsPerMin": 102,
+     "hitsPerMin": 3,
+     "avgAttackers": 1,
      "maxAttackers": 6,
-     "avgAlive": 6.49,
+     "avgAlive": 6.67,
      "maxAlive": 18
     },
     "st6_on": {
      "on": true,
-     "startsPerMin": 147,
+     "startsPerMin": 132,
      "hitsPerMin": 9,
-     "avgAttackers": 1.41,
+     "avgAttackers": 1.35,
      "maxAttackers": 8,
-     "avgAlive": 6.46,
+     "avgAlive": 7.12,
      "maxAlive": 18
     }
    }
@@ -189,6 +189,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 595,
- "sec": 408.7
+ "responses": 599,
+ "sec": 428.4
 }

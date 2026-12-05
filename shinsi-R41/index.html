@@ -9312,6 +9312,19 @@
     R41_FIN.secs = Math.round([].concat(L, T).reduce((s, x) => s + x.d, 0) / 100) / 10;
   })();
 
+  // ═══════════ [R41 P5] P5-O 골드마스터 영웅 원화(R41-P5O-HeroGM · tools/r41/apply_o41.py) ═══════════
+  //  ① hero_fixed 가 대사냥꾼 · 해모수 · 척준경 달리기 8장을 캔버스 안에서 가로로 옮겼다(알파 마스크 정합 = 순수 이동) → R40 코드 리그(손에 쥔 무기)도 같은 양만큼 옮긴다.
+  //  ② 김원봉 = 모젤 쌍권총이 그림에 그려진 20장 — 분리 총기 리그는 MANIFEST r41.gun 에서 전부 null · 총구는 자세별 muz41(P5-E r41Muz41 경로 그대로).
+  var R41O_RUN_SHIFT = {
+    hunter: { run: 5, run2: -1, run3: -16, run4: -7, run5: 1, run6: -3, run7: -4, run8: -6 },
+    haemosu: { run: 4, run2: -1, run3: -6, run4: 1, run5: 4, run6: 1, run7: -4, run8: -1 },
+    cheok: { run: 2, run2: -2, run3: -13, run4: 0, run5: 1, run6: 3, run7: -3, run8: 0 }
+  };
+  var R41O_STAT = { shifted: 0 };
+  [[R27_HUNTER_FRAMES, R41O_RUN_SHIFT.hunter], [R26_HM_FRAMES, R41O_RUN_SHIFT.haemosu], [R26_CJG_FRAMES, R41O_RUN_SHIFT.cheok]].forEach(([F, T]) => {
+    for (const k of Object.keys(T)) if (F[k] && T[k]) { F[k][0] += T[k]; R41O_STAT.shifted++; }
+  });
+
   // src/painters.js
   var _lightenCache = /* @__PURE__ */ new Map();
   function lightenHex(hex, k) {
@@ -32074,6 +32087,7 @@
           r41mBow: (k, o) => !!(sfxRef.current && sfxRef.current.bow41 && sfxRef.current.bow41(k, o || {})),
           // [R41 P5] P5-N 검증(보스바 · 이름표 · 캡슐 · 달리기 · 개틀링 · 포탈 · 서희 · 쇳소리 · 엔딩)
           r41p5n: () => { const g = gameRef.current, P = g.r41nP; return { stat: JSON.parse(JSON.stringify(R41N_STAT)), off: R41N_OFF, tag: { px: Object.assign({}, R41N_TAG), stat: Object.assign({}, R41N_STAT.tag) }, portal: P ? { peak: P.peak ? 1 : 0, u: Math.round(performance.now() - P.t0), syncMs: R41N_STAT.portal.syncMs } : null, relayLive: (g.r41nR || []).length, cfg: Object.assign({}, R41N_PORTAL), cast: R41I.cast, em: R41I_EM.slice(), endT: R41I_END, run: { st04: R41_SYNC.st04_hero ? Object.assign({}, R41_SYNC.st04_hero) : null, st05: R41_SYNC.st05_hero ? Object.assign({}, R41_SYNC.st05_hero) : null, pdx04: Object.assign({}, ACTOR_SPEC.st04_hero.poseDX), pdx05: Object.assign({}, ACTOR_SPEC.st05_hero.poseDX), eff: (() => { const H = r41HA(g); return H ? { name: H.name, pdx: Object.assign({}, H.poseDX) } : null; })() }, snd: ["guard", "guardShield", "guardDeflect", "parryJust", "parryCounter", "counter", "sealShield", "guardUp"].reduce((o, n) => (o[n] = R41_SND_K(n), o), {}), end: { secs: R41_FIN.secs, before: R41N_END.before, after: R41N_END.after, beat: R41N_END.beat, k: R41N_END.k }, titles: R41N_TITLE, mini: Object.assign({}, R41N_MINI), mg: { cfg: R41N_MG, l: Object.assign({}, R41L_MG), live: (g.enemies || []).filter((e) => e.unit === "MG_NEST" && e.state !== "DYING").length, z: g.r41nMg ? JSON.parse(JSON.stringify(g.r41nMg.z)) : null } }; },
+          r41p5o: () => { const g = gameRef.current, H = r41HA(g); return { stat: Object.assign({}, R41O_STAT), shift: R41O_RUN_SHIFT, hunter: { run3: R27_HUNTER_FRAMES.run3.slice() }, gunDraw: Object.assign({}, R41_GUNDRAW, { last: R41_GUNDRAW.last }), kwb: Object.assign({}, R41_KWB_STAT), muz41: JSON.parse(JSON.stringify(R41_MUZ41.st11_kimwonbong || {})), hero: H ? { name: H.name, anchorX: H.anchorX, weapon: !!H.weapon, pdx: Object.assign({}, H.poseDX) } : null }; }, // [R41 P5] P5-O 검증
           r41nPlay: (n, o) => { sfx(n, o || {}); return true; },
           r41gCineAt: (i, sec) => { const R = r40CineRef.current; if (!R || !R.shots || !R.shots[i]) return false; R.i = i; R.t0 = performance.now() - (sec || 0) * 1000; R.fired = 99; setR40Cine(r40CineCap(R)); return true; },
           // [R41 P5] P5-F 검증(알림 벨 · 5단 녹음 · 졸라맨 · 자막 · 콤보 해금 · 동래성)

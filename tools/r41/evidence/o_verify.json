@@ -1,0 +1,110 @@
+{
+ "name": "R41-P5O-HeroGM",
+ "files": 233,
+ "diskOk": 233,
+ "manifestOk": 233,
+ "bad": [],
+ "fragLeft": {
+  "st05_hero_atk2.webp": 0,
+  "st08_hero_atk2.webp": 0,
+  "st08_yangheonsu_atk2.webp": 0,
+  "st09_hero_idle.webp": 0,
+  "st09_hero_atk2.webp": 0,
+  "st09_hero_hit.webp": 0,
+  "st09_hero_run2.webp": 0,
+  "st09_hero_run3.webp": 0,
+  "st09_hero_run4.webp": 0,
+  "st09_hero_run6.webp": 0,
+  "st09_hero_run7.webp": 0,
+  "st09_hero_run8.webp": 0,
+  "st10_hongbeomdo_atk1.webp": 0,
+  "st10_hongbeomdo_atk2.webp": 0
+ },
+ "kwbRun": {
+  "run": {
+   "h": 407,
+   "bottomOpaqueY": 469,
+   "bbox": [
+    13,
+    63,
+    510,
+    470
+   ]
+  },
+  "run2": {
+   "h": 431,
+   "bottomOpaqueY": 469,
+   "bbox": [
+    40,
+    39,
+    488,
+    470
+   ]
+  },
+  "run3": {
+   "h": 432,
+   "bottomOpaqueY": 469,
+   "bbox": [
+    69,
+    38,
+    402,
+    470
+   ]
+  },
+  "run4": {
+   "h": 410,
+   "bottomOpaqueY": 469,
+   "bbox": [
+    29,
+    60,
+    477,
+    470
+   ]
+  },
+  "run5": {
+   "h": 408,
+   "bottomOpaqueY": 469,
+   "bbox": [
+    44,
+    62,
+    510,
+    470
+   ]
+  },
+  "run6": {
+   "h": 432,
+   "bottomOpaqueY": 469,
+   "bbox": [
+    32,
+    38,
+    435,
+    470
+   ]
+  },
+  "run7": {
+   "h": 432,
+   "bottomOpaqueY": 469,
+   "bbox": [
+    71,
+    38,
+    438,
+    470
+   ]
+  },
+  "run8": {
+   "h": 418,
+   "bottomOpaqueY": 469,
+   "bbox": [
+    10,
+    52,
+    458,
+    470
+   ]
+  }
+ },
+ "kwbRigHidden": 20,
+ "heroBytes": 14198983,
+ "heroMB": 13.54,
+ "heroFiles": 280,
+ "ok": true
+}

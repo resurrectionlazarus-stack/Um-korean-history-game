@@ -619,3 +619,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_n(B)
+    # P5-O(골드마스터 영웅 원화 통합 — hero_fixed 280 → FINAL_36 → GAIT_24 · 파편 14 소거 · 김원봉 그림 총(muz41) · 대사냥꾼 / 해모수 / 척준경 달리기 쥔 자리 이동) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5o.py
+    spec = importlib.util.spec_from_file_location("r41_p5o", os.path.join(HERE, "r41_p5o.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_o(B)

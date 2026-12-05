@@ -246,7 +246,7 @@
       "u_hit"
      ],
      "stat": {
-      "u_idle": 145,
+      "u_idle": 154,
       "u_fire": 5,
       "u_hit": 0
      }
@@ -275,7 +275,7 @@
       "rally": 24,
       "defend": 0,
       "line": 1,
-      "drawn": 43
+      "drawn": 57
      }
     }
    }
@@ -377,7 +377,7 @@
      "u_hit"
     ],
     "stat": {
-     "u_idle": 145,
+     "u_idle": 154,
      "u_fire": 5,
      "u_hit": 0
     }
@@ -402,7 +402,7 @@
      "rally": 24,
      "defend": 0,
      "line": 1,
-     "drawn": 43
+     "drawn": 57
     }
    }
   }
@@ -412,6 +412,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 716,
- "sec": 104.2
+ "responses": 718,
+ "sec": 67.3
 }

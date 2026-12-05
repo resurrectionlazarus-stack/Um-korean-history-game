@@ -32,7 +32,7 @@
      "straight": 0,
      "hits": 1,
      "aimedHits": 1,
-     "dmg": 5747
+     "dmg": 3757
     }
    },
    {
@@ -47,7 +47,7 @@
      "straight": 0,
      "hits": 1,
      "aimedHits": 1,
-     "dmg": 2261
+     "dmg": 4499
     }
    },
    {
@@ -95,7 +95,7 @@
      "blasts": 0,
      "sig": {
       "kind": "snipe",
-      "tick": 259,
+      "tick": 257,
       "stage": 12,
       "hits": 2
      }
@@ -149,14 +149,14 @@
     "name": "ST.12 posu: bot fight — kills by gunfire, auto-aimed shots land",
     "ok": true,
     "info": {
-     "ko": 54,
-     "shots": 56,
-     "hits": 98,
+     "ko": 44,
+     "shots": 61,
+     "hits": 88,
      "aimed": 55,
-     "aimedHits": 79,
-     "hitRate": 1.75,
+     "aimedHits": 77,
+     "hitRate": 1.44,
      "maxAlive": 15,
-     "battleAvgAlive": 8.73,
+     "battleAvgAlive": 8.59,
      "melee": 0,
      "slash": 0
     }
@@ -177,20 +177,20 @@
       "poses": {
        "idle": 339,
        "atk1": 152,
-       "atk2": 101,
+       "atk2": 93,
        "atk3": 86,
-       "atk_prep": 51,
-       "atk4_heavy": 90,
-       "atk5_fin": 158,
+       "atk_prep": 48,
+       "atk4_heavy": 104,
+       "atk5_fin": 147,
        "run": 80,
        "air_atk": 22,
        "ult_cast": 45,
-       "run2": 46,
-       "run3": 52,
-       "run4": 38,
-       "run5": 48,
-       "run6": 36,
-       "run7": 48,
+       "run2": 44,
+       "run3": 56,
+       "run4": 39,
+       "run5": 52,
+       "run6": 39,
+       "run7": 46,
        "run8": 36
       }
      }
@@ -204,26 +204,26 @@
      "stray": [],
      "own": 0,
      "gun": {
-      "n": 1674,
+      "n": 1669,
       "hidden": 0
      },
      "poses": {
       "idle": 339,
       "atk1": 152,
-      "atk2": 101,
+      "atk2": 93,
       "atk3": 86,
-      "atk_prep": 51,
-      "atk4_heavy": 90,
-      "atk5_fin": 158,
+      "atk_prep": 48,
+      "atk4_heavy": 104,
+      "atk5_fin": 147,
       "run": 80,
       "air_atk": 22,
       "ult_cast": 45,
-      "run2": 46,
-      "run3": 52,
-      "run4": 38,
-      "run5": 48,
-      "run6": 36,
-      "run7": 48,
+      "run2": 44,
+      "run3": 56,
+      "run4": 39,
+      "run5": 52,
+      "run6": 39,
+      "run7": 46,
       "run8": 36
      }
     }
@@ -231,7 +231,7 @@
    {
     "name": "ST.12 posu: gun FX drawn",
     "ok": true,
-    "info": 1687
+    "info": 1681
    },
    {
     "name": "ST.9 posu: stage runs the posu archetype",
@@ -259,7 +259,7 @@
      "straight": 0,
      "hits": 1,
      "aimedHits": 1,
-     "dmg": 2173
+     "dmg": 4723
     }
    },
    {
@@ -274,7 +274,7 @@
      "straight": 0,
      "hits": 1,
      "aimedHits": 1,
-     "dmg": 4713
+     "dmg": 4296
     }
    },
    {
@@ -316,13 +316,13 @@
      ],
      "shots": 10,
      "hits": 14,
-     "shotguns": 8,
+     "shotguns": 9,
      "snipes": 1,
      "timeBombs": 0,
      "blasts": 0,
      "sig": {
       "kind": "snipe",
-      "tick": 1731,
+      "tick": 1729,
       "stage": 9,
       "hits": 2
      }
@@ -337,7 +337,7 @@
      "hits": 7,
      "movedPeak": 153,
      "movedEnd": 118,
-     "shotguns": 9
+     "shotguns": 10
     }
    },
    {
@@ -376,14 +376,14 @@
     "name": "ST.9 posu: bot fight — kills by gunfire, auto-aimed shots land",
     "ok": true,
     "info": {
-     "ko": 38,
-     "shots": 61,
-     "hits": 92,
-     "aimed": 54,
-     "aimedHits": 78,
-     "hitRate": 1.51,
+     "ko": 39,
+     "shots": 60,
+     "hits": 100,
+     "aimed": 60,
+     "aimedHits": 90,
+     "hitRate": 1.67,
      "maxAlive": 16,
-     "battleAvgAlive": 9.67,
+     "battleAvgAlive": 9.99,
      "melee": 0,
      "slash": 0
     }
@@ -400,25 +400,25 @@
       "maxInkLive": 0,
       "maxEll": 0,
       "maxSlashFx": 0,
-      "atk1Frames": 152,
+      "atk1Frames": 141,
       "poses": {
-       "idle": 340,
-       "atk1": 152,
-       "atk2": 92,
-       "atk3": 89,
-       "atk_prep": 47,
-       "atk4_heavy": 104,
-       "atk5_fin": 147,
-       "run": 69,
+       "idle": 341,
+       "atk1": 141,
+       "atk2": 86,
+       "atk3": 92,
+       "atk_prep": 49,
+       "atk4_heavy": 101,
+       "atk5_fin": 174,
+       "run": 66,
        "air_atk": 22,
        "ult_cast": 45,
-       "run2": 58,
+       "run2": 57,
        "run3": 45,
        "run4": 47,
-       "run5": 41,
-       "run6": 48,
-       "run7": 36,
-       "run8": 46
+       "run5": 37,
+       "run6": 46,
+       "run7": 37,
+       "run8": 42
       }
      }
     }
@@ -431,34 +431,34 @@
      "stray": [],
      "own": 0,
      "gun": {
-      "n": 3337,
+      "n": 3347,
       "hidden": 0
      },
      "poses": {
-      "idle": 340,
-      "atk1": 152,
-      "atk2": 92,
-      "atk3": 89,
-      "atk_prep": 47,
-      "atk4_heavy": 104,
-      "atk5_fin": 147,
-      "run": 69,
+      "idle": 341,
+      "atk1": 141,
+      "atk2": 86,
+      "atk3": 92,
+      "atk_prep": 49,
+      "atk4_heavy": 101,
+      "atk5_fin": 174,
+      "run": 66,
       "air_atk": 22,
       "ult_cast": 45,
-      "run2": 58,
+      "run2": 57,
       "run3": 45,
       "run4": 47,
-      "run5": 41,
-      "run6": 48,
-      "run7": 36,
-      "run8": 46
+      "run5": 37,
+      "run6": 46,
+      "run7": 37,
+      "run8": 42
      }
     }
    },
    {
     "name": "ST.9 posu: gun FX drawn",
     "ok": true,
-    "info": 3330
+    "info": 3339
    },
    {
     "name": "ST.10 ssang: stage runs the ssang archetype",
@@ -486,7 +486,7 @@
      "straight": 0,
      "hits": 2,
      "aimedHits": 2,
-     "dmg": 3778
+     "dmg": 6172
     }
    },
    {
@@ -501,7 +501,7 @@
      "straight": 0,
      "hits": 2,
      "aimedHits": 2,
-     "dmg": 2523
+     "dmg": 3702
     }
    },
    {
@@ -542,14 +542,14 @@
       5
      ],
      "shots": 17,
-     "hits": 29,
-     "shotguns": 15,
+     "hits": 28,
+     "shotguns": 16,
      "snipes": 0,
      "timeBombs": 1,
      "blasts": 1,
      "sig": {
       "kind": "timebomb",
-      "tick": 3199,
+      "tick": 3198,
       "stage": 10
      }
     }
@@ -563,7 +563,7 @@
      "hits": 4,
      "movedPeak": 165,
      "movedEnd": 165,
-     "shotguns": 15
+     "shotguns": 16
     }
    },
    {
@@ -602,14 +602,14 @@
     "name": "ST.10 ssang: bot fight — kills by gunfire, auto-aimed shots land",
     "ok": true,
     "info": {
-     "ko": 59,
-     "shots": 118,
-     "hits": 189,
-     "aimed": 88,
-     "aimedHits": 153,
-     "hitRate": 1.6,
+     "ko": 46,
+     "shots": 128,
+     "hits": 160,
+     "aimed": 79,
+     "aimedHits": 126,
+     "hitRate": 1.25,
      "maxAlive": 16,
-     "battleAvgAlive": 10.27,
+     "battleAvgAlive": 8.23,
      "melee": 0,
      "slash": 0
     }
@@ -626,25 +626,25 @@
       "maxInkLive": 0,
       "maxEll": 0,
       "maxSlashFx": 0,
-      "atk1Frames": 95,
+      "atk1Frames": 86,
       "poses": {
-       "idle": 333,
-       "atk1": 95,
-       "atk2": 64,
-       "atk3": 53,
-       "crossfire": 161,
+       "idle": 336,
+       "atk1": 86,
+       "atk2": 53,
+       "atk3": 52,
+       "crossfire": 162,
        "atk5_fin": 36,
-       "air_atk": 197,
-       "run": 118,
+       "air_atk": 245,
+       "run": 115,
        "slide": 16,
        "ult_cast": 45,
-       "run2": 43,
-       "run3": 49,
-       "run4": 40,
-       "run5": 49,
-       "run6": 35,
-       "run7": 40,
-       "run8": 30
+       "run2": 45,
+       "run3": 33,
+       "run4": 44,
+       "run5": 36,
+       "run6": 39,
+       "run7": 28,
+       "run8": 33
       }
      }
     }
@@ -655,36 +655,36 @@
     "info": {
      "rig": true,
      "stray": [],
-     "own": 177,
+     "own": 1404,
      "gun": {
-      "n": 5099,
-      "hidden": 683
+      "n": 5104,
+      "hidden": 1757
      },
      "poses": {
-      "idle": 333,
-      "atk1": 95,
-      "atk2": 64,
-      "atk3": 53,
-      "crossfire": 161,
+      "idle": 336,
+      "atk1": 86,
+      "atk2": 53,
+      "atk3": 52,
+      "crossfire": 162,
       "atk5_fin": 36,
-      "air_atk": 197,
-      "run": 118,
+      "air_atk": 245,
+      "run": 115,
       "slide": 16,
       "ult_cast": 45,
-      "run2": 43,
-      "run3": 49,
-      "run4": 40,
-      "run5": 49,
-      "run6": 35,
-      "run7": 40,
-      "run8": 30
+      "run2": 45,
+      "run3": 33,
+      "run4": 44,
+      "run5": 36,
+      "run6": 39,
+      "run7": 28,
+      "run8": 33
      }
     }
    },
    {
     "name": "ST.10 ssang: gun FX drawn",
     "ok": true,
-    "info": 5072
+    "info": 5076
    },
    {
     "name": "sword stage: no gun archetype, ink ribbon slashes still fire",
@@ -707,20 +707,20 @@
      "poses": {
       "idle": 339,
       "atk1": 152,
-      "atk2": 101,
+      "atk2": 93,
       "atk3": 86,
-      "atk_prep": 51,
-      "atk4_heavy": 90,
-      "atk5_fin": 158,
+      "atk_prep": 48,
+      "atk4_heavy": 104,
+      "atk5_fin": 147,
       "run": 80,
       "air_atk": 22,
       "ult_cast": 45,
-      "run2": 46,
-      "run3": 52,
-      "run4": 38,
-      "run5": 48,
-      "run6": 36,
-      "run7": 48,
+      "run2": 44,
+      "run3": 56,
+      "run4": 39,
+      "run5": 52,
+      "run6": 39,
+      "run7": 46,
       "run8": 36
      }
     },
@@ -738,7 +738,7 @@
      "straight": 0,
      "hits": 1,
      "aimedHits": 1,
-     "dmg": 5747
+     "dmg": 3757
     },
     "aimUp": {
      "dz": -40,
@@ -749,7 +749,7 @@
      "straight": 0,
      "hits": 1,
      "aimedHits": 1,
-     "dmg": 2261
+     "dmg": 4499
     },
     "aimOut": {
      "dz": 75,
@@ -778,7 +778,7 @@
      "blasts": 0,
      "sig": {
       "kind": "snipe",
-      "tick": 259,
+      "tick": 257,
       "stage": 12,
       "hits": 2
      }
@@ -812,14 +812,14 @@
      "allRibbons": 0
     },
     "fight": {
-     "ko": 54,
-     "shots": 56,
-     "hits": 98,
+     "ko": 44,
+     "shots": 61,
+     "hits": 88,
      "aimed": 55,
-     "aimedHits": 79,
-     "hitRate": 1.75,
+     "aimedHits": 77,
+     "hitRate": 1.44,
      "maxAlive": 15,
-     "battleAvgAlive": 8.73,
+     "battleAvgAlive": 8.59,
      "melee": 0,
      "slash": 0
     }
@@ -831,25 +831,25 @@
      "maxInkLive": 0,
      "maxEll": 0,
      "maxSlashFx": 0,
-     "atk1Frames": 152,
+     "atk1Frames": 141,
      "poses": {
-      "idle": 340,
-      "atk1": 152,
-      "atk2": 92,
-      "atk3": 89,
-      "atk_prep": 47,
-      "atk4_heavy": 104,
-      "atk5_fin": 147,
-      "run": 69,
+      "idle": 341,
+      "atk1": 141,
+      "atk2": 86,
+      "atk3": 92,
+      "atk_prep": 49,
+      "atk4_heavy": 101,
+      "atk5_fin": 174,
+      "run": 66,
       "air_atk": 22,
       "ult_cast": 45,
-      "run2": 58,
+      "run2": 57,
       "run3": 45,
       "run4": 47,
-      "run5": 41,
-      "run6": 48,
-      "run7": 36,
-      "run8": 46
+      "run5": 37,
+      "run6": 46,
+      "run7": 37,
+      "run8": 42
      }
     },
     "pad": [
@@ -866,7 +866,7 @@
      "straight": 0,
      "hits": 1,
      "aimedHits": 1,
-     "dmg": 2173
+     "dmg": 4723
     },
     "aimUp": {
      "dz": -40,
@@ -877,7 +877,7 @@
      "straight": 0,
      "hits": 1,
      "aimedHits": 1,
-     "dmg": 4713
+     "dmg": 4296
     },
     "aimOut": {
      "dz": 75,
@@ -900,13 +900,13 @@
      ],
      "shots": 10,
      "hits": 14,
-     "shotguns": 8,
+     "shotguns": 9,
      "snipes": 1,
      "timeBombs": 0,
      "blasts": 0,
      "sig": {
       "kind": "snipe",
-      "tick": 1731,
+      "tick": 1729,
       "stage": 9,
       "hits": 2
      }
@@ -917,7 +917,7 @@
      "hits": 7,
      "movedPeak": 153,
      "movedEnd": 118,
-     "shotguns": 9
+     "shotguns": 10
     },
     "air": {
      "y": 99,
@@ -940,14 +940,14 @@
      "allRibbons": 0
     },
     "fight": {
-     "ko": 38,
-     "shots": 61,
-     "hits": 92,
-     "aimed": 54,
-     "aimedHits": 78,
-     "hitRate": 1.51,
+     "ko": 39,
+     "shots": 60,
+     "hits": 100,
+     "aimed": 60,
+     "aimedHits": 90,
+     "hitRate": 1.67,
      "maxAlive": 16,
-     "battleAvgAlive": 9.67,
+     "battleAvgAlive": 9.99,
      "melee": 0,
      "slash": 0
     }
@@ -959,25 +959,25 @@
      "maxInkLive": 0,
      "maxEll": 0,
      "maxSlashFx": 0,
-     "atk1Frames": 95,
+     "atk1Frames": 86,
      "poses": {
-      "idle": 333,
-      "atk1": 95,
-      "atk2": 64,
-      "atk3": 53,
-      "crossfire": 161,
+      "idle": 336,
+      "atk1": 86,
+      "atk2": 53,
+      "atk3": 52,
+      "crossfire": 162,
       "atk5_fin": 36,
-      "air_atk": 197,
-      "run": 118,
+      "air_atk": 245,
+      "run": 115,
       "slide": 16,
       "ult_cast": 45,
-      "run2": 43,
-      "run3": 49,
-      "run4": 40,
-      "run5": 49,
-      "run6": 35,
-      "run7": 40,
-      "run8": 30
+      "run2": 45,
+      "run3": 33,
+      "run4": 44,
+      "run5": 36,
+      "run6": 39,
+      "run7": 28,
+      "run8": 33
      }
     },
     "pad": [
@@ -994,7 +994,7 @@
      "straight": 0,
      "hits": 2,
      "aimedHits": 2,
-     "dmg": 3778
+     "dmg": 6172
     },
     "aimUp": {
      "dz": -40,
@@ -1005,7 +1005,7 @@
      "straight": 0,
      "hits": 2,
      "aimedHits": 2,
-     "dmg": 2523
+     "dmg": 3702
     },
     "aimOut": {
      "dz": 75,
@@ -1027,14 +1027,14 @@
       5
      ],
      "shots": 17,
-     "hits": 29,
-     "shotguns": 15,
+     "hits": 28,
+     "shotguns": 16,
      "snipes": 0,
      "timeBombs": 1,
      "blasts": 1,
      "sig": {
       "kind": "timebomb",
-      "tick": 3199,
+      "tick": 3198,
       "stage": 10
      }
     },
@@ -1044,7 +1044,7 @@
      "hits": 4,
      "movedPeak": 165,
      "movedEnd": 165,
-     "shotguns": 15
+     "shotguns": 16
     },
     "air": {
      "y": 99,
@@ -1067,14 +1067,14 @@
      "allRibbons": 0
     },
     "fight": {
-     "ko": 59,
-     "shots": 118,
-     "hits": 189,
-     "aimed": 88,
-     "aimedHits": 153,
-     "hitRate": 1.6,
+     "ko": 46,
+     "shots": 128,
+     "hits": 160,
+     "aimed": 79,
+     "aimedHits": 126,
+     "hitRate": 1.25,
      "maxAlive": 16,
-     "battleAvgAlive": 10.27,
+     "battleAvgAlive": 8.23,
      "melee": 0,
      "slash": 0
     }
@@ -1089,5 +1089,5 @@
  "failedRequests": [],
  "http4xx": [],
  "responses": 554,
- "sec": 190.7
+ "sec": 120.7
 }

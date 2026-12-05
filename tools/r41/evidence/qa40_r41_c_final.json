@@ -9,7 +9,7 @@
    "c": {
     "items": 25,
     "fails": [],
-    "ms": 105260
+    "ms": 135010
    }
   },
   "detail": {
@@ -40,7 +40,7 @@
     "to9": true,
     "skipDodge": true,
     "fails": [],
-    "ms": 105260
+    "ms": 135010
    }
   }
  },
@@ -49,6 +49,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1168,
- "sec": 116.2
+ "responses": 1166,
+ "sec": 145.8
 }

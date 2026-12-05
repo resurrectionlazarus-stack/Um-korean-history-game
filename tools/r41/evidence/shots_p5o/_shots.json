@@ -1,0 +1,340 @@
+{
+ "shots": {
+  "o01_st11_kwb_run": {
+   "bytes": 81293,
+   "ret": {
+    "stage": 10,
+    "actor": "st11_kimwonbong",
+    "pose": "run4",
+    "x": 1774,
+    "pdx": -21,
+    "gun": {
+     "actor": "st11_kimwonbong",
+     "pose": "run4",
+     "hidden": true
+    },
+    "shifted": 22
+   }
+  },
+  "o02_st11_kwb_run_b": {
+   "bytes": 80083,
+   "ret": {
+    "stage": 10,
+    "actor": "st11_kimwonbong",
+    "pose": "run5",
+    "x": 1810,
+    "pdx": 7,
+    "gun": {
+     "actor": "st11_kimwonbong",
+     "pose": "run5",
+     "hidden": true
+    },
+    "shifted": 22
+   }
+  },
+  "o03_st11_kwb_atk": {
+   "bytes": 88106,
+   "ret": {
+    "stage": 10,
+    "actor": "st11_kimwonbong",
+    "pose": "atk2",
+    "x": 1813,
+    "pdx": 0,
+    "gun": {
+     "actor": "st11_kimwonbong",
+     "pose": "atk2",
+     "hidden": true
+    },
+    "shifted": 22
+   }
+  },
+  "o04_st04_dae_run": {
+   "bytes": 81543,
+   "ret": {
+    "stage": 4,
+    "actor": "st04_hero",
+    "pose": "run4",
+    "x": 1774,
+    "pdx": 0,
+    "gun": {
+     "actor": "st11_kimwonbong",
+     "pose": "atk2",
+     "hidden": true
+    },
+    "shifted": 22
+   }
+  },
+  "o05_st04_dae_run_b": {
+   "bytes": 81261,
+   "ret": {
+    "stage": 4,
+    "actor": "st04_hero",
+    "pose": "run5",
+    "x": 1810,
+    "pdx": 0,
+    "gun": {
+     "actor": "st11_kimwonbong",
+     "pose": "atk2",
+     "hidden": true
+    },
+    "shifted": 22
+   }
+  },
+  "o06_st04_dae_atk": {
+   "bytes": 82727,
+   "ret": {
+    "stage": 4,
+    "actor": "st04_hero",
+    "pose": "atk1",
+    "x": 1847,
+    "gun": {
+     "actor": "st11_kimwonbong",
+     "pose": "atk2",
+     "hidden": true
+    },
+    "shifted": 22
+   }
+  },
+  "o07_st05_wang_run": {
+   "bytes": 86381,
+   "ret": {
+    "stage": 5,
+    "actor": "st05_hero",
+    "pose": "run4",
+    "x": 1774,
+    "pdx": 0,
+    "gun": {
+     "actor": "st11_kimwonbong",
+     "pose": "atk2",
+     "hidden": true
+    },
+    "shifted": 22
+   }
+  },
+  "o08_st05_wang_run_b": {
+   "bytes": 83649,
+   "ret": {
+    "stage": 5,
+    "actor": "st05_hero",
+    "pose": "run5",
+    "x": 1810,
+    "pdx": 0,
+    "gun": {
+     "actor": "st11_kimwonbong",
+     "pose": "atk2",
+     "hidden": true
+    },
+    "shifted": 22
+   }
+  },
+  "o09_st05_wang_atk": {
+   "bytes": 79892,
+   "ret": {
+    "stage": 5,
+    "actor": "st05_hero",
+    "pose": "atk1",
+    "x": 1847,
+    "gun": {
+     "actor": "st11_kimwonbong",
+     "pose": "atk2",
+     "hidden": true
+    },
+    "shifted": 22
+   }
+  },
+  "o10_st03_run": {
+   "bytes": 76916,
+   "ret": {
+    "stage": 3,
+    "actor": "hero",
+    "pose": "run4",
+    "x": 1774,
+    "gun": {
+     "actor": "st11_kimwonbong",
+     "pose": "atk2",
+     "hidden": true
+    },
+    "shifted": 22
+   }
+  },
+  "o11_st03_run_b": {
+   "bytes": 77048,
+   "ret": {
+    "stage": 3,
+    "actor": "hero",
+    "pose": "run5",
+    "x": 1810,
+    "gun": {
+     "actor": "st11_kimwonbong",
+     "pose": "atk2",
+     "hidden": true
+    },
+    "shifted": 22
+   }
+  },
+  "o12_st03_atk": {
+   "bytes": 79444,
+   "ret": {
+    "stage": 3,
+    "actor": "hero",
+    "pose": "atk1",
+    "x": 1847,
+    "gun": {
+     "actor": "st11_kimwonbong",
+     "pose": "atk2",
+     "hidden": true
+    },
+    "shifted": 22
+   }
+  },
+  "o13_st08_yang_run": {
+   "bytes": 82512,
+   "ret": {
+    "stage": 12,
+    "actor": "st08_yangheonsu",
+    "pose": "run4",
+    "x": 1774,
+    "pdx": -23,
+    "gun": {
+     "actor": "st08_yangheonsu",
+     "pose": "run4",
+     "hidden": false
+    },
+    "shifted": 22
+   }
+  },
+  "o14_st08_yang_run_b": {
+   "bytes": 80675,
+   "ret": {
+    "stage": 12,
+    "actor": "st08_yangheonsu",
+    "pose": "run5",
+    "x": 1810,
+    "pdx": 13,
+    "gun": {
+     "actor": "st08_yangheonsu",
+     "pose": "run5",
+     "hidden": false
+    },
+    "shifted": 22
+   }
+  },
+  "o15_st08_yang_atk": {
+   "bytes": 82761,
+   "ret": {
+    "stage": 12,
+    "actor": "st08_yangheonsu",
+    "pose": "atk1",
+    "x": 1823,
+    "pdx": -2,
+    "gun": {
+     "actor": "st08_yangheonsu",
+     "pose": "atk1",
+     "hidden": false
+    },
+    "shifted": 22
+   }
+  },
+  "o16a_st08_eo_run": {
+   "bytes": 79127,
+   "ret": {
+    "stage": 12,
+    "actor": "st09_eojaeyeon_h",
+    "pose": "run4",
+    "x": 5664,
+    "pdx": -9,
+    "gun": {
+     "actor": "st09_eojaeyeon_h",
+     "pose": "run4",
+     "hidden": false
+    },
+    "shifted": 22
+   }
+  },
+  "o16b_st08_eo_run_b": {
+   "bytes": 79199,
+   "ret": {
+    "stage": 12,
+    "actor": "st09_eojaeyeon_h",
+    "pose": "run5",
+    "x": 5700,
+    "pdx": 8,
+    "gun": {
+     "actor": "st09_eojaeyeon_h",
+     "pose": "run5",
+     "hidden": false
+    },
+    "shifted": 22
+   }
+  },
+  "o16c_st08_eo_atk": {
+   "bytes": 79465,
+   "ret": {
+    "stage": 12,
+    "actor": "st09_eojaeyeon_h",
+    "pose": "atk1",
+    "x": 5713,
+    "pdx": -25,
+    "gun": {
+     "actor": "st09_eojaeyeon_h",
+     "pose": "atk1",
+     "hidden": false
+    },
+    "shifted": 22
+   }
+  },
+  "o16_st09_run": {
+   "bytes": 89075,
+   "ret": {
+    "stage": 8,
+    "actor": "st08_hero",
+    "pose": "run4",
+    "x": 1774,
+    "pdx": -24,
+    "gun": {
+     "actor": "st09_eojaeyeon_h",
+     "pose": "atk1",
+     "hidden": false
+    },
+    "shifted": 22
+   }
+  },
+  "o17_st09_run_b": {
+   "bytes": 86643,
+   "ret": {
+    "stage": 8,
+    "actor": "st08_hero",
+    "pose": "run5",
+    "x": 1810,
+    "pdx": 6,
+    "gun": {
+     "actor": "st09_eojaeyeon_h",
+     "pose": "atk1",
+     "hidden": false
+    },
+    "shifted": 22
+   }
+  },
+  "o18_st09_atk": {
+   "bytes": 85736,
+   "ret": {
+    "stage": 8,
+    "actor": "st08_hero",
+    "pose": "idle",
+    "x": 1835,
+    "gun": {
+     "actor": "st09_eojaeyeon_h",
+     "pose": "atk1",
+     "hidden": false
+    },
+    "shifted": 22,
+    "err": 0
+   }
+  }
+ },
+ "errors": {},
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "http4xx": []
+}
