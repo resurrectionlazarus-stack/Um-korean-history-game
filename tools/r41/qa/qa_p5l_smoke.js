@@ -28,9 +28,9 @@ await sec("정적 구성", async () => {
   ck("[P5-L] 캡슐 구역 이름 = 전장 짧은 이름 1:1 표(12 스테이지 48 구역 모두 표에 있음 · 끝말 폴백 0)", Object.keys(k.stat.cap.miss).length === 0 && k.zones.length === 12 && k.zones.every((z) => z.s.length >= 4 && z.s.every((s) => s && s.length <= 9)), { miss: k.stat.cap.miss, short: NUM.static.short });
   const S = (st, i) => (k.zones.find((z) => z.st === st) || { s: [] }).s[i];
   ck("[P5-L] 짧은 이름 예: 석장리 · 황산벌 · 일리천 · 귀주대첩 · 동래성 · 광성보 · 우금치 · 청산리 · 경성 결전", S(1, 0) === "석장리" && S(3, 1) === "황산벌" && S(5, 3) === "일리천" && S(6, 0) === "귀주대첩" && S(7, 0) === "동래성" && S(12, 3) === "광성보" && S(8, 3) === "우금치" && S(9, 2) === "청산리" && S(10, 3) === "경성 결전", NUM.static.short);
-  ck("[P5-L] 단비 10영웅 컷인: 0.12초(7틱) 돌출 → 일격 → 31틱(0.52초) 잔상 소멸 · 영웅 연출 끝 478틱", k.sum.strikeAt === 7 && k.sum.life === 31 && k.sum.end === k.sum.em9 + 31 && k.sum.end >= 470 && k.sum.end <= 490, k.sum);
+  ck("[P5-L] 단비 10영웅 컷인: 0.12초(7틱) 돌출 → 일격 → 31틱(0.52초) 잔상 소멸 · 영웅 연출 끝 478틱", k.sum.strikeAt === 7 && k.sum.life === 31 && k.sum.end === k.sum.em9 + 31 && k.sum.end >= 500 && k.sum.end <= 520 /* [P5-N] 포탈 임팩트 +30틱 = 508 */, k.sum);
   ck("[P5-L] 김원봉 탄피 1/4(16.2 × 6.5 → 4.1 × 1.6)", k.cas.w === 4.1 && k.cas.h === 1.6, k.cas);
-  ck("[P5-L → P5-M] 대조영 · 왕건 달리기: 8장 4틱(15fps) · 사이클 32 · 접지 4 · amp 5(왕건 새 원화 = 9 · qa_runsync)", ["st04", "st05"].every((h) => k.run[h] && k.run[h].amp === (h === "st05" ? 9 : 5) && k.run[h].stance === 4 && k.run[h].cycle === 32 && k.run[h].names.length === 8 && k.run[h].t.join() === "0,4,8,12,16,20,24,28"), k.run);
+  ck("[P5-L → P5-M] 대조영 · 왕건 달리기: 8장 4틱(15fps) · 사이클 32 · 접지 4 · amp 5(왕건 새 원화 = 9 · qa_runsync)", ["st04", "st05"].every((h) => k.run[h] && k.run[h].amp <= 2 /* [P5-N] 권율 기준 amp 1 */ && k.run[h].stance === 4 && k.run[h].cycle === 32 && k.run[h].names.length === 8 && k.run[h].t.join() === "0,4,8,12,16,20,24,28"), k.run);
   ck("[P5-L → P5-M] 숨결 '뚭'(breath_finisher) → P5-L 임시 cut_sever 표는 남고 실제 소리는 P5-M 정기 폭발 녹음(combo5_burst 01 / 02)", k.snd && k.snd.breath && k.snd.breath.to === "cutSever" && D.r41p5m().live.breath.to === "combo5Burst1", { l: k.snd, m: D.r41p5m().live.breath });
 });
 
@@ -48,7 +48,7 @@ await sec("모바일 HUD", async () => {
   const H = NUM.hud;
   ck("[P5-L] 모바일 레이아웃(844×390 · 터치)", H.mob === "1" && H.vw === 844, { mob: H.mob, vw: H.vw, vh: H.vh });
   ck("[P5-L] 일시정지 · 음소거 = 캡슐 오른쪽 틈의 작은 터치 버튼 2개(보임 · 캡슐 · K.O. 패널과 겹침 0)", H.btns.length >= 2 && H.btns.every((b) => b.w >= 24 && b.h >= 24 && b.t >= 0 && b.b <= 60 && !over(b, H.cap) && H.right.every((r) => !over(b, r))), { btns: H.btns, cap: H.cap, right: H.right });
-  ck("[P5-L] 캡슐 = 「3-2 · 황산벌」 짧은 이름 · 단색 루비 하트 3(CSS)", /^3-\d · \S/.test(H.capTxt || "") && H.hearts === 3 && H.cap && H.cap.w <= 844 * 0.3 + 2, { txt: H.capTxt, hearts: H.hearts, cap: H.cap });
+  ck("[P5-L] 캡슐 = 「3-2 · 황산벌」 짧은 이름 · 단색 루비 하트 3(CSS)", /^3-\d · \S/.test(H.capTxt || "") && H.hearts === 3 && H.cap && H.cap.w <= 844 * 0.34 + 2 /* [P5-N] 34vw */, { txt: H.capTxt, hearts: H.hearts, cap: H.cap });
   ck("[P5-L] '막기' = '돌진' 바로 위(가운데 x ±14 · 아래 끝 ≤ 돌진 위 끝)", H.guard && H.dash && Math.abs((H.guard.l + H.guard.r) / 2 - (H.dash.l + H.dash.r) / 2) <= 14 && H.guard.b <= H.dash.t + 2 && H.dash.t - H.guard.b < 40, { guard: H.guard, dash: H.dash });
   ck("[P5-L] 보스 체력바 = 방향 패드 · 행동 패드 · 아이템 줄과 겹침 0", H.boss && H.boss.w > 180 && !over(H.boss, H.pad) && !over(H.boss, H.dir) && !over(H.boss, H.items), { boss: H.boss, pad: H.pad, dir: H.dir, items: H.items });
   // 성물 뱃지 칩: 전설 · 유물이 있어도 패드에 글자 칩 없음 · 막기 자리 그대로

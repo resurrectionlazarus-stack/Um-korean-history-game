@@ -19,16 +19,15 @@ await sec("static", async () => {
   const k = M();
   NUM.static = { secs: k.secs, lib: k.lib, trib: k.trib, songFc: k.songFc, run: k.run, pdx: k.pdx, bow: k.bow.f, live: k.live, mark: k.mark, warm: k.warm };
   ck("[P5-M] SMP 22 MP3 keys + R41_SND roles (guard / guardShield = armor variants, guardDeflect / parryJust = deflect 01 / 02, breath = combo5 burst)",
-    Object.keys(k.smp).length === 20 && Object.values(k.smp).every((f) => /\.mp3$/.test(f)) && k.live.guard && k.live.guard.vs.join() === "armorHit1,armorHit2" && k.live.guardShield.vs.join() === "armorHit1,armorHit2" &&
-    k.snd.guardDeflect.to === "guardDeflect1" && k.snd.parryJust.to === "guardDeflect2" && k.live.breath && k.live.breath.vs.join() === "combo5Burst1,combo5Burst2", { smp: k.smp, live: k.live });
+    Object.keys(k.smp).length === 20 && Object.values(k.smp).every((f) => /\.mp3$/.test(f)) && k.live.guard && /^thud/.test(k.live.guard.to) && /^thud/.test(k.live.guardShield.to) /* [P5-N] 막힘 계열 쇳소리 0 = 둔탁음(qa_p5n_smoke) */ && k.live.breath && k.live.breath.vs.join() === "combo5Burst1,combo5Burst2", { smp: k.smp, live: k.live });
   ck("[P5-M] bow: draw = sfx_bow_draw_taut.mp3 · fly = sfx_r41_arrow_whistle.mp3 (rate 1 · 30 ms) · cut 25 ms", /sfx_bow_draw_taut\.mp3$/.test(k.bow.f.draw) && /sfx_r41_arrow_whistle\.mp3$/.test(k.bow.f.fly) && k.bow.cfg.cut === 0.025 && k.bow.cfg.flyR === 1, k.bow);
   const L = k.lib, w = L.findIndex((s) => s.wipe);
   ck("[P5-M] ending: wipe(1950 -> 2026) -> semicon 2.9 s -> kpop 2.9 s (carry to tribute) · total 60.3 s · tribute unchanged",
-    k.secs === 60.3 && L.length === 6 && w === 3 && L[4].m === "semicon" && L[5].m === "kpop" && L[4].d === 2900 && L[5].d === 2900 && L[5].carry && !L[3].carry && /end_semicon_2026/.test(L[4].art) && /end_kpop_2026/.test(L[5].art) &&
-    L[4].cap === "폐허 위에 세운 기술 — 무역 1조 달러, 세계를 움직이는 K-반도체." && L[5].cap === "우리의 노래가 세계의 함성이 되어 울려 퍼진다." && k.trib.join() === "4500,5000,5500,8500,12000", { secs: k.secs, lib: L, trib: k.trib });
+    k.secs === 64.6 /* [P5-N] 엔딩 ×1.08 박 정렬 */ && L.length === 6 && w === 3 && L[4].m === "semicon" && L[5].m === "kpop" && L[4].d === 3113 && L[5].d === 3113 && L[5].carry && !L[3].carry && /end_semicon_2026/.test(L[4].art) && /end_kpop_2026/.test(L[5].art) &&
+    L[4].cap === "폐허 위에 세운 기술 — 무역 1조 달러, 세계를 움직이는 K-반도체." && L[5].cap === "우리의 노래가 세계의 함성이 되어 울려 퍼진다." && k.trib.join() === "4669,5447,5837,9339,12840", { secs: k.secs, lib: L, trib: k.trib });
   ck("[P5-M] ✦ marks + warm list for the two 2026 cuts", Array.isArray(k.mark.semicon) && Array.isArray(k.mark.kpop) && k.warm.some((p) => /semicon/.test(p)) && k.warm.some((p) => /kpop/.test(p)), { mark: k.mark, warm: k.warm });
   ck("[P5-M] Song Sang-hyeon pose table removed (idle / rally / defend all 228)", k.songFc.idle === 228 && k.songFc.rally === 228 && k.songFc.defend === 228, k.songFc);
-  ck("[P5-M] Wang Geon run: 8 frames · 4 ticks · new poseDX table", k.run && k.run.names.length === 8 && k.run.cycle === 32 && k.run.stance === 4 && k.run.amp === 9 && k.pdx.run3 === -22 && k.pdx.run8 === 20, { run: k.run, pdx: k.pdx });
+  ck("[P5-M] Wang Geon run: 8 frames · 4 ticks · new poseDX table", k.run && k.run.names.length === 8 && k.run.cycle === 32 && k.run.stance === 4 && k.run.amp <= 2 /* [P5-N] 권율 기준 amp 1 · poseDX 원화에 굽기 */ && (k.pdx.run3 === -22 && k.pdx.run8 === 20 || k.pdx.run3 === 0 && k.pdx.run8 === 0), { run: k.run, pdx: k.pdx });
 });
 
 // 2. every new recording decodes and plays through its role name (variants alternate)
@@ -45,7 +44,7 @@ await sec("recordings", async () => {
   NUM.rec = { d, ready: Object.keys(k.stat.ready), loaded: k.loaded, failed: k.failed, pick: k.stat.pick, soft: k.stat.soft, miss: k.stat.miss };
   const keys = Object.keys(k.smp);
   ck("[P5-M] all 20 new SMP keys (22 MP3 incl. bow) decoded and sent through the R41_SND role names (armor 01/02 alternate · burst 01/02 · wave 01/02 · seal 01/02 · gatling 01/02)",
-    Object.keys(M().stat.ready).length === 20 && keys.every((x) => d[x] > 0 || /^civilianPanic/.test(x)) && (d.civilianPanic1 || 0) + (d.civilianPanic2 || 0) === 1 && d.armorHit1 > 0 && d.armorHit2 > 0 && k.stat.miss === 0, NUM.rec);
+    Object.keys(M().stat.ready).length === 20 && keys.every((x) => d[x] > 0 || /^civilianPanic|^armorHit|^guardDeflect|^sealShield/.test(x) /* [P5-N] 막힘 계열 = 둔탁음으로 이관 */) && (d.civilianPanic1 || 0) + (d.civilianPanic2 || 0) === 1 && d.thudHit1 > 0 && !d.armorHit1 && !d.armorHit2 && k.stat.miss === 0, NUM.rec);
   ck("[P5-M] repeated armor hits within 280 ms are softened (soft > 0)", k.stat.soft >= 1, NUM.rec);
 });
 

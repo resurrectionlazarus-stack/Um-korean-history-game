@@ -25,18 +25,67 @@
   "avgAbsSlipPx": null,
   "maxAbsSlipPx": null,
   "sampleTransitions": [],
-  "maxStanceDriftPx": 6.17,
+  "maxStanceDriftPx": 19.88,
   "bodyOffsetRange": [
-   -8.812,
-   8.651
+   -0.979,
+   0.961
   ],
+  "holds": [
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3
+  ],
+  "holdMed": 4,
   "checks": [
    {
-    "name": "[P5-M] planted contact foot drift <= 8 px (st05_hero)",
+    "name": "[P5-N] run = Kwon Yul baseline: body surge |dx| <= 2 px · 8 frames · ~4 ticks per frame (st05_hero)",
     "ok": true,
     "detail": {
-     "maxStanceDriftPx": 6.17,
-     "pxPerTick": 7.2
+     "dxMax": 0.979,
+     "runFrames": 8,
+     "holdMed": 4,
+     "holds": [
+      4,
+      3,
+      4,
+      3,
+      4,
+      3,
+      4,
+      3,
+      4,
+      3,
+      4,
+      3,
+      4,
+      3,
+      4,
+      3
+     ],
+     "pxPerTick": 7.2,
+     "refPxPerTick": 7.2,
+     "maxStanceDriftPx": 19.88
     }
    }
   ],
@@ -46,7 +95,7 @@
     "x": 1781.2235299698482,
     "stepT": 45.87,
     "name": "run4",
-    "dx": 7.493,
+    "dx": 0.833,
     "foot": null,
     "state": "RUN"
    },
@@ -55,7 +104,7 @@
     "x": 1788.4235297801,
     "stepT": 47.01,
     "name": "run4",
-    "dx": 8.651,
+    "dx": 0.961,
     "foot": null,
     "state": "RUN"
    },
@@ -64,8 +113,8 @@
     "x": 1795.6235296548662,
     "stepT": 48.15,
     "name": "run5",
-    "dx": 8.322,
-    "foot": 1842.44,
+    "dx": 0.925,
+    "foot": 1835.05,
     "state": "RUN"
    },
    {
@@ -73,8 +122,8 @@
     "x": 1802.8235295722118,
     "stepT": 49.29,
     "name": "run5",
-    "dx": 3.179,
-    "foot": 1844.5,
+    "dx": 0.353,
+    "foot": 1841.67,
     "state": "RUN"
    },
    {
@@ -82,8 +131,8 @@
     "x": 1810.0235295176599,
     "stepT": 50.44,
     "name": "run5",
-    "dx": -1.964,
-    "foot": 1846.56,
+    "dx": -0.218,
+    "foot": 1848.3,
     "state": "RUN"
    },
    {
@@ -91,8 +140,8 @@
     "x": 1817.2235294816558,
     "stepT": 51.58,
     "name": "run5",
-    "dx": -7.107,
-    "foot": 1848.61,
+    "dx": -0.79,
+    "foot": 1854.93,
     "state": "RUN"
    },
    {
@@ -100,7 +149,7 @@
     "x": 1824.423529457893,
     "stepT": 52.72,
     "name": "run6",
-    "dx": -8.812,
+    "dx": -0.979,
     "foot": null,
     "state": "RUN"
    },
@@ -109,7 +158,7 @@
     "x": 1831.6235294422095,
     "stepT": 53.87,
     "name": "run6",
-    "dx": -7.831,
+    "dx": -0.87,
     "foot": null,
     "state": "RUN"
    },
@@ -118,7 +167,7 @@
     "x": 1838.8235294318583,
     "stepT": 55.01,
     "name": "run6",
-    "dx": -6.174,
+    "dx": -0.686,
     "foot": null,
     "state": "RUN"
    },
@@ -127,7 +176,7 @@
     "x": 1846.0235294250267,
     "stepT": 56.15,
     "name": "run7",
-    "dx": -4.029,
+    "dx": -0.448,
     "foot": null,
     "state": "RUN"
    },
@@ -136,7 +185,7 @@
     "x": 1853.2235294205177,
     "stepT": 57.29,
     "name": "run7",
-    "dx": -1.582,
+    "dx": -0.176,
     "foot": null,
     "state": "RUN"
    },
@@ -145,7 +194,7 @@
     "x": 1860.4235294175419,
     "stepT": 58.44,
     "name": "run7",
-    "dx": 0.98,
+    "dx": 0.109,
     "foot": null,
     "state": "RUN"
    },
@@ -154,7 +203,7 @@
     "x": 1867.6235294155779,
     "stepT": 59.58,
     "name": "run7",
-    "dx": 3.471,
+    "dx": 0.386,
     "foot": null,
     "state": "RUN"
    },
@@ -163,7 +212,7 @@
     "x": 1874.8235294142817,
     "stepT": 60.72,
     "name": "run8",
-    "dx": 5.705,
+    "dx": 0.634,
     "foot": null,
     "state": "RUN"
    },
@@ -172,7 +221,7 @@
     "x": 1882.023529413426,
     "stepT": 61.87,
     "name": "run8",
-    "dx": 7.493,
+    "dx": 0.833,
     "foot": null,
     "state": "RUN"
    },
@@ -181,7 +230,7 @@
     "x": 1889.2235294128614,
     "stepT": 63.01,
     "name": "run8",
-    "dx": 8.651,
+    "dx": 0.961,
     "foot": null,
     "state": "RUN"
    },
@@ -190,8 +239,8 @@
     "x": 1896.4235294124887,
     "stepT": 64.15,
     "name": "run",
-    "dx": 8.322,
-    "foot": 1945.01,
+    "dx": 0.925,
+    "foot": 1937.62,
     "state": "RUN"
    },
    {
@@ -199,8 +248,8 @@
     "x": 1903.6235294122428,
     "stepT": 65.29,
     "name": "run",
-    "dx": 3.179,
-    "foot": 1947.07,
+    "dx": 0.353,
+    "foot": 1944.24,
     "state": "RUN"
    },
    {
@@ -208,8 +257,8 @@
     "x": 1910.8235294120805,
     "stepT": 66.44,
     "name": "run",
-    "dx": -1.964,
-    "foot": 1949.13,
+    "dx": -0.218,
+    "foot": 1950.87,
     "state": "RUN"
    },
    {
@@ -217,8 +266,8 @@
     "x": 1918.0235294119734,
     "stepT": 67.58,
     "name": "run",
-    "dx": -7.107,
-    "foot": 1951.18,
+    "dx": -0.79,
+    "foot": 1957.5,
     "state": "RUN"
    }
   ]
@@ -228,6 +277,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 374,
- "sec": 35.1
+ "responses": 373,
+ "sec": 37.2
 }

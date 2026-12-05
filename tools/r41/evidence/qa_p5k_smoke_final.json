@@ -13,13 +13,13 @@
     "name": "[P5-K] 엔딩 54.5초: 감사 4.5 · 5.0 · 5.5 · 8.5(2026 수호자들) · 12(2026 태극)",
     "ok": true,
     "detail": {
-     "secs": 60.3,
+     "secs": 64.6,
      "trib": [
-      4500,
-      5000,
-      5500,
-      8500,
-      12000
+      4669,
+      5447,
+      5837,
+      9339,
+      12840
      ],
      "arts": [
       "assets/cine/r41_end_korea_port.webp",
@@ -56,14 +56,14 @@
     "ok": true,
     "detail": {
      "pdx": {
-      "run": 7,
-      "run2": -6,
-      "run3": 2,
-      "run4": -4,
-      "run5": 8,
-      "run6": 8,
-      "run7": -6,
-      "run8": -8,
+      "run": 0,
+      "run2": 0,
+      "run3": 0,
+      "run4": 0,
+      "run5": 0,
+      "run6": 0,
+      "run7": 0,
+      "run8": 0,
       "atk_prep": 9,
       "atk3": -84,
       "atk4_heavy": 18,
@@ -75,7 +75,7 @@
       "cycle": 32,
       "half": 16,
       "stance": 4,
-      "amp": 5,
+      "amp": 1,
       "t": [
        0,
        4,
@@ -136,18 +136,12 @@
       "fr": 0.92
      },
      "guard": {
-      "to": "armorHit1",
-      "vs": [
-       "armorHit1",
-       "armorHit2"
-      ],
-      "v": 0.85,
+      "to": "thudHit1",
+      "v": 0.2631578947368421,
       "r": 1,
-      "gap": 60,
-      "soft": [
-       280,
-       0.5
-      ]
+      "fr": 0.92,
+      "lp": 450,
+      "gap": 220
      },
      "guardRock": {
       "to": "rockHit1",
@@ -177,7 +171,7 @@
       "cut": 1,
       "axe": 0,
       "metal": 0,
-      "hurt": 0,
+      "hurt": 1,
       "skip": 0
      }
     }
@@ -191,14 +185,14 @@
       "cut": 1,
       "axe": 0,
       "metal": 0,
-      "hurt": 0,
+      "hurt": 1,
       "skip": 0
      },
      "after": {
       "cut": 1,
       "axe": 1,
       "metal": 0,
-      "hurt": 0,
+      "hurt": 1,
       "skip": 0
      }
     }
@@ -208,13 +202,13 @@
     "ok": true,
     "detail": {
      "desk": false,
-     "txt": "6-2 · 동북 9성",
+     "txt": "6-2 · 동북 9성 개척",
      "cap": [
-      583,
-      697
+      570,
+      710
      ],
      "ctl": [
-      719,
+      732,
       3
      ],
      "w": 1280
@@ -225,13 +219,13 @@
     "ok": true,
     "detail": {
      "desk": false,
-     "txt": "6-2 · 동북 9성",
+     "txt": "6-2 · 동북 9성 개척",
      "cap": [
-      583,
-      697
+      570,
+      710
      ],
      "ctl": [
-      719,
+      732,
       3
      ],
      "w": 1280
@@ -252,8 +246,8 @@
       "u_hit"
      ],
      "stat": {
-      "u_idle": 165,
-      "u_fire": 6,
+      "u_idle": 145,
+      "u_fire": 5,
       "u_hit": 0
      }
     }
@@ -281,20 +275,20 @@
       "rally": 24,
       "defend": 0,
       "line": 1,
-      "drawn": 49
+      "drawn": 43
      }
     }
    }
   ],
   "num": {
    "end": {
-    "secs": 60.3,
+    "secs": 64.6,
     "trib": [
-     4500,
-     5000,
-     5500,
-     8500,
-     12000
+     4669,
+     5447,
+     5837,
+     9339,
+     12840
     ],
     "arts": [
      "assets/cine/r41_end_korea_port.webp",
@@ -336,7 +330,7 @@
       "cut": 1,
       "axe": 0,
       "metal": 0,
-      "hurt": 0,
+      "hurt": 1,
       "skip": 0
      }
     },
@@ -346,27 +340,27 @@
       "cut": 1,
       "axe": 0,
       "metal": 0,
-      "hurt": 0,
+      "hurt": 1,
       "skip": 0
      },
      "after": {
       "cut": 1,
       "axe": 1,
       "metal": 0,
-      "hurt": 0,
+      "hurt": 1,
       "skip": 0
      }
     }
    },
    "cap": {
     "desk": false,
-    "txt": "6-2 · 동북 9성",
+    "txt": "6-2 · 동북 9성 개척",
     "cap": [
-     583,
-     697
+     570,
+     710
     ],
     "ctl": [
-     719,
+     732,
      3
     ],
     "w": 1280
@@ -383,8 +377,8 @@
      "u_hit"
     ],
     "stat": {
-     "u_idle": 165,
-     "u_fire": 6,
+     "u_idle": 145,
+     "u_fire": 5,
      "u_hit": 0
     }
    },
@@ -408,7 +402,7 @@
      "rally": 24,
      "defend": 0,
      "line": 1,
-     "drawn": 49
+     "drawn": 43
     }
    }
   }
@@ -418,6 +412,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 721,
- "sec": 70.5
+ "responses": 716,
+ "sec": 104.2
 }

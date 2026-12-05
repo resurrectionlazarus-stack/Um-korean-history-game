@@ -13,7 +13,7 @@
     "name": "이어하기: 타이틀에 [이어하기] 버튼 · 화면 번호 STAGE 8(내부 12 = 2부)",
     "ok": true,
     "detail": {
-     "text": "▶ 이어하기 (STAGE 8 · 정사 · 298,700점)",
+     "text": "▶ 이어하기 (STAGE 8 · 정사 · 260,900점)",
      "run": {
       "stage": 12,
       "ko": 57,
@@ -57,5 +57,5 @@
  "failedRequests": [],
  "http4xx": [],
  "responses": 330,
- "sec": 34.0
+ "sec": 34.9
 }

@@ -1,0 +1,315 @@
+{
+ "shots": {
+  "n01_st11_boss_bar": {
+   "bytes": 88934,
+   "ret": {
+    "bar": {
+     "box": {
+      "x": 210,
+      "y": 351,
+      "w": 373,
+      "h": 32,
+      "r": 584,
+      "b": 382
+     },
+     "kids": [
+      {
+       "t": "ERA BOSS",
+       "b": {
+        "x": 219,
+        "y": 356,
+        "w": 52,
+        "h": 11,
+        "r": 272,
+        "b": 367
+       },
+       "clip": false
+      },
+      {
+       "t": "조선총독부 최종 사령관",
+       "b": {
+        "x": 278,
+        "y": 356,
+        "w": 171,
+        "h": 12,
+        "r": 448,
+        "b": 367
+       },
+       "clip": false
+      },
+      {
+       "t": "PHASE 1/3",
+       "b": {
+        "x": 454,
+        "y": 356,
+        "w": 51,
+        "h": 12,
+        "r": 505,
+        "b": 367
+       },
+       "clip": false
+      },
+      {
+       "t": "HP 2,327,245",
+       "b": {
+        "x": 511,
+        "y": 356,
+        "w": 63,
+        "h": 12,
+        "r": 575,
+        "b": 367
+       },
+       "clip": false
+      }
+     ],
+     "overlap": 0,
+     "clipped": 0,
+     "dir": {
+      "x": 8,
+      "y": 262,
+      "w": 160,
+      "h": 120,
+      "r": 168,
+      "b": 382
+     },
+     "act": {
+      "x": 626,
+      "y": 265,
+      "w": 210,
+      "h": 117,
+      "r": 836,
+      "b": 382
+     }
+    },
+    "n": {
+     "px": {
+      "boss": 22,
+      "name": 21,
+      "sub": 9,
+      "bear": "석장리 동굴곰"
+     },
+     "stat": {
+      "boss": 122,
+      "name": 0,
+      "bear": 0,
+      "badgeCut": 0
+     }
+    },
+    "cap": {
+     "x": 347,
+     "y": 12,
+     "w": 151,
+     "h": 14,
+     "r": 497,
+     "b": 26
+    },
+    "capTxt": "11-4\n· 경성 최후 결전"
+   }
+  },
+  "n02_st1_bear_title": {
+   "bytes": 80960,
+   "ret": {
+    "cap": "1-1\n· 석장리 구석기",
+    "capBox": {
+     "x": 352,
+     "y": 12,
+     "w": 140,
+     "h": 14,
+     "r": 492,
+     "b": 26
+    },
+    "n": {
+     "px": {
+      "boss": 22,
+      "name": 21,
+      "sub": 9,
+      "bear": "석장리 동굴곰"
+     },
+     "stat": {
+      "boss": 122,
+      "name": 90,
+      "bear": 90,
+      "badgeCut": 90
+     }
+    }
+   }
+  },
+  "n03_seohui": {
+   "bytes": 82503,
+   "ret": {
+    "n": {
+     "y": 430,
+     "h": 92,
+     "lh": 27,
+     "sayLh": 29.5
+    },
+    "cards": {
+     "x": 422,
+     "y": 195,
+     "w": 1,
+     "h": 1,
+     "r": 423,
+     "b": 196
+    }
+   }
+  },
+  "n04a_dae_run": {
+   "bytes": 81766,
+   "ret": {
+    "on": true,
+    "name": "run4",
+    "dx": 0.634,
+    "pose": "run4",
+    "stepT": 44.72217173080399,
+    "x": 1774.0235302573456,
+    "state": "RUN",
+    "actor": "st04_hero",
+    "k": 0.295,
+    "anchorX": 274,
+    "poseDX": {
+     "run": 0,
+     "run2": 0,
+     "run3": 0,
+     "run4": 0,
+     "run5": 0,
+     "run6": 0,
+     "run7": 0,
+     "run8": 0,
+     "atk_prep": 9,
+     "atk3": -84,
+     "atk4_heavy": 18,
+     "atk5_fin": -46,
+     "air_atk": -44,
+     "ult_cast": -31
+    }
+   }
+  },
+  "n04b_dae_run_b": {
+   "bytes": 81329,
+   "ret": {
+    "on": true,
+    "name": "run6",
+    "dx": -0.979,
+    "pose": "run6",
+    "stepT": 52.722171603906745,
+    "x": 1824.423529457893,
+    "state": "RUN",
+    "actor": "st04_hero",
+    "k": 0.295,
+    "anchorX": 274,
+    "poseDX": {
+     "run": 0,
+     "run2": 0,
+     "run3": 0,
+     "run4": 0,
+     "run5": 0,
+     "run6": 0,
+     "run7": 0,
+     "run8": 0,
+     "atk_prep": 9,
+     "atk3": -84,
+     "atk4_heavy": 18,
+     "atk5_fin": -46,
+     "air_atk": -44,
+     "ult_cast": -31
+    }
+   }
+  },
+  "n04c_wang_run": {
+   "bytes": 84548,
+   "ret": {
+    "on": true,
+    "name": "run4",
+    "dx": 0.634,
+    "pose": "run4",
+    "stepT": 44.722171934166205,
+    "x": 1774.0235404877146,
+    "state": "RUN",
+    "actor": "st05_hero",
+    "k": 0.295,
+    "anchorX": 266,
+    "poseDX": {
+     "run": 0,
+     "run2": 0,
+     "run3": 0,
+     "run4": 0,
+     "run5": 0,
+     "run6": 0,
+     "run7": 0,
+     "run8": 0,
+     "atk_prep": 12,
+     "atk3": 14,
+     "atk4_heavy": 28,
+     "atk5_fin": 11,
+     "air_atk": -78,
+     "ult_cast": 14
+    }
+   }
+  },
+  "n04d_wang_run_b": {
+   "bytes": 82213,
+   "ret": {
+    "on": true,
+    "name": "run6",
+    "dx": -0.979,
+    "pose": "run6",
+    "stepT": 52.72217180726904,
+    "x": 1824.4235396882625,
+    "state": "RUN",
+    "actor": "st05_hero",
+    "k": 0.295,
+    "anchorX": 266,
+    "poseDX": {
+     "run": 0,
+     "run2": 0,
+     "run3": 0,
+     "run4": 0,
+     "run5": 0,
+     "run6": 0,
+     "run7": 0,
+     "run8": 0,
+     "atk_prep": 12,
+     "atk3": 14,
+     "atk4_heavy": 28,
+     "atk5_fin": 11,
+     "air_atk": -78,
+     "ult_cast": 14
+    }
+   }
+  },
+  "n05a_portal_peak": {
+   "bytes": 72265,
+   "ret": {
+    "n": {
+     "peak": 1,
+     "u": 500,
+     "syncMs": 400
+    },
+    "vt": 26
+   }
+  },
+  "n05b_portal_banner": {
+   "bytes": 80720,
+   "ret": {
+    "n": {
+     "peak": 1,
+     "u": 933,
+     "syncMs": 400
+    },
+    "vt": 42
+   }
+  },
+  "n05c_portal_relay": {
+   "bytes": 95924,
+   "ret": {
+    "n": null,
+    "vt": 180
+   }
+  }
+ },
+ "errors": {},
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "http4xx": []
+}

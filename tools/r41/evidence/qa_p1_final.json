@@ -47,21 +47,21 @@
    {
     "name": "ST.7 average alive in zone battles >= 10 (R40: 3.94)",
     "ok": true,
-    "info": 19.01
+    "info": 18.4
    },
    {
     "name": "K.O. counter increases with kills",
     "ok": true,
-    "info": 471
+    "info": 440
    },
    {
     "name": "K.O. HUD drawn (top-right emblem shows the count)",
     "ok": true,
     "info": {
-     "koDrawn": 2201,
-     "dom": "471",
-     "ko": 471,
-     "atSampleEnd": 471,
+     "koDrawn": 2212,
+     "dom": "442",
+     "ko": 442,
+     "atSampleEnd": 440,
      "ticks": 22,
      "state": "PLAYING"
     }
@@ -70,8 +70,8 @@
     "name": "ink ribbons drawn",
     "ok": true,
     "info": {
-     "ink": 123,
-     "drawn": 3913
+     "ink": 128,
+     "drawn": 4144
     }
    },
    {
@@ -188,7 +188,7 @@
     "ok": true,
     "info": {
      "ok": true,
-     "ms": 781,
+     "ms": 789,
      "tried": 2,
      "recovered": 1,
      "giveUp": false,
@@ -221,13 +221,14 @@
       4,
       2
      ],
-     "rushes": 11,
+     "rushes": 12,
      "sig": {
       "kind": "hwangryong",
-      "tick": 4738,
+      "tick": 4728,
       "stage": 3
      },
      "sigLog": [
+      "hwacha",
       "hwacha",
       "hwacha",
       "hwacha",
@@ -242,9 +243,9 @@
      ],
      "punch": {
       "lvl": 3,
-      "tick": 4738
+      "tick": 4728
      },
-     "poolDrawn": 714
+     "poolDrawn": 780
     }
    },
    {
@@ -259,15 +260,14 @@
     "name": "K.O. milestones 50 / 100 / 200 / 300",
     "ok": true,
     "info": {
-     "ko": 521,
+     "ko": 493,
      "mile": [
       50,
       100,
       200,
-      300,
-      500
+      300
      ],
-     "mileDrawn": 342
+     "mileDrawn": 288
     }
    }
   ],
@@ -297,22 +297,22 @@
    "p0": 1144
   },
   "st7": {
-   "ko": 471,
+   "ko": 440,
    "waves": [
-    11,
-    12
+    12,
+    9
    ],
-   "hits": 5,
+   "hits": 3,
    "ticks": 1500,
    "samples": 1500,
    "maxAlive": 28,
-   "avgAlive": 19.01,
-   "maxAttackers": 7,
-   "avgAttackers": 1.63,
+   "avgAlive": 18.4,
+   "maxAttackers": 11,
+   "avgAttackers": 1.64,
    "emptyPct": 2.1,
    "battleTicks": 1500,
-   "battleAvgAlive": 19.01,
-   "battleAvgAttackers": 1.63
+   "battleAvgAlive": 18.4,
+   "battleAvgAttackers": 1.64
   },
   "scaling": {
    "before": {
@@ -390,7 +390,7 @@
      "k": 0,
      "x": 2330,
      "n": 0,
-     "tick": 1745,
+     "tick": 1740,
      "r41": "rest"
     },
     {
@@ -399,7 +399,7 @@
      "k": 1,
      "x": 2739,
      "n": 0,
-     "tick": 1753,
+     "tick": 1748,
      "r41": "rest"
     }
    ],
@@ -410,58 +410,58 @@
     "k": 1,
     "warn": null,
     "text": "📜 660년 황산벌 — 김유신의 신라군과 계백의 백제 결사대 5천이 맞섰어요. 화랑 관창의 용기가 신라군을 일으켰지요.",
-    "tick": 1753,
+    "tick": 1748,
     "r41": "rest"
    }
   },
   "bossNames": {
    "3": {
-    "hud": "ERA BOSS 당나라 대총관 소정방",
+    "hud": "ERA BOSS 당나라 대총관 소정방 HP 393,207",
     "name": "당나라 대총관 소정방",
     "ok": true
    },
    "4": {
-    "hud": "ERA BOSS 거란군 선봉 대장",
+    "hud": "ERA BOSS 거란군 선봉 대장 HP 393,207",
     "name": "거란군 선봉 대장",
     "ok": true
    },
    "5": {
-    "hud": "ERA BOSS 후백제 왕 신검",
+    "hud": "ERA BOSS 후백제 왕 신검 HP 515,623",
     "name": "후백제 왕 신검",
     "ok": true
    },
    "6": {
-    "hud": "ERA BOSS 홍건적 대장 파두반",
+    "hud": "ERA BOSS 홍건적 대장 파두반 HP 515,623",
     "name": "홍건적 대장 파두반",
     "ok": true
    },
    "7": {
-    "hud": "ERA BOSS 왜군 총대장 우키타 히데이에",
+    "hud": "ERA BOSS 왜군 총대장 우키타 히데이에 HP 677,711",
     "name": "왜군 총대장 우키타 히데이에",
     "ok": true
    },
    "8": {
-    "hud": "ERA BOSS 우금치의 일본군 지휘관",
+    "hud": "ERA BOSS 우금치의 일본군 지휘관 HP 677,711",
     "name": "우금치의 일본군 지휘관",
     "ok": true
    },
    "9": {
-    "hud": "ERA BOSS 일본군 간도 토벌대장",
+    "hud": "ERA BOSS 일본군 간도 토벌대장 HP 843,862",
     "name": "일본군 간도 토벌대장",
     "ok": true
    },
    "10": {
-    "hud": "ERA BOSS 조선총독부 최종 사령관 PHASE 1/3",
+    "hud": "ERA BOSS 조선총독부 최종 사령관 PHASE 1/3 HP 1,223,600",
     "name": "조선총독부 최종 사령관",
     "ok": true
    },
    "11": {
-    "hud": "ERA BOSS 청 팔기군 대장 용골대",
+    "hud": "ERA BOSS 청 팔기군 대장 용골대 HP 677,711",
     "name": "청 팔기군 대장 용골대",
     "ok": true
    },
    "12": {
-    "hud": "ERA BOSS 미군 상륙 부대 지휘관",
+    "hud": "ERA BOSS 미군 상륙 부대 지휘관 HP 843,862",
     "name": "미군 상륙 부대 지휘관",
     "ok": true
    }
@@ -503,7 +503,7 @@
   },
   "retry": {
    "ok": true,
-   "ms": 781,
+   "ms": 789,
    "tried": 2,
    "recovered": 1,
    "giveUp": false,
@@ -523,13 +523,14 @@
     4,
     2
    ],
-   "rushes": 11,
+   "rushes": 12,
    "sig": {
     "kind": "hwangryong",
-    "tick": 4738,
+    "tick": 4728,
     "stage": 3
    },
    "sigLog": [
+    "hwacha",
     "hwacha",
     "hwacha",
     "hwacha",
@@ -544,24 +545,23 @@
    ],
    "punch": {
     "lvl": 3,
-    "tick": 4738
+    "tick": 4728
    },
-   "poolDrawn": 714
+   "poolDrawn": 780
   },
   "ult": {
    "count": 1,
    "drawn": 85
   },
   "ko": {
-   "ko": 521,
+   "ko": 493,
    "mile": [
     50,
     100,
     200,
-    300,
-    500
+    300
    ],
-   "mileDrawn": 342
+   "mileDrawn": 288
   },
   "pass": true,
   "failed": []
@@ -571,6 +571,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1485,
- "sec": 241.2
+ "responses": 1487,
+ "sec": 305.6
 }

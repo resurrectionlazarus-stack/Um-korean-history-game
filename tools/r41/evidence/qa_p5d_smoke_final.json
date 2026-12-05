@@ -86,7 +86,7 @@
        "how": "lv",
        "lv": 9,
        "kills": 63,
-       "tick": 89
+       "tick": 86
       }
      ],
      "dom": "4단 연격 해금\nJ\n×4\n공격(J) 네 번 — 넷째 타는 앞뒤를 쓸어 버리는 강타"
@@ -104,7 +104,7 @@
      "first": [
       {
        "step": 4,
-       "tick": 150,
+       "tick": 147,
        "slow": 12
       }
      ],
@@ -133,14 +133,14 @@
        "how": "lv",
        "lv": 9,
        "kills": 63,
-       "tick": 89
+       "tick": 86
       },
       {
        "step": 5,
        "how": "lv",
        "lv": 11,
        "kills": 101,
-       "tick": 278
+       "tick": 275
       }
      ],
      "dom": "5단 피니시 해금\nJ\n×5\n4단 뒤 공격(J) 한 번 더 — 연참 끝에 시대의 시그니처가 터진다",
@@ -195,7 +195,7 @@
      "num": 1,
      "text": 3,
      "skip": 0,
-     "drop": 51,
+     "drop": 46,
      "cfg": {
       "num": 10,
       "numCrowd": 8,
@@ -232,14 +232,13 @@
       "asked": {
        "coin": 1,
        "levelup": 16,
-       "orb": 49,
+       "orb": 50,
        "relicAwaken": 2,
        "break": 1,
        "breath": 2,
-       "heal": 1,
+       "pickup": 1,
        "dash": 1,
        "jump": 1,
-       "swing": 1,
        "ui": 4,
        "go": 1
       },
@@ -247,18 +246,18 @@
        "whooshBlade": 4,
        "thudHeavy": 18,
        "thudCrush": 1,
-       "combo5Burst1": 1,
        "combo5Burst2": 1,
+       "combo5Burst1": 1,
        "missionGong": 1
       },
       "mute": 54,
       "horn": 0,
       "t": {
-       "whooshBlade": 17408.345999999892,
-       "thudHeavy": 18158.36099999995,
-       "thudCrush": 12624.916999999934,
-       "combo5Burst1": 14341.617999999879,
-       "missionGong": 18241.695999999956
+       "whooshBlade": 17708.281999993953,
+       "thudHeavy": 18524.964999994016,
+       "thudCrush": 12991.520999993962,
+       "combo5Burst1": 14708.221999993906,
+       "missionGong": 18608.299999994022
       }
      }
     }
@@ -268,16 +267,16 @@
     "ok": true,
     "detail": {
      "put": {
-      "hit": 11,
       "arc": 1,
+      "hit": 11,
       "cleave": 1
      },
      "seen": {
-      "r40_hit_spark": 14,
       "r41_fx_combo3_arc": 3,
+      "r40_hit_spark": 10,
       "r41_fx_combo4_spin": 3,
-      "r41_fx_cheok_spark": 11,
       "r41_fx_cheok_combo3": 1,
+      "r41_fx_cheok_spark": 11,
       "r41_fx_cheok_cleave": 1,
       "r41_fx_combo5_crater": 1
      },
@@ -287,7 +286,7 @@
       "cleave2": 1,
       "storm": 1
      },
-     "sparkCut": 3,
+     "sparkCut": 4,
      "texts": [
       "💎 시공 정수 흡수! (ATK+30)",
       "LV.7 도달!",
@@ -401,15 +400,15 @@
     "ok": true,
     "detail": {
      "st": 5,
-     "t0": 958,
-     "next": 1798,
+     "t0": 953,
+     "next": 1793,
      "rings": 1,
      "spawned": 3,
      "blocks": 0,
      "lines": [],
      "log": [
       {
-       "tick": 1318,
+       "tick": 1313,
        "ring": 1,
        "alive": 7
       }
@@ -426,22 +425,22 @@
       "hp": 4,
       "x": 966,
       "dx": -34,
-      "face": 1,
+      "face": -1,
       "pose": "hit",
       "say": "폐하, 갑옷을 바꿔 입으소서 — 등 뒤는 이 신숭겸이 막겠습니다!",
       "done": false
      },
      "gs": {
       "st": 5,
-      "t0": 958,
-      "next": 1798,
+      "t0": 953,
+      "next": 1793,
       "rings": 1,
       "spawned": 13,
       "blocks": 7,
       "lines": [],
       "log": [
        {
-        "tick": 1318,
+        "tick": 1313,
         "ring": 1,
         "alive": 7
        }
@@ -456,17 +455,18 @@
      "asked": {
       "coin": 1,
       "levelup": 21,
-      "orb": 51,
+      "orb": 55,
       "relicAwaken": 5,
       "break": 2,
       "breath": 3,
-      "heal": 2,
+      "pickup": 1,
       "dash": 3,
       "jump": 1,
-      "swing": 60,
       "ui": 4,
       "go": 1,
       "guardShield": 3,
+      "swing": 60,
+      "heal": 1,
       "ult": 1,
       "explosion": 5,
       "alarm": 3,
@@ -475,35 +475,34 @@
       "hurt": 2
      },
      "sent": {
-      "whooshBlade": 65,
+      "whooshBlade": 66,
       "thudHeavy": 26,
       "thudCrush": 2,
-      "combo5Burst1": 2,
-      "combo5Burst2": 1,
+      "combo5Burst2": 2,
+      "combo5Burst1": 1,
       "missionGong": 1,
-      "armorHit2": 1,
-      "armorHit1": 1,
+      "thudHit1": 1,
       "thunder1": 1,
       "bombBlast": 5,
       "warCry": 1,
       "generalBand": 1,
       "thudHit2": 2
      },
-     "mute": 59,
+     "mute": 63,
      "horn": 2,
      "t": {
-      "whooshBlade": 48808.9740000023,
-      "thudHeavy": 39525.45500000159,
-      "thudCrush": 29741.92600000084,
-      "combo5Burst1": 24475.154000000435,
-      "missionGong": 18241.695999999956,
-      "armorHit1": 24108.480000000407,
-      "thunder1": 31091.953000000944,
-      "bombBlast": 32175.308000001027,
-      "horn": 47608.95000000221,
-      "warCry": 43792.207000001916,
-      "generalBand": 43808.87400000192,
-      "thudHit2": 48758.9730000023
+      "whooshBlade": 51158.95099999652,
+      "thudHeavy": 42075.435999995825,
+      "thudCrush": 29758.52299999488,
+      "combo5Burst1": 24491.750999994474,
+      "missionGong": 18608.299999994022,
+      "thudHit1": 23975.073999994434,
+      "thunder1": 31108.549999994982,
+      "bombBlast": 32191.904999995066,
+      "horn": 50158.930999996446,
+      "warCry": 46342.18799999615,
+      "generalBand": 46358.854999996154,
+      "thudHit2": 51308.953999996535
      }
     }
    },
@@ -552,8 +551,8 @@
       "art": {
        "era": true,
        "eraStatus": "ready",
-       "stage": true,
-       "busy": false,
+       "stage": false,
+       "busy": true,
        "keep": [
         5,
         6
@@ -563,22 +562,22 @@
         "6@1"
        ]
       },
-      "tick": 1976
+      "tick": 1972
      },
      "dots": 0,
      "gate": {
       "key": "8:5",
       "open": true,
-      "n": 7,
+      "n": 8,
       "log": [
        {
-        "key": "11:5",
-        "ms": 3283,
+        "key": "12:6",
+        "ms": 5317,
         "timeout": false
        },
        {
-        "key": "12:6",
-        "ms": 5700,
+        "key": "8:5",
+        "ms": 2000,
         "timeout": false
        }
       ]
@@ -593,7 +592,7 @@
       "hp": 3200,
       "maxHp": 3200
      },
-     "tick": 2066
+     "tick": 2064
     }
    },
    {
@@ -601,24 +600,24 @@
     "ok": true,
     "detail": {
      "busy0": true,
-     "held": 59,
+     "held": 72,
      "heldTicks": 1,
      "dots": 0,
      "max": 20000,
      "log": [
       {
-       "key": "11:5",
-       "ms": 3283,
+       "key": "12:6",
+       "ms": 5317,
        "timeout": false
       },
       {
-       "key": "12:6",
-       "ms": 5700,
+       "key": "8:5",
+       "ms": 2000,
        "timeout": false
       },
       {
        "key": "2:2",
-       "ms": 3183,
+       "ms": 3717,
        "timeout": false
       }
      ],
@@ -635,7 +634,7 @@
        "2@1"
       ]
      },
-     "tick": 2097
+     "tick": 2095
     }
    },
    {
@@ -653,6 +652,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1081,
- "sec": 131.9
+ "responses": 1079,
+ "sec": 161.9
 }

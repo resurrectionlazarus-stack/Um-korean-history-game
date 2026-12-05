@@ -21,7 +21,7 @@
      "caseW": 4.1,
      "caseH": 1.6,
      "caseDraw": 933,
-     "glint": 40,
+     "glint": 43,
      "casesAfter": 0
     }
    },
@@ -40,7 +40,7 @@
      "caseW": 4.1,
      "caseH": 1.6,
      "caseDraw": 933,
-     "glint": 40,
+     "glint": 43,
      "casesAfter": 0
     }
    },
@@ -59,7 +59,7 @@
      "caseW": 4.1,
      "caseH": 1.6,
      "caseDraw": 933,
-     "glint": 40,
+     "glint": 43,
      "casesAfter": 0
     }
    },
@@ -103,7 +103,7 @@
      "floorPct": 22,
      "dmgK": 0.15000000000000002,
      "barrier": 1,
-     "hitDrop": 193
+     "hitDrop": 386
     }
    },
    {
@@ -116,7 +116,7 @@
      "floorPct": 22,
      "dmgK": 0.15000000000000002,
      "barrier": 1,
-     "hitDrop": 193
+     "hitDrop": 386
     }
    },
    {
@@ -124,19 +124,19 @@
     "ok": true,
     "detail": {
      "why": "hold",
-     "tick": 747,
+     "tick": 807,
      "bt": 360,
-     "hp": 26.69
+     "hp": 26.66
     }
    },
    {
     "name": "단비: 김원봉 뒤 공중 · 황금 수묵 마법진 · 말풍선(\"더는 혼자 싸우게 두지 않아요! 시공의 문을 전부 열게요!\") · 짝꿍 단비는 그동안 숨김",
     "ok": true,
     "detail": {
-     "danbi": 482,
-     "circle": 470,
-     "bubble": 190,
-     "cp": 482
+     "danbi": 526,
+     "circle": 514,
+     "bubble": 204,
+     "cp": 526
     }
    },
    {
@@ -144,14 +144,14 @@
     "ok": true,
     "detail": {
      "strikes": [
-      "hunter:25.52",
-      "haemosu:24.35",
-      "yusin:23.18",
-      "joyeong:22.01",
-      "wanggeon:20.84",
-      "cheok:19.68",
-      "gwonyul:18.51",
-      "yangeo:17.34",
+      "hunter:25.5",
+      "haemosu:24.33",
+      "yusin:23.17",
+      "joyeong:22",
+      "wanggeon:20.83",
+      "cheok:19.67",
+      "gwonyul:18.5",
+      "yangeo:17.33",
       "jeon:16.17",
       "hong:15"
      ],
@@ -166,22 +166,22 @@
       40,
       44
      ],
-     "total": 454,
-     "end": 478,
+     "total": 484,
+     "end": 508,
      "minPct": 15,
      "pcts": [
-      25.52,
-      24.35,
-      23.18,
-      22.01,
-      20.84,
-      19.68,
-      18.51,
-      17.34,
+      25.5,
+      24.33,
+      23.17,
+      22,
+      20.83,
+      19.67,
+      18.5,
+      17.33,
       16.17,
       15
      ],
-     "protTicks": 455,
+     "protTicks": 485,
      "guardBlock": 0,
      "teleMax": 0,
      "hero": {
@@ -216,16 +216,16 @@
       "hong": 4
      },
      "portal": 549,
-     "danbi": 482,
-     "circle": 470,
-     "bubble": 190,
-     "cp": 482,
-     "hud": 482,
+     "danbi": 526,
+     "circle": 514,
+     "bubble": 204,
+     "cp": 526,
+     "hud": 526,
      "dmgHits": 0
     }
    },
    {
-    "name": "간격 0.65 ~ 0.75초(39 ~ 45틱) · [P5-L] 영웅 컷인 0.52초(31틱) → 전체 약 8초(영웅 연출 끝 = 478틱)",
+    "name": "간격 0.65 ~ 0.75초(39 ~ 45틱) · [P5-L] 영웅 컷인 0.52초(31틱) → 전체 약 8초(영웅 연출 끝 = 508틱)",
     "ok": true,
     "detail": {
      "gaps": [
@@ -239,7 +239,7 @@
       40,
       44
      ],
-     "end": 478
+     "end": 508
     }
    },
    {
@@ -258,14 +258,14 @@
     "ok": true,
     "detail": {
      "pcts": [
-      25.52,
-      24.35,
-      23.18,
-      22.01,
-      20.84,
-      19.68,
-      18.51,
-      17.34,
+      25.5,
+      24.33,
+      23.17,
+      22,
+      20.83,
+      19.67,
+      18.5,
+      17.33,
       16.17,
       15
      ],
@@ -289,7 +289,7 @@
     "ok": true,
     "detail": {
      "sh": {
-      "tick": 1201,
+      "tick": 1291,
       "hp": 15,
       "alive": true,
       "ult": 100,
@@ -311,7 +311,7 @@
     "ok": true,
     "detail": {
      "sh": {
-      "tick": 1201,
+      "tick": 1291,
       "hp": 15,
       "alive": true,
       "ult": 100,
@@ -370,7 +370,7 @@
     "name": "대그로기 중 주인공 공격이 들어간다(받는 피해 ×1.5)",
     "ok": true,
     "detail": {
-     "drop": 18068,
+     "drop": 13291,
      "dmgK": 1.5,
      "killed": true,
      "cache": {
@@ -384,7 +384,7 @@
     "name": "마지막 일격은 주인공이 — 주인공 공격으로 격파(시험 / 격파 연출로)",
     "ok": true,
     "detail": {
-     "drop": 18068,
+     "drop": 13291,
      "dmgK": 1.5,
      "killed": true,
      "cache": {
@@ -472,7 +472,7 @@
      "st": "summon",
      "trig": {
       "why": "hp",
-      "tick": 1465,
+      "tick": 1564,
       "bt": 69,
       "hp": 22
      }
@@ -492,7 +492,7 @@
     "caseW": 4.1,
     "caseH": 1.6,
     "caseDraw": 933,
-    "glint": 40,
+    "glint": 43,
     "casesAfter": 0
    },
    "scope": {
@@ -548,24 +548,24 @@
     "floorPct": 22,
     "dmgK": 0.15000000000000002,
     "barrier": 1,
-    "hitDrop": 193
+    "hitDrop": 386
    },
    "trig": {
     "why": "hold",
-    "tick": 747,
+    "tick": 807,
     "bt": 360,
-    "hp": 26.69
+    "hp": 26.66
    },
    "sum": {
     "strikes": [
-     "hunter:25.52",
-     "haemosu:24.35",
-     "yusin:23.18",
-     "joyeong:22.01",
-     "wanggeon:20.84",
-     "cheok:19.68",
-     "gwonyul:18.51",
-     "yangeo:17.34",
+     "hunter:25.5",
+     "haemosu:24.33",
+     "yusin:23.17",
+     "joyeong:22",
+     "wanggeon:20.83",
+     "cheok:19.67",
+     "gwonyul:18.5",
+     "yangeo:17.33",
      "jeon:16.17",
      "hong:15"
     ],
@@ -580,22 +580,22 @@
      40,
      44
     ],
-    "total": 454,
-    "end": 478,
+    "total": 484,
+    "end": 508,
     "minPct": 15,
     "pcts": [
-     25.52,
-     24.35,
-     23.18,
-     22.01,
-     20.84,
-     19.68,
-     18.51,
-     17.34,
+     25.5,
+     24.33,
+     23.17,
+     22,
+     20.83,
+     19.67,
+     18.5,
+     17.33,
      16.17,
      15
     ],
-    "protTicks": 455,
+    "protTicks": 485,
     "guardBlock": 0,
     "teleMax": 0,
     "hero": {
@@ -630,16 +630,16 @@
      "hong": 4
     },
     "portal": 549,
-    "danbi": 482,
-    "circle": 470,
-    "bubble": 190,
-    "cp": 482,
-    "hud": 482,
+    "danbi": 526,
+    "circle": 514,
+    "bubble": 204,
+    "cp": 526,
+    "hud": 526,
     "dmgHits": 0
    },
    "shatter": {
     "sh": {
-     "tick": 1201,
+     "tick": 1291,
      "hp": 15,
      "alive": true,
      "ult": 100,
@@ -656,7 +656,7 @@
     "shards": 1
    },
    "last": {
-    "drop": 18068,
+    "drop": 13291,
     "dmgK": 1.5,
     "killed": true,
     "cache": {
@@ -727,7 +727,7 @@
     "st": "summon",
     "trig": {
      "why": "hp",
-     "tick": 1465,
+     "tick": 1564,
      "bt": 69,
      "hp": 22
     }
@@ -739,6 +739,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 465,
- "sec": 86.3
+ "responses": 466,
+ "sec": 80.2
 }

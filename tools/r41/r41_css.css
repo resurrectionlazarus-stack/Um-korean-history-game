@@ -316,3 +316,13 @@
   .r41l-box-h .r41l-shi{background-image:url(assets/ui/r41_seal_in.webp)}
   .r41l-ht{background:url(assets/ui/r41_heart_ruby.webp) center/contain no-repeat;-webkit-mask:none;mask:none;width:.9em;height:.9em;vertical-align:-.1em}
   i .r41l-ht,.r41k-hp i .r41l-ht{background:url(assets/ui/r41_heart_ruby.webp) center/contain no-repeat;filter:grayscale(1) brightness(.8);opacity:.36}
+  /* ═══ [R41 P5] P5-N 하단 보스바 머리줄(배지 · 이름 · PHASE · HP = flex + gap · 말줄임 0) · 12시 캡슐 34vw · 서희 안내 띠 ═══ */
+  .r41n-bh{display:flex;align-items:center;gap:6px;white-space:nowrap;font-weight:900;font-size:10px;line-height:1.15;min-width:0}
+  .r41n-bb{flex:none;padding:1px 5px;background:#9f1239;color:#ffe4e6;font-size:8px;letter-spacing:.06em;border-radius:2px}
+  .r41n-bn{flex:1 1 auto;min-width:0;color:#fcd34d;overflow:visible}
+  .r41n-bp{flex:none;color:#7dd3fc}
+  .r41n-bhp{flex:none;color:#fda4af;font-variant-numeric:tabular-nums}
+  [data-r41mob="1"] [data-testid="top-header"]{max-width:min(34vw,300px)!important}
+  [data-r41mob="1"] .r41k-zn{max-width:13em}
+  /* 서희의 담판 안내 띠: 컴팩트 카드(캔버스 y 430) 위로 · 두 줄 간격 1.6 · 카드와 간격 */
+  @media (orientation:landscape){.r40-cap[data-r41k-mini="1"],[data-r41ui] .r40-cap[data-r41k-mini="1"]{bottom:calc(50vh - .2963 * min(100vh, 56.25vw) + 16px)!important;bottom:calc(50dvh - .2963 * min(100dvh, 56.25vw) + 16px)!important;padding:6px 14px!important;line-height:1.6!important}}

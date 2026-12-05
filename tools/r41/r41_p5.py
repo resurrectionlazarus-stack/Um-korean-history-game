@@ -614,3 +614,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_m(B)
+    # P5-N(최종 실기 피드백 마감 — 하단 보스바 패드 사이 확장 · 이름표 축소 · 동굴곰 이름만 · 전장명 표 · 대조영 / 왕건 달리기 정렬 · 우금치 개틀링 증원 · 단비 포탈 임팩트 · 서희 카드 · 쇳소리 0 · 엔딩 ×1.08 박 정렬) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5n.py
+    spec = importlib.util.spec_from_file_location("r41_p5n", os.path.join(HERE, "r41_p5n.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_n(B)

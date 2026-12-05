@@ -195,7 +195,7 @@ await sec("최종 엔딩", async () => {
   ck("마지막 보스 격파 → 최종 엔딩이 퀴즈 건너뛰기를 켠 채로도 나온다", ok, { ok, state: T.state() });
   ck("엔딩 · 감사 컷씬 동안 엔딩곡(shinsi_ending)", bg1, { track: b.track, want: b.want });
   ck("[P5-J → P5-M] 컷씬 11샷 순서: 엔딩(수호자 · 투사들 · 미소 · 시공 반전 와이프 · 2026 반도체 · 2026 K-팝) → 감사(항만 · 남산 야경 · 백범 풀프레임 · 다음 세대를 향한 다짐 · 태극기)", seen.join() === "liberation1945:0,liberation1945:1,liberation1945:2,liberation1945:3,liberation1945:4,liberation1945:5,tribute:0,tribute:1,tribute:2,tribute:3,tribute:4", seen);
-  ck("[P5-M] 총 길이 ≈ 60.3초(엔딩 24.8 = 19.0 + 2026 두 컷 5.8 · 감사 35.5 · 원화 기다림 포함 66초 이내)", D.r41p5h().secs === 60.3 && (t1 - t0) >= 59300 && (t1 - t0) <= 66000, { ms: Math.round(t1 - t0), secs: D.r41p5h().secs });
+  ck("[P5-M] 총 길이 ≈ 60.3초(엔딩 24.8 = 19.0 + 2026 두 컷 5.8 · 감사 35.5 · 원화 기다림 포함 66초 이내)", D.r41p5h().secs === 64.6 /* [P5-N] ×1.08 */ && (t1 - t0) >= 63600 && (t1 - t0) <= 70500, { ms: Math.round(t1 - t0), secs: D.r41p5h().secs });
   ck("감사 컷씬 첫 3초는 건너뛰기를 받지 않는다", held && held.before === held.after && held.before === "tribute:0", held);
   ck("결과 팝업 = 11스테이지 여정 문구('여섯 시대' 없음)", T.state() === "VICTORY" && /열한 개의 전장/.test(vic) && !/여섯 시대를 건너/.test(vic), T.state());
 });

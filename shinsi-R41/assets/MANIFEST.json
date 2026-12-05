@@ -6193,14 +6193,15 @@
    "groundY": 470,
    "bottomOpaqueY": 469,
    "facing": "right",
-   "bytes": 51508,
+   "bytes": 46878,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
    "r41": "R41-Grand-Finale-26",
    "purpose": "대조영 달리기 8프레임 풀세트 1 — 접지(왼발)",
    "src": "R41-Grand-Finale",
-   "replaces": "R41-Ultimate-289"
+   "replaces": "R41-Ultimate-289",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx +7(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st04_hero_run2.webp": {
    "category": "hero",
@@ -6209,14 +6210,15 @@
    "groundY": 470,
    "bottomOpaqueY": 469,
    "facing": "right",
-   "bytes": 50986,
+   "bytes": 47052,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
    "r41": "R41-Grand-Finale-26",
    "purpose": "대조영 달리기 8프레임 풀세트 2 — 디딤",
    "src": "R41-Grand-Finale",
-   "replaces": "R41-Ultimate-289"
+   "replaces": "R41-Ultimate-289",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx -6(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st04_hero_run3.webp": {
    "category": "hero",
@@ -6225,14 +6227,15 @@
    "groundY": 467,
    "bottomOpaqueY": 466,
    "facing": "right",
-   "bytes": 53242,
+   "bytes": 48738,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
    "r41": "R41-Grand-Finale-26",
    "purpose": "대조영 달리기 8프레임 풀세트 3 — 밀기",
    "src": "R41-Grand-Finale",
-   "replaces": "R41-Ultimate-289"
+   "replaces": "R41-Ultimate-289",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx +2(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st04_hero_run4.webp": {
    "category": "hero",
@@ -6241,14 +6244,15 @@
    "groundY": 457,
    "bottomOpaqueY": 456,
    "facing": "right",
-   "bytes": 54238,
+   "bytes": 50438,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
    "r41": "R41-Grand-Finale-26",
    "purpose": "대조영 달리기 8프레임 풀세트 4 — 체공",
    "src": "R41-Grand-Finale",
-   "replaces": "R41-Ultimate-289"
+   "replaces": "R41-Ultimate-289",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx -4(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st04_hero_run5.webp": {
    "category": "hero",
@@ -6257,14 +6261,15 @@
    "groundY": 470,
    "bottomOpaqueY": 469,
    "facing": "right",
-   "bytes": 53782,
+   "bytes": 49886,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
    "r41": "R41-Grand-Finale-26",
    "purpose": "대조영 달리기 8프레임 풀세트 5 — 접지(오른발)",
    "src": "R41-Grand-Finale",
-   "replaces": "R41-Ultimate-289"
+   "replaces": "R41-Ultimate-289",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx +8(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st04_hero_run6.webp": {
    "category": "hero",
@@ -6273,14 +6278,15 @@
    "groundY": 470,
    "bottomOpaqueY": 469,
    "facing": "right",
-   "bytes": 51848,
+   "bytes": 47964,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
    "r41": "R41-Grand-Finale-26",
    "purpose": "대조영 달리기 8프레임 풀세트 6 — 디딤",
    "src": "R41-Grand-Finale",
-   "replaces": "R41-Ultimate-289"
+   "replaces": "R41-Ultimate-289",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx +8(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st04_hero_run7.webp": {
    "category": "hero",
@@ -6289,14 +6295,15 @@
    "groundY": 467,
    "bottomOpaqueY": 466,
    "facing": "right",
-   "bytes": 52834,
+   "bytes": 48506,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
    "r41": "R41-Grand-Finale-26",
    "purpose": "대조영 달리기 8프레임 풀세트 7 — 밀기",
    "src": "R41-Grand-Finale",
-   "replaces": "R41-Ultimate-289"
+   "replaces": "R41-Ultimate-289",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx -6(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st04_hero_run8.webp": {
    "category": "hero",
@@ -6305,14 +6312,15 @@
    "groundY": 457,
    "bottomOpaqueY": 456,
    "facing": "right",
-   "bytes": 53608,
+   "bytes": 49400,
    "tone": "hero_bright",
    "kind": "hero",
    "alpha": true,
    "r41": "R41-Grand-Finale-26",
    "purpose": "대조영 달리기 8프레임 풀세트 8 — 체공",
    "src": "R41-Grand-Finale",
-   "replaces": "R41-Ultimate-289"
+   "replaces": "R41-Ultimate-289",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx -8(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st05_hero_atk1.webp": {
    "size": "512x512",
@@ -6364,7 +6372,7 @@
   },
   "assets/hero/st05_hero_run.webp": {
    "size": "512x512",
-   "bytes": 53562,
+   "bytes": 48842,
    "kind": "hero",
    "pose": "run",
    "alpha": true,
@@ -6377,11 +6385,12 @@
    "purpose": "왕건 달리기 8프레임 재작화 1 — 접지(앞발)",
    "src": "R41-P5M-Final-22",
    "replaces": "R40-Final-Master-220",
-   "r41": "R41-P5M-Final-22"
+   "r41": "R41-P5M-Final-22",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx -4(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st05_hero_run2.webp": {
    "size": "512x512",
-   "bytes": 50762,
+   "bytes": 46202,
    "kind": "hero",
    "pose": "run2",
    "alpha": true,
@@ -6394,11 +6403,12 @@
    "purpose": "왕건 달리기 2 — 디딤",
    "src": "R41-P5M-Final-22",
    "replaces": "R40-Final-Master-220",
-   "r41": "R41-P5M-Final-22"
+   "r41": "R41-P5M-Final-22",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx -6(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st05_hero_run3.webp": {
    "size": "512x512",
-   "bytes": 46306,
+   "bytes": 42274,
    "kind": "hero",
    "pose": "run3",
    "alpha": true,
@@ -6411,11 +6421,12 @@
    "purpose": "왕건 달리기 3 — 밀기",
    "src": "R41-P5M-Final-22",
    "replaces": "R40-Final-Master-220",
-   "r41": "R41-P5M-Final-22"
+   "r41": "R41-P5M-Final-22",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx -22(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st05_hero_run4.webp": {
    "size": "512x512",
-   "bytes": 47606,
+   "bytes": 43460,
    "kind": "hero",
    "pose": "run4",
    "alpha": true,
@@ -6428,11 +6439,12 @@
    "purpose": "왕건 달리기 4 — 밀기 끝",
    "src": "R41-P5M-Final-22",
    "replaces": "R40-Final-Master-220",
-   "r41": "R41-P5M-Final-22"
+   "r41": "R41-P5M-Final-22",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx -8(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st05_hero_run5.webp": {
    "size": "512x512",
-   "bytes": 48932,
+   "bytes": 44514,
    "kind": "hero",
    "pose": "run5",
    "alpha": true,
@@ -6445,11 +6457,12 @@
    "purpose": "왕건 달리기 5 — 접지(반대발)",
    "src": "R41-P5M-Final-22",
    "replaces": "R40-Final-Master-220",
-   "r41": "R41-P5M-Final-22"
+   "r41": "R41-P5M-Final-22",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx +16(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st05_hero_run6.webp": {
    "size": "512x512",
-   "bytes": 47768,
+   "bytes": 42474,
    "kind": "hero",
    "pose": "run6",
    "alpha": true,
@@ -6462,11 +6475,12 @@
    "purpose": "왕건 달리기 6 — 디딤",
    "src": "R41-P5M-Final-22",
    "replaces": "R40-Final-Master-220",
-   "r41": "R41-P5M-Final-22"
+   "r41": "R41-P5M-Final-22",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx -3(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st05_hero_run7.webp": {
    "size": "512x512",
-   "bytes": 47462,
+   "bytes": 42768,
    "kind": "hero",
    "pose": "run7",
    "alpha": true,
@@ -6479,11 +6493,12 @@
    "purpose": "왕건 달리기 7 — 밀기",
    "src": "R41-P5M-Final-22",
    "replaces": "R40-Final-Master-220",
-   "r41": "R41-P5M-Final-22"
+   "r41": "R41-P5M-Final-22",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx +5(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st05_hero_run8.webp": {
    "size": "512x512",
-   "bytes": 48124,
+   "bytes": 43470,
    "kind": "hero",
    "pose": "run8",
    "alpha": true,
@@ -6496,7 +6511,8 @@
    "purpose": "왕건 달리기 8 — 밀기 끝",
    "src": "R41-P5M-Final-22",
    "replaces": "R40-Final-Master-220",
-   "r41": "R41-P5M-Final-22"
+   "r41": "R41-P5M-Final-22",
+   "alignN": "P5-N 몸통 축 캔버스 정렬 dx +20(가로 이동만 · 손실 WebP q90 · poseDX 0)"
   },
   "assets/hero/st05_shinsunggyeom_fight.webp": {
    "size": "512x512",
@@ -12835,14 +12851,14 @@
     "atk5_fin": -46,
     "air_atk": -44,
     "ult_cast": -31,
-    "run": 7,
-    "run2": -6,
-    "run3": 2,
-    "run4": -4,
-    "run5": 8,
-    "run6": 8,
-    "run7": -6,
-    "run8": -8
+    "run": 0,
+    "run2": 0,
+    "run3": 0,
+    "run4": 0,
+    "run5": 0,
+    "run6": 0,
+    "run7": 0,
+    "run8": 0
    },
    "st05_hero": {
     "atk_prep": 12,
@@ -13799,6 +13815,50 @@
     "tool": "tools/r41/build_sfx41.py",
     "table": "assets/sfx/sfx_manifest.json"
    }
+  },
+  "p5n": {
+   "align": "R41-P5N-RunAlign-16",
+   "files": [
+    "assets/hero/st04_hero_run.webp",
+    "assets/hero/st04_hero_run2.webp",
+    "assets/hero/st04_hero_run3.webp",
+    "assets/hero/st04_hero_run4.webp",
+    "assets/hero/st04_hero_run5.webp",
+    "assets/hero/st04_hero_run6.webp",
+    "assets/hero/st04_hero_run7.webp",
+    "assets/hero/st04_hero_run8.webp",
+    "assets/hero/st05_hero_run.webp",
+    "assets/hero/st05_hero_run2.webp",
+    "assets/hero/st05_hero_run3.webp",
+    "assets/hero/st05_hero_run4.webp",
+    "assets/hero/st05_hero_run5.webp",
+    "assets/hero/st05_hero_run6.webp",
+    "assets/hero/st05_hero_run7.webp",
+    "assets/hero/st05_hero_run8.webp"
+   ],
+   "dx": {
+    "st04_hero": {
+     "run": 7,
+     "run2": -6,
+     "run3": 2,
+     "run4": -4,
+     "run5": 8,
+     "run6": 8,
+     "run7": -6,
+     "run8": -8
+    },
+    "st05_hero": {
+     "run": -4,
+     "run2": -6,
+     "run3": -22,
+     "run4": -8,
+     "run5": 16,
+     "run6": -3,
+     "run7": 5,
+     "run8": 20
+    }
+   },
+   "note": "대조영 · 왕건 달리기 8장 = 몸통 축을 캔버스 안에서 맞춤(poseDX 0 · 권율과 같은 원화 정렬)"
   }
  }
 }

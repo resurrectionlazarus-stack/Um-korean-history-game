@@ -39,8 +39,8 @@ const H = () => D.r41p5h();
 await sec("엔딩 구성", async () => {
   const h = H(), L = h.lib, Tr = h.trib, sum = (a) => a.reduce((s, x) => s + x.d, 0);
   NUM.end = { lib: L.map((s) => s.d), trib: Tr.map((s) => s.d), libMs: sum(L), tribMs: sum(Tr), secs: h.secs, xf: h.xf, holdMs: h.holdMs, arts: L.concat(Tr).map((s) => (s.art || "").split("/").pop()), warm: h.warm.map((p) => p.split("/").pop()), gone: h.gone };
-  ck("[P5-H] 엔딩 = 4.0 · 4.0 · 4.5 · 6.5초(와이프 · 마지막은 먹빛으로 닫지 않고 감사로 이어짐) · 전부 Ken Burns 그리기(paint41)", L.length === 6 && L.every((s) => s.paint) && NUM.end.lib.join() === "4000,4000,4500,6500,2900,2900" && L[3].wipe && !L[3].carry && !L[3].cap && L[5].carry, /* [P5-M] 와이프 뒤 2026 반도체 · K-팝 2.9초씩 — 감사로 이어지는 샷 = K-팝 */ NUM.end);
-  ck("[P5-K] 감사 = 4.5 · 5.0 · 5.5 · 8.5 · 12초 · 첫 샷은 엔딩 마지막 장면 위로 크로스페이드(xin) · 둘째 = 남산 뒷모습 야경 · 셋째 = 수묵 백범 단독 풀프레임 · 넷째 = 다음 세대를 향한 다짐(2026 수호자들) · 다섯째 = 태극(2026) · 총 54.5초", Tr.length === 5 && Tr.every((s) => s.paint) && NUM.end.trib.join() === "4500,5000,5500,8500,12000" && Tr[0].xin && !Tr[1].kimgu && /end_seoul_night/.test(Tr[1].art || "") && Tr[2].kimgu && /end_kimgu_smile/.test(Tr[2].art || "") && /end_guardians_2026/.test(Tr[3].art || "") && Tr[3].cap === "이제, 우리의 차례입니다." && /end_taegeuk_2026/.test(Tr[4].art || "") && h.secs === 60.3, NUM.end); /* [P5-M] 엔딩 +5.8초 = 60.3 */
+  ck("[P5-H] 엔딩 = 4.0 · 4.0 · 4.5 · 6.5초(와이프 · 마지막은 먹빛으로 닫지 않고 감사로 이어짐) · 전부 Ken Burns 그리기(paint41)", L.length === 6 && L.every((s) => s.paint) && NUM.end.lib.join() === "4280,4280,4669,7004,3113,3113" /* [P5-N] ×1.08 박 정렬 */ && L[3].wipe && !L[3].carry && !L[3].cap && L[5].carry, /* [P5-M] 와이프 뒤 2026 반도체 · K-팝 2.9초씩 — 감사로 이어지는 샷 = K-팝 */ NUM.end);
+  ck("[P5-K] 감사 = 4.5 · 5.0 · 5.5 · 8.5 · 12초 · 첫 샷은 엔딩 마지막 장면 위로 크로스페이드(xin) · 둘째 = 남산 뒷모습 야경 · 셋째 = 수묵 백범 단독 풀프레임 · 넷째 = 다음 세대를 향한 다짐(2026 수호자들) · 다섯째 = 태극(2026) · 총 54.5초", Tr.length === 5 && Tr.every((s) => s.paint) && NUM.end.trib.join() === "4669,5447,5837,9339,12840" /* [P5-N] ×1.08 박 정렬 */ && Tr[0].xin && !Tr[1].kimgu && /end_seoul_night/.test(Tr[1].art || "") && Tr[2].kimgu && /end_kimgu_smile/.test(Tr[2].art || "") && /end_guardians_2026/.test(Tr[3].art || "") && Tr[3].cap === "이제, 우리의 차례입니다." && /end_taegeuk_2026/.test(Tr[4].art || "") && h.secs === 64.6, NUM.end); /* [P5-N] 64.6 */ /* [P5-M] 엔딩 +5.8초 = 60.3 */
   ck("[P5-H] 크로스페이드 0.8초 · 감사 첫 3초 건너뛰기 잠금(3000ms) 유지", h.xf === 0.8 && h.holdMs === 3000, { xf: h.xf, holdMs: h.holdMs });
   const want = ["r41_end_joseon_guardians.webp", "r41_end_martyrs_gaze.webp", "r41_end_martyr_smile.webp", "r41_end_ruins_1950.webp", "r41_end_seoul_day.webp", "r41_end_korea_port.webp", "r41_end_seoul_night.webp", "r41_end_kimgu_smile.webp", "r41_tribute_taegeuk.webp"];
   ck("[P5-H] 새 엔딩 원화 8장(+ 태극기)을 r41WarmStage(10)이 미리 받는 목록에 · 샷 원화 연결", want.every((w) => NUM.end.warm.includes(w)) && NUM.end.arts.join() === "r41_end_joseon_guardians.webp,r41_end_martyrs_gaze.webp,r41_end_martyr_smile.webp,r41_end_ruins_1950.webp,r41_end_semicon_2026.webp,r41_end_kpop_2026.webp,r41_end_korea_port.webp,r41_end_seoul_night.webp,r41_end_kimgu_smile.webp,r41_end_guardians_2026.webp,r41_end_taegeuk_2026.webp", NUM.end);
@@ -65,9 +65,9 @@ await sec("엔딩 재생", async () => {
   D.r41gCineAt(2, 1.5); await T.sleep(400);
   const typeA = H().stat.type;
   // 와이프: 1.0초에서 시작해 실시간으로 4.6초 흘려 연도 6단을 모두 본다
-  D.r41gCineAt(3, 1.0); await T.sleep(4300);
+  D.r41gCineAt(3, 1.08); await T.sleep(4650); // [P5-N] 엔딩 ×1.08
   const hw = H().stat;
-  D.r41gCineAt(3, 5.6); await T.sleep(300);
+  D.r41gCineAt(3, 6.05); await T.sleep(300);
   const hw2 = H().stat;
   // 감사: 엔딩 마지막 장면 위로 크로스페이드 → 남산 야경 → 백범 풀프레임 → 태극기
   D.r40cine("tribute");

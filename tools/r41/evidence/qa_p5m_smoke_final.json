@@ -37,32 +37,20 @@
      },
      "live": {
       "guard": {
-       "to": "armorHit1",
-       "vs": [
-        "armorHit1",
-        "armorHit2"
-       ],
-       "v": 0.85,
+       "to": "thudHit1",
+       "v": 0.2631578947368421,
        "r": 1,
-       "gap": 60,
-       "soft": [
-        280,
-        0.5
-       ]
+       "fr": 0.92,
+       "lp": 450,
+       "gap": 220
       },
       "guardShield": {
-       "to": "armorHit1",
-       "vs": [
-        "armorHit1",
-        "armorHit2"
-       ],
-       "v": 0.78,
+       "to": "thudHit1",
+       "v": 0.2631578947368421,
        "r": 1,
-       "gap": 60,
-       "soft": [
-        280,
-        0.5
-       ]
+       "fr": 0.88,
+       "lp": 450,
+       "gap": 220
       },
       "breath": {
        "to": "combo5Burst1",
@@ -107,10 +95,10 @@
     "name": "[P5-M] ending: wipe(1950 -> 2026) -> semicon 2.9 s -> kpop 2.9 s (carry to tribute) · total 60.3 s · tribute unchanged",
     "ok": true,
     "detail": {
-     "secs": 60.3,
+     "secs": 64.6,
      "lib": [
       {
-       "d": 4000,
+       "d": 4280,
        "art": "assets/cine/r41_end_joseon_guardians.webp",
        "cap": "수백 년의 어둠 앞에서도, 흔들리지 않은 눈빛.",
        "carry": false,
@@ -118,7 +106,7 @@
        "m": null
       },
       {
-       "d": 4000,
+       "d": 4280,
        "art": "assets/cine/r41_end_martyrs_gaze.webp",
        "cap": "이름과 청춘을 다 바쳐 버텨 낸 밤.",
        "carry": false,
@@ -126,7 +114,7 @@
        "m": null
       },
       {
-       "d": 4500,
+       "d": 4669,
        "art": "assets/cine/r41_end_martyr_smile.webp",
        "cap": "그날, 당신들이 끝내 보지 못한 내일을—",
        "carry": false,
@@ -134,7 +122,7 @@
        "m": null
       },
       {
-       "d": 6500,
+       "d": 7004,
        "art": "assets/cine/r41_end_ruins_1950.webp",
        "cap": "",
        "carry": false,
@@ -142,7 +130,7 @@
        "m": null
       },
       {
-       "d": 2900,
+       "d": 3113,
        "art": "assets/cine/r41_end_semicon_2026.webp",
        "cap": "폐허 위에 세운 기술 — 무역 1조 달러, 세계를 움직이는 K-반도체.",
        "carry": false,
@@ -150,7 +138,7 @@
        "m": "semicon"
       },
       {
-       "d": 2900,
+       "d": 3113,
        "art": "assets/cine/r41_end_kpop_2026.webp",
        "cap": "우리의 노래가 세계의 함성이 되어 울려 퍼진다.",
        "carry": true,
@@ -159,11 +147,11 @@
       }
      ],
      "trib": [
-      4500,
-      5000,
-      5500,
-      8500,
-      12000
+      4669,
+      5447,
+      5837,
+      9339,
+      12840
      ]
     }
    },
@@ -212,7 +200,7 @@
       "cycle": 32,
       "half": 16,
       "stance": 4,
-      "amp": 9,
+      "amp": 1,
       "t": [
        0,
        4,
@@ -235,14 +223,14 @@
       ]
      },
      "pdx": {
-      "run": -4,
-      "run2": -6,
-      "run3": -22,
-      "run4": -8,
-      "run5": 16,
-      "run6": -3,
-      "run7": 5,
-      "run8": 20
+      "run": 0,
+      "run2": 0,
+      "run3": 0,
+      "run4": 0,
+      "run5": 0,
+      "run6": 0,
+      "run7": 0,
+      "run8": 0
      }
     }
    },
@@ -251,10 +239,9 @@
     "ok": true,
     "detail": {
      "d": {
-      "armorHit2": 2,
-      "armorHit1": 1,
-      "guardDeflect1": 1,
-      "guardDeflect2": 1,
+      "thudHit1": 2,
+      "thudHit2": 1,
+      "thudHeavy": 3,
       "combo5Burst1": 1,
       "combo5Burst2": 1,
       "relicManifest": 1,
@@ -262,55 +249,47 @@
       "swordWave2": 1,
       "culturePulse": 1,
       "fireShard": 1,
-      "sealShield1": 1,
-      "sealShield2": 1,
       "generalBand": 1,
-      "gatlingBurst1": 1,
       "gatlingBurst2": 1,
+      "gatlingBurst1": 1,
       "civilianPanic2": 1,
       "portalOpen1": 1,
       "portalOpen2": 1
      },
      "ready": [
-      "guardDeflect1",
       "armorHit2",
-      "armorHit1",
       "guardDeflect2",
-      "swordWave2",
+      "guardDeflect1",
+      "armorHit1",
       "combo5Burst1",
       "swordWave1",
-      "culturePulse",
-      "combo5Burst2",
-      "relicManifest",
+      "swordWave2",
       "fireShard",
-      "sealShield2",
+      "combo5Burst2",
       "sealShield1",
-      "gatlingBurst2",
+      "relicManifest",
       "gatlingBurst1",
+      "culturePulse",
+      "sealShield2",
+      "civilianPanic2",
       "generalBand",
+      "gatlingBurst2",
       "portalOpen2",
       "portalOpen1",
-      "civilianPanic2",
       "civilianPanic1"
      ],
      "loaded": 63,
      "failed": 0,
      "pick": {
-      "armorHit2": 2,
-      "armorHit1": 1,
-      "guardDeflect1": 1,
-      "guardDeflect2": 1,
       "combo5Burst1": 1,
       "combo5Burst2": 1,
       "swordWave1": 1,
       "swordWave2": 1,
-      "sealShield1": 1,
-      "sealShield2": 1,
-      "gatlingBurst1": 1,
       "gatlingBurst2": 1,
+      "gatlingBurst1": 1,
       "civilianPanic2": 1
      },
-     "soft": 3,
+     "soft": 1,
      "miss": 0
     }
    },
@@ -319,10 +298,9 @@
     "ok": true,
     "detail": {
      "d": {
-      "armorHit2": 2,
-      "armorHit1": 1,
-      "guardDeflect1": 1,
-      "guardDeflect2": 1,
+      "thudHit1": 2,
+      "thudHit2": 1,
+      "thudHeavy": 3,
       "combo5Burst1": 1,
       "combo5Burst2": 1,
       "relicManifest": 1,
@@ -330,55 +308,47 @@
       "swordWave2": 1,
       "culturePulse": 1,
       "fireShard": 1,
-      "sealShield1": 1,
-      "sealShield2": 1,
       "generalBand": 1,
-      "gatlingBurst1": 1,
       "gatlingBurst2": 1,
+      "gatlingBurst1": 1,
       "civilianPanic2": 1,
       "portalOpen1": 1,
       "portalOpen2": 1
      },
      "ready": [
-      "guardDeflect1",
       "armorHit2",
-      "armorHit1",
       "guardDeflect2",
-      "swordWave2",
+      "guardDeflect1",
+      "armorHit1",
       "combo5Burst1",
       "swordWave1",
-      "culturePulse",
-      "combo5Burst2",
-      "relicManifest",
+      "swordWave2",
       "fireShard",
-      "sealShield2",
+      "combo5Burst2",
       "sealShield1",
-      "gatlingBurst2",
+      "relicManifest",
       "gatlingBurst1",
+      "culturePulse",
+      "sealShield2",
+      "civilianPanic2",
       "generalBand",
+      "gatlingBurst2",
       "portalOpen2",
       "portalOpen1",
-      "civilianPanic2",
       "civilianPanic1"
      ],
      "loaded": 63,
      "failed": 0,
      "pick": {
-      "armorHit2": 2,
-      "armorHit1": 1,
-      "guardDeflect1": 1,
-      "guardDeflect2": 1,
       "combo5Burst1": 1,
       "combo5Burst2": 1,
       "swordWave1": 1,
       "swordWave2": 1,
-      "sealShield1": 1,
-      "sealShield2": 1,
-      "gatlingBurst1": 1,
       "gatlingBurst2": 1,
+      "gatlingBurst1": 1,
       "civilianPanic2": 1
      },
-     "soft": 3,
+     "soft": 1,
      "miss": 0
     }
    },
@@ -400,10 +370,10 @@
       "fire": 0
      },
      "s1": {
-      "aim": 42,
+      "aim": 51,
       "draw1": 18,
       "draw2": 21,
-      "draw3": 182,
+      "draw3": 187,
       "fire": 83
      },
      "b0": {
@@ -428,9 +398,9 @@
       "miss": 0
      },
      "buf": [
+      "draw",
       "fly",
-      "shoot",
-      "draw"
+      "shoot"
      ],
      "arrow": {
       "sprite": 83,
@@ -462,10 +432,10 @@
       "fire": 0
      },
      "s1": {
-      "aim": 42,
+      "aim": 51,
       "draw1": 18,
       "draw2": 21,
-      "draw3": 182,
+      "draw3": 187,
       "fire": 83
      },
      "b0": {
@@ -490,9 +460,9 @@
       "miss": 0
      },
      "buf": [
+      "draw",
       "fly",
-      "shoot",
-      "draw"
+      "shoot"
      ],
      "arrow": {
       "sprite": 83,
@@ -524,10 +494,10 @@
       "fire": 0
      },
      "s1": {
-      "aim": 42,
+      "aim": 51,
       "draw1": 18,
       "draw2": 21,
-      "draw3": 182,
+      "draw3": 187,
       "fire": 83
      },
      "b0": {
@@ -552,9 +522,9 @@
       "miss": 0
      },
      "buf": [
+      "draw",
       "fly",
-      "shoot",
-      "draw"
+      "shoot"
      ],
      "arrow": {
       "sprite": 83,
@@ -592,19 +562,18 @@
       }
      ],
      "stat": {
-      "burst": 15,
-      "hold": 214
+      "burst": 9,
+      "hold": 110
      },
      "m0": {
       "burst": 0,
       "hold": 0
      },
      "sent": {
-      "whooshBlade": 52,
-      "armorHit2": 2,
-      "armorHit1": 1,
-      "guardDeflect1": 1,
-      "guardDeflect2": 1,
+      "whooshBlade": 47,
+      "thudHit1": 2,
+      "thudHit2": 11,
+      "thudHeavy": 9,
       "combo5Burst1": 1,
       "combo5Burst2": 1,
       "relicManifest": 1,
@@ -612,17 +581,13 @@
       "swordWave2": 1,
       "culturePulse": 1,
       "fireShard": 1,
-      "sealShield1": 1,
-      "sealShield2": 1,
       "generalBand": 1,
-      "gatlingBurst1": 4,
-      "gatlingBurst2": 3,
+      "gatlingBurst2": 5,
+      "gatlingBurst1": 5,
       "civilianPanic2": 1,
       "portalOpen1": 1,
       "portalOpen2": 1,
-      "thudHeavy": 7,
-      "civilianPanic1": 1,
-      "thudHit2": 11
+      "civilianPanic1": 1
      }
     }
    },
@@ -650,19 +615,18 @@
       }
      ],
      "stat": {
-      "burst": 15,
-      "hold": 214
+      "burst": 9,
+      "hold": 110
      },
      "m0": {
       "burst": 0,
       "hold": 0
      },
      "sent": {
-      "whooshBlade": 52,
-      "armorHit2": 2,
-      "armorHit1": 1,
-      "guardDeflect1": 1,
-      "guardDeflect2": 1,
+      "whooshBlade": 47,
+      "thudHit1": 2,
+      "thudHit2": 11,
+      "thudHeavy": 9,
       "combo5Burst1": 1,
       "combo5Burst2": 1,
       "relicManifest": 1,
@@ -670,17 +634,13 @@
       "swordWave2": 1,
       "culturePulse": 1,
       "fireShard": 1,
-      "sealShield1": 1,
-      "sealShield2": 1,
       "generalBand": 1,
-      "gatlingBurst1": 4,
-      "gatlingBurst2": 3,
+      "gatlingBurst2": 5,
+      "gatlingBurst1": 5,
       "civilianPanic2": 1,
       "portalOpen1": 1,
       "portalOpen2": 1,
-      "thudHeavy": 7,
-      "civilianPanic1": 1,
-      "thudHit2": 11
+      "civilianPanic1": 1
      }
     }
    },
@@ -707,11 +667,10 @@
       "bg": 0
      },
      "sent": {
-      "whooshBlade": 303,
-      "armorHit2": 3,
-      "armorHit1": 2,
-      "guardDeflect1": 1,
-      "guardDeflect2": 1,
+      "whooshBlade": 308,
+      "thudHit1": 3,
+      "thudHit2": 22,
+      "thudHeavy": 11,
       "combo5Burst1": 1,
       "combo5Burst2": 1,
       "relicManifest": 1,
@@ -719,17 +678,13 @@
       "swordWave2": 1,
       "culturePulse": 1,
       "fireShard": 1,
-      "sealShield1": 1,
-      "sealShield2": 1,
       "generalBand": 1,
-      "gatlingBurst1": 4,
-      "gatlingBurst2": 3,
+      "gatlingBurst2": 5,
+      "gatlingBurst1": 5,
       "civilianPanic2": 2,
       "portalOpen1": 1,
       "portalOpen2": 1,
-      "thudHeavy": 9,
-      "civilianPanic1": 2,
-      "thudHit2": 25
+      "civilianPanic1": 2
      }
     }
    },
@@ -758,15 +713,15 @@
     "detail": {
      "u0": {
       "seal": 0,
-      "band": 170
+      "band": 226
      },
      "u1": {
-      "seal": 13,
-      "band": 198
+      "seal": 14,
+      "band": 255
      },
      "u2": {
-      "seal": 13,
-      "band": 203
+      "seal": 16,
+      "band": 262
      },
      "img": [
       "r41_seal_in.webp:ready",
@@ -792,15 +747,15 @@
     "detail": {
      "u0": {
       "seal": 0,
-      "band": 170
+      "band": 226
      },
      "u1": {
-      "seal": 13,
-      "band": 198
+      "seal": 14,
+      "band": 255
      },
      "u2": {
-      "seal": 13,
-      "band": 203
+      "seal": 16,
+      "band": 262
      },
      "img": [
       "r41_seal_in.webp:ready",
@@ -863,17 +818,17 @@
       "kpop": 0
      },
      "e1": {
-      "semicon": 37,
+      "semicon": 39,
       "kpop": 0
      },
      "e2": {
-      "semicon": 37,
+      "semicon": 39,
       "kpop": 39
      },
-     "mark": 90,
-     "type": 76,
+     "mark": 93,
+     "type": 78,
      "seen": {
-      "l4": 37,
+      "l4": 39,
       "l5": 39
      }
     }
@@ -881,10 +836,10 @@
   ],
   "num": {
    "static": {
-    "secs": 60.3,
+    "secs": 64.6,
     "lib": [
      {
-      "d": 4000,
+      "d": 4280,
       "art": "assets/cine/r41_end_joseon_guardians.webp",
       "cap": "수백 년의 어둠 앞에서도, 흔들리지 않은 눈빛.",
       "carry": false,
@@ -892,7 +847,7 @@
       "m": null
      },
      {
-      "d": 4000,
+      "d": 4280,
       "art": "assets/cine/r41_end_martyrs_gaze.webp",
       "cap": "이름과 청춘을 다 바쳐 버텨 낸 밤.",
       "carry": false,
@@ -900,7 +855,7 @@
       "m": null
      },
      {
-      "d": 4500,
+      "d": 4669,
       "art": "assets/cine/r41_end_martyr_smile.webp",
       "cap": "그날, 당신들이 끝내 보지 못한 내일을—",
       "carry": false,
@@ -908,7 +863,7 @@
       "m": null
      },
      {
-      "d": 6500,
+      "d": 7004,
       "art": "assets/cine/r41_end_ruins_1950.webp",
       "cap": "",
       "carry": false,
@@ -916,7 +871,7 @@
       "m": null
      },
      {
-      "d": 2900,
+      "d": 3113,
       "art": "assets/cine/r41_end_semicon_2026.webp",
       "cap": "폐허 위에 세운 기술 — 무역 1조 달러, 세계를 움직이는 K-반도체.",
       "carry": false,
@@ -924,7 +879,7 @@
       "m": "semicon"
      },
      {
-      "d": 2900,
+      "d": 3113,
       "art": "assets/cine/r41_end_kpop_2026.webp",
       "cap": "우리의 노래가 세계의 함성이 되어 울려 퍼진다.",
       "carry": true,
@@ -933,11 +888,11 @@
      }
     ],
     "trib": [
-     4500,
-     5000,
-     5500,
-     8500,
-     12000
+     4669,
+     5447,
+     5837,
+     9339,
+     12840
     ],
     "songFc": {
      "idle": 228,
@@ -948,7 +903,7 @@
      "cycle": 32,
      "half": 16,
      "stance": 4,
-     "amp": 9,
+     "amp": 1,
      "t": [
       0,
       4,
@@ -971,14 +926,14 @@
      ]
     },
     "pdx": {
-     "run": -4,
-     "run2": -6,
-     "run3": -22,
-     "run4": -8,
-     "run5": 16,
-     "run6": -3,
-     "run7": 5,
-     "run8": 20
+     "run": 0,
+     "run2": 0,
+     "run3": 0,
+     "run4": 0,
+     "run5": 0,
+     "run6": 0,
+     "run7": 0,
+     "run8": 0
     },
     "bow": {
      "draw": "assets/sfx/sfx_bow_draw_taut.mp3",
@@ -987,32 +942,20 @@
     },
     "live": {
      "guard": {
-      "to": "armorHit1",
-      "vs": [
-       "armorHit1",
-       "armorHit2"
-      ],
-      "v": 0.85,
+      "to": "thudHit1",
+      "v": 0.2631578947368421,
       "r": 1,
-      "gap": 60,
-      "soft": [
-       280,
-       0.5
-      ]
+      "fr": 0.92,
+      "lp": 450,
+      "gap": 220
      },
      "guardShield": {
-      "to": "armorHit1",
-      "vs": [
-       "armorHit1",
-       "armorHit2"
-      ],
-      "v": 0.78,
+      "to": "thudHit1",
+      "v": 0.2631578947368421,
       "r": 1,
-      "gap": 60,
-      "soft": [
-       280,
-       0.5
-      ]
+      "fr": 0.88,
+      "lp": 450,
+      "gap": 220
      },
      "breath": {
       "to": "combo5Burst1",
@@ -1049,10 +992,9 @@
    },
    "rec": {
     "d": {
-     "armorHit2": 2,
-     "armorHit1": 1,
-     "guardDeflect1": 1,
-     "guardDeflect2": 1,
+     "thudHit1": 2,
+     "thudHit2": 1,
+     "thudHeavy": 3,
      "combo5Burst1": 1,
      "combo5Burst2": 1,
      "relicManifest": 1,
@@ -1060,55 +1002,47 @@
      "swordWave2": 1,
      "culturePulse": 1,
      "fireShard": 1,
-     "sealShield1": 1,
-     "sealShield2": 1,
      "generalBand": 1,
-     "gatlingBurst1": 1,
      "gatlingBurst2": 1,
+     "gatlingBurst1": 1,
      "civilianPanic2": 1,
      "portalOpen1": 1,
      "portalOpen2": 1
     },
     "ready": [
-     "guardDeflect1",
      "armorHit2",
-     "armorHit1",
      "guardDeflect2",
-     "swordWave2",
+     "guardDeflect1",
+     "armorHit1",
      "combo5Burst1",
      "swordWave1",
-     "culturePulse",
-     "combo5Burst2",
-     "relicManifest",
+     "swordWave2",
      "fireShard",
-     "sealShield2",
+     "combo5Burst2",
      "sealShield1",
-     "gatlingBurst2",
+     "relicManifest",
      "gatlingBurst1",
+     "culturePulse",
+     "sealShield2",
+     "civilianPanic2",
      "generalBand",
+     "gatlingBurst2",
      "portalOpen2",
      "portalOpen1",
-     "civilianPanic2",
      "civilianPanic1"
     ],
     "loaded": 63,
     "failed": 0,
     "pick": {
-     "armorHit2": 2,
-     "armorHit1": 1,
-     "guardDeflect1": 1,
-     "guardDeflect2": 1,
      "combo5Burst1": 1,
      "combo5Burst2": 1,
      "swordWave1": 1,
      "swordWave2": 1,
-     "sealShield1": 1,
-     "sealShield2": 1,
-     "gatlingBurst1": 1,
      "gatlingBurst2": 1,
+     "gatlingBurst1": 1,
      "civilianPanic2": 1
     },
-    "soft": 3,
+    "soft": 1,
     "miss": 0
    },
    "snipe": {
@@ -1126,10 +1060,10 @@
      "fire": 0
     },
     "s1": {
-     "aim": 42,
+     "aim": 51,
      "draw1": 18,
      "draw2": 21,
-     "draw3": 182,
+     "draw3": 187,
      "fire": 83
     },
     "b0": {
@@ -1154,9 +1088,9 @@
      "miss": 0
     },
     "buf": [
+     "draw",
      "fly",
-     "shoot",
-     "draw"
+     "shoot"
     ],
     "arrow": {
      "sprite": 83,
@@ -1190,19 +1124,18 @@
      }
     ],
     "stat": {
-     "burst": 15,
-     "hold": 214
+     "burst": 9,
+     "hold": 110
     },
     "m0": {
      "burst": 0,
      "hold": 0
     },
     "sent": {
-     "whooshBlade": 52,
-     "armorHit2": 2,
-     "armorHit1": 1,
-     "guardDeflect1": 1,
-     "guardDeflect2": 1,
+     "whooshBlade": 47,
+     "thudHit1": 2,
+     "thudHit2": 11,
+     "thudHeavy": 9,
      "combo5Burst1": 1,
      "combo5Burst2": 1,
      "relicManifest": 1,
@@ -1210,17 +1143,13 @@
      "swordWave2": 1,
      "culturePulse": 1,
      "fireShard": 1,
-     "sealShield1": 1,
-     "sealShield2": 1,
      "generalBand": 1,
-     "gatlingBurst1": 4,
-     "gatlingBurst2": 3,
+     "gatlingBurst2": 5,
+     "gatlingBurst1": 5,
      "civilianPanic2": 1,
      "portalOpen1": 1,
      "portalOpen2": 1,
-     "thudHeavy": 7,
-     "civilianPanic1": 1,
-     "thudHit2": 11
+     "civilianPanic1": 1
     }
    },
    "panic": {
@@ -1243,11 +1172,10 @@
      "bg": 0
     },
     "sent": {
-     "whooshBlade": 303,
-     "armorHit2": 3,
-     "armorHit1": 2,
-     "guardDeflect1": 1,
-     "guardDeflect2": 1,
+     "whooshBlade": 308,
+     "thudHit1": 3,
+     "thudHit2": 22,
+     "thudHeavy": 11,
      "combo5Burst1": 1,
      "combo5Burst2": 1,
      "relicManifest": 1,
@@ -1255,17 +1183,13 @@
      "swordWave2": 1,
      "culturePulse": 1,
      "fireShard": 1,
-     "sealShield1": 1,
-     "sealShield2": 1,
      "generalBand": 1,
-     "gatlingBurst1": 4,
-     "gatlingBurst2": 3,
+     "gatlingBurst2": 5,
+     "gatlingBurst1": 5,
      "civilianPanic2": 2,
      "portalOpen1": 1,
      "portalOpen2": 1,
-     "thudHeavy": 9,
-     "civilianPanic1": 2,
-     "thudHit2": 25
+     "civilianPanic1": 2
     }
    },
    "portal": {
@@ -1286,15 +1210,15 @@
    "ui": {
     "u0": {
      "seal": 0,
-     "band": 170
+     "band": 226
     },
     "u1": {
-     "seal": 13,
-     "band": 198
+     "seal": 14,
+     "band": 255
     },
     "u2": {
-     "seal": 13,
-     "band": 203
+     "seal": 16,
+     "band": 262
     },
     "img": [
      "r41_seal_in.webp:ready",
@@ -1334,17 +1258,17 @@
      "kpop": 0
     },
     "e1": {
-     "semicon": 37,
+     "semicon": 39,
      "kpop": 0
     },
     "e2": {
-     "semicon": 37,
+     "semicon": 39,
      "kpop": 39
     },
-    "mark": 90,
-    "type": 76,
+    "mark": 93,
+    "type": 78,
     "seen": {
-     "l4": 37,
+     "l4": 39,
      "l5": 39
     }
    }
@@ -1355,6 +1279,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 992,
- "sec": 161.5
+ "responses": 993,
+ "sec": 180.2
 }

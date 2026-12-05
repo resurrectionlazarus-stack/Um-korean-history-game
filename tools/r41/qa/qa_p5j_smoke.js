@@ -115,7 +115,7 @@ await sec("500 K.O.", async () => {
 // ── ⑥ 엔딩 +10초 · 밸런스 · 대조영
 await sec("엔딩 · 밸런스 · 대조영", async () => {
   const e = J().end;
-  ck("[P5-K] 엔딩 54.5초: 감사 4.5 · 5.0 · 5.5 · 8.5(다짐 2026) · 12(태극 2026)", e.secs === 60.3 /* [P5-M] 엔딩 +5.8초 */ && e.trib.join() === "4500,5000,5500,8500,12000", e);
+  ck("[P5-K] 엔딩 54.5초: 감사 4.5 · 5.0 · 5.5 · 8.5(다짐 2026) · 12(태극 2026)", e.secs === 64.6 /* [P5-N] 엔딩 ×1.08 */ && e.trib.join() === "4669,5447,5837,9339,12840" /* [P5-N] ×1.08 박 정렬 */, e);
   await Q.stage(7); T.safe(true, true); await T.ticks(10);
   const g = G(), st = g.stats;
   st.level = 4; st.exp = 0; const b0 = J().bal; D.r41kills(6); const b1 = J().bal;
@@ -130,7 +130,7 @@ await sec("엔딩 · 밸런스 · 대조영", async () => {
   ck("ST.7 임진왜란 아이템 드랍 ×0.70(난수 0.3: ST.4 = 20/20 · ST.7 = 0/20 · 난수 0.1: ST.7 = 20/20) · 상자 / 중간보스 드랍도 70%", o4 === 20 && o7 === 0 && o7lo === 20, NUM.drop);
   ck("우금치 이동식 개틀링 최대 3대 · 등장 420 · 840 · 1260틱", B.mobileMax === 3 && B.mobileAt.join() === "420,840,1260", B);
   const run = D.r41p5k().run; // [P5-K] 실제로 쓰이는 값 = ACTOR_SPEC 위에 MANIFEST r41 poseDX
-  ck("[P5-K] 대조영(st04_hero) 달리기: 새 8장 정식 실측 poseDX(run 7 · run4 -4 · run8 -8) · 보폭 동기 amp 11 · 8장 사이클 32", run.pdx.run === 7 && run.pdx.run4 === -4 && run.pdx.run8 === -8 && run.sync && run.sync.amp === 5 && run.sync.cycle === 32, run); // [P5-L] amp 11 → 5
+  ck("[P5-K] 대조영(st04_hero) 달리기: 새 8장 정식 실측 poseDX(run 7 · run4 -4 · run8 -8) · 보폭 동기 amp 11 · 8장 사이클 32", ["run", "run4", "run8"].every((n) => run.pdx[n] === 0) /* [P5-N] poseDX 원화에 굽기 */ && run.sync && run.sync.amp <= 2 && run.sync.cycle === 32, run); // [P5-L] amp 11 → 5
 });
 
 X.auto = false;

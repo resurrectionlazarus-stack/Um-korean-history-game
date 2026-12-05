@@ -47,8 +47,13 @@ if ($p5) {
   if (Test-Path (Join-Path $repo "tools\r41\qa\qa_p5l_smoke.js")) { $jobs += @{ n = "qa_p5l_smoke"; a = @("--js", "tools/r41/qa/qa_p5l_smoke.js", "--size", "844x390", "--query", "&touch=1") } }
   # P5-M: 22 new recordings by role / Yi Seong-gye draw1-3 + arrow sprite / Ugeumchi gatling nest / ink UI / ending 2026 cuts 60.3 s / Song 228 / Wang Geon run
   if (Test-Path (Join-Path $repo "tools\r41\qa\qa_p5m_smoke.js")) { $jobs += @{ n = "qa_p5m_smoke"; a = @("--js", "tools/r41/qa/qa_p5m_smoke.js") } }
-  # P5-M: Wang Geon (ST.5) run sync - planted contact foot (run / run5) drift <= 8 px
-  if (Test-Path (Join-Path $repo "tools\r41\qa\qa_runsync.js")) { $jobs += @{ n = "qa_runsync_st05"; a = @("--js", "tools/r41/qa/qa_runsync.js", "--arg", "{\`"stage\`":5,\`"feet\`":{\`"run\`":406.5,\`"run5\`":380.5},\`"maxDrift\`":8}") } }
+  # P5-N: Dae Jo-yeong (ST.4) / Wang Geon (ST.5) run = Kwon Yul (ST.7) baseline - art re-centred (poseDX 0), body surge |dx| <= 2 px, 8 frames x ~4 ticks, same speed (Kwon Yul ST.7 measured: 7.2 px / tick, stepT 1.143 / tick)
+  if (Test-Path (Join-Path $repo "tools\r41\qa\qa_runsync.js")) {
+    $jobs += @{ n = "qa_runsync_st04"; a = @("--js", "tools/r41/qa/qa_runsync.js", "--arg", "{\`"stage\`":4,\`"feet\`":{},\`"maxDx\`":2,\`"pxPerTick\`":7.2}") }
+    $jobs += @{ n = "qa_runsync_st05"; a = @("--js", "tools/r41/qa/qa_runsync.js", "--arg", "{\`"stage\`":5,\`"feet\`":{\`"run\`":402.5,\`"run5\`":396.5},\`"maxDx\`":2,\`"pxPerTick\`":7.2}") }
+  }
+  # P5-N: final owner feedback close-out (iPhone landscape) - boss bar / head names / titles / run / Ugeumchi MG / Danbi portal / Seo Hui / no metallic guard / ending x1.08
+  if (Test-Path (Join-Path $repo "tools\r41\qa\qa_p5n_smoke.js")) { $jobs += @{ n = "qa_p5n_smoke"; a = @("--js", "tools/r41/qa/qa_p5n_smoke.js", "--size", "844x390", "--query", "&touch=1") } }
 }
 foreach ($k in @("a", "b", "c", "d", "e")) {
   $jobs += @{ n = "qa40_r41_$k"; a = @("--real", "--nostart", "--pre", "tools/r41/qa/qa40_r41.js", "--js", "tools/r41/qa/qa40_run.js", "--arg", "{\`"parts\`":\`"$k\`"}", "--profile", (Join-Path $tmp "qa40_$k")) }
