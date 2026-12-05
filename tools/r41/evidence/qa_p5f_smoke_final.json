@@ -3,7 +3,7 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": true,
- "browser": "Chrome/158.0.8127.89",
+ "browser": "Chrome/158.0.8127.108",
  "result": {
   "pass": 14,
   "total": 14,
@@ -16,13 +16,13 @@
      "asked": {
       "coin": 1,
       "levelup": 2,
-      "orb": 1
+      "orb": 2
      },
      "sent": {
       "whooshBlade": 1,
       "thudHeavy": 2
      },
-     "mute": 1
+     "mute": 2
     }
    },
    {
@@ -48,7 +48,7 @@
       "state": "ready",
       "loaded": 52,
       "by": {
-       "sfx_sword_slash": 8,
+       "sfx_sword_slash": 6,
        "sfx_sword_cut_hit": 5,
        "sfx_hero_effort_light": 1,
        "sfx_enemy_katana_hurt": 1
@@ -140,12 +140,12 @@
     "ok": true,
     "detail": {
      "maxHp": 3200,
-     "dmg30": 28622,
-     "x": 8.94,
+     "dmg30": 29637,
+     "x": 9.26,
      "at15": [
       {
        "sec": 15,
-       "dmg": 7257
+       "dmg": 6556
       }
      ],
      "hitsCounted": 37,
@@ -157,7 +157,7 @@
      "heal": 1,
      "maxAlive": 24,
      "maxAttacking": 11,
-     "avgAttacking": 8.53,
+     "avgAttacking": 8.47,
      "press": "동래성 수성 — 왜군의 총공세",
      "maxAtk": 11,
      "siegeT": 1814
@@ -168,12 +168,12 @@
     "ok": true,
     "detail": {
      "maxHp": 3200,
-     "dmg30": 28622,
-     "x": 8.94,
+     "dmg30": 29637,
+     "x": 9.26,
      "at15": [
       {
        "sec": 15,
-       "dmg": 7257
+       "dmg": 6556
       }
      ],
      "hitsCounted": 37,
@@ -185,7 +185,7 @@
      "heal": 1,
      "maxAlive": 24,
      "maxAttacking": 11,
-     "avgAttacking": 8.53,
+     "avgAttacking": 8.47,
      "press": "동래성 수성 — 왜군의 총공세",
      "maxAtk": 11,
      "siegeT": 1814
@@ -205,11 +205,19 @@
     "ok": true,
     "detail": [
      {
-      "id": "R41-OX-6-05-x",
+      "id": "R41-OX-R39-6-01-x",
       "stage41": 9
      },
      {
-      "id": "R41-OX-R39-6-01-x",
+      "id": "R41-OX-R39-6-04-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-R39-6-04-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-6-04-x",
       "stage41": 9
      },
      {
@@ -217,23 +225,15 @@
       "stage41": 9
      },
      {
-      "id": "R41-OX-6-05-o",
-      "stage41": 9
-     },
-     {
-      "id": "R41-OX-R39-6-01-x",
-      "stage41": 9
-     },
-     {
-      "id": "R41-OX-R39-6-03-o",
-      "stage41": 9
-     },
-     {
-      "id": "R41-OX-6-05-x",
+      "id": "R41-OX-R39-6-02-o",
       "stage41": 9
      },
      {
       "id": "R41-OX-R39-6-03-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-R39-6-04-x",
       "stage41": 9
      }
     ]
@@ -272,13 +272,13 @@
     "asked": {
      "coin": 1,
      "levelup": 2,
-     "orb": 1
+     "orb": 2
     },
     "sent": {
      "whooshBlade": 1,
      "thudHeavy": 2
     },
-    "mute": 1
+    "mute": 2
    },
    "rush2": {
     "before": {
@@ -299,7 +299,7 @@
      "state": "ready",
      "loaded": 52,
      "by": {
-      "sfx_sword_slash": 8,
+      "sfx_sword_slash": 6,
       "sfx_sword_cut_hit": 5,
       "sfx_hero_effort_light": 1,
       "sfx_enemy_katana_hurt": 1
@@ -336,12 +336,12 @@
    },
    "siege": {
     "maxHp": 3200,
-    "dmg30": 28622,
-    "x": 8.94,
+    "dmg30": 29637,
+    "x": 9.26,
     "at15": [
      {
       "sec": 15,
-      "dmg": 7257
+      "dmg": 6556
      }
     ],
     "hitsCounted": 37,
@@ -353,7 +353,7 @@
     "heal": 1,
     "maxAlive": 24,
     "maxAttacking": 11,
-    "avgAttacking": 8.53,
+    "avgAttacking": 8.47,
     "press": "동래성 수성 — 왜군의 총공세",
     "maxAtk": 11,
     "siegeT": 1814
@@ -361,11 +361,19 @@
    "quiz": {
     "ox": [
      {
-      "id": "R41-OX-6-05-x",
+      "id": "R41-OX-R39-6-01-x",
       "stage41": 9
      },
      {
-      "id": "R41-OX-R39-6-01-x",
+      "id": "R41-OX-R39-6-04-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-R39-6-04-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-6-04-x",
       "stage41": 9
      },
      {
@@ -373,23 +381,15 @@
       "stage41": 9
      },
      {
-      "id": "R41-OX-6-05-o",
-      "stage41": 9
-     },
-     {
-      "id": "R41-OX-R39-6-01-x",
-      "stage41": 9
-     },
-     {
-      "id": "R41-OX-R39-6-03-o",
-      "stage41": 9
-     },
-     {
-      "id": "R41-OX-6-05-x",
+      "id": "R41-OX-R39-6-02-o",
       "stage41": 9
      },
      {
       "id": "R41-OX-R39-6-03-x",
+      "stage41": 9
+     },
+     {
+      "id": "R41-OX-R39-6-04-x",
       "stage41": 9
      }
     ],
@@ -416,6 +416,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 844,
- "sec": 117.0
+ "responses": 845,
+ "sec": 69.6
 }

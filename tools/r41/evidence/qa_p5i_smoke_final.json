@@ -3,7 +3,7 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": true,
- "browser": "Chrome/158.0.8127.89",
+ "browser": "Chrome/158.0.8127.108",
  "result": {
   "checks": [
    {
@@ -18,15 +18,15 @@
      },
      "maxGhostAlpha": 0.645,
      "ghostSamples": 574,
-     "caseW": 16.2,
-     "caseH": 6.5,
+     "caseW": 4.1,
+     "caseH": 1.6,
      "caseDraw": 933,
-     "glint": 39,
+     "glint": 40,
      "casesAfter": 0
     }
    },
    {
-    "name": "황금 탄피 ×1.8(9 × 3.6 → 16.2 × 6.5) · 먹 외곽선 · 금빛 코어로 그려진다",
+    "name": "황금 탄피 [P5-L] 1/4(16.2 × 6.5 → 4.1 × 1.6) · 먹 외곽선 · 금빛 코어로 그려진다",
     "ok": true,
     "detail": {
      "alpha": {
@@ -37,10 +37,10 @@
      },
      "maxGhostAlpha": 0.645,
      "ghostSamples": 574,
-     "caseW": 16.2,
-     "caseH": 6.5,
+     "caseW": 4.1,
+     "caseH": 1.6,
      "caseDraw": 933,
-     "glint": 39,
+     "glint": 40,
      "casesAfter": 0
     }
    },
@@ -56,10 +56,10 @@
      },
      "maxGhostAlpha": 0.645,
      "ghostSamples": 574,
-     "caseW": 16.2,
-     "caseH": 6.5,
+     "caseW": 4.1,
+     "caseH": 1.6,
      "caseDraw": 933,
-     "glint": 39,
+     "glint": 40,
      "casesAfter": 0
     }
    },
@@ -103,7 +103,7 @@
      "floorPct": 22,
      "dmgK": 0.15000000000000002,
      "barrier": 1,
-     "hitDrop": 194
+     "hitDrop": 191
     }
    },
    {
@@ -116,7 +116,7 @@
      "floorPct": 22,
      "dmgK": 0.15000000000000002,
      "barrier": 1,
-     "hitDrop": 194
+     "hitDrop": 191
     }
    },
    {
@@ -124,19 +124,19 @@
     "ok": true,
     "detail": {
      "why": "hold",
-     "tick": 748,
+     "tick": 2715,
      "bt": 360,
-     "hp": 26.69
+     "hp": 26.68
     }
    },
    {
     "name": "단비: 김원봉 뒤 공중 · 황금 수묵 마법진 · 말풍선(\"더는 혼자 싸우게 두지 않아요! 시공의 문을 전부 열게요!\") · 짝꿍 단비는 그동안 숨김",
     "ok": true,
     "detail": {
-     "danbi": 497,
-     "circle": 485,
+     "danbi": 482,
+     "circle": 470,
      "bubble": 190,
-     "cp": 497
+     "cp": 482
     }
    },
    {
@@ -144,13 +144,13 @@
     "ok": true,
     "detail": {
      "strikes": [
-      "hunter:25.52",
-      "haemosu:24.35",
-      "yusin:23.18",
+      "hunter:25.51",
+      "haemosu:24.34",
+      "yusin:23.17",
       "joyeong:22.01",
       "wanggeon:20.84",
-      "cheok:19.68",
-      "gwonyul:18.51",
+      "cheok:19.67",
+      "gwonyul:18.5",
       "yangeo:17.34",
       "jeon:16.17",
       "hong:15"
@@ -166,66 +166,66 @@
       40,
       44
      ],
-     "total": 469,
-     "end": 513,
+     "total": 454,
+     "end": 478,
      "minPct": 15,
      "pcts": [
-      25.52,
-      24.35,
-      23.18,
+      25.51,
+      24.34,
+      23.17,
       22.01,
       20.84,
-      19.68,
-      18.51,
+      19.67,
+      18.5,
       17.34,
       16.17,
       15
      ],
-     "protTicks": 470,
+     "protTicks": 455,
      "guardBlock": 0,
      "teleMax": 0,
      "hero": {
-      "hunter": 71,
-      "haemosu": 71,
-      "yusin": 68,
-      "joyeong": 71,
-      "wanggeon": 71,
-      "cheok": 68,
-      "gwonyul": 71,
-      "yangeo": 142,
-      "jeon": 68,
+      "hunter": 86,
+      "haemosu": 86,
+      "yusin": 86,
+      "joyeong": 86,
+      "wanggeon": 86,
+      "cheok": 86,
+      "gwonyul": 86,
+      "yangeo": 172,
+      "jeon": 86,
       "hong": 22
      },
      "wpn": {
-      "hunter": 71,
-      "haemosu": 71,
-      "yang": 71,
-      "eo": 71,
+      "hunter": 86,
+      "haemosu": 86,
+      "yang": 86,
+      "eo": 86,
       "hong": 22
      },
      "fx": {
-      "hunter": 50,
-      "haemosu": 50,
-      "yusin": 50,
-      "joyeong": 50,
-      "wanggeon": 50,
-      "cheok": 50,
-      "gwonyul": 50,
-      "yangeo": 50,
-      "jeon": 50,
-      "hong": 8
+      "hunter": 31,
+      "haemosu": 31,
+      "yusin": 31,
+      "joyeong": 31,
+      "wanggeon": 31,
+      "cheok": 31,
+      "gwonyul": 31,
+      "yangeo": 31,
+      "jeon": 31,
+      "hong": 4
      },
-     "portal": 1023,
-     "danbi": 497,
-     "circle": 485,
+     "portal": 549,
+     "danbi": 482,
+     "circle": 470,
      "bubble": 190,
-     "cp": 497,
-     "hud": 497,
+     "cp": 482,
+     "hud": 482,
      "dmgHits": 0
     }
    },
    {
-    "name": "간격 0.65 ~ 0.75초(39 ~ 45틱) · 전체 약 8.5초(영웅 연출 끝 = 513틱)",
+    "name": "간격 0.65 ~ 0.75초(39 ~ 45틱) · [P5-L] 영웅 컷인 0.52초(31틱) → 전체 약 8초(영웅 연출 끝 = 478틱)",
     "ok": true,
     "detail": {
      "gaps": [
@@ -239,17 +239,17 @@
       40,
       44
      ],
-     "end": 513
+     "end": 478
     }
    },
    {
     "name": "맨손 방지: 무기 분리 5명(대사냥꾼 · 해모수 · 양헌수 · 어재연 · 홍범도 — [P5-K] 척준경은 무기를 든 ult_cast 원화)은 T3 무기를 손에 쥐고 그려진다",
     "ok": true,
     "detail": {
-     "hunter": 71,
-     "haemosu": 71,
-     "yang": 71,
-     "eo": 71,
+     "hunter": 86,
+     "haemosu": 86,
+     "yang": 86,
+     "eo": 86,
      "hong": 22
     }
    },
@@ -258,13 +258,13 @@
     "ok": true,
     "detail": {
      "pcts": [
-      25.52,
-      24.35,
-      23.18,
+      25.51,
+      24.34,
+      23.17,
       22.01,
       20.84,
-      19.68,
-      18.51,
+      19.67,
+      18.5,
       17.34,
       16.17,
       15
@@ -289,7 +289,7 @@
     "ok": true,
     "detail": {
      "sh": {
-      "tick": 1217,
+      "tick": 3169,
       "hp": 15,
       "alive": true,
       "ult": 100,
@@ -311,7 +311,7 @@
     "ok": true,
     "detail": {
      "sh": {
-      "tick": 1217,
+      "tick": 3169,
       "hp": 15,
       "alive": true,
       "ult": 100,
@@ -333,28 +333,28 @@
     "ok": true,
     "detail": {
      "hero": {
-      "hunter": 71,
-      "haemosu": 71,
-      "yusin": 68,
-      "joyeong": 71,
-      "wanggeon": 71,
-      "cheok": 68,
-      "gwonyul": 71,
-      "yangeo": 142,
-      "jeon": 68,
-      "hong": 73
+      "hunter": 86,
+      "haemosu": 86,
+      "yusin": 86,
+      "joyeong": 86,
+      "wanggeon": 86,
+      "cheok": 86,
+      "gwonyul": 86,
+      "yangeo": 172,
+      "jeon": 86,
+      "hong": 91
      },
      "fx": {
-      "hunter": 50,
-      "haemosu": 50,
-      "yusin": 50,
-      "joyeong": 50,
-      "wanggeon": 50,
-      "cheok": 50,
-      "gwonyul": 50,
-      "yangeo": 50,
-      "jeon": 50,
-      "hong": 55
+      "hunter": 31,
+      "haemosu": 31,
+      "yusin": 31,
+      "joyeong": 31,
+      "wanggeon": 31,
+      "cheok": 31,
+      "gwonyul": 31,
+      "yangeo": 31,
+      "jeon": 31,
+      "hong": 36
      }
     }
    },
@@ -370,7 +370,7 @@
     "name": "대그로기 중 주인공 공격이 들어간다(받는 피해 ×1.5)",
     "ok": true,
     "detail": {
-     "drop": 14555,
+     "drop": 13988,
      "dmgK": 1.5,
      "killed": true,
      "cache": {
@@ -384,7 +384,7 @@
     "name": "마지막 일격은 주인공이 — 주인공 공격으로 격파(시험 / 격파 연출로)",
     "ok": true,
     "detail": {
-     "drop": 14555,
+     "drop": 13988,
      "dmgK": 1.5,
      "killed": true,
      "cache": {
@@ -472,7 +472,7 @@
      "st": "summon",
      "trig": {
       "why": "hp",
-      "tick": 1481,
+      "tick": 3443,
       "bt": 69,
       "hp": 22
      }
@@ -489,10 +489,10 @@
     },
     "maxGhostAlpha": 0.645,
     "ghostSamples": 574,
-    "caseW": 16.2,
-    "caseH": 6.5,
+    "caseW": 4.1,
+    "caseH": 1.6,
     "caseDraw": 933,
-    "glint": 39,
+    "glint": 40,
     "casesAfter": 0
    },
    "scope": {
@@ -548,23 +548,23 @@
     "floorPct": 22,
     "dmgK": 0.15000000000000002,
     "barrier": 1,
-    "hitDrop": 194
+    "hitDrop": 191
    },
    "trig": {
     "why": "hold",
-    "tick": 748,
+    "tick": 2715,
     "bt": 360,
-    "hp": 26.69
+    "hp": 26.68
    },
    "sum": {
     "strikes": [
-     "hunter:25.52",
-     "haemosu:24.35",
-     "yusin:23.18",
+     "hunter:25.51",
+     "haemosu:24.34",
+     "yusin:23.17",
      "joyeong:22.01",
      "wanggeon:20.84",
-     "cheok:19.68",
-     "gwonyul:18.51",
+     "cheok:19.67",
+     "gwonyul:18.5",
      "yangeo:17.34",
      "jeon:16.17",
      "hong:15"
@@ -580,66 +580,66 @@
      40,
      44
     ],
-    "total": 469,
-    "end": 513,
+    "total": 454,
+    "end": 478,
     "minPct": 15,
     "pcts": [
-     25.52,
-     24.35,
-     23.18,
+     25.51,
+     24.34,
+     23.17,
      22.01,
      20.84,
-     19.68,
-     18.51,
+     19.67,
+     18.5,
      17.34,
      16.17,
      15
     ],
-    "protTicks": 470,
+    "protTicks": 455,
     "guardBlock": 0,
     "teleMax": 0,
     "hero": {
-     "hunter": 71,
-     "haemosu": 71,
-     "yusin": 68,
-     "joyeong": 71,
-     "wanggeon": 71,
-     "cheok": 68,
-     "gwonyul": 71,
-     "yangeo": 142,
-     "jeon": 68,
+     "hunter": 86,
+     "haemosu": 86,
+     "yusin": 86,
+     "joyeong": 86,
+     "wanggeon": 86,
+     "cheok": 86,
+     "gwonyul": 86,
+     "yangeo": 172,
+     "jeon": 86,
      "hong": 22
     },
     "wpn": {
-     "hunter": 71,
-     "haemosu": 71,
-     "yang": 71,
-     "eo": 71,
+     "hunter": 86,
+     "haemosu": 86,
+     "yang": 86,
+     "eo": 86,
      "hong": 22
     },
     "fx": {
-     "hunter": 50,
-     "haemosu": 50,
-     "yusin": 50,
-     "joyeong": 50,
-     "wanggeon": 50,
-     "cheok": 50,
-     "gwonyul": 50,
-     "yangeo": 50,
-     "jeon": 50,
-     "hong": 8
+     "hunter": 31,
+     "haemosu": 31,
+     "yusin": 31,
+     "joyeong": 31,
+     "wanggeon": 31,
+     "cheok": 31,
+     "gwonyul": 31,
+     "yangeo": 31,
+     "jeon": 31,
+     "hong": 4
     },
-    "portal": 1023,
-    "danbi": 497,
-    "circle": 485,
+    "portal": 549,
+    "danbi": 482,
+    "circle": 470,
     "bubble": 190,
-    "cp": 497,
-    "hud": 497,
+    "cp": 482,
+    "hud": 482,
     "dmgHits": 0
    },
    "shatter": {
     "sh": {
-     "tick": 1217,
+     "tick": 3169,
      "hp": 15,
      "alive": true,
      "ult": 100,
@@ -656,7 +656,7 @@
     "shards": 1
    },
    "last": {
-    "drop": 14555,
+    "drop": 13988,
     "dmgK": 1.5,
     "killed": true,
     "cache": {
@@ -727,7 +727,7 @@
     "st": "summon",
     "trig": {
      "why": "hp",
-     "tick": 1481,
+     "tick": 3443,
      "bt": 69,
      "hp": 22
     }
@@ -740,5 +740,5 @@
  "failedRequests": [],
  "http4xx": [],
  "responses": 444,
- "sec": 100.3
+ "sec": 216.9
 }

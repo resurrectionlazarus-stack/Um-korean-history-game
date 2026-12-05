@@ -3,13 +3,13 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": false,
- "browser": "Chrome/158.0.8127.89",
+ "browser": "Chrome/158.0.8127.108",
  "result": {
   "summary": {
    "d": {
     "items": 11,
     "fails": [],
-    "ms": 85895
+    "ms": 47846
    }
   },
   "detail": {
@@ -26,7 +26,7 @@
     "yangyoMap": true,
     "refugeeFollow": true,
     "fails": [],
-    "ms": 85895
+    "ms": 47846
    }
   }
  },
@@ -35,6 +35,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 690,
- "sec": 100.6
+ "responses": 698,
+ "sec": 57.1
 }

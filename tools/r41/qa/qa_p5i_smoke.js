@@ -82,7 +82,7 @@ await sec("신시 어셈블", async () => {
     if (p.I.k !== lastK) { lastK = p.I.k; pcts.push(p.boss.pct); }
     minPct = Math.min(minPct, p.boss.pct); if (p.boss.dying || p.boss.quiz) dead = true;
     if (st.hp < prevHp) drops++;
-    if (p.I.k === 9 && p.I.vt >= p.em[9] + 10 && st.hp > st.maxHp * 0.3) st.hp = Math.round(st.maxHp * 0.3); // 회복 +40% 확인용
+    if (p.I.k === 9 && p.I.vt >= p.em[9] + 1 && st.hp > st.maxHp * 0.3) st.hp = Math.round(st.maxHp * 0.3); // 회복 +40% 확인용
     prevHp = st.hp;
     if (p.I.st === "groggy") break;
   }

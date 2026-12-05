@@ -3,7 +3,7 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": true,
- "browser": "Chrome/158.0.8127.89",
+ "browser": "Chrome/158.0.8127.108",
  "result": {
   "suite": "qa_p5e_smoke",
   "pass": 37,
@@ -66,9 +66,9 @@
     "name": "ST.5 중간 서사 원화: 공산(신숭겸) → 고창 → 귀부",
     "ok": true,
     "detail": {
-     "gongsan": 6,
-     "gochang": 5,
-     "gwibu": 5
+     "gongsan": 7,
+     "gochang": 6,
+     "gwibu": 6
     }
    },
    {
@@ -140,7 +140,8 @@
       "relicAwaken": 3,
       "ult": 1,
       "explosion": 5,
-      "ui": 5
+      "ui": 5,
+      "breath": 1
      }
     }
    },
@@ -208,7 +209,7 @@
        "z": 372,
        "mv": false,
        "set": -1,
-       "busy": 0,
+       "busy": 71,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -219,7 +220,7 @@
        "z": 420,
        "mv": false,
        "set": -1,
-       "busy": 0,
+       "busy": 75,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -230,7 +231,7 @@
        "z": 468,
        "mv": false,
        "set": -1,
-       "busy": 0,
+       "busy": 79,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -248,14 +249,14 @@
      "z": 370,
      "mv": false,
      "set": -1,
-     "busy": 43,
+     "busy": 40,
      "fire": {
-      "n": 0,
-      "N": 17,
-      "T": 68,
+      "n": 1,
+      "N": 18,
+      "T": 72,
       "sw": true
      },
-     "frame": "idle",
+     "frame": "fire",
      "dead": false
     }
    },
@@ -264,7 +265,7 @@
     "ok": true,
     "detail": {
      "bursts": 3,
-     "shots": 50,
+     "shots": 52,
      "stagger": 0,
      "hazard": 1,
      "nest3": 0,
@@ -291,7 +292,7 @@
     "detail": {
      "mg": {
       "bursts": 3,
-      "shots": 50,
+      "shots": 52,
       "stagger": 0,
       "hazard": 2,
       "nest3": 1,
@@ -303,7 +304,7 @@
       {
        "unit": "GATLING",
        "x": 9480,
-       "z": 370,
+       "z": 363,
        "mv": false,
        "set": -1,
        "busy": 0,
@@ -314,10 +315,10 @@
       {
        "unit": "GATLING",
        "x": 9410,
-       "z": 454,
+       "z": 453,
        "mv": false,
        "set": -1,
-       "busy": 0,
+       "busy": 68,
        "fire": null,
        "frame": "idle",
        "dead": false
@@ -325,40 +326,29 @@
       {
        "unit": "GATLING",
        "x": 9450,
-       "z": 485,
+       "z": 483,
        "mv": false,
        "set": -1,
-       "busy": 0,
+       "busy": 65,
        "fire": null,
        "frame": "idle",
        "dead": false
       },
       {
-       "unit": "GATLING",
-       "x": 9528,
-       "z": 436,
-       "mv": true,
-       "set": 0,
-       "busy": 1,
+       "unit": "MG_NEST",
+       "x": 9449,
+       "z": 385,
+       "mv": false,
+       "set": -1,
+       "busy": 77,
        "fire": null,
-       "frame": "move1",
+       "frame": "atk",
        "dead": false
       },
       {
        "unit": "GATLING",
-       "x": 9530,
-       "z": 474,
-       "mv": true,
-       "set": 0,
-       "busy": 1,
-       "fire": null,
-       "frame": "move1",
-       "dead": false
-      },
-      {
-       "unit": "GATLING",
-       "x": 9388,
-       "z": 425,
+       "x": 9390,
+       "z": 421,
        "mv": false,
        "set": -1,
        "busy": 0,
@@ -374,7 +364,29 @@
        "set": 0,
        "busy": 1,
        "fire": null,
-       "frame": "move1",
+       "frame": "move2",
+       "dead": false
+      },
+      {
+       "unit": "GATLING",
+       "x": 9528,
+       "z": 436,
+       "mv": true,
+       "set": 0,
+       "busy": 1,
+       "fire": null,
+       "frame": "move2",
+       "dead": false
+      },
+      {
+       "unit": "GATLING",
+       "x": 9530,
+       "z": 474,
+       "mv": true,
+       "set": 0,
+       "busy": 1,
+       "fire": null,
+       "frame": "move2",
        "dead": false
       }
      ]
@@ -385,9 +397,9 @@
     "ok": true,
     "detail": {
      "mg": {
-      "bursts": 12,
-      "shots": 198,
-      "stagger": 0,
+      "bursts": 18,
+      "shots": 242,
+      "stagger": 7,
       "hazard": 5,
       "nest3": 1,
       "mobile": 3,
@@ -395,9 +407,9 @@
       "cmd": 0
      },
      "frames": [
-      "move1",
-      "move1",
-      "move1"
+      "move2",
+      "move2",
+      "move2"
      ]
     }
    },
@@ -419,9 +431,9 @@
     "detail": {
      "cmd": true,
      "mg": {
-      "bursts": 12,
-      "shots": 198,
-      "stagger": 0,
+      "bursts": 19,
+      "shots": 247,
+      "stagger": 7,
       "hazard": 6,
       "nest3": 1,
       "mobile": 3,
@@ -549,16 +561,6 @@
      [
       [
        "A",
-       true
-      ],
-      [
-       "B",
-       false
-      ]
-     ],
-     [
-      [
-       "A",
        false
       ],
       [
@@ -584,6 +586,16 @@
       [
        "B",
        true
+      ]
+     ],
+     [
+      [
+       "A",
+       true
+      ],
+      [
+       "B",
+       false
       ]
      ]
     ]
@@ -594,21 +606,21 @@
     "detail": {
      "m": [
       {
-       "id": "mid_6_1_s10",
-       "question": "1932년 상하이 훙커우 공원에서 일본군 수뇌부를 처단한 의사는?",
+       "id": "mid_6_1_s10_x1",
+       "question": "1945년 한국광복군이 미국 전략 정보국(OSS)과 함께 준비한 작전은?",
        "ok": 0,
        "reward": "st11_w_t2_mauser"
       },
       {
-       "id": "mid_6_2_s10",
-       "question": "1940년 대한민국 임시정부가 충칭에서 창설한 군대는?",
+       "id": "mid_6_2_s10_x0",
+       "question": "1919년 김원봉이 만주 길림에서 만든 항일 무장 단체는?",
        "ok": 0,
        "reward": "st11_w_t3_uibomb_dual"
       }
      ],
      "pick": [
-      0,
-      1
+      3,
+      2
      ]
     }
    },
@@ -682,13 +694,13 @@
        "kind": "mcq"
       },
       {
-       "id": "H3-03",
+       "id": "H3-04",
        "n": 4,
        "retry": false,
        "kind": "mcq"
       },
       {
-       "id": "H3-02",
+       "id": "H3-06",
        "n": 4,
        "retry": false,
        "kind": "mcq"
@@ -696,19 +708,19 @@
      ],
      "L2": [
       {
-       "id": "H3-06",
+       "id": "H3-02",
        "n": 4,
        "retry": false,
        "kind": "mcq"
       },
       {
-       "id": "H3-04",
+       "id": "H3-03",
        "n": 4,
        "retry": false,
        "kind": "mcq"
       },
       {
-       "id": "R41-OX-H3-03-x",
+       "id": "R41-OX-H3-06-x",
        "n": 2,
        "retry": false,
        "kind": "ox"
@@ -721,8 +733,8 @@
     "ok": true,
     "detail": {
      "L2": [
-      "H3-06",
-      "H3-04"
+      "H3-02",
+      "H3-03"
      ],
      "L3": [
       "H3-05",
@@ -766,7 +778,7 @@
     "name": "[P5-K] 총 길이 ≈ 54.5초(엔딩 19.0 + 감사 35.5 · 원화 기다림 포함 60초 이내)",
     "ok": true,
     "detail": {
-     "ms": 54484,
+     "ms": 54501,
      "secs": 54.5
     }
    },
@@ -787,22 +799,22 @@
     "name": "컷씬 원화(P5-E 16장 + P5-H 새 엔딩 8샷)가 모두 화면에 그려졌다(샷별 원화 프레임 > 0)",
     "ok": true,
     "detail": [
-     "open_st01:0=6",
-     "open_st07:0=7",
-     "open_st11:0=6",
-     "open_st12:0=6",
+     "open_st01:0=5",
+     "open_st07:0=6",
+     "open_st11:0=5",
+     "open_st12:0=5",
      "open_st08:0=6",
      "open_st09:0=6",
-     "open_st10:0=5",
-     "end_st01:0=6",
+     "open_st10:0=6",
+     "end_st01:0=5",
      "end_st02:0=6",
      "end_st03:0=6",
-     "gongsan_sacrifice:0=6",
-     "gochang:0=5",
-     "gwibu:0=5",
-     "seohui_win:0=6",
-     "seohui_end:0=6",
-     "bridge230:0=5",
+     "gongsan_sacrifice:0=7",
+     "gochang:0=6",
+     "gwibu:0=6",
+     "seohui_win:0=5",
+     "seohui_end:0=5",
+     "bridge230:0=7",
      "liberation1945:0=240",
      "liberation1945:1=240",
      "liberation1945:2=270",
@@ -820,6 +832,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1216,
- "sec": 201.1
+ "responses": 1224,
+ "sec": 427.9
 }

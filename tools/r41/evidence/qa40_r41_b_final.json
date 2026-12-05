@@ -3,13 +3,13 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": false,
- "browser": "Chrome/158.0.8127.89",
+ "browser": "Chrome/158.0.8127.108",
  "result": {
   "summary": {
    "b": {
     "items": 24,
     "fails": [],
-    "ms": 105863
+    "ms": 74279
    }
   },
   "detail": {
@@ -39,7 +39,7 @@
     "branchChip": true,
     "branchSaved": true,
     "fails": [],
-    "ms": 105863
+    "ms": 74279
    }
   }
  },
@@ -48,6 +48,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 718,
- "sec": 118.4
+ "responses": 729,
+ "sec": 85.1
 }

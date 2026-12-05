@@ -36,7 +36,7 @@ await sec("정적 구성", async () => {
 
 // ── ② 아이폰 가로 HUD: 일시정지 / 음소거 · 캡슐 · 막기 · 보스 체력바
 await sec("모바일 HUD", async () => {
-  await Q.stage(3); Q.deployHero(1); T.safe(true, true); await T.engage(3); await T.ticks(150); await T.frames(4);
+  await Q.stage(3); Q.deployHero(1); T.safe(true, true); await T.engage(3); await T.ticks(150); await T.ticks(400, () => D.r41p5l().stat.tag.band >= 1); await T.ticks(20); await T.frames(4); // 보스 붓 띠 = 등장 카드(bossIntro 90 + 150틱) 걷힌 뒤
   const root = q("[data-r41ui]");
   const cap = q("[data-r41k-cap]"), ctl = q("[data-r41k-ctl]");
   const btns = ctl ? [...ctl.querySelectorAll("button")].filter((b) => getComputedStyle(b).display !== "none").map(box) : [];
@@ -81,7 +81,7 @@ await sec("성물", async () => {
   ck("[P5-L] 공격 입력 = 현현 즉시 닫힘(루프 멈춤 없음 · 슬로 해제)", !k2.man && k2.stat.relic.dismiss >= 1 && k2.slow <= 2, { man: k2.man, dismiss: k2.stat.relic.dismiss, slow: k2.slow });
   // 자동 복귀(진짜 시간 1.2초)
   D.r41lAwaken("legend2_cheonbuin"); await T.ticks(2);
-  const t0 = performance.now(); await T.sleep(1400); await T.ticks(3);
+  const t0 = performance.now(); await T.sleep(1400); await T.waitFor(() => !D.r41p5l().man, 4000); await T.ticks(3);
   const k3 = L();
   ck("[P5-L] 현현은 1.2초 뒤 저절로 닫힌다(입력 없이)", !k3.man && k3.stat.relic.auto >= 1, { man: k3.man, auto: k3.stat.relic.auto, ms: Math.round(performance.now() - t0) });
   // 무기: 4타마다 검기

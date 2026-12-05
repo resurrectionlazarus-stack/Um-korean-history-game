@@ -3,7 +3,7 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": true,
- "browser": "Chrome/158.0.8127.89",
+ "browser": "Chrome/158.0.8127.108",
  "result": {
   "pass": 22,
   "fail": 0,
@@ -29,8 +29,9 @@
      },
      "mob": "1",
      "touch": "1",
-     "zone": "⚔ [여] 여진 정벌 · 동북 9성",
-     "hp": "♥♥♥",
+     "zone": "◆ [여] 여진 정벌 · 동북 9성",
+     "hp": null,
+     "ht": 3,
      "score": false,
      "tl": false,
      "dev": false,
@@ -53,8 +54,9 @@
      },
      "mob": "1",
      "touch": "1",
-     "zone": "⚔ [여] 여진 정벌 · 동북 9성",
-     "hp": "♥♥♥",
+     "zone": "◆ [여] 여진 정벌 · 동북 9성",
+     "hp": null,
+     "ht": 3,
      "score": false,
      "tl": false,
      "dev": false,
@@ -71,7 +73,7 @@
     "ok": true,
     "detail": {
      "state": "PAUSED",
-     "txt": "SCORE 0 HI 0 격파 0/215 K.O. 0 DEV",
+     "txt": "SCORE 0 HI 12,600 격파 0/215 K.O. 0 DEV",
      "dev": true
     }
    },
@@ -305,8 +307,8 @@
       "vol": 1.3
      },
      "stat": {
-      "cine": 38,
-      "play": 120
+      "cine": 36,
+      "play": 123
      }
     }
    },
@@ -420,8 +422,8 @@
      "sync": {
       "cycle": 32,
       "half": 16,
-      "stance": 3,
-      "amp": 11,
+      "stance": 4,
+      "amp": 5,
       "t": [
        0,
        4,
@@ -459,8 +461,9 @@
     },
     "mob": "1",
     "touch": "1",
-    "zone": "⚔ [여] 여진 정벌 · 동북 9성",
-    "hp": "♥♥♥",
+    "zone": "◆ [여] 여진 정벌 · 동북 9성",
+    "hp": null,
+    "ht": 3,
     "score": false,
     "tl": false,
     "dev": false,
@@ -473,7 +476,7 @@
    },
    "pause": {
     "state": "PAUSED",
-    "txt": "SCORE 0 HI 0 격파 0/215 K.O. 0 DEV",
+    "txt": "SCORE 0 HI 12,600 격파 0/215 K.O. 0 DEV",
     "dev": true
    },
    "toast": {
@@ -749,8 +752,8 @@
      "vol": 1.3
     },
     "stat": {
-     "cine": 38,
-     "play": 120
+     "cine": 36,
+     "play": 123
     }
    },
    "ko": {
@@ -786,6 +789,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1107,
- "sec": 230.6
+ "responses": 1109,
+ "sec": 169.2
 }

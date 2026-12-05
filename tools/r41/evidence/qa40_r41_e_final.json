@@ -3,13 +3,13 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": false,
- "browser": "Chrome/158.0.8127.89",
+ "browser": "Chrome/158.0.8127.108",
  "result": {
   "summary": {
    "e": {
     "items": 7,
     "fails": [],
-    "ms": 55101
+    "ms": 40129
    }
   },
   "detail": {
@@ -22,7 +22,7 @@
     "clearText": true,
     "backToLibrary": true,
     "fails": [],
-    "ms": 55101
+    "ms": 40129
    }
   }
  },
@@ -32,5 +32,5 @@
  "failedRequests": [],
  "http4xx": [],
  "responses": 270,
- "sec": 69.6
+ "sec": 49.7
 }

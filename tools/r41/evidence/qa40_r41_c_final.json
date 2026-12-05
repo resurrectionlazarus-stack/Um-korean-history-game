@@ -3,13 +3,13 @@
  "base": "http://127.0.0.1:8051/",
  "fx": "lite",
  "virtualClock": false,
- "browser": "Chrome/158.0.8127.89",
+ "browser": "Chrome/158.0.8127.108",
  "result": {
   "summary": {
    "c": {
     "items": 25,
     "fails": [],
-    "ms": 154444
+    "ms": 92213
    }
   },
   "detail": {
@@ -17,7 +17,7 @@
     "started": true,
     "cines36": true,
     "allDrawn": true,
-    "minColors": 32,
+    "minColors": 27,
     "ending4": true,
     "opening5": true,
     "ending5": true,
@@ -40,7 +40,7 @@
     "to9": true,
     "skipDodge": true,
     "fails": [],
-    "ms": 154444
+    "ms": 92213
    }
   }
  },
@@ -49,6 +49,6 @@
  "exceptions": [],
  "failedRequests": [],
  "http4xx": [],
- "responses": 1139,
- "sec": 168.0
+ "responses": 1134,
+ "sec": 102.1
 }
