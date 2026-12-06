@@ -1,0 +1,53 @@
+{
+ "script": "qa40_run.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": false,
+ "browser": "Chrome/158.0.8127.108",
+ "result": {
+  "summary": {
+   "b": {
+    "items": 24,
+    "fails": [],
+    "ms": 44413
+   }
+  },
+  "detail": {
+   "b": {
+    "started": true,
+    "chips3": true,
+    "pottery": true,
+    "bell": true,
+    "axe": true,
+    "chilji": true,
+    "bipa": true,
+    "hwarang": true,
+    "tripitaka": true,
+    "balhae": true,
+    "hwatong": true,
+    "jangtae": true,
+    "taegukgi": true,
+    "hwacha": true,
+    "branch6a": true,
+    "branch6b": true,
+    "branch7a": true,
+    "branch7b": true,
+    "branch8a": true,
+    "branch8b": true,
+    "branch9a": true,
+    "branch9b": true,
+    "branchChip": true,
+    "branchSaved": true,
+    "fails": [],
+    "ms": 44413
+   }
+  }
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 783,
+ "sec": 51.7
+}

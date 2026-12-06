@@ -1,5 +1,5 @@
 {
- "note": "R41 PHASE 5 [FINAL CONSOLIDATION ORDER]로 명시 승인된 변경만 통과시킨다: 미술팀 R41 마스터 아트 289장(새 파일 + 아래 retouched 의 R40 원화 리터치 15장) · 풀트랙 BGM 10곡 · PHASE 4 합성 BGM 2곡 · 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26 · R41-P5M-Final-22 · R41-P5M-B1-Align-3 · R41-P5O-HeroGM(R41 이 들여온 원화 253장 교체 + 새 파일 63장 — R40 원화는 건드리지 않는다). 그 밖의 보존 구간 · 에셋 · 상수는 shinsi-R40 과 그대로 비교한다.",
+ "note": "R41 PHASE 5 [FINAL CONSOLIDATION ORDER]로 명시 승인된 변경만 통과시킨다: 미술팀 R41 마스터 아트 289장(새 파일 + 아래 retouched 의 R40 원화 리터치 15장) · 풀트랙 BGM 10곡 · PHASE 4 합성 BGM 2곡 · 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26 · R41-P5M-Final-22 · R41-P5M-B1-Align-3 · R41-P5O-HeroGM · R41-P5S-Relic-FX-15(R41 이 들여온 원화 253장 교체 + 새 파일 78장 — R40 원화는 건드리지 않는다). 그 밖의 보존 구간 · 에셋 · 상수는 shinsi-R40 과 그대로 비교한다.",
  "manifest": {
   "removed": [],
   "retouched": [
@@ -168,7 +168,7 @@
    "assets/sfx/sfx_manifest.json"
   ],
   "pack": "tools/r41/pack41.json",
-  "why": "PHASE 5 STEP 1: 289장 + BGM 12곡 병합. retouched = 대조영 달리기 8장 · 보스 하단선 제거 3장(신검 · 우키타 · 용골대) · 개틀링 진지 3장 · 어재연 idle(빈손 포수) — 정식 개선본으로 덮어씀 / P5-C: 패치 316장(교체 253 · 추가 63)은 pack41.json 의 patch · was 로 추적"
+  "why": "PHASE 5 STEP 1: 289장 + BGM 12곡 병합. retouched = 대조영 달리기 8장 · 보스 하단선 제거 3장(신검 · 우키타 · 용골대) · 개틀링 진지 3장 · 어재연 idle(빈손 포수) — 정식 개선본으로 덮어씀 / P5-C: 패치 331장(교체 253 · 추가 78)은 pack41.json 의 patch · was 로 추적"
  },
  "sfx": {
   "changed": [

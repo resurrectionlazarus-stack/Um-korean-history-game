@@ -38,7 +38,7 @@ p, h1, h2, h3 { text-wrap: pretty; }
 .rule { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
 
 /* 상단 줄 */
-.topbar { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; column-gap: 8px; margin-bottom: 14px; min-height: 36px; }
+.topbar { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto; align-items: center; column-gap: 8px; margin-bottom: 14px; min-height: 36px; }
 .back { width: 36px; height: 36px; border-radius: 50%; font-size: 22px; line-height: 1; color: var(--sub); }
 .back:active { background: var(--line); }
 .topbar h1 { margin: 0; font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -300,3 +300,10 @@ body.land-ok .rotate, body.land-free .rotate { display: none; }
   html, body { background: #E7DFCE; }
   .screen { min-height: 100vh; min-height: 100dvh; background: var(--bg); box-shadow: 0 0 0 1px #D9CFBA, 0 12px 40px rgba(60, 45, 20, .10); padding-left: 24px; padding-right: 24px; }
 }
+
+/* 소리 버튼(처음엔 꺼짐) — 맨 윗줄 오른쪽 · 홈은 머리 글줄 오른쪽 */
+.snd { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line2); background: var(--card); font-size: 14px; line-height: 30px; text-align: center; filter: grayscale(1); opacity: .75; }
+.snd.on { filter: none; opacity: 1; border-color: var(--gold); }
+.snd:active { transform: scale(.94); }
+.home-head { position: relative; }
+.home-head > .snd { position: absolute; top: -2px; right: 108px; }

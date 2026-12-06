@@ -348,7 +348,7 @@
   [data-relic-chip]{display:inline-block}
   .r41s-pop{animation:r41sPop .6s ease-out}
   @keyframes r41sPop{0%{transform:scale(1)}30%{transform:scale(1.9);filter:drop-shadow(0 1px 5px #fde68a) brightness(1.4)}100%{transform:scale(1)}}
-  #r41s-banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 19%);transform:translateX(-50%);z-index:60;pointer-events:none;min-width:250px;max-width:min(92vw,440px);padding:10px 14px 8px;border-radius:12px;background:rgba(12,10,8,.9);border:1px solid rgba(251,191,36,.6);box-shadow:0 3px 22px -8px rgba(251,191,36,.7);color:#fff;animation:r41sDrop .35s ease-out both;transition:opacity .5s}
+  #r41s-banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 19%);transform:translateX(-50%);z-index:60;pointer-events:none;min-width:290px;max-width:min(94vw,460px);padding:14px 40px 12px;background:url(assets/ui/r41s_banner_bg.webp) center/100% 100% no-repeat;filter:drop-shadow(0 4px 14px rgba(0,0,0,.55));color:#fff;animation:r41sDrop .35s ease-out both;transition:opacity .5s}
   #r41s-banner.out{opacity:0}
   .r41s-bh{font:900 11px/1 system-ui,sans-serif;color:#fbbf24;letter-spacing:.14em;margin-bottom:7px;text-align:center}
   .r41s-row{display:flex;align-items:center;gap:9px;padding:3px 0}
@@ -362,8 +362,8 @@
   @media (prefers-reduced-motion:reduce){.r41s-card,#r41s-banner,.r41s-pop{animation:none}}
   /* [R41 P5] P5-S 캠페인 — 단비 옆 끼운 성물 아이콘 · 캠페인 창(탭 · 기록 칸 숨김) */
   .r41s-deck{display:flex;gap:3px;margin-top:3px;pointer-events:none}
-  .r41s-mini{flex:none;width:20px;height:20px;display:grid;place-items:center;background:rgba(14,9,5,.85);border:1px solid #b45309;opacity:.92}
-  .r41s-mini img{width:17px;height:17px;object-fit:contain}
+  .r41s-mini{flex:none;width:22px;height:22px;display:grid;place-items:center;background:url(assets/ui/r41s_deck_frame.webp) center/100% 100% no-repeat,radial-gradient(rgba(14,9,5,.9) 60%,transparent 62%);opacity:.94}
+  .r41s-mini img{width:15px;height:15px;object-fit:contain}
   [data-r41s-camp="1"] [data-testid="lib-tabs"],[data-r41s-camp="1"] .mt-3.pt-2.border-t{display:none!important}
   .r41s-camphead{margin:2px 0 8px}
   .r41s-camptx{font:700 11px/1.45 system-ui,sans-serif;color:#cbd5e1;margin-bottom:6px}

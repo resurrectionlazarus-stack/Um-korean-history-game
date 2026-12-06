@@ -34,7 +34,7 @@ NEW_CNT = '''  var r40Cnt = (g, k, n) => { const c = g.r40fx || (g.r40fx = {}); 
   var R41S_KEY = { axe: "axe", pottery: "pottery", bell: "bell", bipa: "bipa", hwarang: "hwarang", balhae: "balhae", reflect: "balhae", tripitaka: "tripitaka", mine: "hwatong", arrows: "hwacha" };
   var R41S_LAST = {};
   var R41S_CAMP = false; // 캠페인 출격일 때만 성물 효과(스토리 · 보스러시 = 끔)
-  var R41S_LOG = { fx: {}, banner: 0, bannerIds: [], hint: 0 };
+  var R41S_LOG = { fx: {}, banner: 0, bannerIds: [], hint: 0, drawn: {} };
   var r41sNow = () => window.performance && performance.now ? performance.now() : Date.now();
   var r41sEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   var r41sIcon = (R, cls) => { const url = r41HolyUrl(R.id); const e = r41sEl(url ? "img" : "span", cls, url ? null : R.icon); if (url) { e.src = url; e.alt = ""; } return e; };
@@ -65,6 +65,27 @@ NEW_CNT = '''  var r40Cnt = (g, k, n) => { const c = g.r40fx || (g.r40fx = {}); 
     } catch (e) {}
   };
   var r41sCnt = (g, k) => { const id = R41S_KEY[k]; if (id) r41sRelicFx(g, id); };
+  // 미술팀 발동 시트(R41-P5S-Relic-FX-15): 2048×256 가로 8프레임 · 기준점 (128, 200) = 단비 발밑 · 15fps(4틱에 한 장). 받기 전(또는 MANIFEST 에 없으면)은 빛 고리만
+  var R41S_SHEET = { fr: 8, w: 256, ax: 128, ay: 200, tpf: 4, k: 0.78 };
+  var r41sSheet = (id) => r41Img("assets/fx/r41s_relic_" + id + ".webp");
+  var r41sDraw = (g, S) => {
+    const A = g.r41sAn, p = g.player;
+    if (!A || !A.length || !p) return;
+    const K = R41S_SHEET, sz = K.w * K.k;
+    for (let i = 0; i < A.length; i++) {
+      const a = A[i], im = r41sSheet(a.id);
+      if (!im) continue;
+      const f = Math.min(K.fr - 1, Math.floor(a.t / K.tpf));
+      S.save();
+      S.imageSmoothingEnabled = true;
+      S.globalAlpha = 0.95;
+      S.drawImage(im, f * K.w, 0, K.w, K.w, p.x - K.ax * K.k, p.z - (p.y || 0) - K.ay * K.k, sz, sz);
+      S.restore();
+      R41S_LOG.drawn[a.id] = (R41S_LOG.drawn[a.id] || 0) + 1;
+    }
+  };
+  // 시트를 미리 받아 둔다(첫 발동 때 빈 프레임이 없게) — 끼운 성물만
+  var r41sPreload = () => { if (R41S_CAMP) R40_SV.equippedRelics.forEach((id) => r41sSheet(id)); };
   // 숫자만 바뀌는 칠지도(15 HIT) · 태극기(체력 35% 이하)는 들어가는 순간 한 번
   var r41sWatch = (g, st) => {
     if (!g || !st) return 1;
@@ -152,14 +173,15 @@ NEW_BOMB = '      if (!r40Has("uibomb")) return;\n      r41sRelicFx(g, "uibomb")
 OLD_TICK = '    const r40Tick = (g) => { // 매 PLAYING 틱(r39TickAll 에서)\n'
 NEW_TICK = OLD_TICK + (
     '      if (g.r41sQ && g.r41sQ.length && g.player) { const p = g.player; g.r41sQ.splice(0).forEach((id) => { const F = R41S_FX[id]; if (!F) return; '
-    'addLight(p.x, p.z, (p.y || 0) + 60, 170, F[1], 0.8, 14); addShock(p.x, p.z, F[1], 140, 16); }); } // [R41 P5] P5-S 성물 발동 빛 고리\n'
-    '      if (!g.r40rush && !r40CineRef.current) { g.r41sBn = (g.r41sBn || 0) + 1; if (g.r41sBn === 45) r41sBanner(); } // [R41 P5] P5-S 출격 배너(플레이 0.75초 뒤)\n')
+    'const sh = r41sSheet(id); addLight(p.x, p.z, (p.y || 0) + 60, sh ? 120 : 170, F[1], sh ? 0.55 : 0.8, 14); if (sh) { const A = g.r41sAn || (g.r41sAn = []); if (A.length >= 3) A.shift(); A.push({ id, t: 0 }); } else addShock(p.x, p.z, F[1], 140, 16); }); } // [R41 P5] P5-S 성물 발동: 미술팀 시트(있으면) + 빛 고리\n'
+    '      if (g.r41sAn && g.r41sAn.length) { for (const a of g.r41sAn) a.t++; g.r41sAn = g.r41sAn.filter((a) => a.t < R41S_SHEET.fr * R41S_SHEET.tpf); } // [R41 P5] P5-S 시트 8프레임 = 32틱\n'
+    '      if (!g.r40rush && !r40CineRef.current) { g.r41sBn = (g.r41sBn || 0) + 1; if (g.r41sBn === 2) r41sPreload(); if (g.r41sBn === 45) r41sBanner(); } // [R41 P5] P5-S 출격 배너(플레이 0.75초 뒤)\n')
 
 OLD_SET = '      g.r40stageMaxCombo = 0;\n      g._r39stageLock = true;'
-NEW_SET = '      g.r40stageMaxCombo = 0;\n      g.r41sBn = 0; g.r41sCh = g.r41sTg = false; // [R41 P5] P5-S\n      g._r39stageLock = true;'
+NEW_SET = '      g.r40stageMaxCombo = 0;\n      g.r41sBn = 0; g.r41sCh = g.r41sTg = false; g.r41sAn = []; // [R41 P5] P5-S\n      g._r39stageLock = true;'
 
 OLD_NEW = '      g.r40stageMaxCombo = 0;\n      switchEraDirectly(1);'
-NEW_NEW = '      g.r40stageMaxCombo = 0;\n      g.r41sBn = 0; g.r41sCh = g.r41sTg = false; R41S_CAMP = false; // [R41 P5] P5-S 새 게임 = 스토리(성물 끔) — 출격 · 이어하기는 r40ApplyPending 에서 다시 정한다\n      switchEraDirectly(1);'
+NEW_NEW = '      g.r40stageMaxCombo = 0;\n      g.r41sBn = 0; g.r41sCh = g.r41sTg = false; g.r41sAn = []; R41S_CAMP = false; // [R41 P5] P5-S 새 게임 = 스토리(성물 끔) — 출격 · 이어하기는 r40ApplyPending 에서 다시 정한다\n      switchEraDirectly(1);'
 
 OLD_GO1 = 'setTimeout(() => { window.location.href = R41P_STUDY_URL + "?from=game&t=" + Date.now(); }, 120);'
 NEW_GO1 = 'r41sGo(R41P_STUDY_URL + "?from=game&t=" + Date.now()); /* [R41 P5] P5-S */'
@@ -169,11 +191,13 @@ NEW_GO2 = 'r41sGo(R41P_STUDY_URL + "?from=vault&t=" + Date.now() + "#vault"); /*
 OLD_DEV = '          r41p5r: () => {'
 NEW_DEV = ('          r41p5s: (o) => { o = o || {}; const g = gameRef.current; if (o.fx) { R41S_LAST[o.fx] = null; r41sRelicFx(g, o.fx); } if (o.banner) r41sBanner(); '
            'return { camp: R41S_CAMP, has: r40Has(R40_SV.equippedRelics[0] || ""), mini: document.querySelectorAll("[data-r41s-mini]").length, log: JSON.parse(JSON.stringify(R41S_LOG)), slots: r40Slots(R40_SV), eq: R40_SV.equippedRelics.slice(), have: R40_SV.unlockedRelics.length, '
-           'cards: document.querySelectorAll(".r41s-card").length, banner: !!document.getElementById("r41s-banner") }; }, // [R41 P5] P5-S 검증\n'
+           'cards: document.querySelectorAll(".r41s-card").length, anim: (g.r41sAn || []).map((a) => a.id + ":" + a.t), sheets: Object.keys(R41S_FX).filter((id) => !!r41sSheet(id)).length, banner: !!document.getElementById("r41s-banner") }; }, // [R41 P5] P5-S 검증\n'
            + OLD_DEV)
 
 
 # [5] 캠페인 전용
+OLD_DRAW = '        // 신기전(성물 · 화차): 날아가는 불화살을 로켓 원화로\n'
+NEW_DRAW = '        r41sDraw(g, S); // [R41 P5] P5-S 성물 발동 시트(단비 발밑)\n' + OLD_DRAW
 OLD_HAS = '  var r40Has = (id) => R40_SV.equippedRelics.indexOf(id) >= 0;'
 NEW_HAS = '  var r40Has = (id) => R41S_CAMP && R40_SV.equippedRelics.indexOf(id) >= 0; /* [R41 P5] P5-S 캠페인에서만 */'
 OLD_RUN = 'equipped: R40_SV.equippedRelics.slice(),'
@@ -216,6 +240,6 @@ def apply_s(B):
     B.rep(OLD_GO1, NEW_GO1)
     B.rep(OLD_GO2, NEW_GO2)
     B.rep(OLD_DEV, NEW_DEV)
-    for o, n in ((OLD_HAS, NEW_HAS), (OLD_RUN, NEW_RUN), (OLD_RES, NEW_RES), (OLD_DEP, NEW_DEP), (OLD_CHIP, NEW_CHIP), (OLD_SLOT, NEW_SLOT),
+    for o, n in ((OLD_DRAW, NEW_DRAW), (OLD_HAS, NEW_HAS), (OLD_RUN, NEW_RUN), (OLD_RES, NEW_RES), (OLD_DEP, NEW_DEP), (OLD_CHIP, NEW_CHIP), (OLD_SLOT, NEW_SLOT),
                  (OLD_CAMPTX, NEW_CAMPTX), (OLD_LIB, NEW_LIB), (OLD_LIBH, NEW_LIBH), (OLD_GIVE, NEW_GIVE), (OLD_TOP1, NEW_TOP1), (OLD_TOP2, NEW_TOP2)):
         B.rep(o, n)

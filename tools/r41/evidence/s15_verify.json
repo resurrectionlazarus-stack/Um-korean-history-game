@@ -1,0 +1,72 @@
+{
+ "name": "R41-P5S-Relic-FX-15",
+ "files": 15,
+ "diskOk": 15,
+ "manifestOk": 15,
+ "specOk": 15,
+ "bad": [],
+ "list": {
+  "assets/fx/r41s_relic_axe.webp": {
+   "sha256": "5939b59ee6333c7162acac4b0c0116bb10caabfe22fbf58b6555f2980ca9047c",
+   "bytes": 151452
+  },
+  "assets/fx/r41s_relic_pottery.webp": {
+   "sha256": "e66140e5d092f7ced74d68d12f177e24010542385d9e7c0051ac2f597557b18e",
+   "bytes": 132204
+  },
+  "assets/fx/r41s_relic_bell.webp": {
+   "sha256": "9d77d94fa7aec2be299bc9d6a07ca4845309c4f5288d201c3b80b5d8a2462f01",
+   "bytes": 210082
+  },
+  "assets/fx/r41s_relic_bipa.webp": {
+   "sha256": "7bed00a71f0d57910cf871b52ee86b8701c0f7a81cbc4ffc0651f1cc386ba4c2",
+   "bytes": 86484
+  },
+  "assets/fx/r41s_relic_chilji.webp": {
+   "sha256": "d3a25360f0dc124ff1748bdeb99cb444f682c7732eefa6b5a16efe9571ad0b61",
+   "bytes": 141466
+  },
+  "assets/fx/r41s_relic_hwarang.webp": {
+   "sha256": "ec7a22a5e9bd3a1214d9235dd137f5bdf9ca133f12cb25939d10c8eb8ade96cb",
+   "bytes": 120528
+  },
+  "assets/fx/r41s_relic_balhae.webp": {
+   "sha256": "5e87c8c5fba98817ad9f441c58ff807ca082584921170431c3c5c1c7b06b0124",
+   "bytes": 207502
+  },
+  "assets/fx/r41s_relic_tripitaka.webp": {
+   "sha256": "3e2219745ed80e1b4bc961697348753ed3deb9cb3cdb32b11d6a33008fb7a027",
+   "bytes": 223202
+  },
+  "assets/fx/r41s_relic_hwatong.webp": {
+   "sha256": "900beead9880de208ce3cca51dfb4001ed0964fd0708b793c9c41540850f516f",
+   "bytes": 81638
+  },
+  "assets/fx/r41s_relic_hwacha.webp": {
+   "sha256": "3e7f0bd454222b5005eca0d5cabdf756243f8dba6134eaf4711743b22cd508f1",
+   "bytes": 116542
+  },
+  "assets/fx/r41s_relic_jangtae.webp": {
+   "sha256": "8817222d50faa947aa0de6954db3ad9ad075dbe56a9515e048eb439d034bc074",
+   "bytes": 164026
+  },
+  "assets/fx/r41s_relic_taegukgi.webp": {
+   "sha256": "127acd77d6bd4df93ea2b8773c74b20642b1651ac8e5a141a33ca5337a46ae51",
+   "bytes": 114646
+  },
+  "assets/fx/r41s_relic_uibomb.webp": {
+   "sha256": "6c576a0cedb2c97100359979ef6174b4c9cddd6af01fa7f96e7d54b05b804a7c",
+   "bytes": 101850
+  },
+  "assets/ui/r41s_deck_frame.webp": {
+   "sha256": "24226de2631c6501731590fdea30498b41b87a2abc53d23d64005cb6cdea2402",
+   "bytes": 1662
+  },
+  "assets/ui/r41s_banner_bg.webp": {
+   "sha256": "e750744ec909ac43ebfe80ffddde1fe311836efe9bb9695288a55ff88d404ed5",
+   "bytes": 20194
+  }
+ },
+ "pack": 556,
+ "manifestFiles": 1125
+}

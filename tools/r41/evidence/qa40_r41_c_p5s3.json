@@ -1,0 +1,54 @@
+{
+ "script": "qa40_run.js",
+ "base": "http://127.0.0.1:8051/",
+ "fx": "lite",
+ "virtualClock": false,
+ "browser": "Chrome/158.0.8127.108",
+ "result": {
+  "summary": {
+   "c": {
+    "items": 25,
+    "fails": [],
+    "ms": 70675
+   }
+  },
+  "detail": {
+   "c": {
+    "started": true,
+    "cines36": true,
+    "allDrawn": true,
+    "minColors": 29,
+    "ending4": true,
+    "opening5": true,
+    "ending5": true,
+    "to6": true,
+    "ajibaldo": true,
+    "snipeOpen": true,
+    "snipeMissRetry": true,
+    "snipePerfect": true,
+    "hitCine": true,
+    "wihwado": true,
+    "to7": true,
+    "yisunsin": true,
+    "to8a": true,
+    "samjeondo": true,
+    "bridge230": true,
+    "to8b": true,
+    "sujagi": true,
+    "toDonghak": true,
+    "gatling": true,
+    "to9": true,
+    "skipDodge": true,
+    "fails": [],
+    "ms": 70675
+   }
+  }
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 1174,
+ "sec": 78.2
+}

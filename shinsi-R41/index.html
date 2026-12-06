@@ -544,7 +544,7 @@
   [data-relic-chip]{display:inline-block}
   .r41s-pop{animation:r41sPop .6s ease-out}
   @keyframes r41sPop{0%{transform:scale(1)}30%{transform:scale(1.9);filter:drop-shadow(0 1px 5px #fde68a) brightness(1.4)}100%{transform:scale(1)}}
-  #r41s-banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 19%);transform:translateX(-50%);z-index:60;pointer-events:none;min-width:250px;max-width:min(92vw,440px);padding:10px 14px 8px;border-radius:12px;background:rgba(12,10,8,.9);border:1px solid rgba(251,191,36,.6);box-shadow:0 3px 22px -8px rgba(251,191,36,.7);color:#fff;animation:r41sDrop .35s ease-out both;transition:opacity .5s}
+  #r41s-banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 19%);transform:translateX(-50%);z-index:60;pointer-events:none;min-width:290px;max-width:min(94vw,460px);padding:14px 40px 12px;background:url(assets/ui/r41s_banner_bg.webp) center/100% 100% no-repeat;filter:drop-shadow(0 4px 14px rgba(0,0,0,.55));color:#fff;animation:r41sDrop .35s ease-out both;transition:opacity .5s}
   #r41s-banner.out{opacity:0}
   .r41s-bh{font:900 11px/1 system-ui,sans-serif;color:#fbbf24;letter-spacing:.14em;margin-bottom:7px;text-align:center}
   .r41s-row{display:flex;align-items:center;gap:9px;padding:3px 0}
@@ -558,8 +558,8 @@
   @media (prefers-reduced-motion:reduce){.r41s-card,#r41s-banner,.r41s-pop{animation:none}}
   /* [R41 P5] P5-S 캠페인 — 단비 옆 끼운 성물 아이콘 · 캠페인 창(탭 · 기록 칸 숨김) */
   .r41s-deck{display:flex;gap:3px;margin-top:3px;pointer-events:none}
-  .r41s-mini{flex:none;width:20px;height:20px;display:grid;place-items:center;background:rgba(14,9,5,.85);border:1px solid #b45309;opacity:.92}
-  .r41s-mini img{width:17px;height:17px;object-fit:contain}
+  .r41s-mini{flex:none;width:22px;height:22px;display:grid;place-items:center;background:url(assets/ui/r41s_deck_frame.webp) center/100% 100% no-repeat,radial-gradient(rgba(14,9,5,.9) 60%,transparent 62%);opacity:.94}
+  .r41s-mini img{width:15px;height:15px;object-fit:contain}
   [data-r41s-camp="1"] [data-testid="lib-tabs"],[data-r41s-camp="1"] .mt-3.pt-2.border-t{display:none!important}
   .r41s-camphead{margin:2px 0 8px}
   .r41s-camptx{font:700 11px/1.45 system-ui,sans-serif;color:#cbd5e1;margin-bottom:6px}
@@ -3100,7 +3100,7 @@
   var R41S_KEY = { axe: "axe", pottery: "pottery", bell: "bell", bipa: "bipa", hwarang: "hwarang", balhae: "balhae", reflect: "balhae", tripitaka: "tripitaka", mine: "hwatong", arrows: "hwacha" };
   var R41S_LAST = {};
   var R41S_CAMP = false; // 캠페인 출격일 때만 성물 효과(스토리 · 보스러시 = 끔)
-  var R41S_LOG = { fx: {}, banner: 0, bannerIds: [], hint: 0 };
+  var R41S_LOG = { fx: {}, banner: 0, bannerIds: [], hint: 0, drawn: {} };
   var r41sNow = () => window.performance && performance.now ? performance.now() : Date.now();
   var r41sEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   var r41sIcon = (R, cls) => { const url = r41HolyUrl(R.id); const e = r41sEl(url ? "img" : "span", cls, url ? null : R.icon); if (url) { e.src = url; e.alt = ""; } return e; };
@@ -3131,6 +3131,27 @@
     } catch (e) {}
   };
   var r41sCnt = (g, k) => { const id = R41S_KEY[k]; if (id) r41sRelicFx(g, id); };
+  // 미술팀 발동 시트(R41-P5S-Relic-FX-15): 2048×256 가로 8프레임 · 기준점 (128, 200) = 단비 발밑 · 15fps(4틱에 한 장). 받기 전(또는 MANIFEST 에 없으면)은 빛 고리만
+  var R41S_SHEET = { fr: 8, w: 256, ax: 128, ay: 200, tpf: 4, k: 0.78 };
+  var r41sSheet = (id) => r41Img("assets/fx/r41s_relic_" + id + ".webp");
+  var r41sDraw = (g, S) => {
+    const A = g.r41sAn, p = g.player;
+    if (!A || !A.length || !p) return;
+    const K = R41S_SHEET, sz = K.w * K.k;
+    for (let i = 0; i < A.length; i++) {
+      const a = A[i], im = r41sSheet(a.id);
+      if (!im) continue;
+      const f = Math.min(K.fr - 1, Math.floor(a.t / K.tpf));
+      S.save();
+      S.imageSmoothingEnabled = true;
+      S.globalAlpha = 0.95;
+      S.drawImage(im, f * K.w, 0, K.w, K.w, p.x - K.ax * K.k, p.z - (p.y || 0) - K.ay * K.k, sz, sz);
+      S.restore();
+      R41S_LOG.drawn[a.id] = (R41S_LOG.drawn[a.id] || 0) + 1;
+    }
+  };
+  // 시트를 미리 받아 둔다(첫 발동 때 빈 프레임이 없게) — 끼운 성물만
+  var r41sPreload = () => { if (R41S_CAMP) R40_SV.equippedRelics.forEach((id) => r41sSheet(id)); };
   // 숫자만 바뀌는 칠지도(15 HIT) · 태극기(체력 35% 이하)는 들어가는 순간 한 번
   var r41sWatch = (g, st) => {
     if (!g || !st) return 1;
@@ -22112,7 +22133,7 @@
       g.r40mines = [];
       g.r40arrows = [];
       g.r40stageMaxCombo = 0;
-      g.r41sBn = 0; g.r41sCh = g.r41sTg = false; // [R41 P5] P5-S
+      g.r41sBn = 0; g.r41sCh = g.r41sTg = false; g.r41sAn = []; // [R41 P5] P5-S
       g._r39stageLock = true;
       switchEraDirectly(S.era);
       g._r39stageLock = false;
@@ -22339,8 +22360,9 @@
     const r40ResultOkRef = useRef(null);
     r40ResultOkRef.current = r40ResultOk;
     const r40Tick = (g) => { // 매 PLAYING 틱(r39TickAll 에서)
-      if (g.r41sQ && g.r41sQ.length && g.player) { const p = g.player; g.r41sQ.splice(0).forEach((id) => { const F = R41S_FX[id]; if (!F) return; addLight(p.x, p.z, (p.y || 0) + 60, 170, F[1], 0.8, 14); addShock(p.x, p.z, F[1], 140, 16); }); } // [R41 P5] P5-S 성물 발동 빛 고리
-      if (!g.r40rush && !r40CineRef.current) { g.r41sBn = (g.r41sBn || 0) + 1; if (g.r41sBn === 45) r41sBanner(); } // [R41 P5] P5-S 출격 배너(플레이 0.75초 뒤)
+      if (g.r41sQ && g.r41sQ.length && g.player) { const p = g.player; g.r41sQ.splice(0).forEach((id) => { const F = R41S_FX[id]; if (!F) return; const sh = r41sSheet(id); addLight(p.x, p.z, (p.y || 0) + 60, sh ? 120 : 170, F[1], sh ? 0.55 : 0.8, 14); if (sh) { const A = g.r41sAn || (g.r41sAn = []); if (A.length >= 3) A.shift(); A.push({ id, t: 0 }); } else addShock(p.x, p.z, F[1], 140, 16); }); } // [R41 P5] P5-S 성물 발동: 미술팀 시트(있으면) + 빛 고리
+      if (g.r41sAn && g.r41sAn.length) { for (const a of g.r41sAn) a.t++; g.r41sAn = g.r41sAn.filter((a) => a.t < R41S_SHEET.fr * R41S_SHEET.tpf); } // [R41 P5] P5-S 시트 8프레임 = 32틱
+      if (!g.r40rush && !r40CineRef.current) { g.r41sBn = (g.r41sBn || 0) + 1; if (g.r41sBn === 2) r41sPreload(); if (g.r41sBn === 45) r41sBanner(); } // [R41 P5] P5-S 출격 배너(플레이 0.75초 뒤)
       if (g.stats.combo > (g.r40stageMaxCombo || 0)) g.r40stageMaxCombo = g.stats.combo;
       const R = g.r40rush;
       if (R && !R.ended && R.startTick) {
@@ -27453,7 +27475,7 @@
       g.r40pair = null;
       g.r40stageRevives = 0;
       g.r40stageMaxCombo = 0;
-      g.r41sBn = 0; g.r41sCh = g.r41sTg = false; R41S_CAMP = false; // [R41 P5] P5-S 새 게임 = 스토리(성물 끔) — 출격 · 이어하기는 r40ApplyPending 에서 다시 정한다
+      g.r41sBn = 0; g.r41sCh = g.r41sTg = false; g.r41sAn = []; R41S_CAMP = false; // [R41 P5] P5-S 새 게임 = 스토리(성물 끔) — 출격 · 이어하기는 r40ApplyPending 에서 다시 정한다
       switchEraDirectly(1);
       setSolvedQuizCount(0);
       setLiberationColorMode(false);
@@ -29177,6 +29199,7 @@
           if (f.hfx) R41_HFX_STAT.drawn[f.name] = (R41_HFX_STAT.drawn[f.name] || 0) + 1;
           S.restore();
         }
+        r41sDraw(g, S); // [R41 P5] P5-S 성물 발동 시트(단비 발밑)
         // 신기전(성물 · 화차): 날아가는 불화살을 로켓 원화로
         const A = g.r40arrows, RK = SA.fx.r40_singijeon_rocket;
         if (A && RK) for (let i = 0; i < A.length; i++) {
@@ -32271,7 +32294,7 @@
           r41p5o: () => { const g = gameRef.current, H = r41HA(g); return { stat: Object.assign({}, R41O_STAT), shift: R41O_RUN_SHIFT, hunter: { run3: R27_HUNTER_FRAMES.run3.slice() }, gunDraw: Object.assign({}, R41_GUNDRAW, { last: R41_GUNDRAW.last }), kwb: Object.assign({}, R41_KWB_STAT), muz41: JSON.parse(JSON.stringify(R41_MUZ41.st11_kimwonbong || {})), hero: H ? { name: H.name, anchorX: H.anchorX, weapon: !!H.weapon, pdx: Object.assign({}, H.poseDX) } : null }; }, // [R41 P5] P5-O 검증
           r41p5p: () => ({ url: R41P_STUDY_URL, talisman: r41pTalisman(), btn: !!document.querySelector('[data-testid="study-btn"]') }), // [R41 P5] P5-P 검증
           r41p5q: () => ({ stat: Object.assign({}, R41Q_STAT), top: !!document.querySelector('[data-r41q-top]'), note: !!document.querySelector('[data-r41q-note]') }), // [R41 P5] P5-Q 검증
-          r41p5s: (o) => { o = o || {}; const g = gameRef.current; if (o.fx) { R41S_LAST[o.fx] = null; r41sRelicFx(g, o.fx); } if (o.banner) r41sBanner(); return { camp: R41S_CAMP, has: r40Has(R40_SV.equippedRelics[0] || ""), mini: document.querySelectorAll("[data-r41s-mini]").length, log: JSON.parse(JSON.stringify(R41S_LOG)), slots: r40Slots(R40_SV), eq: R40_SV.equippedRelics.slice(), have: R40_SV.unlockedRelics.length, cards: document.querySelectorAll(".r41s-card").length, banner: !!document.getElementById("r41s-banner") }; }, // [R41 P5] P5-S 검증
+          r41p5s: (o) => { o = o || {}; const g = gameRef.current; if (o.fx) { R41S_LAST[o.fx] = null; r41sRelicFx(g, o.fx); } if (o.banner) r41sBanner(); return { camp: R41S_CAMP, has: r40Has(R40_SV.equippedRelics[0] || ""), mini: document.querySelectorAll("[data-r41s-mini]").length, log: JSON.parse(JSON.stringify(R41S_LOG)), slots: r40Slots(R40_SV), eq: R40_SV.equippedRelics.slice(), have: R40_SV.unlockedRelics.length, cards: document.querySelectorAll(".r41s-card").length, anim: (g.r41sAn || []).map((a) => a.id + ":" + a.t), sheets: Object.keys(R41S_FX).filter((id) => !!r41sSheet(id)).length, banner: !!document.getElementById("r41s-banner") }; }, // [R41 P5] P5-S 검증
           r41p5r: () => { var b = document.querySelector('[data-testid="study-btn"]'); var v = document.querySelector('[data-testid="vault-btn"]'); return { btn: !!b, text: b ? b.textContent : "", vault: !!v, url: R41P_STUDY_URL }; }, // [R41 P5] P5-R 검증
           r41nPlay: (n, o) => { sfx(n, o || {}); return true; },
           r41gCineAt: (i, sec) => { const R = r40CineRef.current; if (!R || !R.shots || !R.shots[i]) return false; R.i = i; R.t0 = performance.now() - (sec || 0) * 1000; R.fired = 99; setR40Cine(r40CineCap(R)); return true; },

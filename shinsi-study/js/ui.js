@@ -39,8 +39,9 @@
   function topbar(title, back, aside) {
     return h('header.topbar',
       back ? h('button.back', { onclick: function () { if (back === '@game') leave(GAME_URL); else go(back); }, 'aria-label': back === '@game' ? '전장으로' : '뒤로' }, '‹') : h('span'),
-      h('h1', title), aside != null ? h('span.aside', aside) : h('span'));
+      h('h1', title), aside != null ? h('span.aside', aside) : h('span'), SS.audio ? SS.audio.button() : h('span'));
   }
+  function music(sc) { if (SS.audio) SS.audio.scene(sc); }
   function unitNo(u) { return two(u.meta.unit_number); }
   function band(u) { return BAND[(u.meta.unit_number - 1) % BAND.length]; }
   function wrongCount() { return SS.store.wrongQueue().filter(function (x) { return SS.data.qById[x.qid]; }).length; }
@@ -89,7 +90,7 @@
           h('dt', '분량'), h('dd', '문제 ' + ROUND + '개'),
           h('dt', '단원'), h('dd', unitNo(tu) + ' ' + tu.meta.title),
           h('dt', '기록'), h('dd', st ? '연속 ' + st + '일째' : '오늘 첫 판'))),
-      face));
+      face, SS.audio ? SS.audio.button() : null));
     s.appendChild(h('button.btn', { 'data-testid': 'start-today', onclick: function () { go('round/' + tu.id); } }, '시작하기'));
 
     s.appendChild(h('nav.tools',
@@ -238,6 +239,8 @@
   }
 
   function renderRound(keep) {
+    var cu = R.items[Math.min(R.i, R.items.length - 1)];
+    music('q:' + (cu && SS.data.unitById[cu.unitId] ? SS.data.unitById[cu.unitId].meta.unit_number : 1));
     var st = R.st, q = st.q, n = R.items.length;
     var s = screen('round', keep);
     var u = SS.data.unitById[st.unitId];
@@ -376,6 +379,8 @@
     if (!R || !R.finished) return go('home');
     var f = R.finished;
     var s = screen('result');
+    music('result');
+    if (!R.jingled) { R.jingled = 1; if (SS.audio) SS.audio.jingle(R.relic ? 'relic' : f.correct / f.total >= 0.5 ? 'good' : 'retry'); }
     s.appendChild(topbar(R.title, R.back));
     s.appendChild(h('p.label.res-label', R.key === 'review' ? '오답 다시 · 결과' : '한 판 결과'));
     s.appendChild(h('p.score', String(f.correct), h('small', ' / ' + f.total)));
@@ -567,6 +572,7 @@
   function route() {
     var p = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
     document.body.classList.toggle('land-free', p[0] === 'vault');   // 수장고는 가로로 봐도 된다
+    if (p[0] !== 'round' && p[0] !== 'result') music(p[0] === 'vault' || p[0] === 'puzzle' ? p[0] : 'home');
     switch (p[0]) {
       case 'unit': return viewUnit(p[1]);
       case 'round': return viewRound(p[1], p[2]);

@@ -195,7 +195,7 @@ NEED = {
         ("콤보 FX · 필살 컷인 / 대형 FX(몸 뒤 층) · 보스 배너(시계 시간으로 지움 · 입력 잠금 없음)", [r"r41ComboFx\(g, p, step\);", r"r41FinFx\(g2, pp\);", r"if \(drawR41Cutin\(g\)\) return;", r"r41BackFx\(g, R41_RO\.v, visL, visR\);", r"var R41_BANNER = \{ ms: 1500, slide: 600, guard: 2600 \};", r"drawR41Banner\(g, c\)"]),
         ("ST.11 최종 사령관(alignWalk) · 새 배경 · 병종 갈래 · 개틀링 통째 스왑", [r'st11_boss_final1945: \{ role: "boss", kind: "mech", poses: \["idle", "slash", "gun", "burst", "hit"\], extra: \["walk"\],[^\n]*alignWalk: true', r"BOSS_POSE\.mech = r41FinalPose\(BOSS_POSE\.mech\);", r'"st04_bg_cheonmun"', r'"st05_bg_geumsansa"', r'"st08_bg_jeongmyo"', r'"st09_bg_jeonju"', r'var R41_MOB_ACT = \{ 4: \{ 3: "khitan" \} \};', r"const f41 = mv41 \? [^\n]*R41_GAT\.full && firing"]),
         ("타이틀 키아트 · HUD 초상화 · 프롭 원화 · 성물 13 / 유물 webp · 무기 보상 12", [r"bg/title_keyart_r41\.webp", r'"data-testid": "hud-face"', r'"data-testid": "hud-danbi"', r"var R41_PROP = \{", r'\{ id: "uibomb", n: 13,', r'relicIconUrl = \(id\) => ASSET_BASE \+ "relic/" \+ id \+ \(r41Has\(', r'var R41_WEAPON_REWARD = \{ 4: \["st04_w_t2_cheonmun", "st04_w_t3_jujak"\]']),
-        ("아트 373장(마스터 289 + 패치 24장 + 최종 30장 − 대체 1 + 엔딩 10장 + 그랜드 피날레 새 10장 + P5-M 새 14장 · 교체 26장) + BGM 12곡 + P5-M 녹음 22: pack41 = 디스크 = MANIFEST · 리터치 29 · 고아 파일 0 · 원본 정리 · 파생 수치(r41)", lambda: _p5_assets_ok()),
+        ("아트 373장(마스터 289 + 패치 24장 + 최종 30장 − 대체 1 + 엔딩 10장 + 그랜드 피날레 새 10장 + P5-M 새 14장 · 교체 26장 · P5-S 성물 발동 15장) + BGM 12곡 + P5-M 녹음 22: pack41 = 디스크 = MANIFEST · 리터치 29 · 고아 파일 0 · 원본 정리 · 파생 수치(r41)", lambda: _p5_assets_ok()),
         # ── P5-B(최종 통합 마감 · tools/r41/r41_p5b.py)
         ("P5-B 레벨 기반 콤보 단수(3단 → Lv.6 4단 → Lv.10 5단 — P5-D 에서 12 → 10) · 무기 등급 선행 해금(TI.2 / TI.3) · 공명 ×1.12", [r"var R41_COMBO = \{ lv4: 6, lv5: 10, tier4: 2, tier5: 3, resoK: 1\.12 \};", r"r41Lv = \(g\) => \{ const m = r41ComboSt\(g\)\.max;", r"dmgRatio = r9\.ratio \* r41ResoK\(g\);", r"SKILL_UNLOCKS\[R41_COMBO\.lv4\] = \{", r"SKILL_UNLOCKS\[R41_COMBO\.lv5\] = \{", r"delete SKILL_UNLOCKS\[4\];", r"const r41ComboWatch = \(g\) => \{"]),
         ("P5-B 콤보 3 · 4 · 5단 타격 계층(히트스톱 5.4 / 7.2 / 9f = 90 / 120 / 150ms · 셰이크 · 킥 · 줌 · 수묵 굵기 / 겹)", [r"3: \{ stop: 5\.4, trauma: 0\.62, kick: 6,", r"4: \{ stop: 7\.2, trauma: 0\.9, kick: 9,", r"5: \{ stop: 9, trauma: 1, kick: 12,", r"r41StepPunch\(g, p, p\.facing, finHit, heavyHit\);", r"r41StepFeel\(g, p, step, hitAny\);", r"const SK41 = r41StepInk\(g, p\);", r"r41InkEcho\(g, p, o, e, SK41, now\);", r"p\._r41fin5 = last;"]),
@@ -316,6 +316,7 @@ NEED = {
 }
 
 P5O = "R41-P5O-HeroGM"
+P5S = "R41-P5S-Relic-FX-15"
 
 
 def _p5o_view(files):
@@ -647,15 +648,19 @@ def _p5_assets_ok():
         if len(sfx) != 23 or (R.get("sfx") or {}).get("mp3") != 22:
             return False
         # [R41 P5-O] R41-P5O-HeroGM: 영웅 원화 233장 교체(앞 패치 · 마스터 자리 100 + R40 원화 133 리터치 — 새 파일 0) · pack41 408 → 541 · 아트 373 → 506(장부 항목) · 리터치 29 → 162 · MANIFEST 1110 그대로
-        if len(pack) != 541 or len(art) != 506 or R.get("art") != 506 or R.get("bgm") != 12 or R.get("retouched") != 162 or sum(1 for e in pack.values() if e.get("retouch")) != 162:
+        # [R41 P5-S] R41-P5S-Relic-FX-15: 성물 발동 시트 13 + 아이콘 테두리 · 배너 바탕 2 = 새 파일 15 · pack41 541 → 556 · 아트 506 → 521 · MANIFEST 1110 → 1125 · 패치 316 → 331(추가 63 → 78)
+        s15 = [k for k in pack if pack[k].get("patch") == P5S]
+        if len(s15) != 15 or any(pack[k].get("was") or pack[k].get("retouch") for k in s15) or (R.get("p5s") or {}).get("files") != 15:
+            return False
+        if len(pack) != 556 or len(art) != 521 or R.get("art") != 521 or R.get("bgm") != 12 or R.get("retouched") != 162 or sum(1 for e in pack.values() if e.get("retouch")) != 162:
             return False
         o5 = [k for k in pack if pack[k].get("patch") == P5O]
         if len(o5) != 233 or any(not pack[k].get("was") for k in o5) or (R.get("p5o") or {}).get("files") != 233:
             return False
         P = R.get("patch") or {}
-        if P.get("files") != 316 or P.get("replaced") != 253 or P.get("added") != 63 or P.get("base") != 289:
+        if P.get("files") != 331 or P.get("replaced") != 253 or P.get("added") != 78 or P.get("base") != 289:
             return False
-        pack = _p5o_view(pack)  # 아래는 P5-O 앞의 패치 장부(108장)를 옛 기준 그대로 센다
+        pack = {k: e for k, e in _p5o_view(pack).items() if e.get("patch") != P5S}  # 아래는 P5-O 앞의 패치 장부(108장)를 옛 기준 그대로 센다(P5-S 새 파일 15 제외)
         pt = [k for k in pack if pack[k].get("patch")]
         rep = [k for k in pt if pack[k].get("was")]
         P = {"files": 108, "replaced": 42, "added": 66, "base": 289}
@@ -669,7 +674,7 @@ def _p5_assets_ok():
         if any(pack[k]["was"].get("sha256") == pack[k]["sha256"] for k in rep) or any(man[k].get("r41") != (P5O if pack[k]["_p5o"] else pack[k]["patch"]) for k in pt):
             return False
         pack = json.load(open(os.path.join(here, "pack41.json"), encoding="utf-8"))["files"]
-        if sum(1 for k in man if man[k].get("r41") == "R41-Ultimate-289") != 190 or len(man) != R.get("totalFiles") or len(man) != 1110:  # [P5-O] 마스터 자리 75장이 R41-P5O-HeroGM 으로 → 190  # [P5-M] 1074 → 1110(원화 새 14 · 녹음 22)  # [P5-K] 마스터 자리 10장(대조영 run 8 · 김원봉 컷인 · 전설 6 인장)이 R41-Grand-Finale-26 으로
+        if sum(1 for k in man if man[k].get("r41") == "R41-Ultimate-289") != 190 or len(man) != R.get("totalFiles") or len(man) != 1125:  # [P5-O] 마스터 자리 75장이 R41-P5O-HeroGM 으로 → 190  # [P5-M] 1074 → 1110(원화 새 14 · 녹음 22)  # [P5-K] 마스터 자리 10장(대조영 run 8 · 김원봉 컷인 · 전설 6 인장)이 R41-Grand-Finale-26 으로
             return False
         for f, e in pack.items():
             b = open(os.path.join(root, f.replace("/", os.sep)), "rb").read()

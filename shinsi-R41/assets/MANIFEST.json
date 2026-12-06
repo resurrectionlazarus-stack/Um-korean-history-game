@@ -13242,6 +13242,286 @@
    "src": "Powerful_vortex_of_r #4",
    "use": "ST.11 단비 신시 어셈블 포탈 개방(01) · 10영웅 릴레이 소환(02)",
    "r41": "R41-P5M-SFX-22"
+  },
+  "assets/fx/r41s_relic_axe.webp": {
+   "category": "fx",
+   "kind": "fx",
+   "size": "2048x256",
+   "bytes": 151452,
+   "alpha": true,
+   "purpose": "성물 「axe」 발동 이펙트 — 가로 8프레임 시트(256²) · 기준점 128,200 · 15fps",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15",
+   "frames": 8,
+   "frameSize": [
+    256,
+    256
+   ],
+   "anchor": [
+    128,
+    200
+   ],
+   "fps": 15
+  },
+  "assets/fx/r41s_relic_pottery.webp": {
+   "category": "fx",
+   "kind": "fx",
+   "size": "2048x256",
+   "bytes": 132204,
+   "alpha": true,
+   "purpose": "성물 「pottery」 발동 이펙트 — 가로 8프레임 시트(256²) · 기준점 128,200 · 15fps",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15",
+   "frames": 8,
+   "frameSize": [
+    256,
+    256
+   ],
+   "anchor": [
+    128,
+    200
+   ],
+   "fps": 15
+  },
+  "assets/fx/r41s_relic_bell.webp": {
+   "category": "fx",
+   "kind": "fx",
+   "size": "2048x256",
+   "bytes": 210082,
+   "alpha": true,
+   "purpose": "성물 「bell」 발동 이펙트 — 가로 8프레임 시트(256²) · 기준점 128,200 · 15fps",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15",
+   "frames": 8,
+   "frameSize": [
+    256,
+    256
+   ],
+   "anchor": [
+    128,
+    200
+   ],
+   "fps": 15
+  },
+  "assets/fx/r41s_relic_bipa.webp": {
+   "category": "fx",
+   "kind": "fx",
+   "size": "2048x256",
+   "bytes": 86484,
+   "alpha": true,
+   "purpose": "성물 「bipa」 발동 이펙트 — 가로 8프레임 시트(256²) · 기준점 128,200 · 15fps",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15",
+   "frames": 8,
+   "frameSize": [
+    256,
+    256
+   ],
+   "anchor": [
+    128,
+    200
+   ],
+   "fps": 15
+  },
+  "assets/fx/r41s_relic_chilji.webp": {
+   "category": "fx",
+   "kind": "fx",
+   "size": "2048x256",
+   "bytes": 141466,
+   "alpha": true,
+   "purpose": "성물 「chilji」 발동 이펙트 — 가로 8프레임 시트(256²) · 기준점 128,200 · 15fps",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15",
+   "frames": 8,
+   "frameSize": [
+    256,
+    256
+   ],
+   "anchor": [
+    128,
+    200
+   ],
+   "fps": 15
+  },
+  "assets/fx/r41s_relic_hwarang.webp": {
+   "category": "fx",
+   "kind": "fx",
+   "size": "2048x256",
+   "bytes": 120528,
+   "alpha": true,
+   "purpose": "성물 「hwarang」 발동 이펙트 — 가로 8프레임 시트(256²) · 기준점 128,200 · 15fps",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15",
+   "frames": 8,
+   "frameSize": [
+    256,
+    256
+   ],
+   "anchor": [
+    128,
+    200
+   ],
+   "fps": 15
+  },
+  "assets/fx/r41s_relic_balhae.webp": {
+   "category": "fx",
+   "kind": "fx",
+   "size": "2048x256",
+   "bytes": 207502,
+   "alpha": true,
+   "purpose": "성물 「balhae」 발동 이펙트 — 가로 8프레임 시트(256²) · 기준점 128,200 · 15fps",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15",
+   "frames": 8,
+   "frameSize": [
+    256,
+    256
+   ],
+   "anchor": [
+    128,
+    200
+   ],
+   "fps": 15
+  },
+  "assets/fx/r41s_relic_tripitaka.webp": {
+   "category": "fx",
+   "kind": "fx",
+   "size": "2048x256",
+   "bytes": 223202,
+   "alpha": true,
+   "purpose": "성물 「tripitaka」 발동 이펙트 — 가로 8프레임 시트(256²) · 기준점 128,200 · 15fps",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15",
+   "frames": 8,
+   "frameSize": [
+    256,
+    256
+   ],
+   "anchor": [
+    128,
+    200
+   ],
+   "fps": 15
+  },
+  "assets/fx/r41s_relic_hwatong.webp": {
+   "category": "fx",
+   "kind": "fx",
+   "size": "2048x256",
+   "bytes": 81638,
+   "alpha": true,
+   "purpose": "성물 「hwatong」 발동 이펙트 — 가로 8프레임 시트(256²) · 기준점 128,200 · 15fps",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15",
+   "frames": 8,
+   "frameSize": [
+    256,
+    256
+   ],
+   "anchor": [
+    128,
+    200
+   ],
+   "fps": 15
+  },
+  "assets/fx/r41s_relic_hwacha.webp": {
+   "category": "fx",
+   "kind": "fx",
+   "size": "2048x256",
+   "bytes": 116542,
+   "alpha": true,
+   "purpose": "성물 「hwacha」 발동 이펙트 — 가로 8프레임 시트(256²) · 기준점 128,200 · 15fps",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15",
+   "frames": 8,
+   "frameSize": [
+    256,
+    256
+   ],
+   "anchor": [
+    128,
+    200
+   ],
+   "fps": 15
+  },
+  "assets/fx/r41s_relic_jangtae.webp": {
+   "category": "fx",
+   "kind": "fx",
+   "size": "2048x256",
+   "bytes": 164026,
+   "alpha": true,
+   "purpose": "성물 「jangtae」 발동 이펙트 — 가로 8프레임 시트(256²) · 기준점 128,200 · 15fps",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15",
+   "frames": 8,
+   "frameSize": [
+    256,
+    256
+   ],
+   "anchor": [
+    128,
+    200
+   ],
+   "fps": 15
+  },
+  "assets/fx/r41s_relic_taegukgi.webp": {
+   "category": "fx",
+   "kind": "fx",
+   "size": "2048x256",
+   "bytes": 114646,
+   "alpha": true,
+   "purpose": "성물 「taegukgi」 발동 이펙트 — 가로 8프레임 시트(256²) · 기준점 128,200 · 15fps",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15",
+   "frames": 8,
+   "frameSize": [
+    256,
+    256
+   ],
+   "anchor": [
+    128,
+    200
+   ],
+   "fps": 15
+  },
+  "assets/fx/r41s_relic_uibomb.webp": {
+   "category": "fx",
+   "kind": "fx",
+   "size": "2048x256",
+   "bytes": 101850,
+   "alpha": true,
+   "purpose": "성물 「uibomb」 발동 이펙트 — 가로 8프레임 시트(256²) · 기준점 128,200 · 15fps",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15",
+   "frames": 8,
+   "frameSize": [
+    256,
+    256
+   ],
+   "anchor": [
+    128,
+    200
+   ],
+   "fps": 15
+  },
+  "assets/ui/r41s_deck_frame.webp": {
+   "category": "ui",
+   "kind": "ui",
+   "size": "64x64",
+   "bytes": 1662,
+   "alpha": true,
+   "purpose": "단비 옆 끼운 성물 아이콘 테두리",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15"
+  },
+  "assets/ui/r41s_banner_bg.webp": {
+   "category": "ui",
+   "kind": "ui",
+   "size": "880x300",
+   "bytes": 20194,
+   "alpha": true,
+   "purpose": "캠페인 출격 배너 두루마리 바탕",
+   "src": "R41-P5S-Relic-FX-15",
+   "r41": "R41-P5S-Relic-FX-15"
   }
  },
  "r24HeroFileCount": 14,
@@ -13428,12 +13708,12 @@
   "naming": "st{NN}_ = 스테이지 전용(tools/r40 R40_STAGE_ART 가 읽는다) · r40_ = 공통 컷신/이펙트 · era5_hero_run* = 권율 달리기"
  },
  "r41": {
-  "note": "R41 AAA — 미술팀 R41 마스터 아트 289장(새 파일 283 + R40 리터치 6) + 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26 · R41-P5M-Final-22 · R41-P5M-B1-Align-3 · R41-P5O-HeroGM 316장(원화 교체 253 + 새 파일 63) = 아트 506장 + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json",
+  "note": "R41 AAA — 미술팀 R41 마스터 아트 289장(새 파일 283 + R40 리터치 6) + 패치 R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26 · R41-P5M-Final-22 · R41-P5M-B1-Align-3 · R41-P5O-HeroGM · R41-P5S-Relic-FX-15 331장(원화 교체 253 + 새 파일 78) = 아트 521장 + 풀트랙 BGM 10곡 + PHASE 4 합성 BGM 2곡. 목록 = tools/r41/pack41.json · 파생 수치(poseDX · erase · gun) = tools/r41/measure41.py · rig41.json · P5-S R41-P5S-Relic-FX-15 15장(성물 발동 시트 13 + 아이콘 테두리 · 배너 바탕 — 모두 새 파일)",
   "pack": "R41-Ultimate-289",
   "bgm": 12,
-  "art": 506,
-  "totalFiles": 1110,
-  "artNew": 344,
+  "art": 521,
+  "totalFiles": 1125,
+  "artNew": 359,
   "retouched": 162,
   "poseDX": {
    "era3_hero": {
@@ -14224,10 +14504,10 @@
    }
   },
   "patch": {
-   "name": "R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26 · R41-P5M-Final-22 · R41-P5M-B1-Align-3 · R41-P5O-HeroGM",
-   "files": 316,
+   "name": "R41-Patch-24-DokkaebiBlue · R41-Final-Art-30 · R41-Ending-8 · R41-Grand-Finale-26 · R41-P5M-Final-22 · R41-P5M-B1-Align-3 · R41-P5O-HeroGM · R41-P5S-Relic-FX-15",
+   "files": 331,
    "replaced": 253,
-   "added": 63,
+   "added": 78,
    "base": 289
   },
   "final": {
@@ -14374,6 +14654,14 @@
     "ult_cast"
    ],
    "note": "골드마스터 영웅 원화 통합 — 김원봉 권총은 그림에 그려짐(분리 총기 숨김 · muz41)"
+  },
+  "p5s": {
+   "name": "R41-P5S-Relic-FX-15",
+   "files": 15,
+   "sheets": 13,
+   "ui": 2,
+   "frames": 8,
+   "fps": 15
   }
  }
 }

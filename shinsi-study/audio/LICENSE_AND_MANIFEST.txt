@@ -1,0 +1,22 @@
+단비의 역사 훈련장 (shinsi-study/audio/) — 오디오 납품 명세 및 출처·라이선스
+========================================================================
+공통 규격: MP3 · 44.1kHz · Stereo · 128kbps (전 트랙 3MB 이하)
+음량 기준: BGM 약 -20 LUFS / 알림음 약 -16 LUFS / True Peak -1.0 dBTP 이하
+루프 처리: B01~B08 앞뒤 무음 제거 + 2.0초 등전력 크로스페이드 심리스 루프
+주의 사항: S01~S05 효과음(실제 녹음만)은 AI 음악 생성으로 대체 불가하여 제외됨.
+라이선스 안내: 전 트랙 Google Lyria 3.5 모델로 본 프로젝트를 위해 신규 생성한
+오리지널 인스트루멘털 음원이며, 상업 배포 전 사용 중인 Google/Gemini 요금제 약관의
+생성 콘텐츠 상업 이용 조건을 최종 확인해 주세요.
+
+[트랙별 QA 검증 결과 및 출처 한 줄 메모]
+- B01 | study_home.mp3 | 69.07s | 1.05MB | -20.4 LUFS (TP -9.2 dBTP) | Google Lyria 3.5 AI 오리지널 생성음원 (FFmpeg 마스터링 · 심리스 루프)
+- B02 | study_q_ancient.mp3 | 173.22s | 2.64MB | -20.4 LUFS (TP -8.4 dBTP) | Google Lyria 3.5 AI 오리지널 생성음원 (FFmpeg 마스터링 · 심리스 루프)
+- B03 | study_q_three.mp3 | 175.05s | 2.67MB | -20.4 LUFS (TP -8.0 dBTP) | Google Lyria 3.5 AI 오리지널 생성음원 (FFmpeg 마스터링 · 심리스 루프)
+- B04 | study_q_goryeo.mp3 | 166.50s | 2.54MB | -20.4 LUFS (TP -9.2 dBTP) | Google Lyria 3.5 AI 오리지널 생성음원 (FFmpeg 마스터링 · 심리스 루프)
+- B05 | study_q_joseon.mp3 | 167.16s | 2.55MB | -20.3 LUFS (TP -4.1 dBTP) | Google Lyria 3.5 AI 오리지널 생성음원 (FFmpeg 마스터링 · 심리스 루프)
+- B06 | study_q_modern.mp3 | 171.28s | 2.61MB | -20.5 LUFS (TP -6.4 dBTP) | Google Lyria 3.5 AI 오리지널 생성음원 (FFmpeg 마스터링 · 심리스 루프)
+- B07 | study_vault.mp3 | 65.88s | 1.01MB | -20.4 LUFS (TP -8.4 dBTP) | Google Lyria 3.5 AI 오리지널 생성음원 (FFmpeg 마스터링 · 심리스 루프)
+- B08 | study_puzzle.mp3 | 58.75s | 0.90MB | -20.4 LUFS (TP -8.7 dBTP) | Google Lyria 3.5 AI 오리지널 생성음원 (FFmpeg 마스터링 · 심리스 루프)
+- J01 | study_result_relic.mp3 | 4.55s | 0.07MB | -16.4 LUFS (TP -4.8 dBTP) | Google Lyria 3.5 AI 오리지널 생성음원 (FFmpeg 4.5s 원샷 마스터링)
+- J02 | study_result_good.mp3 | 2.74s | 0.04MB | -16.4 LUFS (TP -7.2 dBTP) | Google Lyria 3.5 AI 오리지널 생성음원 (FFmpeg 2.7s 원샷 마스터링)
+- J03 | study_result_retry.mp3 | 2.74s | 0.04MB | -16.4 LUFS (TP -6.0 dBTP) | Google Lyria 3.5 AI 오리지널 생성음원 (FFmpeg 2.7s 원샷 마스터링)
