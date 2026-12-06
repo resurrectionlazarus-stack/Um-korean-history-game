@@ -31,7 +31,7 @@
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function topbar(title, back, aside) {
     return h('header.topbar',
-      back ? h('button.back', { onclick: function () { if (back === '@game') location.href = GAME_URL; else go(back); }, 'aria-label': back === '@game' ? '본편으로' : '뒤로' }, '‹') : h('span'),
+      back ? h('button.back', { onclick: function () { if (back === '@game') location.href = GAME_URL; else go(back); }, 'aria-label': back === '@game' ? '전장으로' : '뒤로' }, '‹') : h('span'),
       h('h1', title), aside != null ? h('span.aside', aside) : h('span'));
   }
   function unitNo(u) { return two(u.meta.unit_number); }
@@ -106,7 +106,7 @@
     });
     s.appendChild(list);
     s.appendChild(h('div.foot-links',
-      h('a', { href: GAME_URL, 'data-testid': 'to-game' }, '‹ 신시 본편으로'),
+      h('a', { href: GAME_URL, 'data-testid': 'to-game' }, '‹ 전장으로'),
       h('button', { onclick: function () { go('settings'); } }, '설정')));
     if (!SS.store.persistent) s.appendChild(h('p.warn', '이 브라우저에서는 기록이 저장되지 않아요(사생활 보호 모드).'));
     s.appendChild(h('p.disclaimer', SS.data.disclaimer));
@@ -118,10 +118,10 @@
     var glyph = /^\d/.test(r.name) ? r.name.split(' ')[0] : r.name.charAt(0);
     var box = h('div.rbox' + (stt.owned ? '' : '.lock'),
       h('span.glyph', { style: /^\d/.test(r.name) ? { fontSize: '15px' } : null }, stt.owned ? glyph : '?'),
-      stt.owned ? h('span.src' + (stt.game ? '.game' : ''), stt.game ? '본편' : '훈련장') : null);
+      stt.owned ? h('span.src' + (stt.game ? '.game' : ''), stt.game ? '전장' : '훈련장') : null);
     return h('div.vcell' + (stt.owned ? '' : '.lock'), { 'data-relic': r.id }, box,
       h('span.tag', r.name),
-      stt.owned ? null : h('span.how', r.src === 'game' ? '본편에서' : SS.vault.NEED + '문제 이상'));
+      stt.owned ? null : h('span.how', r.src === 'game' ? '전장에서' : SS.vault.NEED + '문제 이상'));
   }
 
   function viewUnit(id) {
@@ -405,10 +405,10 @@
     var s = screen('vault');
     var sum = SS.vault.summary();
     s.appendChild(topbar('수장고', FROM_VAULT ? '@game' : 'home', sum.have + ' / ' + sum.total));
-    s.appendChild(h('p.pz-desc', '한 판에 ' + SS.vault.NEED + '문제 이상 맞히면 그 단원의 유물이 들어와요. 본편에서 모은 성물도 함께 보관돼요.'));
+    s.appendChild(h('p.pz-desc', '한 판에 ' + SS.vault.NEED + '문제 이상 맞히면 그 단원의 유물이 들어와요. 전장에서 얻은 성물도 함께 보관돼요.'));
     s.appendChild(h('div.vault-legend',
       h('span', h('i', { style: { background: '#E8DFC9' } }), '훈련장'),
-      h('span', h('i', { style: { background: 'var(--seal-bg)' } }), '본편')));
+      h('span', h('i', { style: { background: 'var(--seal-bg)' } }), '전장')));
     var m = SS.vault.mine(), g = SS.vault.gameOwned();
     SS.data.units.forEach(function (u) {
       var rel = SS.vault.unitRelics(u.meta.unit_number);
@@ -493,7 +493,7 @@
       h('p', SS.data.disclaimer),
       h('p', '기록은 이 기기의 브라우저에만 저장돼요. 로그인도, 서버 전송도 없어요.')));
     s.appendChild(h('section.set-sec', h('h2', '기록 지우기'),
-      h('p', '푼 문제 · 오답 · 낱말 카드 · 훈련장 유물을 지워요. 본편에서 모은 성물은 그대로예요.'),
+      h('p', '푼 문제 · 오답 · 낱말 카드 · 훈련장 유물을 지워요. 전장에서 얻은 성물은 그대로예요.'),
       h('button.btn.danger', { onclick: function () {
         if (!confirm('훈련장 기록을 모두 지울까요? 되돌릴 수 없어요.')) return;
         SS.store.resetAll(false);

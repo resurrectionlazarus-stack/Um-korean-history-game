@@ -43,7 +43,7 @@ NEW_ROW = '"data-r41p": "menu-row", style: { display: "none" }, "aria-hidden": "
 OLD_MENU_C = '        /* [R41 P5] P5-P 타이틀 메뉴 2×2'
 NEW_MENU_C = ('        /* [R41 P5] P5-R 수장고 */ React.createElement("button", { onClick: () => { sfx("ui"); setTimeout(() => { window.location.href = R41P_STUDY_URL + "?from=vault&t=" + Date.now() + "#vault"; }, 120); }, '
               '"data-testid": "vault-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, '
-              '"수장고", React.createElement("span", { className: "text-[9px] font-bold opacity-70", style: { marginLeft: "8px" } }, "본편 성물 · 훈련장 유물")),\n'
+              '"수장고", React.createElement("span", { className: "text-[9px] font-bold opacity-70", style: { marginLeft: "8px" } }, "전장 성물 · 훈련장 유물")),\n'
               '        /* [R41 P5] P5-P 타이틀 메뉴 2×2')
 # 무쌍 버튼이 없으니 타이틀은 늘 정사(예전에 무쌍을 고른 저장값이 남아 있어도)
 OLD_MODE = 'const [r39ModeUi, setR39ModeUi] = useState(R39_MODE);'
