@@ -43,7 +43,7 @@
 
     var wq = SS.store.wrongQueue().filter(function (x) { return SS.data.qById[x.qid]; }).length;
     s.appendChild(h('nav.quick',
-      h('button.q-btn' + (wq ? '.hot' : ''), { onclick: function () { wq ? go('play/review/0') : toast('다시 풀 문제가 없어요. 멋져!', 'ok'); } }, '오답 다시 풀기', h('b', String(wq))),
+      h('button.q-btn' + (wq ? '.hot' : ''), { 'data-testid': 'review-battle', onclick: function () { wq ? go('battle/review') : toast('다시 풀 문제가 없어요. 멋져!', 'ok'); } }, '오답 전투', h('b', String(wq))),
       h('button.q-btn', { onclick: function () { go('dex'); } }, '어휘 도감'),
       h('button.q-btn', { onclick: function () { go('puzzle'); } }, '미니 퍼즐'),
       h('button.q-btn.small', { onclick: function () { go('settings'); }, 'aria-label': '설정' }, '설정')));
@@ -88,7 +88,10 @@
     s.appendChild(h('div.unit-head',
       h('p', '함께하는 영웅: ', h('b', hp.hero.name), hp.unlocked ? ' (해금)' : ' — 첫 시도 점수 ' + SS.rewards.RULES.heroUnlockPoints + '점이면 해금'),
       h('p.u-stat', sm.solved + ' / ' + sm.total + '문항 풀이 · 첫 시도 정답 ' + sm.firstOk + ' · ' + sm.points + ' / ' + sm.maxPoints + '점'),
-      h('button.cta', { onclick: function () { go('play/normal/' + id + '/' + SS.engine.nextIndex(id)); } }, sm.attempted ? '이어서 풀기' : '1번부터 시작')));
+      h('div.nav-row.start',
+        h('button.cta.big', { 'data-testid': 'start-battle', onclick: function () { go('battle/' + id); } }, '⚔ 5문제 전투 시작'),
+        h('button.cta.ghost', { onclick: function () { go('play/normal/' + id + '/' + SS.engine.nextIndex(id)); } }, sm.attempted ? '한 문제씩 이어 풀기' : '한 문제씩 풀기')),
+      h('p.note', '낱말을 풀면 기가 모이고, 문제를 맞히면 적을 벤다! 별 3개면 부활 부적 +1')));
     var grid = h('div.qgrid');
     u.questions.forEach(function (q, i) {
       var st = SS.engine.questionStatus(id, q.qid);
@@ -358,6 +361,18 @@
       h('h2', '안내'),
       disclaimerBox(),
       h('p', '기록은 이 기기의 브라우저에만 저장돼요. 로그인도, 서버 전송도 없어요.')));
+    var B = SS.battle;
+    function toggle(k, label, desc, def) {
+      var on = B.pref(k, def);
+      var btn = h('button.toggle' + (on ? '.on' : ''), { 'data-testid': 'pref-' + k, 'aria-pressed': on ? 'true' : 'false', onclick: function () {
+        on = !on; B.setPref(k, on); btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.textContent = on ? '켜짐' : '꺼짐';
+      } }, on ? '켜짐' : '꺼짐');
+      return h('div.pref-row', h('div', h('b', label), h('small', desc)), btn);
+    }
+    if (B) s.appendChild(h('section.card',
+      h('h2', '전투 설정'),
+      toggle('sound', '효과음', '칼 소리 · 맞는 소리 · 승리 징', true),
+      toggle('timer', '시간 제한', '문제마다 ' + B.RULES.timerSec + '초 — 넘기면 하트 1개를 잃어요', false)));
     s.appendChild(h('section.card',
       h('h2', '기록 지우기'),
       h('p', '풀이 기록 · 오답 노트 · 어휘 도감 · 영웅 해금을 지워요. 부활 부적은 그대로 남아요.'),
@@ -378,6 +393,7 @@
     switch (parts[0]) {
       case 'unit': return viewUnit(parts[1]);
       case 'play': return viewPlay(parts[1], parts[2], parts[3]);
+      case 'battle': return SS.battle ? SS.battle.view(parts[1]) : viewHome();
       case 'dex': return viewDex(parts[1]);
       case 'puzzle': return viewPuzzle(parts[1]);
       case 'settings': return viewSettings();
@@ -402,6 +418,7 @@
       route();
     },
     go: go, route: route, toast: toast,
+    screen: screen, topbar: topbar, danbi: danbi, talismanBadge: talismanBadge,
     _cur: function () { return cur; }
   };
 })(window.ShinsiStudy = window.ShinsiStudy || {});

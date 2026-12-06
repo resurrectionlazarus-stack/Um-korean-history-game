@@ -41,3 +41,12 @@ ShinsiStudy.puzzles.register({ id, title, icon, desc, available(pool), mount(el,
 
 ## 고지
 화면 · 설정에 JSON 의 `disclaimer` 를 그대로 보인다. 로그인 · 개인정보 수집 없음.
+
+## 전투 훈련 (js/battle.js)
+- 주소: `#battle/<unit_id>` (단원 5문제) · `#battle/review` (오답 노트 5문제)
+- 낱말 풀기 = 기 모으기 · 문제 정답 = 공격(첫 시도 20 + 콤보마다 +5, 다시 맞히면 10) · 적 체력 100 · 하트 5(틀린 시도 · 시간 초과마다 -1)
+- 하트 0 → 부활 부적 1장으로 하트 3 (한 판에 한 번) · 별: 끝까지 버티기 / 적 쓰러뜨리기 / 한 번도 안 틀리기 · 별 3개 = 부적 +1 (하루 3번)
+- 기록 · 점수 · 오답 노트는 SS.engine 그대로(한 문제씩 풀기와 같은 기록)
+- 이벤트: `battle:start` · `battle:answer` · `battle:end` { stars, firstOk, count, maxCombo, points, ko, defeated, reward }
+- 설정(이 기기): `shinsi_study_sound` (기본 켜짐) · `shinsi_study_battle_timer` (기본 꺼짐, 25초)
+- 그림 · 효과음은 `../shinsi-R41/assets/` 를 그대로 씀(새 파일 없음)
