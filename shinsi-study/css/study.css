@@ -311,6 +311,9 @@ body.land-ok .rotate, body.land-free .rotate { display: none; }
 /* ── s18 앱 셸: 본편 오버레이 안 · 아래 탭바 · 홈 머리 버튼 · 카드 입체감 ── */
 /* 본편 오버레이(iframe) 안: 위 안전 영역은 부모 래퍼가 이미 비워 둔다 → 이중 여백 없이 12px */
 .in-embed .screen { padding-top: 12px; }
+/* 오버레이 안: 문서 대신 #app 이 스크롤한다(아이폰 iframe 스크롤 지연 회피) */
+.in-embed, .in-embed body { height: 100%; overflow: hidden; }
+.in-embed #app { position: fixed; inset: 0; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 /* 탭바가 있는 화면: 콘텐츠가 탭바에 가리지 않게 */
 .has-tabbar .screen { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 .app-tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 40; width: min(100%, 560px);

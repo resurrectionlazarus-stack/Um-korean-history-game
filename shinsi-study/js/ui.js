@@ -17,7 +17,7 @@
   /* 본편 오버레이(iframe) 안에서 열렸나 — 그러면 나가기 = 부모에게 닫아 달라고 알린다(페이지 이동 없음) */
   var EMBED = false;
   try { EMBED = !!(window.parent && window.parent !== window); } catch (e) { EMBED = true; }
-  if (EMBED) document.body.classList.add('in-embed');
+  if (EMBED) { document.documentElement.classList.add('in-embed'); document.body.classList.add('in-embed'); }
   function sweepCover() { document.querySelectorAll('.leave-cover').forEach(function (c) { c.remove(); }); }
   window.addEventListener('pageshow', sweepCover);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) sweepCover(); });
@@ -32,12 +32,21 @@
     requestAnimationFrame(function () { c.classList.add('on'); });
     setTimeout(function () { location.href = url; }, 230);
   }
+  /* 스크롤: 본편 오버레이(iframe) 안에서는 #app 이 스크롤 상자다 — 아이폰은 iframe 문서 스크롤(window.scrollTo)을 늦게 반영해
+     다음 문제로 넘어갈 때 예전 아래쪽 위치가 0.5초쯤 남아 빈 화면이 보였다. 상자 scrollTop 은 바로 반영된다. */
+  function getY() { return EMBED ? root.scrollTop : window.scrollY; }
+  function setY(y, smooth) {
+    if (EMBED) { if (smooth && root.scrollTo) root.scrollTo({ top: y, behavior: 'smooth' }); else root.scrollTop = y; }
+    else if (smooth) window.scrollTo({ top: y, behavior: 'smooth' });
+    else window.scrollTo(0, y);
+  }
   function screen(cls, keep) {
-    var y = window.scrollY;
+    var y = getY();
+    if (!keep) setY(0);   // 지우기 전에 먼저 맨 위로(문서가 줄어든 뒤 남는 빈 자리 방지)
     SS.clear(root);
     var s = h('main.screen.' + cls + (keep ? '' : '.enter'));
     root.appendChild(s);
-    window.scrollTo(0, keep ? y : 0);
+    setY(keep ? y : 0);
     return s;
   }
   function toast(msg, kind) {
@@ -303,7 +312,7 @@
       var last = R.i >= n - 1;
       var nb = h('div.next-bar', h('button.btn', { 'data-testid': 'next', onclick: next }, last ? '결과 보기' : '다음 문제'));
       s.appendChild(nb);
-      if (R.justAnswered) setTimeout(function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }, 60);
+      if (R.justAnswered) setTimeout(function () { setY(EMBED ? root.scrollHeight : document.documentElement.scrollHeight, true); }, 60);
     }
     R.justAnswered = false;
   }
