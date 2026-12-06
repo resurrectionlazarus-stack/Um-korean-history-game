@@ -365,6 +365,7 @@
   #r41s-study-modal[data-closing]{pointer-events:none}
   #r41s-study-frame{flex:1;width:100%;height:100%;border:0;background:#F7F3EA;display:block}
   html.r41t-lock,html.r41t-lock body{overflow:hidden}
+  html.r41t-hide #root{visibility:hidden}
   @media (prefers-reduced-motion:reduce){.r41s-card,#r41s-banner,.r41s-pop{animation:none}}
   /* [R41 P5] P5-S 캠페인 — 단비 옆 끼운 성물 아이콘 · 캠페인 창(탭 · 기록 칸 숨김) */
   .r41s-deck{display:flex;gap:3px;margin-top:3px;pointer-events:none}

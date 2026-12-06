@@ -27,7 +27,7 @@ p, h1, h2, h3 { text-wrap: pretty; }
 @keyframes splashIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
 /* 화면 전환 · 누름 반응 · 떠날 때 덮개 — 웹페이지가 아니라 앱처럼 */
 .screen.enter { animation: scrIn .22s ease-out both; }
-@keyframes scrIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes scrIn { from { opacity: .4; transform: translateY(8px); } to { opacity: 1; transform: none; } }   /* 0 에서 시작하면 느린 폰에서 빈 화면처럼 보인다 */
 .btn, .tool, .urow, .choice, .chipbtn, .vcell.tap, .eq-slot.on, .tab { transition: transform .12s ease, background-color .15s; }
 .btn:not(:disabled):active, .tool:active, .urow:active, .choice:not(:disabled):active, .vcell.tap:active, .eq-slot.on:active { transform: scale(.97); }
 .leave-cover { position: fixed; inset: 0; z-index: 100; background: #0b090d; opacity: 0; transition: opacity .22s ease-in; }

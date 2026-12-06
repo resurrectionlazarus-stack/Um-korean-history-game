@@ -22,7 +22,7 @@ OLD_GO = '''  // 훈련장 · 수장고로 넘어갈 때 한지색으로 덮고 
 NEW_GO = '''  // [R41 P5] P5-T 훈련장 · 수장고 = 본편 위 전체 화면 오버레이(iframe) — 페이지를 떠나지 않는다(iOS 인앱 브라우저 이탈 · 덮개 먹통 방지)
   var R41T_HOOK = { bump: null, sfx: null }; // App 이 그릴 때마다 채운다
   var R41T_HOLD = false; // 오버레이가 열린 동안 본편 오디오 재개 금지
-  var R41T_STAT = { open: 0, close: 0, fallback: 0, swept: 0, reload: 0 };
+  var R41T_STAT = { open: 0, close: 0, fallback: 0, swept: 0, reload: 0, idle: 0 };
   var r41tSweep = () => { document.querySelectorAll("#r41s-cover").forEach((c) => { c.remove(); R41T_STAT.swept++; }); };
   window.addEventListener("pageshow", r41tSweep);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) r41tSweep(); });
@@ -38,6 +38,7 @@ NEW_GO = '''  // [R41 P5] P5-T 훈련장 · 수장고 = 본편 위 전체 화면
     R41T_STAT.close++;
     try { R40_SV = r40Load(); R40_SV_REV++; R41T_STAT.reload++; } catch (e) {} // 수장고에서 바꾼 끼운 성물
     R41T_HOLD = false;
+    document.documentElement.classList.remove("r41t-hide"); // 본편 화면 다시 보이기(페이드 아래에서)
     try { if (R41T_HOOK.sfx) R41T_HOOK.sfx.resumeAudio(); } catch (e) {}
     try { if (R41T_HOOK.bump) R41T_HOOK.bump(); } catch (e) {} // 부적 수 · 성물 줄 다시 그리기
     m.classList.remove("on");
@@ -63,6 +64,7 @@ NEW_GO = '''  // [R41 P5] P5-T 훈련장 · 수장고 = 본편 위 전체 화면
       m.appendChild(f);
       document.body.appendChild(m);
       document.documentElement.classList.add("r41t-lock");
+      setTimeout(() => { if (R41T_HOLD) document.documentElement.classList.add("r41t-hide"); }, 280); // 덮인 뒤 본편 화면을 그리지 않는다(아이폰 버벅임)
       R41T_STAT.open++;
       R41T_HOLD = true;
       try { if (R41T_HOOK.sfx) R41T_HOOK.sfx.suspendAudio(); } catch (e) {}
@@ -87,6 +89,9 @@ NEW_BUMP = OLD_BUMP + '    R41T_HOOK.bump = r40Bump; // [R41 P5] P5-T 훈련장 
 OLD_SFX = '      sfxRef.current = createSfxEngine();\n'
 NEW_SFX = OLD_SFX + '      R41T_HOOK.sfx = sfxRef.current; // [R41 P5] P5-T\n'
 
+OLD_FRAME = 'const frame = (now) => {\n        animId = requestAnimationFrame(frame);\n        let dt = now - last;\n        last = now;\n'
+NEW_FRAME = OLD_FRAME + '        if (R41T_HOLD) { R41T_STAT.idle++; return; } // [R41 P5] P5-T 훈련장 오버레이가 열린 동안 본편 루프 쉼(아이폰에서 훈련장이 버벅이던 원인)\n'
+
 OLD_DEV = '          r41p5s: (o) => {'
 NEW_DEV = ('          r41p5t: () => ({ stat: Object.assign({}, R41T_STAT), hold: R41T_HOLD, modal: !!document.getElementById("r41s-study-modal"), cover: !!document.getElementById("r41s-cover"), '
            'audio: sfxRef.current ? sfxRef.current.audioState : "none", eq: R40_SV.equippedRelics.slice(), talisman: r41pTalisman() }), // [R41 P5] P5-T 검증\n'
@@ -100,5 +105,5 @@ NEW_ICON = OLD_ICON + '<link rel="manifest" href="../manifest.webmanifest">\n<li
 
 def apply_t(B):
     assert B.s.startswith(OLD_HEAD), "문서 첫 줄이 바뀌었다"
-    for o, n in ((OLD_GO, NEW_GO), (OLD_RESUME, NEW_RESUME), (OLD_BUMP, NEW_BUMP), (OLD_SFX, NEW_SFX), (OLD_DEV, NEW_DEV), (OLD_HEAD, NEW_HEAD), (OLD_ICON, NEW_ICON)):
+    for o, n in ((OLD_GO, NEW_GO), (OLD_RESUME, NEW_RESUME), (OLD_BUMP, NEW_BUMP), (OLD_SFX, NEW_SFX), (OLD_DEV, NEW_DEV), (OLD_FRAME, NEW_FRAME), (OLD_HEAD, NEW_HEAD), (OLD_ICON, NEW_ICON)):
         B.rep(o, n)
