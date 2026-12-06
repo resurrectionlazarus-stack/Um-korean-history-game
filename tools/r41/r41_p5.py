@@ -629,3 +629,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_p(B)
+    # P5-Q(오너 실기 피드백 — 일시정지 「멈춤」 글자 · 일시정지 창 맨 위 [계속하기 | 타이틀로] · START 밑 키보드 안내 → 역사 고지) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5q.py
+    spec = importlib.util.spec_from_file_location("r41_p5q", os.path.join(HERE, "r41_p5q.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_q(B)

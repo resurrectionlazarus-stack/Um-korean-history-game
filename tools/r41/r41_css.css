@@ -326,3 +326,14 @@
   [data-r41mob="1"] .r41k-zn{max-width:13em}
   /* 서희의 담판 안내 띠: 컴팩트 카드(캔버스 y 430) 위로 · 두 줄 간격 1.6 · 카드와 간격 */
   @media (orientation:landscape){.r40-cap[data-r41k-mini="1"],[data-r41ui] .r40-cap[data-r41k-mini="1"]{bottom:calc(50vh - .2963 * min(100vh, 56.25vw) + 16px)!important;bottom:calc(50dvh - .2963 * min(100dvh, 56.25vw) + 16px)!important;padding:6px 14px!important;line-height:1.6!important}}
+  /* [R41 P5] P5-P / Q — 타이틀 2×2(무쌍 = 서고 줄 · 훈련장 = 금테) · 일시정지 「멈춤」 · 일시정지 창 맨 위 버튼 줄 · START 밑 고지 */
+  [data-r41ui] [data-r41p-mode]{border-radius:0;clip-path:var(--r41cut8);border-color:var(--gl);background:#120e14;color:var(--pp)}
+  [data-r41ui] [data-r41p-mode][aria-pressed="true"]{background:var(--bl0);border-color:var(--gh);color:#fff}
+  [data-r41ui] [data-testid="study-btn"]{border-color:var(--gd)!important;color:var(--gh)!important}
+  [data-r41q-keys]{display:none!important}
+  [data-r41q-note]{color:#d6c7a1}
+  button[aria-label="일시정지"]{display:inline-flex!important;align-items:center;gap:4px}
+  button[aria-label="일시정지"]::after{content:"멈춤";font:900 11px/1 system-ui,sans-serif;color:#fde68a}
+  [data-r41mob="1"] [data-r41k-ctl] button[aria-label="일시정지"]{width:auto!important;padding:0 9px!important;display:inline-flex!important}
+  [data-r41j-pause] [data-r41q-top]{position:sticky;top:-12px;z-index:2;background:#0b090d;padding:6px 0}
+  [data-r41mob="1"] [data-testid="title-screen"] .mt-3.tabular-nums{visibility:hidden}

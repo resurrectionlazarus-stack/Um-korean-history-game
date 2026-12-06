@@ -522,6 +522,17 @@
   [data-r41mob="1"] .r41k-zn{max-width:13em}
   /* 서희의 담판 안내 띠: 컴팩트 카드(캔버스 y 430) 위로 · 두 줄 간격 1.6 · 카드와 간격 */
   @media (orientation:landscape){.r40-cap[data-r41k-mini="1"],[data-r41ui] .r40-cap[data-r41k-mini="1"]{bottom:calc(50vh - .2963 * min(100vh, 56.25vw) + 16px)!important;bottom:calc(50dvh - .2963 * min(100dvh, 56.25vw) + 16px)!important;padding:6px 14px!important;line-height:1.6!important}}
+  /* [R41 P5] P5-P / Q — 타이틀 2×2(무쌍 = 서고 줄 · 훈련장 = 금테) · 일시정지 「멈춤」 · 일시정지 창 맨 위 버튼 줄 · START 밑 고지 */
+  [data-r41ui] [data-r41p-mode]{border-radius:0;clip-path:var(--r41cut8);border-color:var(--gl);background:#120e14;color:var(--pp)}
+  [data-r41ui] [data-r41p-mode][aria-pressed="true"]{background:var(--bl0);border-color:var(--gh);color:#fff}
+  [data-r41ui] [data-testid="study-btn"]{border-color:var(--gd)!important;color:var(--gh)!important}
+  [data-r41q-keys]{display:none!important}
+  [data-r41q-note]{color:#d6c7a1}
+  button[aria-label="일시정지"]{display:inline-flex!important;align-items:center;gap:4px}
+  button[aria-label="일시정지"]::after{content:"멈춤";font:900 11px/1 system-ui,sans-serif;color:#fde68a}
+  [data-r41mob="1"] [data-r41k-ctl] button[aria-label="일시정지"]{width:auto!important;padding:0 9px!important;display:inline-flex!important}
+  [data-r41j-pause] [data-r41q-top]{position:sticky;top:-12px;z-index:2;background:#0b090d;padding:6px 0}
+  [data-r41mob="1"] [data-testid="title-screen"] .mt-3.tabular-nums{visibility:hidden}
 </style>
 <script id="ios-zoom-v2">
   ["gesturestart", "gesturechange", "gestureend"].forEach(function (ev) {
@@ -9328,6 +9339,12 @@
   // [R41 P5] P5-P 학습 모드 입구 — 경로 · 부적 보유 수(읽기만)
   var R41P_STUDY_URL = "../shinsi-study/";
   function r41pTalisman() { try { var n = parseInt(window.localStorage.getItem("shinsi_danbi_talisman_count"), 10); return n > 0 ? n : 0; } catch (e) { return 0; } }
+
+  // [R41 P5] P5-Q 일시정지 창 맨 위 [계속하기 | 타이틀로]
+  var R41Q_STAT = { title: 0, resume: 0 };
+  var r41qPauseTop = (resume, toTitle) => React.createElement("div", { className: "grid grid-cols-2 gap-2 mt-2", "data-r41q-top": "1" },
+    React.createElement("button", { onClick: () => { R41Q_STAT.resume++; resume(); }, "data-testid": "pause-resume-top", className: "w-full py-3 bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-black text-sm rounded-xl shadow-lg active:scale-95" }, "계속하기"),
+    React.createElement("button", { onClick: () => { if (window.__R41Q_NOCONFIRM || window.confirm("타이틀로 나갈까요?\n지금 스테이지 진행은 사라지고, 마지막으로 깬 스테이지부터 이어하기 할 수 있어요.")) { R41Q_STAT.title++; toTitle(); } }, "data-testid": "pause-title", className: "py-2.5 bg-slate-950 border border-slate-700 text-slate-300 font-black text-[11px] rounded-xl active:scale-95" }, "타이틀로"));
 
   // src/painters.js
   var _lightenCache = /* @__PURE__ */ new Map();
@@ -32093,6 +32110,7 @@
           r41p5n: () => { const g = gameRef.current, P = g.r41nP; return { stat: JSON.parse(JSON.stringify(R41N_STAT)), off: R41N_OFF, tag: { px: Object.assign({}, R41N_TAG), stat: Object.assign({}, R41N_STAT.tag) }, portal: P ? { peak: P.peak ? 1 : 0, u: Math.round(performance.now() - P.t0), syncMs: R41N_STAT.portal.syncMs } : null, relayLive: (g.r41nR || []).length, cfg: Object.assign({}, R41N_PORTAL), cast: R41I.cast, em: R41I_EM.slice(), endT: R41I_END, run: { st04: R41_SYNC.st04_hero ? Object.assign({}, R41_SYNC.st04_hero) : null, st05: R41_SYNC.st05_hero ? Object.assign({}, R41_SYNC.st05_hero) : null, pdx04: Object.assign({}, ACTOR_SPEC.st04_hero.poseDX), pdx05: Object.assign({}, ACTOR_SPEC.st05_hero.poseDX), eff: (() => { const H = r41HA(g); return H ? { name: H.name, pdx: Object.assign({}, H.poseDX) } : null; })() }, snd: ["guard", "guardShield", "guardDeflect", "parryJust", "parryCounter", "counter", "sealShield", "guardUp"].reduce((o, n) => (o[n] = R41_SND_K(n), o), {}), end: { secs: R41_FIN.secs, before: R41N_END.before, after: R41N_END.after, beat: R41N_END.beat, k: R41N_END.k }, titles: R41N_TITLE, mini: Object.assign({}, R41N_MINI), mg: { cfg: R41N_MG, l: Object.assign({}, R41L_MG), live: (g.enemies || []).filter((e) => e.unit === "MG_NEST" && e.state !== "DYING").length, z: g.r41nMg ? JSON.parse(JSON.stringify(g.r41nMg.z)) : null } }; },
           r41p5o: () => { const g = gameRef.current, H = r41HA(g); return { stat: Object.assign({}, R41O_STAT), shift: R41O_RUN_SHIFT, hunter: { run3: R27_HUNTER_FRAMES.run3.slice() }, gunDraw: Object.assign({}, R41_GUNDRAW, { last: R41_GUNDRAW.last }), kwb: Object.assign({}, R41_KWB_STAT), muz41: JSON.parse(JSON.stringify(R41_MUZ41.st11_kimwonbong || {})), hero: H ? { name: H.name, anchorX: H.anchorX, weapon: !!H.weapon, pdx: Object.assign({}, H.poseDX) } : null }; }, // [R41 P5] P5-O 검증
           r41p5p: () => ({ url: R41P_STUDY_URL, talisman: r41pTalisman(), btn: !!document.querySelector('[data-testid="study-btn"]') }), // [R41 P5] P5-P 검증
+          r41p5q: () => ({ stat: Object.assign({}, R41Q_STAT), top: !!document.querySelector('[data-r41q-top]'), note: !!document.querySelector('[data-r41q-note]') }), // [R41 P5] P5-Q 검증
           r41nPlay: (n, o) => { sfx(n, o || {}); return true; },
           r41gCineAt: (i, sec) => { const R = r40CineRef.current; if (!R || !R.shots || !R.shots[i]) return false; R.i = i; R.t0 = performance.now() - (sec || 0) * 1000; R.fired = 99; setR40Cine(r40CineCap(R)); return true; },
           // [R41 P5] P5-F 검증(알림 벨 · 5단 녹음 · 졸라맨 · 자막 · 콤보 해금 · 동래성)
@@ -36598,15 +36616,13 @@
         },
         /* [R40 P1] 이어하기(중단 저장이 있을 때) · 시공 서고 */
         r40RunUi ? /* @__PURE__ */ React.createElement("button", { onClick: () => { sfx("coin"); r40Resume(); }, "data-testid": "resume-btn", className: "w-full max-w-xs py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/70 text-emerald-100 font-black text-xs active:scale-95" }, "▶ 이어하기 (STAGE " + r41No(r40RunUi.stage) + " · " + (R39_MODES[r40RunUi.mode] || R39_MODES.musou).tag + " · " + r40Fmt(r40RunUi.stats.score) + "점)") : null,
-        /* [R41 P5] P5-P 단비의 역사 훈련장(독립 학습 모드 · ../shinsi-study/) — 가로 = 서고와 한 줄 2칸 · 세로 = 서고 아래 한 줄 */
-        wide ? /* @__PURE__ */ React.createElement("div", { className: "w-full max-w-xs grid grid-cols-2 gap-2", "data-r41p": "menu-row" }, React.createElement("button", { onClick: () => { sfx("ui"); setR40Lib({ tab: "campaign" }); }, "data-testid": "library-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, "시공 서고"), React.createElement("button", { onClick: () => { sfx("ui"); setTimeout(() => { window.location.href = R41P_STUDY_URL; }, 120); }, "data-testid": "study-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, "단비의 역사 훈련장", r41pTalisman() > 0 ? " · 부적 " + r41pTalisman() : "")) : null,
-        !wide ? /* @__PURE__ */ React.createElement("button", { onClick: () => { sfx("ui"); setR40Lib({ tab: "campaign" }); }, "data-testid": "library-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, "📚 시공 서고 — 연표 캠페인 · 성물 덱 · 균열 · 보스러시") : null,
-        !wide ? React.createElement("button", { onClick: () => { sfx("ui"); setTimeout(() => { window.location.href = R41P_STUDY_URL; }, 120); }, "data-testid": "study-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, "단비의 역사 훈련장 — 낱말 풀기 · 문제 · 미니 퍼즐", r41pTalisman() > 0 ? " · 부적 " + r41pTalisman() : "") : null,
+        /* [R41 P5] P5-P 타이틀 메뉴 2×2 — 서고 | 무쌍 / 정사 | 단비의 역사 훈련장(../shinsi-study/) */
+        /* @__PURE__ */ React.createElement("div", { className: "w-full max-w-xs grid grid-cols-2 gap-2", "data-r41p": "menu-row" }, React.createElement("button", { onClick: () => { sfx("ui"); setR40Lib({ tab: "campaign" }); }, "data-testid": "library-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, "시공 서고"), React.createElement("button", { onClick: () => { sfx("ui"); setR39ModeUi(r39SetMode("musou")); }, "data-mode": "musou", "data-r41p-mode": "1", "aria-pressed": r39ModeUi === "musou", className: `py-2 rounded-xl border font-black text-[11px] leading-tight active:scale-95 ${r39ModeUi === "musou" ? "bg-slate-100 text-slate-950 border-white" : "bg-slate-900/70 text-slate-300 border-slate-600"}` }, "무쌍 모드 · 쉬움")),
         /* [R39 P2] 난이도 2트랙 — 무쌍(스토리 · 초등) / 정사(D&D2 · 한능검). 선택은 localStorage에 남는다 */
         /* @__PURE__ */ React.createElement(
           "div",
           { className: "w-full max-w-xs grid grid-cols-2 gap-2", "data-testid": "mode-select" },
-          Object.values(R39_MODES).map((M) => /* @__PURE__ */ React.createElement(
+          Object.values(R39_MODES).map((M) => M.key === "musou" ? React.createElement("button", { key: "study", onClick: () => { sfx("ui"); setTimeout(() => { window.location.href = R41P_STUDY_URL; }, 120); }, "data-testid": "study-btn", className: "py-2 rounded-xl border font-black text-[11px] leading-tight active:scale-95 bg-slate-900/70 text-slate-300 border-slate-600" }, React.createElement("div", null, "단비의 역사 훈련장"), React.createElement("div", { className: "text-[9px] font-bold opacity-70" }, "낱말 · 문제 · 미니 퍼즐" + (r41pTalisman() > 0 ? " · 부적 " + r41pTalisman() : ""))) : /* @__PURE__ */ React.createElement(
             "button",
             {
               key: M.key,
@@ -36631,7 +36647,7 @@
           },
           titleLoad ? (titleLoad.pend ? "곧 시작 · " : "불러오는 중 · ") + titleLoad.p + "%" : "START"
         ),
-        /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-bold text-slate-400 leading-relaxed" }, "WASD \uC774\uB3D9 \xB7 J \uACF5\uACA9 \xB7 C \uC810\uD504 \xB7 E \uB9C9\uAE30 \xB7 P \uC77C\uC2DC\uC815\uC9C0", /* @__PURE__ */ React.createElement("br", null), "\uB9C9\uAE30\uB294 \uB9DE\uAE30 \uC9C1\uC804\uC5D0 \uB204\uB974\uBA74 \uC800\uC2A4\uD2B8 \uD328\uB9C1", /* @__PURE__ */ React.createElement("br", null), "\uC5F0\uD0C0 \uC911 \u25B2 + \uACF5\uACA9 = \uC62C\uB824\uCE58\uAE30 \u00B7 \u25BC + \uACF5\uACA9 = \uB0B4\uB824\uCC0D\uAE30 \u00B7 \uB744\uC6B4 \uB4A4 \uACF5\uACA9 = \uACF5\uC911 \uCD94\uACA9")
+        /* [R41 P5] P5-Q 고지 */ React.createElement("div", { className: "text-[10px] font-bold text-slate-400 leading-relaxed", "data-r41q-note": "1" }, "게임은 게임일 뿐 — 일부 장면과 인물 설정은 역사적 사실과 다를 수 있습니다.", React.createElement("br", null), "정확한 역사는 「단비의 역사 훈련장」에서 확인해 보세요."), /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-bold text-slate-400 leading-relaxed", "data-r41q-keys": "1" }, "WASD \uC774\uB3D9 \xB7 J \uACF5\uACA9 \xB7 C \uC810\uD504 \xB7 E \uB9C9\uAE30 \xB7 P \uC77C\uC2DC\uC815\uC9C0", /* @__PURE__ */ React.createElement("br", null), "\uB9C9\uAE30\uB294 \uB9DE\uAE30 \uC9C1\uC804\uC5D0 \uB204\uB974\uBA74 \uC800\uC2A4\uD2B8 \uD328\uB9C1", /* @__PURE__ */ React.createElement("br", null), "\uC5F0\uD0C0 \uC911 \u25B2 + \uACF5\uACA9 = \uC62C\uB824\uCE58\uAE30 \u00B7 \u25BC + \uACF5\uACA9 = \uB0B4\uB824\uCC0D\uAE30 \u00B7 \uB744\uC6B4 \uB4A4 \uACF5\uACA9 = \uACF5\uC911 \uCD94\uACA9")
       ) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: wide ? "fixed inset-0 pointer-events-none" : "grid grid-cols-12 gap-2.5 items-stretch flex-1 max-h-[320px] min-h-[216px]" }, /* @__PURE__ */ React.createElement(
         "div",
         {
@@ -36831,7 +36847,7 @@
         },
         quizFeedback.isCorrect ? /* @__PURE__ */ React.createElement(CheckCircle2, { className: "w-4 h-4 text-emerald-400 shrink-0" }) : /* @__PURE__ */ React.createElement(XCircle, { className: "w-4 h-4 text-rose-400 shrink-0" }),
         /* @__PURE__ */ React.createElement("span", null, quizFeedback.msg)
-      )))), gameState === "PAUSED" && /* @__PURE__ */ React.createElement("div", { className: "fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4" }, /* @__PURE__ */ React.createElement("div", { className: "w-full max-w-sm bg-slate-900 border-2 border-sky-400/70 rounded-3xl p-5 text-center shadow-2xl", "data-r41j-pause": "1", "data-r40-scroll": "1" }, /* @__PURE__ */ React.createElement("div", { className: "text-[9px] font-black tracking-[0.25em] text-amber-300/90" }, BRAND_EN), /* @__PURE__ */ React.createElement("div", { className: "text-3xl font-black tracking-[0.35em] text-sky-300 mt-0.5" }, "PAUSE"), /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-bold text-slate-400" }, BRAND_KO), r41jPauseStats(hud, Math.max(hiScore, hud.score), hud.killGoal || eraData.requiredKills, devMode, setDevMode), r41lPauseBox(), /* @__PURE__ */ React.createElement("table", { className: "w-full mt-4 text-[10px] font-bold text-left" }, /* @__PURE__ */ React.createElement("tbody", null, [
+      )))), gameState === "PAUSED" && /* @__PURE__ */ React.createElement("div", { className: "fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4" }, /* @__PURE__ */ React.createElement("div", { className: "w-full max-w-sm bg-slate-900 border-2 border-sky-400/70 rounded-3xl p-5 text-center shadow-2xl", "data-r41j-pause": "1", "data-r40-scroll": "1" }, /* @__PURE__ */ React.createElement("div", { className: "text-[9px] font-black tracking-[0.25em] text-amber-300/90" }, BRAND_EN), /* @__PURE__ */ React.createElement("div", { className: "text-3xl font-black tracking-[0.35em] text-sky-300 mt-0.5" }, "PAUSE"), /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-bold text-slate-400" }, BRAND_KO), r41qPauseTop(togglePause, goTitle), r41jPauseStats(hud, Math.max(hiScore, hud.score), hud.killGoal || eraData.requiredKills, devMode, setDevMode), r41lPauseBox(), /* @__PURE__ */ React.createElement("table", { className: "w-full mt-4 text-[10px] font-bold text-left" }, /* @__PURE__ */ React.createElement("tbody", null, [
         ["\uC774\uB3D9", "WASD \xB7 \uBC29\uD5A5\uD0A4"],
         ["\uACF5\uACA9 / \uC810\uD504", "J \xB7 Space / C"],
         ["\uB9C9\uAE30 \xB7 \uC800\uC2A4\uD2B8 \uD328\uB9C1", "E \xB7 Shift"],
