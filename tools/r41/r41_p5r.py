@@ -6,12 +6,20 @@
 [2] 훈련장으로 갈 때 주소에 시각을 붙인다(../shinsi-study/?from=game&t=…) — GitHub Pages 는 max-age=600 이라
     예전 index.html 이 남아 새 CSS 와 옛 JS 가 섞인 화면(아이폰 실기 2026-12-06)이 나왔다. 늘 새 index.html 을 받게 한다.
 [3] START 밑 고지는 원래 문구(「단비의 역사 훈련장」) 그대로
+[4] 정사 버튼 「스토리 모드 / 정통 난이도」 두 줄(한능검 글자 · 「정사 (표준·도전)」 칩 제거) · 두 버튼 모두 이름과 설명 사이 3px
 """
 
 OLD_LABEL = ('React.createElement("div", null, "단비의 역사 훈련장"), '
              'React.createElement("div", { className: "text-[9px] font-bold opacity-70" }, "낱말 · 문제 · 미니 퍼즐" + (r41pTalisman() > 0 ? " · 부적 " + r41pTalisman() : ""))')
 NEW_LABEL = ('React.createElement("div", null, "단비의 역사 훈련장"), '
-             'React.createElement("div", { className: "text-[9px] font-bold opacity-70" }, "역사 문제 풀고 유물 모으기")')
+             'React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, "역사 문제 풀고 유물 모으기")')
+
+# 정사 버튼: 「스토리(정사) 모드 / 한능검 · 정통 난이도 / [정사 (표준·도전)]」 세 줄이 길다(오너) → 「스토리 모드 / 정통 난이도」 두 줄 · 줄 사이 3px
+OLD_STORY = ('            /* @__PURE__ */ React.createElement("div", null, M.name),\n'
+             '            /* @__PURE__ */ React.createElement("div", { className: "text-[9px] font-bold opacity-70" }, M.sub),\n'
+             '            r41kModeChip(M)\n')
+NEW_STORY = ('            /* [R41 P5] P5-R 정사 버튼 두 줄 */ React.createElement("div", null, M.key === "jeongsa" ? "스토리 모드" : M.name),\n'
+             '            React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, M.key === "jeongsa" ? "정통 난이도" : M.sub)\n')
 
 OLD_GO = 'setTimeout(() => { window.location.href = R41P_STUDY_URL; }, 120);'
 NEW_GO = 'setTimeout(() => { window.location.href = R41P_STUDY_URL + "?from=game&t=" + Date.now(); }, 120);'
@@ -20,5 +28,6 @@ NEW_GO = 'setTimeout(() => { window.location.href = R41P_STUDY_URL + "?from=game
 def apply_r(B):
     B.rep(OLD_LABEL, NEW_LABEL)
     B.rep(OLD_GO, NEW_GO)
+    B.rep(OLD_STORY, NEW_STORY)
     B.rep("""          r41nPlay: (n, o) => {""", """          r41p5r: () => { var b = document.querySelector('[data-testid="study-btn"]'); return { btn: !!b, text: b ? b.textContent : "", url: R41P_STUDY_URL }; }, // [R41 P5] P5-R 검증
           r41nPlay: (n, o) => {""")

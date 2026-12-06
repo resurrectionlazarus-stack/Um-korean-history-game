@@ -36623,7 +36623,7 @@
         /* @__PURE__ */ React.createElement(
           "div",
           { className: "w-full max-w-xs grid grid-cols-2 gap-2", "data-testid": "mode-select" },
-          Object.values(R39_MODES).map((M) => M.key === "musou" ? React.createElement("button", { key: "study", onClick: () => { sfx("ui"); setTimeout(() => { window.location.href = R41P_STUDY_URL + "?from=game&t=" + Date.now(); }, 120); }, "data-testid": "study-btn", className: "py-2 rounded-xl border font-black text-[11px] leading-tight active:scale-95 bg-slate-900/70 text-slate-300 border-slate-600" }, React.createElement("div", null, "단비의 역사 훈련장"), React.createElement("div", { className: "text-[9px] font-bold opacity-70" }, "역사 문제 풀고 유물 모으기")) : /* @__PURE__ */ React.createElement(
+          Object.values(R39_MODES).map((M) => M.key === "musou" ? React.createElement("button", { key: "study", onClick: () => { sfx("ui"); setTimeout(() => { window.location.href = R41P_STUDY_URL + "?from=game&t=" + Date.now(); }, 120); }, "data-testid": "study-btn", className: "py-2 rounded-xl border font-black text-[11px] leading-tight active:scale-95 bg-slate-900/70 text-slate-300 border-slate-600" }, React.createElement("div", null, "단비의 역사 훈련장"), React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, "역사 문제 풀고 유물 모으기")) : /* @__PURE__ */ React.createElement(
             "button",
             {
               key: M.key,
@@ -36635,9 +36635,8 @@
               "aria-pressed": r39ModeUi === M.key,
               className: `py-2 rounded-xl border font-black text-[11px] leading-tight active:scale-95 ${r39ModeUi === M.key ? "bg-slate-100 text-slate-950 border-white" : "bg-slate-900/70 text-slate-300 border-slate-600"}`
             },
-            /* @__PURE__ */ React.createElement("div", null, M.name),
-            /* @__PURE__ */ React.createElement("div", { className: "text-[9px] font-bold opacity-70" }, M.sub),
-            r41kModeChip(M)
+            /* [R41 P5] P5-R 정사 버튼 두 줄 */ React.createElement("div", null, M.key === "jeongsa" ? "스토리 모드" : M.name),
+            React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, M.key === "jeongsa" ? "정통 난이도" : M.sub)
           ))
         ),
         /* @__PURE__ */ React.createElement(

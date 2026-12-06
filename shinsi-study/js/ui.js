@@ -7,6 +7,7 @@
   var h = SS.h;
   var root, toastBox;
   var GAME_URL = '../shinsi-R41/';
+  var DANBI_IMG = '../shinsi-R41/assets/ui/portrait_danbi_idle.webp';
   var ROUND = 10;
   var NUMS = '①②③④';
   var BAND = ['#8A6A2F', '#8A6A2F', '#5E7A55', '#5E7A55', '#4D6A86', '#4D6A86', '#6B4E7A', '#6B4E7A', '#7C4A5A', '#7C4A5A', '#7C4A5A'];
@@ -70,12 +71,17 @@
     var learned = Object.keys(vocab).filter(function (k) { return vocab[k].state === 'decoded'; }).length;
     var wq = wrongCount();
 
-    s.appendChild(h('p.label', '단비의 역사 훈련장'));
-    s.appendChild(h('h1.home-title', '오늘의 한 판'));
-    s.appendChild(h('dl.kv',
-      h('dt', '분량'), h('dd', '문제 ' + ROUND + '개'),
-      h('dt', '단원'), h('dd', unitNo(tu) + ' ' + tu.meta.title),
-      h('dt', '기록'), h('dd', st ? '연속 ' + st + '일째' : '오늘 첫 판')));
+    var face = h('img.home-face', { src: DANBI_IMG, alt: '단비', width: 96, height: 96 });
+    face.onerror = function () { face.remove(); };
+    s.appendChild(h('header.home-head',
+      h('div',
+        h('p.label', '단비의 역사 훈련장'),
+        h('h1.home-title', '오늘의 한 판'),
+        h('dl.kv',
+          h('dt', '분량'), h('dd', '문제 ' + ROUND + '개'),
+          h('dt', '단원'), h('dd', unitNo(tu) + ' ' + tu.meta.title),
+          h('dt', '기록'), h('dd', st ? '연속 ' + st + '일째' : '오늘 첫 판'))),
+      face));
     s.appendChild(h('button.btn', { 'data-testid': 'start-today', onclick: function () { go('round/' + tu.id); } }, '시작하기'));
 
     s.appendChild(h('nav.tools',
