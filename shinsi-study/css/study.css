@@ -45,6 +45,7 @@ button:disabled { cursor: default; }
 .q-btn.hot { border-color: var(--red); background: #4a2219; }
 .q-btn.hot b { background: var(--red); }
 .q-btn.small { padding: 12px 12px; font-weight: 500; }
+.game-link { display: inline-block; margin: -4px 0 12px; padding: 6px 12px; border-radius: 99px; background: #2a1712; border: 1px solid #7a3a28; color: var(--gold2); font-size: .88rem; font-weight: 700; text-decoration: none; }
 .units { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
 .unit-card { display: flex; gap: 12px; align-items: stretch; text-align: left; padding: 12px; border-radius: var(--r); background: var(--paper); color: var(--text); box-shadow: 0 3px 0 #a88d5c; }
 .unit-card:active { transform: translateY(2px); box-shadow: 0 1px 0 #a88d5c; }

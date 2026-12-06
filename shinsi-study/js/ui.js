@@ -5,6 +5,7 @@
   var h = SS.h;
   var root, toastBox;
   var DANBI_IMG = '../shinsi-R41/assets/ui/portrait_danbi_idle.webp';
+  var GAME_URL = '../shinsi-R41/';
   var DIFF = { easy: '쉬움', medium: '보통', hard: '어려움' };
 
   function go(hash) { if (location.hash === '#' + hash) route(); else location.hash = hash; }
@@ -46,6 +47,7 @@
       h('button.q-btn', { onclick: function () { go('dex'); } }, '어휘 도감'),
       h('button.q-btn', { onclick: function () { go('puzzle'); } }, '미니 퍼즐'),
       h('button.q-btn.small', { onclick: function () { go('settings'); }, 'aria-label': '설정' }, '설정')));
+    s.appendChild(h('a.game-link', { href: GAME_URL, 'data-testid': 'to-game' }, '‹ 신시 본편(액션)으로 돌아가기'));
 
     var grid = h('section.units');
     SS.data.units.forEach(function (u) {

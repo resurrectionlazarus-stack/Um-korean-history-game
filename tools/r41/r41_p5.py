@@ -624,3 +624,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_o(B)
+    # P5-P(타이틀 메뉴에 「단비의 역사 훈련장」 입구 — 독립 학습 모드 ../shinsi-study/ · 부적 보유 수 표시) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5p.py
+    spec = importlib.util.spec_from_file_location("r41_p5p", os.path.join(HERE, "r41_p5p.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_p(B)

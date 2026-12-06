@@ -89,7 +89,7 @@
   [data-r41ui] .fixed.inset-0.z-50 .text-3xl.tracking-\[0\.35em\],[data-r41ui] .fixed.inset-0.z-50 .text-4xl.tracking-widest{font-family:var(--r41serif)}
 
   /* ── 타이틀 메뉴 · 시공 서고 */
-  [data-r41ui] [data-testid="library-btn"],[data-r41ui] [data-testid="resume-btn"],[data-r41ui] [data-testid="mode-select"] button{border-radius:0;clip-path:var(--r41cut8);border-color:var(--gl);background:#120e14;color:var(--pp)}
+  [data-r41ui] [data-testid="library-btn"],[data-r41ui] [data-testid="study-btn"],[data-r41ui] [data-testid="resume-btn"],[data-r41ui] [data-testid="mode-select"] button{border-radius:0;clip-path:var(--r41cut8);border-color:var(--gl);background:#120e14;color:var(--pp)}
   [data-r41ui] [data-testid="mode-select"] button[aria-pressed="true"]{background:var(--bl0);border-color:var(--gh);color:#fff}
   [data-r41ui] [data-testid="resume-btn"]{border-color:var(--gd);color:var(--gh)}
   [data-r41ui] button.tracking-\[0\.3em\],[data-r41ui] [data-testid="title-screen"] button.rh-blink{border-radius:0;clip-path:var(--r41cut12);background-image:none;background-color:var(--gd);color:#160d04;box-shadow:none}
