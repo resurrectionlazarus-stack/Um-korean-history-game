@@ -1,3 +1,6 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5,6 +8,8 @@
 <title>신시(神市): 시공의 수호자들</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
   /* 레이아웃: 중앙 1열 모바일 퍼스트 게임 셸 — 네온 아케이드 단일 다크 테마(의도적 커밋) */
   :root {
@@ -555,6 +560,12 @@
   @keyframes r41sDrop{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
   #r41s-cover{position:fixed;inset:0;z-index:9999;background:#F7F3EA;opacity:0;transition:opacity .24s ease-in;pointer-events:all}
   #r41s-cover.on{opacity:1}
+  /* [R41 P5] P5-T 훈련장 · 수장고 오버레이(iframe) — 본편을 떠나지 않는다 */
+  #r41s-study-modal{position:fixed;inset:0;z-index:9999;background:#F7F3EA;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);opacity:0;transition:opacity .24s ease}
+  #r41s-study-modal.on{opacity:1}
+  #r41s-study-modal[data-closing]{pointer-events:none}
+  #r41s-study-frame{flex:1;width:100%;height:100%;border:0;background:#F7F3EA;display:block}
+  html.r41t-lock,html.r41t-lock body{overflow:hidden}
   @media (prefers-reduced-motion:reduce){.r41s-card,#r41s-banner,.r41s-pop{animation:none}}
   /* [R41 P5] P5-S 캠페인 — 단비 옆 끼운 성물 아이콘 · 캠페인 창(탭 · 기록 칸 숨김) */
   .r41s-deck{display:flex;gap:3px;margin-top:3px;pointer-events:none}
@@ -3216,15 +3227,55 @@
           : React.createElement("span", { className: "r41s-campnone" }, "없음"),
         React.createElement("button", { className: "r41s-campgo", "data-testid": "camp-vault", onClick: () => r41sGo(R41P_STUDY_URL + "?from=vault&t=" + Date.now() + "#vault") }, "수장고에서 바꾸기")));
   };
-  // 훈련장 · 수장고로 넘어갈 때 한지색으로 덮고 간다(흰 화면 깜빡임 대신 장면 전환)
-  var r41sGo = (url) => {
-    try {
-      const c = r41sEl("div");
-      c.id = "r41s-cover";
-      document.body.appendChild(c);
-      requestAnimationFrame(() => c.classList.add("on"));
-    } catch (e) {}
+  // [R41 P5] P5-T 훈련장 · 수장고 = 본편 위 전체 화면 오버레이(iframe) — 페이지를 떠나지 않는다(iOS 인앱 브라우저 이탈 · 덮개 먹통 방지)
+  var R41T_HOOK = { bump: null, sfx: null }; // App 이 그릴 때마다 채운다
+  var R41T_HOLD = false; // 오버레이가 열린 동안 본편 오디오 재개 금지
+  var R41T_STAT = { open: 0, close: 0, fallback: 0, swept: 0, reload: 0 };
+  var r41tSweep = () => { document.querySelectorAll("#r41s-cover").forEach((c) => { c.remove(); R41T_STAT.swept++; }); };
+  window.addEventListener("pageshow", r41tSweep);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) r41tSweep(); });
+  var r41tFallback = (url) => { // 예전 방식(덮고 이동) — iframe 을 못 만들 때만
+    R41T_STAT.fallback++;
+    try { const c = r41sEl("div"); c.id = "r41s-cover"; document.body.appendChild(c); requestAnimationFrame(() => c.classList.add("on")); } catch (e) {}
     setTimeout(() => { window.location.href = url; }, 260);
+  };
+  var r41tClose = () => {
+    const m = document.getElementById("r41s-study-modal");
+    if (!m || m.getAttribute("data-closing")) return;
+    m.setAttribute("data-closing", "1");
+    R41T_STAT.close++;
+    try { R40_SV = r40Load(); R40_SV_REV++; R41T_STAT.reload++; } catch (e) {} // 수장고에서 바꾼 끼운 성물
+    R41T_HOLD = false;
+    try { if (R41T_HOOK.sfx) R41T_HOOK.sfx.resumeAudio(); } catch (e) {}
+    try { if (R41T_HOOK.bump) R41T_HOOK.bump(); } catch (e) {} // 부적 수 · 성물 줄 다시 그리기
+    m.classList.remove("on");
+    setTimeout(() => { m.remove(); document.documentElement.classList.remove("r41t-lock"); }, 260);
+  };
+  window.addEventListener("message", (e) => {
+    const f = document.getElementById("r41s-study-frame");
+    if (!f || e.source !== f.contentWindow || !e.data || e.data.type !== "SHINSI_STUDY_CLOSE") return;
+    r41tClose();
+  });
+  var r41sGo = (url) => {
+    if (document.getElementById("r41s-study-modal")) return;
+    try {
+      const m = r41sEl("div");
+      m.id = "r41s-study-modal";
+      m.setAttribute("role", "dialog");
+      m.setAttribute("aria-label", "단비의 역사 훈련장");
+      const f = r41sEl("iframe");
+      f.id = "r41s-study-frame";
+      f.title = "단비의 역사 훈련장";
+      f.setAttribute("allow", "autoplay");
+      f.src = url;
+      m.appendChild(f);
+      document.body.appendChild(m);
+      document.documentElement.classList.add("r41t-lock");
+      R41T_STAT.open++;
+      R41T_HOLD = true;
+      try { if (R41T_HOOK.sfx) R41T_HOOK.sfx.suspendAudio(); } catch (e) {}
+      requestAnimationFrame(() => m.classList.add("on"));
+    } catch (e) { r41tFallback(url); }
   };
   var R40_BR = null; // 이번 스테이지에서 고른 갈림길 효과(fx) — 스테이지가 바뀌면 null
   // 갈림길 4종 — Z1 클리어 직후 2택. fx: hpK(남은 구역 일반 적 체력) · atkK · takenK(받는 피해) · shotK(적 투사체 피해) · critAdd · heal(최대 체력 비율) · ult · ultOnKill · arrowFin(피니시 불화살) · ambush(구역 돌입 때 경직 틱) · jangtaeK(장태 밀기 피해)
@@ -15550,8 +15601,13 @@
         return ac ? ac.state : "none";
       },
       // [R11] 탭 복귀 · 일시정지 해제 때 브라우저가 멈춘 AudioContext를 명시적으로 다시 깨운다
+      // [R41 P5] P5-T 훈련장 오버레이가 열리면 본편 소리를 통째로 멈춘다
+      suspendAudio() {
+        if (ac && ac.state === "running") ac.suspend();
+      },
       resumeAudio() {
         resumeCalls++;
+        if (R41T_HOLD) return; // [R41 P5] P5-T 오버레이가 열린 동안은 깨우지 않는다
         if (ac && ac.state === "suspended") {
           resumeHits++;
           ac.resume();
@@ -22149,6 +22205,7 @@
     r40LibRef.current = r40Lib;
     const r40PairTimerRef = useRef(null);
     const r40Bump = () => setR40Rev((v) => v + 1);
+    R41T_HOOK.bump = r40Bump; // [R41 P5] P5-T 훈련장 오버레이를 닫으면 다시 그린다
     const r40Fmt = (n) => (Number(n) || 0).toLocaleString();
     const r40Mmss = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
     const r40RunUi = gameState === "TITLE" ? r40LoadRun() : null;
@@ -32151,6 +32208,7 @@
       let animId;
       atlasRef.current = buildProceduralTextureAtlas();
       sfxRef.current = createSfxEngine();
+      R41T_HOOK.sfx = sfxRef.current; // [R41 P5] P5-T
       loadExternalSprites();
       const g0 = gameRef.current;
       try {
@@ -32294,6 +32352,7 @@
           r41p5o: () => { const g = gameRef.current, H = r41HA(g); return { stat: Object.assign({}, R41O_STAT), shift: R41O_RUN_SHIFT, hunter: { run3: R27_HUNTER_FRAMES.run3.slice() }, gunDraw: Object.assign({}, R41_GUNDRAW, { last: R41_GUNDRAW.last }), kwb: Object.assign({}, R41_KWB_STAT), muz41: JSON.parse(JSON.stringify(R41_MUZ41.st11_kimwonbong || {})), hero: H ? { name: H.name, anchorX: H.anchorX, weapon: !!H.weapon, pdx: Object.assign({}, H.poseDX) } : null }; }, // [R41 P5] P5-O 검증
           r41p5p: () => ({ url: R41P_STUDY_URL, talisman: r41pTalisman(), btn: !!document.querySelector('[data-testid="study-btn"]') }), // [R41 P5] P5-P 검증
           r41p5q: () => ({ stat: Object.assign({}, R41Q_STAT), top: !!document.querySelector('[data-r41q-top]'), note: !!document.querySelector('[data-r41q-note]') }), // [R41 P5] P5-Q 검증
+          r41p5t: () => ({ stat: Object.assign({}, R41T_STAT), hold: R41T_HOLD, modal: !!document.getElementById("r41s-study-modal"), cover: !!document.getElementById("r41s-cover"), audio: sfxRef.current ? sfxRef.current.audioState : "none", eq: R40_SV.equippedRelics.slice(), talisman: r41pTalisman() }), // [R41 P5] P5-T 검증
           r41p5s: (o) => { o = o || {}; const g = gameRef.current; if (o.fx) { R41S_LAST[o.fx] = null; r41sRelicFx(g, o.fx); } if (o.banner) r41sBanner(); return { camp: R41S_CAMP, has: r40Has(R40_SV.equippedRelics[0] || ""), mini: document.querySelectorAll("[data-r41s-mini]").length, log: JSON.parse(JSON.stringify(R41S_LOG)), slots: r40Slots(R40_SV), eq: R40_SV.equippedRelics.slice(), have: R40_SV.unlockedRelics.length, cards: document.querySelectorAll(".r41s-card").length, anim: (g.r41sAn || []).map((a) => a.id + ":" + a.t), sheets: Object.keys(R41S_FX).filter((id) => !!r41sSheet(id)).length, banner: !!document.getElementById("r41s-banner") }; }, // [R41 P5] P5-S 검증
           r41p5r: () => { var b = document.querySelector('[data-testid="study-btn"]'); var v = document.querySelector('[data-testid="vault-btn"]'); return { btn: !!b, text: b ? b.textContent : "", vault: !!v, url: R41P_STUDY_URL }; }, // [R41 P5] P5-R 검증
           r41nPlay: (n, o) => { sfx(n, o || {}); return true; },

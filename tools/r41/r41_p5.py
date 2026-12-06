@@ -644,3 +644,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_s(B)
+    # P5-T(훈련장 · 수장고 = 본편 위 iframe 오버레이 · PWA 매니페스트 · 표준 문서 선언) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5t.py
+    spec = importlib.util.spec_from_file_location("r41_p5t", os.path.join(HERE, "r41_p5t.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_t(B)

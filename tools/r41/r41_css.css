@@ -359,6 +359,12 @@
   @keyframes r41sDrop{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
   #r41s-cover{position:fixed;inset:0;z-index:9999;background:#F7F3EA;opacity:0;transition:opacity .24s ease-in;pointer-events:all}
   #r41s-cover.on{opacity:1}
+  /* [R41 P5] P5-T 훈련장 · 수장고 오버레이(iframe) — 본편을 떠나지 않는다 */
+  #r41s-study-modal{position:fixed;inset:0;z-index:9999;background:#F7F3EA;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);opacity:0;transition:opacity .24s ease}
+  #r41s-study-modal.on{opacity:1}
+  #r41s-study-modal[data-closing]{pointer-events:none}
+  #r41s-study-frame{flex:1;width:100%;height:100%;border:0;background:#F7F3EA;display:block}
+  html.r41t-lock,html.r41t-lock body{overflow:hidden}
   @media (prefers-reduced-motion:reduce){.r41s-card,#r41s-banner,.r41s-pop{animation:none}}
   /* [R41 P5] P5-S 캠페인 — 단비 옆 끼운 성물 아이콘 · 캠페인 창(탭 · 기록 칸 숨김) */
   .r41s-deck{display:flex;gap:3px;margin-top:3px;pointer-events:none}

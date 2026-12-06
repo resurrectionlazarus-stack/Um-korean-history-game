@@ -131,6 +131,12 @@
     document.querySelectorAll('[data-snd]').forEach(paint);
     return on;
   }
+  /* 본편 오버레이를 닫을 때: 켜짐 설정은 그대로 두고 소리만 멈춘다 */
+  function halt() {
+    want = null;
+    stop(cur, 0.25); cur = null;
+    if (ctx && ctx.state === 'running') setTimeout(function () { if (!cur) ctx.suspend().catch(function () {}); }, 320);
+  }
   function paint(b) {
     b.textContent = on ? '🔊' : '🔇';
     b.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기');
@@ -169,7 +175,7 @@
   });
 
   SS.audio = {
-    scene: scene, jingle: jingle, sfx: sfx, set: set, button: button,
+    scene: scene, jingle: jingle, sfx: sfx, set: set, halt: halt, button: button,
     on: function () { return on; },
     _state: function () { return { on: on, want: want, cur: cur && cur.name, playing: !!(cur && !cur.a.paused), ducked: ducked, webaudio: !!(cur && cur.g), sfxReady: Object.keys(buf), log: log }; }
   };

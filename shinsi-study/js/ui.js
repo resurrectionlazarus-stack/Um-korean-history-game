@@ -14,8 +14,19 @@
   var BAND = ['#8A6A2F', '#8A6A2F', '#5E7A55', '#5E7A55', '#4D6A86', '#4D6A86', '#6B4E7A', '#6B4E7A', '#7C4A5A', '#7C4A5A', '#7C4A5A'];
 
   function go(hash) { if (location.hash === '#' + hash) route(); else location.hash = hash; }
-  /* 전장으로: 먹색으로 덮고 넘어간다(흰 화면 깜빡임 대신 장면 전환) */
+  /* 본편 오버레이(iframe) 안에서 열렸나 — 그러면 나가기 = 부모에게 닫아 달라고 알린다(페이지 이동 없음) */
+  var EMBED = false;
+  try { EMBED = !!(window.parent && window.parent !== window); } catch (e) { EMBED = true; }
+  if (EMBED) document.body.classList.add('in-embed');
+  function sweepCover() { document.querySelectorAll('.leave-cover').forEach(function (c) { c.remove(); }); }
+  window.addEventListener('pageshow', sweepCover);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) sweepCover(); });
+  /* 전장으로: 오버레이면 닫기 신호 · 단독 주소면 먹색으로 덮고 넘어간다(흰 화면 깜빡임 대신 장면 전환) */
   function leave(url) {
+    if (EMBED) {
+      if (SS.audio && SS.audio.halt) SS.audio.halt();
+      try { window.parent.postMessage({ type: 'SHINSI_STUDY_CLOSE' }, '*'); return; } catch (e) {}
+    }
     var c = h('div.leave-cover');
     document.body.appendChild(c);
     requestAnimationFrame(function () { c.classList.add('on'); });
@@ -90,7 +101,9 @@
           h('dt', '분량'), h('dd', '문제 ' + ROUND + '개'),
           h('dt', '단원'), h('dd', unitNo(tu) + ' ' + tu.meta.title),
           h('dt', '기록'), h('dd', st ? '연속 ' + st + '일째' : '오늘 첫 판'))),
-      face, SS.audio ? SS.audio.button() : null));
+      face,
+      h('div.head-acts', SS.audio ? SS.audio.button() : null,
+        h('button.gear', { type: 'button', 'data-testid': 'settings', 'aria-label': '설정', onclick: function () { go('settings'); } }, '⚙︎'))));
     s.appendChild(h('button.btn', { 'data-testid': 'start-today', onclick: function () { go('round/' + tu.id); } }, '시작하기'));
 
     s.appendChild(h('nav.tools',
@@ -118,9 +131,6 @@
           : h('span.pc', pct + '%')));
     });
     s.appendChild(list);
-    s.appendChild(h('div.foot-links',
-      h('a', { href: GAME_URL, 'data-testid': 'to-game', onclick: function (e) { e.preventDefault(); leave(GAME_URL); } }, '‹ 전장으로'),
-      h('button', { onclick: function () { go('settings'); } }, '설정')));
     if (!SS.store.persistent) s.appendChild(h('p.warn', '이 브라우저에서는 기록이 저장되지 않아요(사생활 보호 모드).'));
     s.appendChild(h('p.disclaimer', SS.data.disclaimer));
   }
@@ -160,7 +170,7 @@
     u.questions.forEach(function (q, i) {
       var st = SS.engine.questionStatus(id, q.qid);
       grid.appendChild(h('button.qcell' + (st === 'new' ? '' : '.' + st), {
-        'data-qid': q.qid, title: q.topic_keyword, 'aria-label': q.number + '번',
+        'data-qid': q.qid, 'aria-label': q.number + '번',
         onclick: function () { go('round/' + id + '/' + i); }
       }, String(q.number)));
     });
@@ -250,7 +260,7 @@
     for (var k = 0; k < n; k++) bar.appendChild(h('i' + (k < R.res.length ? (R.res[k] ? '.ok' : '.no') : k === R.i ? '.now' : '')));
     s.appendChild(bar);
     s.appendChild(h('div.qmeta',
-      h('span', (R.key === 'review' || R.key === 'retry' ? unitNo(u) + ' · ' : '') + q.number + '번 · ' + (q.topic_keyword || '')),
+      h('span', (R.key === 'review' || R.key === 'retry' ? unitNo(u) + ' · ' : '') + q.number + '번'),   // 주제어는 정답을 알려 주므로 풀이 뒤 해설에서만
       R.combo >= 2 ? h('span.combo', '연속 ' + R.combo) : h('span', q.points + '점')));
 
     s.appendChild(sourceView(st));
@@ -288,6 +298,7 @@
     if (done) {
       var ok = st.result.ok;
       s.appendChild(h('div.explain' + (ok ? '' : '.no'),
+        q.topic_keyword ? h('span.ktag', q.topic_keyword) : null,
         h('b', ok ? '정답' : '정답은 ' + NUMS.charAt(ans)), q.step2_quiz.explanation));
       var last = R.i >= n - 1;
       var nb = h('div.next-bar', h('button.btn', { 'data-testid': 'next', onclick: next }, last ? '결과 보기' : '다음 문제'));
@@ -568,9 +579,38 @@
       SS.data.warnings.length ? h('p.warn', '데이터 경고 ' + SS.data.warnings.length + '건 (개발자 콘솔 참고)') : h('p', '데이터 검사: 이상 없음')));
   }
 
+  /* ── 아래 고정 탭바(앱처럼) — 문제 풀이 · 결과 · 퍼즐 푸는 중에는 숨긴다 ── */
+  var TABS = [['home', '家', '홈'], ['vault', '庫', '수장고'], ['dex', '字', '낱말'], ['puzzle', '謎', '퍼즐'], ['@game', '戰', '전장으로']];
+  var tabEl = null;   // body 에 하나(화면을 다시 그려도 남는다)
+  function tabbar(p) {
+    var cur = p[0] === 'unit' || p[0] === 'settings' || !TABS.some(function (t) { return t[0] === p[0]; }) ? 'home' : p[0];
+    var show = !(p[0] === 'round' || p[0] === 'result' || (p[0] === 'puzzle' && p[1]));
+    document.body.classList.toggle('has-tabbar', show);
+    if (tabEl) { tabEl.remove(); tabEl = null; }
+    if (!show) return;
+    tabEl = h('nav.app-tabbar', { 'data-testid': 'tabbar', 'aria-label': '메뉴' });
+    TABS.forEach(function (t) {
+      var on = t[0] === cur;
+      tabEl.appendChild(h('button.tb' + (on ? '.on' : ''), {
+        type: 'button', 'aria-label': t[2], 'data-tab': t[0], 'data-testid': t[0] === '@game' ? 'to-game' : 'tab-' + t[0], 'aria-current': on ? 'page' : null,
+        onclick: function () {
+          if (t[0] === '@game') leave(GAME_URL);
+          else if (t[0] === 'dex') { if (!on) go('dex/' + todayUnit().id); }
+          else go(t[0]);
+        }
+      }, h('i', { 'aria-hidden': 'true' }, t[1]), h('span', t[2])));
+    });
+    document.body.appendChild(tabEl);
+  }
+
   /* ── 라우터 ── */
   function route() {
     var p = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
+    var out = view(p);
+    tabbar(p);
+    return out;
+  }
+  function view(p) {
     document.body.classList.toggle('land-free', p[0] === 'vault');   // 수장고는 가로로 봐도 된다
     if (p[0] !== 'round' && p[0] !== 'result') music(p[0] === 'vault' || p[0] === 'puzzle' ? p[0] : 'home');
     switch (p[0]) {
