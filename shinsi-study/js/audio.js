@@ -2,6 +2,8 @@
  * 처음에는 꺼져 있다. 🔇/🔊 버튼으로 켜면 이 기기에 기억한다(shinsi_study_sound_v1).
  * 화면마다 곡: 홈 · 단원 · 낱말 카드 · 설정 = study_home / 문제 = 단원 시대별 5곡 / 수장고 = study_vault / 퍼즐 = study_puzzle
  * 결과 화면 = 음악을 낮추고 알림음 한 번(8개 이상 + 유물 · 5~7개 · 4개 이하). 곡 바꿈 = 1초 크로스페이드 · 음량 35%.
+ * 효과음 S01 ~ S05(오너 생성 · 일레븐랩스): 정답 = 도장 · 오답 = 붓 · 누르기 = 톡 · 성물 끼우기 = 찰칵 · 새 유물 = 비단 + 풍경.
+ *   Web Audio 버퍼로 미리 풀어 둔다(누르는 순간 나게). 소리를 켰을 때만.
  * 음량은 Web Audio 의 GainNode 로 조절한다(아이폰은 audio.volume 을 무시한다). Web Audio 가 없으면 audio.volume 으로. */
 (function (SS) {
   'use strict';
@@ -11,7 +13,9 @@
   var ERA = ['study_q_ancient', 'study_q_ancient', 'study_q_three', 'study_q_three', 'study_q_goryeo', 'study_q_goryeo',
     'study_q_joseon', 'study_q_joseon', 'study_q_modern', 'study_q_modern', 'study_q_modern'];
   var on = false, want = null, ctx = null, cur = null, ducked = false;
-  var log = { bgm: [], jingle: [] };
+  var SFX = { stamp: 0.55, brush: 0.5, tap: 0.4, equip: 0.85, relic_new: 0.6 };   // 결과 알림음(J01 ~ 03) 언저리 크기 · 톡은 가장 작게
+  var buf = {}, loading = false;
+  var log = { bgm: [], jingle: [], sfx: [] };
   try { on = window.localStorage.getItem(KEY) === '1'; } catch (e) {}
 
   function now() { return ctx ? ctx.currentTime : 0; }
@@ -78,9 +82,38 @@
     want = n ? ERA[Math.max(0, Math.min(ERA.length - 1, +n[1] - 1))] : s === 'vault' ? 'study_vault' : s === 'puzzle' ? 'study_puzzle' : 'study_home';
     play();
   }
-  /* 결과 알림음: 'relic' · 'good' · 'retry' — 끝나면 음악을 다시 올린다 */
+  /* 효과음: 처음 켤 때 5개를 받아 풀어 둔다 */
+  function loadSfx() {
+    if (loading || !mkCtx() || !window.fetch) return;
+    loading = true;
+    Object.keys(SFX).forEach(function (k) {
+      fetch(DIR + 'sfx_' + k + '.mp3').then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
+        return new Promise(function (ok, no) { ctx.decodeAudioData(ab, ok, no); });
+      }).then(function (b) { buf[k] = b; }, function () {});
+    });
+  }
+  function sfx(k) {
+    if (!on || !(k in SFX)) return;
+    log.sfx.push(k);
+    if (ctx && buf[k]) {
+      if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+      var s = ctx.createBufferSource(), g = ctx.createGain();
+      s.buffer = buf[k];
+      g.gain.value = SFX[k];
+      s.connect(g); g.connect(ctx.destination);
+      s.start(0);
+      return;
+    }
+    loadSfx();
+    var a = new Audio(DIR + 'sfx_' + k + '.mp3');
+    a.volume = SFX[k];
+    a.play().catch(function () {});
+  }
+
+  /* 결과 알림음: 'relic' · 'good' · 'retry' — 끝나면 음악을 다시 올린다(새 유물은 비단 소리 뒤에) */
   function jingle(kind) {
     if (!on) return;
+    if (kind === 'relic' && !jingle.held) { jingle.held = 1; setTimeout(function () { jingle(kind); jingle.held = 0; }, 650); return; }
     var t = track('study_result_' + kind, false);
     log.jingle.push(kind);
     if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {});
@@ -93,7 +126,7 @@
   function set(v) {
     on = !!v;
     try { window.localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
-    if (on) { mkCtx(); play(); } else { stop(cur, 0.4); cur = null; }
+    if (on) { mkCtx(); loadSfx(); play(); } else { stop(cur, 0.4); cur = null; }
     SS.emit && SS.emit('sound:change', { on: on });
     document.querySelectorAll('[data-snd]').forEach(paint);
     return on;
@@ -114,10 +147,21 @@
   function unlock() {
     document.removeEventListener('pointerdown', unlock, true);
     document.removeEventListener('keydown', unlock, true);
-    if (on) { mkCtx(); if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {}); play(); }
+    if (on) { mkCtx(); if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {}); loadSfx(); play(); }
   }
   document.addEventListener('pointerdown', unlock, true);
   document.addEventListener('keydown', unlock, true);
+  /* 누르기 = 톡(정답 · 오답 · 성물 끼우기 · 소리 버튼은 따로) */
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('button, a, .pz-tok') : null;
+    if (!t || t.disabled || t.closest('.choice, [data-testid=equip-toggle], [data-snd]')) return;
+    sfx('tap');
+  }, true);
+  if (SS.on) {
+    SS.on('question:resolved', function (e) { sfx(e.ok ? 'stamp' : 'brush'); });
+    SS.on('relic:new', function () { sfx('relic_new'); });
+    SS.on('relic:equip', function (e) { sfx(e.on ? 'equip' : 'tap'); });
+  }
   /* 다른 앱 · 탭으로 가면 멈춘다 */
   document.addEventListener('visibilitychange', function () {
     if (!cur) return;
@@ -125,8 +169,8 @@
   });
 
   SS.audio = {
-    scene: scene, jingle: jingle, set: set, button: button,
+    scene: scene, jingle: jingle, sfx: sfx, set: set, button: button,
     on: function () { return on; },
-    _state: function () { return { on: on, want: want, cur: cur && cur.name, playing: !!(cur && !cur.a.paused), ducked: ducked, webaudio: !!(cur && cur.g), log: log }; }
+    _state: function () { return { on: on, want: want, cur: cur && cur.name, playing: !!(cur && !cur.a.paused), ducked: ducked, webaudio: !!(cur && cur.g), sfxReady: Object.keys(buf), log: log }; }
   };
 })(window.ShinsiStudy = window.ShinsiStudy || {});
