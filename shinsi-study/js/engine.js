@@ -1,5 +1,5 @@
 /* 신시 학습 모드 — 핵심 학습 엔진 (화면과 분리된 순수 로직)
- * 한 문항 = 1단 해독(target_vocab 뜻 맞히기) → 쉬운 풀이 공개 → 2단 퀴즈 → 결과.
+ * 한 문항 = (선택) 낱말 뜻 보기 → 퀴즈 → 결과. st.maxTries 로 기회 수를 정한다(한 판 = 1번).
  * 이벤트 버스(SS.on / SS.emit)로 보상 · 퍼즐 · 본편 연동 모듈이 끼어든다. */
 (function (SS) {
   'use strict';
@@ -110,7 +110,7 @@
     if (!ok) {
       st.quizWrong.push(idx);
       if (first) queueAdd(st.q.qid, st.unitId);
-      if (st.quizTries < MAX_QUIZ_TRIES) return { ok: false, hint: st.q.step2_quiz.danbi_hint, retry: true };
+      if (st.quizTries < (st.maxTries || MAX_QUIZ_TRIES)) return { ok: false, hint: st.q.step2_quiz.danbi_hint, retry: true };
     }
     resolve(st, ok, ok && first);
     return { ok: ok, first: first, retry: false, result: st.result };

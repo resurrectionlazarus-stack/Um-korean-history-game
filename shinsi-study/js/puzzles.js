@@ -36,7 +36,7 @@
   /* ① 먹빛 짝맞추기 — word ↔ easy_meaning */
   register({
     id: 'ink_match', title: '먹빛 짝맞추기', icon: '墨',
-    desc: '낱말과 뜻을 짝지어 먹물을 걷어 내자.',
+    desc: '낱말과 뜻을 짝지어 먹물을 걷어 내세요.',
     available: function (pool) { return pool.vocab.length >= 4; },
     mount: function (el, ctx) {
       var picks = pickVocab(ctx.pool, 4, ctx.rng);
@@ -68,7 +68,7 @@
   /* ② 사료 단서 짚기 — clue_highlight_phrases 영역 터치 판정 */
   register({
     id: 'clue_tap', title: '사료 단서 짚기', icon: '證',
-    desc: '탐험 일지 속에서 정답의 단서가 되는 말을 찾아 눌러 보자.',
+    desc: '사료 속에서 정답의 단서가 되는 말을 찾아 눌러 보세요.',
     available: function (pool) { return pool.questions.length > 0; },
     mount: function (el, ctx) {
       var MAX_MISS = 3;
@@ -114,7 +114,7 @@
   /* ③ 한자 어원 조립 — puzzle_hanja_eligible 의 hanja_breakdown 타일 조합 */
   register({
     id: 'hanja_build', title: '한자 어원 조립', icon: '字',
-    desc: '뜻과 소리를 보고 한자 타일을 차례대로 맞춰 보자.',
+    desc: '뜻과 소리를 보고 한자 타일을 차례대로 맞춰 보세요.',
     available: function (pool) { return pool.vocab.filter(function (v) { return v.puzzle_hanja_eligible; }).length >= 3; },
     mount: function (el, ctx) {
       var ROUNDS = 3;

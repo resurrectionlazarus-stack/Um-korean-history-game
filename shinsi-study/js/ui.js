@@ -1,242 +1,279 @@
-/* 신시 학습 모드 — 화면 (해시 라우팅 · 모바일 우선)
- * #home · #unit/<id> · #play/normal/<id>/<idx> · #play/review/<idx> · #dex · #puzzle[/<id>] · #settings */
+/* 신시 역사 훈련장 — 화면 (해시 라우팅 · 모바일 우선 · 한지 테마)
+ * #home · #unit/<id> · #round/<unitId>[/<시작번호>] · #round/review · #round/today · #result
+ * #dex[/<id>] · #vault · #puzzle[/<id>] · #settings
+ * 한 판 = 10문제 · 한 번에 고르기 · 맞히면 正 도장. 8문제 이상이면 수장고에 유물 한 점. */
 (function (SS) {
   'use strict';
   var h = SS.h;
   var root, toastBox;
-  var DANBI_IMG = '../shinsi-R41/assets/ui/portrait_danbi_idle.webp';
   var GAME_URL = '../shinsi-R41/';
-  var DIFF = { easy: '쉬움', medium: '보통', hard: '어려움' };
+  var ROUND = 10;
+  var NUMS = '①②③④';
+  var BAND = ['#8A6A2F', '#8A6A2F', '#5E7A55', '#5E7A55', '#4D6A86', '#4D6A86', '#6B4E7A', '#6B4E7A', '#7C4A5A', '#7C4A5A', '#7C4A5A'];
 
   function go(hash) { if (location.hash === '#' + hash) route(); else location.hash = hash; }
-  function screen(cls) { SS.clear(root); var s = h('main.screen.' + cls); root.appendChild(s); window.scrollTo(0, 0); return s; }
-
+  function screen(cls, keep) {
+    var y = window.scrollY;
+    SS.clear(root);
+    var s = h('main.screen.' + cls);
+    root.appendChild(s);
+    window.scrollTo(0, keep ? y : 0);
+    return s;
+  }
   function toast(msg, kind) {
-    var t = h('div.toast.' + (kind || 'info'), msg);
+    var t = h('div.toast' + (kind ? '.' + kind : ''), msg);
     toastBox.appendChild(t);
     setTimeout(function () { t.classList.add('out'); }, 2200);
     setTimeout(function () { t.remove(); }, 2700);
   }
-
-  function danbi(size) {
-    var img = h('img.danbi' + (size ? '.' + size : ''), { src: DANBI_IMG, alt: '단비' });
-    img.onerror = function () { img.replaceWith(h('span.danbi.fallback' + (size ? '.' + size : ''), '단비')); };
-    return img;
-  }
-  function talismanBadge() { return h('span.talisman', { title: '단비의 부활 부적' }, '符 ', h('b', String(SS.talisman.get()))); }
-
-  function topbar(title, back, extra) {
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function topbar(title, back, aside) {
     return h('header.topbar',
-      back ? h('button.back', { onclick: function () { go(back); }, 'aria-label': '뒤로' }, '‹') : h('span.back.ghost'),
-      h('h1', title), extra || talismanBadge());
+      back ? h('button.back', { onclick: function () { go(back); }, 'aria-label': '뒤로' }, '‹') : h('span'),
+      h('h1', title), aside != null ? h('span.aside', aside) : h('span'));
+  }
+  function unitNo(u) { return two(u.meta.unit_number); }
+  function band(u) { return BAND[(u.meta.unit_number - 1) % BAND.length]; }
+  function wrongCount() { return SS.store.wrongQueue().filter(function (x) { return SS.data.qById[x.qid]; }).length; }
+
+  /* ── 연속 학습일 ── */
+  function dayStr(d) { return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
+  function streak() {
+    var d = (SS.store.progress().stats.days) || {};
+    var today = dayStr(new Date()), y = new Date(); y.setDate(y.getDate() - 1);
+    return d.last === today || d.last === dayStr(y) ? (d.streak || 0) : 0;
+  }
+  function bumpStreak() {
+    var p = SS.store.progress(), d = p.stats.days || {};
+    var today = dayStr(new Date()), y = new Date(); y.setDate(y.getDate() - 1);
+    if (d.last === today) return;
+    d.streak = d.last === dayStr(y) ? (d.streak || 0) + 1 : 1;
+    d.last = today;
+    p.stats.days = d;
+    SS.store.saveProgress(p);
   }
 
-  function disclaimerBox() { return h('p.disclaimer', SS.data.disclaimer); }
+  /* 오늘 풀 단원: 아직 다 못 푼 첫 단원 → 없으면 첫 시도 정답이 덜 찬 단원 */
+  function todayUnit() {
+    var us = SS.data.units;
+    for (var i = 0; i < us.length; i++) { var s = SS.engine.unitSummary(us[i].id); if (s.solved < s.total) return us[i]; }
+    for (i = 0; i < us.length; i++) { s = SS.engine.unitSummary(us[i].id); if (s.firstOk < s.total) return us[i]; }
+    return us[0];
+  }
 
   /* ── 홈 ── */
   function viewHome() {
     var s = screen('home');
-    s.appendChild(h('header.hero-head',
-      danbi('lg'),
-      h('div', h('h1.title', '단비의 역사 훈련장'), h('p.sub', '어려운 낱말을 풀고, 단서를 찾아, 문제를 맞혀 보자!')),
-      talismanBadge()));
+    var tu = todayUnit(), st = streak();
+    var vs = SS.vault.summary();
+    var vocab = SS.store.vocab();
+    var learned = Object.keys(vocab).filter(function (k) { return vocab[k].state === 'decoded'; }).length;
+    var wq = wrongCount();
 
-    var wq = SS.store.wrongQueue().filter(function (x) { return SS.data.qById[x.qid]; }).length;
-    s.appendChild(h('nav.quick',
-      h('button.q-btn' + (wq ? '.hot' : ''), { 'data-testid': 'review-battle', onclick: function () { wq ? go('battle/review') : toast('다시 풀 문제가 없어요. 멋져!', 'ok'); } }, '오답 전투', h('b', String(wq))),
-      h('button.q-btn', { onclick: function () { go('dex'); } }, '어휘 도감'),
-      h('button.q-btn', { onclick: function () { go('puzzle'); } }, '미니 퍼즐'),
-      h('button.q-btn.small', { onclick: function () { go('settings'); }, 'aria-label': '설정' }, '설정')));
-    s.appendChild(h('a.game-link', { href: GAME_URL, 'data-testid': 'to-game' }, '‹ 신시 본편(액션)으로 돌아가기'));
+    s.appendChild(h('p.label', '신시 역사 훈련장'));
+    s.appendChild(h('h1.home-title', '오늘의 한 판'));
+    s.appendChild(h('dl.kv',
+      h('dt', '분량'), h('dd', '문제 ' + ROUND + '개'),
+      h('dt', '단원'), h('dd', unitNo(tu) + ' ' + tu.meta.title),
+      h('dt', '기록'), h('dd', st ? '연속 ' + st + '일째' : '오늘 첫 판')));
+    s.appendChild(h('button.btn', { 'data-testid': 'start-today', onclick: function () { go('round/' + tu.id); } }, '시작하기'));
 
-    var grid = h('section.units');
+    s.appendChild(h('nav.tools',
+      h('button.tool' + (wq ? '.hot' : ''), { 'data-testid': 'review', onclick: function () { wq ? go('round/review') : toast('다시 풀 문제가 없어요'); } }, h('b', String(wq)), '오답 다시'),
+      h('button.tool', { onclick: function () { go('dex/' + tu.id); } }, h('b', String(learned)), '낱말 카드'),
+      h('button.tool', { 'data-testid': 'to-vault', onclick: function () { go('vault'); } }, h('b', String(vs.have)), '수장고'),
+      h('button.tool', { onclick: function () { go('puzzle'); } }, h('b', String(SS.puzzles.list().length)), '퍼즐')));
+
+    s.appendChild(h('hr.rule'));
+    s.appendChild(h('p.label', '단원'));
+    var list = h('section.units');
     SS.data.units.forEach(function (u) {
       var sm = SS.engine.unitSummary(u.id);
-      var hp = SS.rewards.heroProgress(u.meta.hero_tag);
-      var pct = Math.round(sm.solved * 100 / sm.total);
-      grid.appendChild(h('button.unit-card', { 'data-unit': u.id, onclick: function () { go('unit/' + u.id); } },
-        h('span.u-no', String(u.meta.unit_number)),
-        h('span.u-body',
-          h('b.u-title', u.meta.title),
-          h('span.u-hero' + (hp.unlocked ? '.on' : ''), (hp.unlocked ? '★ ' : '☆ ') + hp.hero.name),
-          h('span.bar', h('i', { style: { width: pct + '%' } })),
-          h('span.u-stat', sm.solved + ' / ' + sm.total + '문항 · ' + sm.points + '점'))));
+      var done = sm.solved === sm.total;
+      list.appendChild(h('button.urow', { 'data-unit': u.id, onclick: function () { go('unit/' + u.id); } },
+        h('span.band', { style: { background: band(u) } }),
+        h('span.num', unitNo(u)),
+        h('span.nm', u.meta.title),
+        done ? h('span.pc', h('span.seal', { style: { width: '22px', height: '22px', fontSize: '12px' } }, '畢'))
+          : h('span.pc', Math.round(sm.solved * 100 / sm.total) + '%')));
     });
-    s.appendChild(grid);
-
-    var heroes = h('section.heroes', h('h2', '영웅 해금'));
-    var row = h('div.hero-row');
-    SS.rewards.HEROES.forEach(function (hr) {
-      var hp = SS.rewards.heroProgress(hr.tag);
-      row.appendChild(h('div.hero-chip' + (hp.unlocked ? '.on' : '') + (hp.ready ? '' : '.later'), { title: hr.era },
-        h('b', hr.name), h('small', hp.unlocked ? '해금!' : hp.ready ? '최고 ' + hp.bestPct + '점 / ' + SS.rewards.RULES.heroUnlockPoints : '준비 중')));
-    });
-    heroes.appendChild(row);
-    s.appendChild(heroes);
+    s.appendChild(list);
+    s.appendChild(h('div.foot-links',
+      h('a', { href: GAME_URL, 'data-testid': 'to-game' }, '‹ 신시 본편으로'),
+      h('button', { onclick: function () { go('settings'); } }, '설정')));
     if (!SS.store.persistent) s.appendChild(h('p.warn', '이 브라우저에서는 기록이 저장되지 않아요(사생활 보호 모드).'));
-    s.appendChild(disclaimerBox());
+    s.appendChild(h('p.disclaimer', SS.data.disclaimer));
   }
 
   /* ── 단원 ── */
+  function relicCell(r, m, g) {
+    var stt = SS.vault.status(r, m, g);
+    var glyph = /^\d/.test(r.name) ? r.name.split(' ')[0] : r.name.charAt(0);
+    var box = h('div.rbox' + (stt.owned ? '' : '.lock'),
+      h('span.glyph', { style: /^\d/.test(r.name) ? { fontSize: '15px' } : null }, stt.owned ? glyph : '?'),
+      stt.owned ? h('span.src' + (stt.game ? '.game' : ''), stt.game ? '본편' : '훈련') : null);
+    return h('div.vcell' + (stt.owned ? '' : '.lock'), { 'data-relic': r.id }, box,
+      h('span.tag', r.name),
+      stt.owned ? null : h('span.how', r.src === 'game' ? '본편에서' : SS.vault.NEED + '문제 이상'));
+  }
+
   function viewUnit(id) {
     var u = SS.data.unitById[id];
     if (!u) return go('home');
     var s = screen('unit');
     var sm = SS.engine.unitSummary(id);
-    var hp = SS.rewards.heroProgress(u.meta.hero_tag);
-    s.appendChild(topbar(u.meta.unit_number + '단원 · ' + u.meta.title, 'home'));
-    s.appendChild(h('div.unit-head',
-      h('p', '함께하는 영웅: ', h('b', hp.hero.name), hp.unlocked ? ' (해금)' : ' — 첫 시도 점수 ' + SS.rewards.RULES.heroUnlockPoints + '점이면 해금'),
-      h('p.u-stat', sm.solved + ' / ' + sm.total + '문항 풀이 · 첫 시도 정답 ' + sm.firstOk + ' · ' + sm.points + ' / ' + sm.maxPoints + '점'),
-      h('div.nav-row.start',
-        h('button.cta.big', { 'data-testid': 'start-battle', onclick: function () { go('battle/' + id); } }, '⚔ 5문제 전투 시작'),
-        h('button.cta.ghost', { onclick: function () { go('play/normal/' + id + '/' + SS.engine.nextIndex(id)); } }, sm.attempted ? '한 문제씩 이어 풀기' : '한 문제씩 풀기')),
-      h('p.note', '낱말을 풀면 기가 모이고, 문제를 맞히면 적을 벤다! 별 3개면 부활 부적 +1')));
+    s.appendChild(topbar('단원 ' + unitNo(u), 'home', sm.solved + ' / ' + sm.total));
+    s.appendChild(h('h1.unit-title', u.meta.title));
+    s.appendChild(h('dl.kv',
+      h('dt', '푼 문제'), h('dd', sm.solved + ' / ' + sm.total),
+      h('dt', '단번에'), h('dd', sm.firstOk + '문제'),
+      h('dt', '점수'), h('dd', sm.points + ' / ' + sm.maxPoints)));
+    s.appendChild(h('button.btn', { 'data-testid': 'start-round', onclick: function () { go('round/' + id); } }, ROUND + '문제 풀기'));
+
     var grid = h('div.qgrid');
     u.questions.forEach(function (q, i) {
       var st = SS.engine.questionStatus(id, q.qid);
-      grid.appendChild(h('button.qcell.' + st, { 'data-qid': q.qid, title: q.topic_keyword, onclick: function () { go('play/normal/' + id + '/' + i); } },
-        String(q.number), h('i.d-' + q.difficulty)));
+      grid.appendChild(h('button.qcell' + (st === 'new' ? '' : '.' + st), {
+        'data-qid': q.qid, title: q.topic_keyword, 'aria-label': q.number + '번',
+        onclick: function () { go('round/' + id + '/' + i); }
+      }, String(q.number)));
     });
     s.appendChild(grid);
-    s.appendChild(h('p.legend', h('span.qcell.gold', '★'), ' 첫 시도 정답  ', h('span.qcell.solved', '✓'), ' 다시 풀어 맞힘  ', h('span.qcell.wrong', '!'), ' 오답 노트'));
+    s.appendChild(h('p.legend',
+      h('span', h('i', { style: { borderColor: 'var(--seal)', background: 'var(--seal-bg)' } }), '단번에 맞힘'),
+      h('span', h('i', { style: { borderColor: 'var(--ok)', background: 'var(--ok-bg)' } }), '다시 풀어 맞힘'),
+      h('span', h('i', { style: { borderColor: 'var(--seal)', borderStyle: 'dashed' } }), '오답')));
+
+    var rel = SS.vault.unitRelics(u.meta.unit_number);
+    if (rel.length) {
+      var m = SS.vault.mine(), g = SS.vault.gameOwned();
+      var have = rel.filter(function (r) { return SS.vault.status(r, m, g).owned; }).length;
+      var vg = h('div.vgrid');
+      rel.forEach(function (r) { vg.appendChild(relicCell(r, m, g)); });
+      s.appendChild(h('section.vroom',
+        h('div.vroom-head', { style: { gridTemplateColumns: 'minmax(0, 1fr) auto' } }, h('span.nm', '이 단원의 유물'), h('span.cnt', have + ' / ' + rel.length)), vg));
+    }
+    s.appendChild(h('div.foot-links', h('button', { onclick: function () { go('dex/' + id); } }, '이 단원 낱말 카드 ›'), h('span')));
   }
 
-  /* ── 문제 풀이 ── */
-  var cur = null; // { key, sess, st }
+  /* ── 한 판 ── */
+  var R = null;   // { key, title, back, unitId, items:[{unitId,q}], i, res:[bool], combo, best, st, panel, relic }
 
-  function viewPlay(mode, a, b) {
-    var key, sess;
-    if (mode === 'review') {
-      var idx = parseInt(a, 10) || 0;
-      if (cur && cur.sess.mode === 'review' && cur.key === 'review') sess = cur.sess;
-      else sess = SS.engine.createSession('review', { start: 0 });
-      if (!sess.list.length) { toast('오답 노트가 비었어요!', 'ok'); return go('home'); }
-      sess.idx = Math.min(idx, sess.list.length - 1);
-      key = 'review';
+  function pickUnit(u, start) {
+    var qs = u.questions, out = [];
+    if (start != null) {
+      for (var k = 0; k < ROUND && start + k < qs.length; k++) out.push(qs[start + k]);
+      return out;
+    }
+    var rec = (SS.store.progress().units[u.id] || { q: {} }).q;
+    var from = SS.engine.nextIndex(u.id);
+    function add(f) {
+      for (var j = 0; j < qs.length && out.length < ROUND; j++) {
+        var q = qs[(from + j) % qs.length];
+        if (out.indexOf(q) < 0 && f(rec[q.qid], q)) out.push(q);
+      }
+    }
+    add(function (r) { return !r; });
+    add(function (r) { return r && !r.solved; });
+    add(function (r, q) { return SS.engine.questionStatus(u.id, q.qid) !== 'gold'; });
+    add(function () { return true; });
+    return out.sort(function (a, b) { return a.number - b.number; });
+  }
+
+  function newRound(key, items, title, back, unitId) {
+    R = { key: key, title: title, back: back, unitId: unitId || null, items: items, i: 0, res: [], combo: 0, best: 0, st: null, panel: null, relic: null };
+    begin();
+  }
+  function begin() {
+    var it = R.items[R.i];
+    R.st = SS.engine.startQuestion(it.unitId, it.q, R.key === 'review' ? 'review' : 'normal');
+    R.st.phase = 'quiz';
+    R.st.maxTries = 1;
+    R.panel = null;
+  }
+
+  function viewRound(a, b) {
+    if (a === 'today') return go('round/' + todayUnit().id);
+    var key = b != null ? a + '/' + b : a;
+    if (R && R.key === key && R.i < R.items.length) return renderRound();
+    if (a === 'review') {
+      var items = SS.store.wrongQueue().filter(function (x) { return SS.data.qById[x.qid]; }).slice(0, ROUND)
+        .map(function (x) { var e = SS.data.qById[x.qid]; return { unitId: e.unitId, q: e.q }; });
+      if (!items.length) { toast('다시 풀 문제가 없어요'); return go('home'); }
+      newRound('review', items, '오답 다시', 'home');
+    } else if (a === 'retry' && R && R.retry) {
+      newRound('retry', R.retry, '틀린 문제 다시', R.back, R.unitId);
     } else {
-      if (!SS.data.unitById[a]) return go('home');
-      sess = (cur && cur.key === 'normal:' + a) ? cur.sess : SS.engine.createSession('normal', { unitId: a, start: parseInt(b, 10) || 0 });
-      sess.idx = Math.max(0, Math.min(parseInt(b, 10) || 0, sess.list.length - 1));
-      key = 'normal:' + a;
+      var u = SS.data.unitById[a];
+      if (!u) return go('home');
+      var start = b != null ? Math.max(0, Math.min(parseInt(b, 10) || 0, u.questions.length - 1)) : null;
+      newRound(key, pickUnit(u, start).map(function (q) { return { unitId: u.id, q: q }; }), '단원 ' + unitNo(u), 'unit/' + u.id, u.id);
     }
-    var item = SS.engine.sessionCurrent(sess);
-    var st = (cur && cur.st && cur.st.q.qid === item.q.qid && cur.key === key) ? cur.st : SS.engine.startQuestion(item.unitId, item.q, mode);
-    cur = { key: key, sess: sess, st: st };
-    renderPlay();
+    renderRound();
   }
 
-  function playHash(idx) {
-    return cur.sess.mode === 'review' ? 'play/review/' + idx : 'play/normal/' + cur.sess.unitId + '/' + idx;
-  }
-
-  function renderPlay() {
-    var st = cur.st, q = st.q, sess = cur.sess;
+  function renderRound(keep) {
+    var st = R.st, q = st.q, n = R.items.length;
+    var s = screen('round', keep);
     var u = SS.data.unitById[st.unitId];
-    var s = screen('play');
-    var back = sess.mode === 'review' ? 'home' : 'unit/' + st.unitId;
-    var label = sess.mode === 'review' ? '오답 다시 풀기 ' + (sess.idx + 1) + ' / ' + sess.list.length : u.meta.unit_number + '단원 ' + q.number + ' / ' + u.questions.length;
-    s.appendChild(topbar(label, back));
-    s.appendChild(h('div.meta-row',
-      h('span.chip.d-' + q.difficulty, DIFF[q.difficulty] || q.difficulty), h('span.chip', q.points + '점'),
-      sess.mode === 'review' ? h('span.chip', u.meta.title) : null));
+    s.appendChild(topbar(R.title, R.back, (R.i + 1) + ' / ' + n));
 
-    /* 1단 — 탐험 일지 */
-    var card = h('section.card.journal');
-    card.appendChild(h('h2.step', h('span.n', '1'), st.phase === 'decode' ? '낱말 풀기 — 빛나는 낱말을 눌러 뜻을 찾아 보자' : '낱말 풀기 완료!'));
-    card.appendChild(promptView(st));
-    var picker = h('div.picker');
-    card.appendChild(picker);
-    if (st.phase !== 'decode') card.appendChild(h('div.translate', danbi('sm'), h('p', h('b', '단비의 쉬운 풀이 '), q.step1_decode.easy_translation)));
-    s.appendChild(card);
+    var bar = h('div.progress', { style: { '--n': n } });
+    for (var k = 0; k < n; k++) bar.appendChild(h('i' + (k < R.res.length ? (R.res[k] ? '.ok' : '.no') : k === R.i ? '.now' : '')));
+    s.appendChild(bar);
+    s.appendChild(h('div.qmeta',
+      h('span', (R.key === 'review' || R.key === 'retry' ? unitNo(u) + ' · ' : '') + q.number + '번 · ' + (q.topic_keyword || '')),
+      R.combo >= 2 ? h('span.combo', '연속 ' + R.combo) : h('span', q.points + '점')));
 
-    if (st.phase === 'decode') {
-      var firstOpen = st.targets.filter(function (v) { return !st.decoded[v]; })[0];
-      if (st.targets.length === 1 || cur.openVid) openPicker(picker, cur.openVid && !st.decoded[cur.openVid] ? cur.openVid : firstOpen);
-      s.appendChild(h('section.card.locked', h('h2.step', h('span.n', '2'), '문제는 낱말을 모두 풀면 열려요 🔒')));
-      return;
-    }
+    s.appendChild(sourceView(st));
+    s.appendChild(h('div.helpers',
+      h('button.chipbtn' + (R.panel === 'easy' ? '.on' : ''), { onclick: function () { togglePanel('easy'); } }, '쉬운 말로'),
+      st.phase !== 'result' ? h('button.chipbtn' + (R.panel === 'hint' ? '.on' : ''), { onclick: function () { togglePanel('hint'); } }, '힌트') : null));
+    var pv = panelView(st);
+    if (pv) s.appendChild(pv);
 
-    /* 2단 — 퀴즈 */
-    var quiz = h('section.card.quiz');
-    quiz.appendChild(h('h2.step', h('span.n', '2'), q.step2_quiz.question));
+    s.appendChild(h('p.ask', q.step2_quiz.question));
     var list = h('ol.choices');
+    var ans = q.step2_quiz.answer_index, done = st.phase === 'result';
     q.step2_quiz.choices.forEach(function (c, i) {
-      var cls = 'choice';
-      if (st.quizWrong.indexOf(i) >= 0) cls += '.wrong';
-      if (st.phase === 'result' && i === q.step2_quiz.answer_index) cls += '.right';
-      list.appendChild(h('li', h('button.' + cls, {
-        'data-i': i, disabled: st.phase === 'result' || st.quizWrong.indexOf(i) >= 0,
-        onclick: function () { onQuiz(i); }
-      }, h('span.no', '①②③④'.charAt(i)), h('span', c))));
+      var picked = st.quizWrong.indexOf(i) >= 0;
+      var cls = 'choice' + (done && i === ans ? '.right' : '') + (picked ? '.wrong' : '');
+      list.appendChild(h('li', h('button.' + cls, { 'data-i': i, disabled: done, onclick: function () { answer(i); } },
+        h('span.no', NUMS.charAt(i)), h('span', c),
+        done && i === ans ? h('span.seal.mark' + (R.justAnswered ? '.stamp-in' : ''), '正') : null)));
     });
-    quiz.appendChild(list);
-    if (st.phase === 'quiz' && st.quizWrong.length) quiz.appendChild(h('div.bubble.hint', danbi('sm'), h('p', h('b', '단비의 힌트 '), q.step2_quiz.danbi_hint, h('br'), h('small', '한 번 더 골라 보자!'))));
-    s.appendChild(quiz);
+    s.appendChild(list);
 
-    if (st.phase === 'result') {
-      var r = st.result;
-      var res = h('section.card.result.' + (r.ok ? 'ok' : 'no'),
-        h('h2', r.ok ? (r.first ? '정답! 단번에 맞혔어 ★' : '정답! 끝까지 해냈어') : '아쉬워! 정답은 ' + '①②③④'.charAt(q.step2_quiz.answer_index) + '번이야'),
-        r.points ? h('p.gain', '+' + r.points + '점') : null,
-        r.dequeued ? h('p.gain', '오답 노트에서 지웠어요') : null,
-        (!r.ok || !r.first) && cur.sess.mode === 'normal' ? h('p.note', '오답 노트에 담아 두었어요. 나중에 다시 풀어 보자.') : null,
-        h('p.explain', q.step2_quiz.explanation));
-      var vtips = h('div.vtips');
-      st.targets.forEach(function (vid) {
-        var v = SS.data.vocabById[vid];
-        if (v) vtips.appendChild(h('p', h('b', v.word + (v.hanja !== '-' ? ' ' + v.hanja : '')), ' — ', v.danbi_tip));
-      });
-      res.appendChild(vtips);
-      var nav = h('div.nav-row');
-      if (sess.mode === 'review') {
-        var left = SS.store.wrongQueue().filter(function (x) { return SS.data.qById[x.qid]; }).length;
-        nav.appendChild(h('button.cta', { onclick: function () { nextReview(); } }, left ? '다음 오답' : '오답 노트 끝!'));
-      } else if (sess.idx < sess.list.length - 1) {
-        nav.appendChild(h('button.cta', { onclick: function () { go(playHash(sess.idx + 1)); } }, '다음 문제 ›'));
-      } else nav.appendChild(h('button.cta', { onclick: function () { go('unit/' + st.unitId); } }, '단원 마치기'));
-      res.appendChild(nav);
-      s.appendChild(res);
-      setTimeout(function () { res.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
+    if (done) {
+      var ok = st.result.ok;
+      s.appendChild(h('div.explain' + (ok ? '' : '.no'),
+        h('b', ok ? '정답' : '정답은 ' + NUMS.charAt(ans)), q.step2_quiz.explanation));
+      var last = R.i >= n - 1;
+      var nb = h('div.next-bar', h('button.btn', { 'data-testid': 'next', onclick: next }, last ? '결과 보기' : '다음 문제'));
+      s.appendChild(nb);
+      if (R.justAnswered) setTimeout(function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }, 60);
     }
+    R.justAnswered = false;
   }
 
-  function nextReview() {
-    /* 오답 큐를 새로 읽어 세션을 다시 만든다(맞힌 문항은 빠져 있다). */
-    var fresh = SS.engine.createSession('review', { start: 0 });
-    if (!fresh.list.length) { cur = null; toast('오답 노트를 모두 비웠어요!', 'ok'); return go('home'); }
-    var at = cur.sess.idx;
-    var stillHere = fresh.list.some(function (x) { return x.qid === cur.st.q.qid; });
-    var idx = stillHere ? at + 1 : at;
-    if (idx >= fresh.list.length) idx = 0;
-    cur = { key: 'review', sess: fresh, st: null };
-    go('play/review/' + idx);
-  }
-
-  /* 탐험 일지 본문: 대상 낱말 = 버튼, 해독 후 단서 구절 = 밑줄 */
-  function promptView(st) {
-    var p = h('p.prompt');
-    var showClues = st.phase !== 'decode';
+  /* 사료: 낱말 = 눌러서 뜻 보기 · 단서 구절 = 바탕색 */
+  function sourceView(st) {
+    var p = h('p.source');
     st.parts.forEach(function (part) {
       if (part.vid) {
-        var done = !!st.decoded[part.vid];
-        var v = SS.data.vocabById[part.vid];
-        var b = h('button.vword' + (done ? '.done' : '') + (cur.openVid === part.vid && !done ? '.open' : ''), {
-          'data-vid': part.vid, title: done && v ? v.easy_meaning : '눌러서 뜻 찾기',
-          onclick: function () { if (!done && st.phase === 'decode') { cur.openVid = part.vid; renderPlay(); } }
-        });
-        clueChunks(st, part, showClues).forEach(function (n) { b.appendChild(n); });
-        if (done) b.appendChild(h('span.tick', '✓'));
+        var on = R.panel === 'w:' + part.vid;
+        var b = h('button.vw' + (on ? '.on' : ''), { 'data-vid': part.vid, onclick: function () { togglePanel('w:' + part.vid); } });
+        clueChunks(st, part).forEach(function (x) { b.appendChild(x); });
         p.appendChild(b);
-      } else clueChunks(st, part, showClues).forEach(function (n) { p.appendChild(n); });
+      } else clueChunks(st, part).forEach(function (x) { p.appendChild(x); });
     });
     return p;
   }
-  function clueChunks(st, part, on) {
-    if (!on || !st.clues.length) return [document.createTextNode(part.text)];
-    var out = [], i = part.start, buf = '', flag = null;
+  function clueChunks(st, part) {
+    if (!st.clues.length || part.start == null) return [document.createTextNode(part.text)];
+    var out = [], buf = '', flag = null;
     function inClue(pos) { return st.clues.some(function (c) { return pos >= c.start && pos < c.end; }); }
-    for (; i < part.end; i++) {
+    for (var i = part.start; i < part.end; i++) {
       var f = inClue(i);
       if (flag !== null && f !== flag) { out.push(flag ? h('mark.clue', buf) : document.createTextNode(buf)); buf = ''; }
       flag = f; buf += part.text.charAt(i - part.start);
@@ -244,92 +281,167 @@
     if (buf) out.push(flag ? h('mark.clue', buf) : document.createTextNode(buf));
     return out;
   }
-
-  function openPicker(box, vid) {
-    var st = cur.st, v = SS.data.vocabById[vid];
-    if (!v) return;
-    cur.openVid = vid;
-    var opts = cur.optCache && cur.optCache.vid === vid && cur.optCache.qid === st.q.qid ? cur.optCache.opts
-      : SS.engine.decodeOptions(st, vid);
-    cur.optCache = { vid: vid, qid: st.q.qid, opts: opts, wrong: (cur.optCache && cur.optCache.vid === vid && cur.optCache.qid === st.q.qid) ? cur.optCache.wrong : [] };
-    SS.clear(box);
-    var last = v.word.charCodeAt(v.word.length - 1) - 0xAC00;
-    var josa = last >= 0 && last < 11172 ? (last % 28 ? '은' : '는') : '은(는)';
-    box.appendChild(h('p.ask', '「', h('b', v.word), '」' + josa + ' 무슨 뜻일까?'));
-    var ul = h('div.opts');
-    opts.forEach(function (o, i) {
-      var wrong = cur.optCache.wrong.indexOf(i) >= 0;
-      ul.appendChild(h('button.opt' + (wrong ? '.wrong' : ''), { 'data-correct': o.correct ? '1' : '0', disabled: wrong, onclick: function () { onDecode(vid, o, i); } }, o.text));
-    });
-    box.appendChild(ul);
-    if (cur.optCache.wrong.length && v.danbi_tip) box.appendChild(h('div.bubble.hint', danbi('sm'), h('p', h('b', '단비의 귀띔 '), v.danbi_tip)));
+  function panelView(st) {
+    var q = st.q;
+    if (!R.panel) return null;
+    if (R.panel === 'easy') return h('div.panel', h('p', q.step1_decode.easy_translation));
+    if (R.panel === 'hint') return h('div.panel', h('p', q.step2_quiz.danbi_hint));
+    var v = SS.data.vocabById[R.panel.slice(2)];
+    if (!v) return null;
+    return h('div.panel',
+      h('p', h('span.w', v.word), v.hanja && v.hanja !== '-' ? h('span.hj', v.hanja) : null),
+      h('p', v.easy_meaning),
+      v.hanja_breakdown && v.hanja_breakdown.length ? h('p.hjb', v.hanja_breakdown.map(function (c) { return c.char + ' ' + c.hun_eum; }).join(' · ')) : null);
+  }
+  function togglePanel(p) {
+    R.panel = R.panel === p ? null : p;
+    if (R.panel && R.panel.slice(0, 2) === 'w:') markSeen(R.panel.slice(2));
+    renderRound(true);
+  }
+  function markSeen(vid) {
+    var all = SS.store.vocab();
+    if (all[vid]) return;
+    all[vid] = { state: 'seen', right: 0, wrong: 0, at: Date.now() };
+    SS.store.saveVocab(all);
   }
 
-  function onDecode(vid, opt, i) {
-    var r = SS.engine.answerDecode(cur.st, vid, opt.correct);
+  function answer(i) {
+    var st = R.st;
+    var r = SS.engine.answerQuiz(st, i);
     if (r.ignored) return;
-    if (r.ok) {
-      cur.optCache = null;
-      var nextVid = cur.st.targets.filter(function (t) { return !cur.st.decoded[t]; })[0];
-      cur.openVid = nextVid || null;
-      if (r.complete) toast('낱말을 모두 풀었어! 이제 문제가 열렸어', 'ok');
-    } else {
-      cur.optCache.wrong.push(i);
+    var ok = !!(st.result && st.result.ok);
+    st.targets.forEach(function (vid) { SS.engine.markVocab(vid, ok, true); });
+    R.res.push(ok);
+    R.combo = ok ? R.combo + 1 : 0;
+    R.best = Math.max(R.best, R.combo);
+    R.justAnswered = true;
+    renderRound(true);
+  }
+
+  function next() {
+    if (R.i < R.items.length - 1) { R.i++; begin(); renderRound(); return; }
+    finish();
+  }
+
+  function finish() {
+    var correct = R.res.filter(Boolean).length;
+    bumpStreak();
+    if (R.unitId && R.key !== 'retry' && R.items.length >= ROUND) R.relic = SS.vault.award(SS.data.unitById[R.unitId].meta.unit_number, correct);
+    R.retry = R.items.filter(function (_, k) { return !R.res[k]; });
+    R.finished = { correct: correct, total: R.items.length };
+    R.i = R.items.length;
+    go('result');
+  }
+
+  /* ── 결과 ── */
+  function viewResult() {
+    if (!R || !R.finished) return go('home');
+    var f = R.finished;
+    var s = screen('result');
+    s.appendChild(topbar(R.title, R.back));
+    s.appendChild(h('p.label.res-label', R.key === 'review' ? '오답 다시 · 결과' : '한 판 결과'));
+    s.appendChild(h('p.score', String(f.correct), h('small', ' / ' + f.total)));
+    var seals = h('div.seals');
+    R.res.forEach(function (ok) { seals.appendChild(ok ? h('span.seal', '正') : h('span.empty')); });
+    s.appendChild(seals);
+    var sub = ['최고 연속 ' + R.best];
+    if (R.unitId) { var sm = SS.engine.unitSummary(R.unitId); sub.push('단원 ' + unitNo(SS.data.unitById[R.unitId]) + ' 진행 ' + Math.round(sm.solved * 100 / sm.total) + '%'); }
+    s.appendChild(h('p.res-sub', sub.join(' · ')));
+
+    if (R.relic) {
+      var u = SS.data.unitById[R.unitId], r = R.relic;
+      s.appendChild(h('section.relic-new', { 'data-testid': 'relic-new' },
+        h('p.label', '수장고에 들어온 유물'),
+        h('div', { style: { marginTop: '10px' } }, h('div.rbox', h('span.glyph', /^\d/.test(r.name) ? r.name.split(' ')[0] : r.name.charAt(0)))),
+        h('p.nm', r.name),
+        h('p.where', '단원 ' + unitNo(u) + ' · ' + u.meta.title)));
+    } else if (R.unitId && R.key !== 'retry' && f.total >= ROUND) {
+      var left = SS.vault.unitRelics(SS.data.unitById[R.unitId].meta.unit_number).filter(function (x) { return x.src !== 'game' && !SS.vault.status(x).owned; }).length;
+      s.appendChild(h('p.res-sub', left ? SS.vault.NEED + '문제 이상 맞히면 유물이 수장고에 들어와요' : '이 단원의 유물을 모두 모았어요'));
     }
-    renderPlay();
+
+    var words = [], seen = {};
+    R.items.forEach(function (it, k) {
+      if (R.res[k]) return;
+      (it.q.step1_decode.target_vocab_ids || []).forEach(function (vid) { if (!seen[vid] && SS.data.vocabById[vid]) { seen[vid] = 1; words.push(SS.data.vocabById[vid]); } });
+    });
+    if (words.length) {
+      s.appendChild(h('p.label', '다시 볼 낱말'));
+      var wl = h('div.review-list');
+      words.forEach(function (v) { wl.appendChild(h('div.review-item', h('span.w', v.word), h('span.m', v.easy_meaning))); });
+      s.appendChild(wl);
+    }
+
+    var again = R.key === 'retry' ? (R.unitId ? 'round/' + R.unitId : 'round/review') : 'round/' + R.key;
+    s.appendChild(h('button.btn', { 'data-testid': 'again', onclick: function () { R.finished = null; go(again); } }, '한 판 더'));
+    s.appendChild(h('div.btn-row', { style: { marginTop: '8px' } },
+      R.retry.length ? h('button.btn.line', { onclick: function () { go('round/retry'); } }, '틀린 것만 다시')
+        : h('button.btn.line', { onclick: function () { go(R.unitId ? 'unit/' + R.unitId : 'vault'); } }, R.unitId ? '단원 보기' : '수장고'),
+      h('button.btn.line', { onclick: function () { go('home'); } }, '홈')));
   }
 
-  function onQuiz(i) {
-    var r = SS.engine.answerQuiz(cur.st, i);
-    if (r.ignored) return;
-    renderPlay();
+  /* ── 수장고 ── */
+  function viewVault() {
+    var s = screen('vault');
+    var sum = SS.vault.summary();
+    s.appendChild(topbar('수장고', 'home', sum.have + ' / ' + sum.total));
+    s.appendChild(h('p.pz-desc', '한 판에 ' + SS.vault.NEED + '문제 이상 맞히면 그 단원의 유물이 들어와요. 본편에서 모은 성물도 함께 보관돼요.'));
+    s.appendChild(h('div.vault-legend',
+      h('span', h('i', { style: { background: '#E8DFC9' } }), '훈련장'),
+      h('span', h('i', { style: { background: 'var(--seal-bg)' } }), '본편')));
+    var m = SS.vault.mine(), g = SS.vault.gameOwned();
+    SS.data.units.forEach(function (u) {
+      var rel = SS.vault.unitRelics(u.meta.unit_number);
+      if (!rel.length) return;
+      var have = rel.filter(function (r) { return SS.vault.status(r, m, g).owned; }).length;
+      var vg = h('div.vgrid');
+      rel.forEach(function (r) { vg.appendChild(relicCell(r, m, g)); });
+      s.appendChild(h('section.vroom', { 'data-unit': u.id },
+        h('div.vroom-head', h('span.num', unitNo(u)), h('span.nm', u.meta.title), h('span.cnt', have + ' / ' + rel.length)), vg));
+    });
   }
 
-  /* ── 어휘 도감 ── */
+  /* ── 낱말 카드 ── */
+  var STATE = { decoded: '익힘', undecoded: '다시 보기', seen: '봄' };
   function viewDex(unitId) {
     var s = screen('dex');
-    s.appendChild(topbar('어휘 도감', 'home'));
+    s.appendChild(topbar('낱말 카드', 'home'));
     var m = SS.store.vocab();
+    var ids = SS.data.units.map(function (u) { return u.id; });
+    var sel = ids.indexOf(unitId) >= 0 ? unitId : ids[0];
     var tabs = h('div.tabs');
-    var unitIds = SS.data.units.map(function (u) { return u.id; });
-    var sel = unitIds.indexOf(unitId) >= 0 ? unitId : unitIds[0];
     SS.data.units.forEach(function (u) {
-      tabs.appendChild(h('button.tab' + (u.id === sel ? '.on' : ''), { onclick: function () { go('dex/' + u.id); } }, u.meta.unit_number + '단원'));
+      tabs.appendChild(h('button.tab' + (u.id === sel ? '.on' : ''), { onclick: function () { go('dex/' + u.id); } }, unitNo(u)));
     });
     s.appendChild(tabs);
     var u = SS.data.unitById[sel];
     var dec = u.vocab.filter(function (v) { return (m[v.vid] || {}).state === 'decoded'; }).length;
-    s.appendChild(h('p.dex-sum', u.meta.title + ' · 해독 ' + dec + ' / ' + u.vocab.length));
-    var grid = h('div.dex-grid');
+    s.appendChild(h('p.dex-sum', u.meta.title + ' · 익힌 낱말 ' + dec + ' / ' + u.vocab.length));
     u.vocab.forEach(function (v) {
-      var r = m[v.vid];
-      var state = r ? r.state : 'new';
-      var card = h('details.dex-card.' + state, { 'data-vid': v.vid },
-        h('summary', h('b', v.word), v.hanja !== '-' ? h('span.hj', v.hanja) : null,
-          h('span.state', state === 'decoded' ? '해독' : state === 'undecoded' ? '미해독' : '처음')),
-        h('p', v.easy_meaning),
-        v.hanja_breakdown && v.hanja_breakdown.length ? h('p.hjb', v.hanja_breakdown.map(function (c) { return c.char + ' ' + c.hun_eum; }).join(' · ')) : null,
-        h('p.tip', v.danbi_tip),
-        r ? h('small', '맞힘 ' + r.right + ' · 틀림 ' + r.wrong) : null);
-      grid.appendChild(card);
+      var r = m[v.vid], state = r ? r.state : 'new';
+      s.appendChild(h('details.dex-card', { 'data-vid': v.vid },
+        h('summary', h('span', h('span.w', v.word), v.hanja && v.hanja !== '-' ? h('span.hj', v.hanja) : null),
+          h('span.state' + (state === 'decoded' ? '.seen' : ''), STATE[state] || '처음')),
+        h('div.body',
+          h('p', v.easy_meaning),
+          v.hanja_breakdown && v.hanja_breakdown.length ? h('p.hjb', v.hanja_breakdown.map(function (c) { return c.char + ' ' + c.hun_eum; }).join(' · ')) : null,
+          v.danbi_tip ? h('p.tip', v.danbi_tip) : null)));
     });
-    s.appendChild(grid);
   }
 
-  /* ── 미니 퍼즐 ── */
+  /* ── 퍼즐 ── */
   function viewPuzzle(id) {
     var s = screen('puzzle');
     if (!id) {
-      s.appendChild(topbar('미니 퍼즐', 'home'));
+      s.appendChild(topbar('퍼즐', 'home'));
       var pool = SS.puzzles.makePool();
       var grid = h('div.pz-list');
       SS.puzzles.list().forEach(function (p) {
         var ok = !p.available || p.available(pool);
         grid.appendChild(h('button.pz-card', { 'data-pz': p.id, disabled: !ok, onclick: function () { go('puzzle/' + p.id); } },
-          h('span.pz-icon', p.icon || '?'), h('b', p.title), h('small', p.desc || '')));
+          h('span.pz-icon', p.icon || '?'), h('b', p.title), h('small', ok ? (p.desc || '') : '문제를 더 풀면 열려요')));
       });
       s.appendChild(grid);
-      s.appendChild(h('p.note', '무실수로 끝내면 단비의 부활 부적 +' + SS.rewards.RULES.talismanPuzzlePerfect + ' (하루 ' + SS.rewards.RULES.puzzlePerfectDailyCap + '번까지)'));
       return;
     }
     var def = SS.puzzles.get(id);
@@ -341,13 +453,13 @@
     def.mount(stage, {
       pool: SS.puzzles.makePool(), rng: Math.random,
       done: function (res) {
-        var ev = Object.assign({ id: id }, res);
-        SS.emit('puzzle:result', ev);
-        stage.appendChild(h('div.card.result.' + (res.perfect ? 'ok' : 'no'),
-          h('h2', res.perfect ? '완벽해! ★' : res.score === res.max ? '잘했어!' : '아쉬워! 한 번 더 도전해 보자'),
-          h('p', res.score + ' / ' + res.max + (res.misses ? ' · 실수 ' + res.misses : '')),
-          ev.rewarded ? h('p.gain', '부활 부적 +' + SS.rewards.RULES.talismanPuzzlePerfect) : null,
-          h('div.nav-row', h('button.cta', { onclick: function () { route(); } }, '한 번 더'), h('button.cta.ghost', { onclick: function () { go('puzzle'); } }, '퍼즐 목록'))));
+        SS.emit('puzzle:result', Object.assign({ id: id }, res));
+        var card = h('div.card',
+          h('h2', res.perfect ? '실수 없이 끝!' : res.score === res.max ? '모두 맞혔어요' : '한 번 더 해 볼까요'),
+          h('p.res-sub', res.score + ' / ' + res.max + (res.misses ? ' · 실수 ' + res.misses : '')),
+          h('div.btn-row', h('button.btn', { onclick: function () { route(); } }, '한 번 더'), h('button.btn.line', { onclick: function () { go('puzzle'); } }, '퍼즐 목록')));
+        stage.appendChild(card);
+        setTimeout(function () { card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
       }
     });
   }
@@ -356,58 +468,48 @@
   function viewSettings() {
     var s = screen('settings');
     s.appendChild(topbar('설정', 'home'));
-    var k = SS.store.keys();
-    s.appendChild(h('section.card',
-      h('h2', '안내'),
-      disclaimerBox(),
+    s.appendChild(h('section.set-sec', h('h2', '안내'),
+      h('p', SS.data.disclaimer),
       h('p', '기록은 이 기기의 브라우저에만 저장돼요. 로그인도, 서버 전송도 없어요.')));
-    var B = SS.battle;
-    function toggle(k, label, desc, def) {
-      var on = B.pref(k, def);
-      var btn = h('button.toggle' + (on ? '.on' : ''), { 'data-testid': 'pref-' + k, 'aria-pressed': on ? 'true' : 'false', onclick: function () {
-        on = !on; B.setPref(k, on); btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.textContent = on ? '켜짐' : '꺼짐';
-      } }, on ? '켜짐' : '꺼짐');
-      return h('div.pref-row', h('div', h('b', label), h('small', desc)), btn);
-    }
-    if (B) s.appendChild(h('section.card',
-      h('h2', '전투 설정'),
-      toggle('sound', '효과음', '칼 소리 · 맞는 소리 · 승리 징', true),
-      toggle('timer', '시간 제한', '문제마다 ' + B.RULES.timerSec + '초 — 넘기면 하트 1개를 잃어요', false)));
-    s.appendChild(h('section.card',
-      h('h2', '기록 지우기'),
-      h('p', '풀이 기록 · 오답 노트 · 어휘 도감 · 영웅 해금을 지워요. 부활 부적은 그대로 남아요.'),
-      h('button.cta.danger', { onclick: function () {
-        if (!confirm('학습 기록을 모두 지울까요? 되돌릴 수 없어요.')) return;
-        SS.store.resetAll(false); cur = null; toast('기록을 지웠어요', 'info'); go('home');
-      } }, '학습 기록 지우기')));
-    s.appendChild(h('section.card.small',
-      h('h2', '데이터'),
-      h('p', SS.data.units.length + '개 단원 · ' + Object.keys(SS.data.qById).length + '문항 · ' + Object.keys(SS.data.vocabById).length + '어휘'),
-      h('p', '저장 키: ' + Object.keys(k).map(function (n) { return k[n]; }).join(', ')),
+    s.appendChild(h('section.set-sec', h('h2', '기록 지우기'),
+      h('p', '푼 문제 · 오답 · 낱말 카드 · 훈련장 유물을 지워요. 본편에서 모은 성물은 그대로예요.'),
+      h('button.btn.danger', { onclick: function () {
+        if (!confirm('훈련장 기록을 모두 지울까요? 되돌릴 수 없어요.')) return;
+        SS.store.resetAll(false);
+        try { window.localStorage.removeItem(SS.vault.KEY); } catch (e) {}
+        R = null; toast('기록을 지웠어요'); go('home');
+      } }, '훈련장 기록 지우기')));
+    s.appendChild(h('section.set-sec', h('h2', '데이터'),
+      h('p', SS.data.units.length + '개 단원 · ' + Object.keys(SS.data.qById).length + '문제 · ' + Object.keys(SS.data.vocabById).length + '낱말 · 유물 ' + SS.vault.RELICS.length + '점'),
       SS.data.warnings.length ? h('p.warn', '데이터 경고 ' + SS.data.warnings.length + '건 (개발자 콘솔 참고)') : h('p', '데이터 검사: 이상 없음')));
   }
 
   /* ── 라우터 ── */
   function route() {
-    var parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
-    switch (parts[0]) {
-      case 'unit': return viewUnit(parts[1]);
-      case 'play': return viewPlay(parts[1], parts[2], parts[3]);
-      case 'battle': return SS.battle ? SS.battle.view(parts[1]) : viewHome();
-      case 'dex': return viewDex(parts[1]);
-      case 'puzzle': return viewPuzzle(parts[1]);
+    var p = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
+    switch (p[0]) {
+      case 'unit': return viewUnit(p[1]);
+      case 'round': return viewRound(p[1], p[2]);
+      case 'result': return viewResult();
+      case 'vault': return viewVault();
+      case 'dex': return viewDex(p[1]);
+      case 'puzzle': return viewPuzzle(p[1]);
       case 'settings': return viewSettings();
       default: return viewHome();
     }
   }
 
-  /* 보상 알림 */
-  SS.on('hero:unlock', function (e) { toast('★ 영웅 해금: ' + e.hero.name + '!', 'gold'); });
-  SS.on('talisman:change', function (e) {
-    if (e.delta > 0) toast('단비의 부활 부적 +' + e.delta + ' (보유 ' + e.after + ')', 'gold');
-    document.querySelectorAll('.talisman b').forEach(function (b) { b.textContent = String(e.after); });
+  /* 키보드: 1~4 고르기 · Enter 다음 */
+  function onKey(e) {
+    if (!R || !R.st || !/^#round/.test(location.hash) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (R.st.phase === 'quiz' && /^[1-4]$/.test(e.key)) { answer(+e.key - 1); e.preventDefault(); }
+    else if (R.st.phase === 'result' && e.key === 'Enter') { next(); e.preventDefault(); }
+  }
+
+  SS.on('unit:cleared', function (e) {
+    var u = SS.data.unitById[e.unitId];
+    if (u) toast('단원 ' + unitNo(u) + '의 문제를 모두 풀었어요', 'gold');
   });
-  SS.on('unit:cleared', function () { toast('단원의 모든 문제를 풀었어! 🎉', 'gold'); });
 
   SS.ui = {
     start: function (el) {
@@ -415,10 +517,10 @@
       toastBox = h('div.toasts', { 'aria-live': 'polite' });
       document.body.appendChild(toastBox);
       window.addEventListener('hashchange', route);
+      document.addEventListener('keydown', onKey);
       route();
     },
-    go: go, route: route, toast: toast,
-    screen: screen, topbar: topbar, danbi: danbi, talismanBadge: talismanBadge,
-    _cur: function () { return cur; }
+    go: go, route: route, toast: toast, screen: screen, topbar: topbar,
+    _round: function () { return R; }
   };
 })(window.ShinsiStudy = window.ShinsiStudy || {});
