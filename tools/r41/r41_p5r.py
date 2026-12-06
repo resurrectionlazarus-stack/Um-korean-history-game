@@ -6,7 +6,8 @@
 [2] 훈련장으로 갈 때 주소에 시각을 붙인다(../shinsi-study/?from=game&t=…) — GitHub Pages 는 max-age=600 이라
     예전 index.html 이 남아 새 CSS 와 옛 JS 가 섞인 화면(아이폰 실기 2026-12-06)이 나왔다. 늘 새 index.html 을 받게 한다.
 [3] START 밑 고지는 원래 문구(「단비의 역사 훈련장」) 그대로
-[4] 정사 버튼 「스토리 모드 / 정통 난이도」 두 줄(한능검 글자 · 「정사 (표준·도전)」 칩 제거) · 두 버튼 모두 이름과 설명 사이 3px
+[4] 정사 버튼 「스토리 모드 / 아케이드 액션」 두 줄(한능검 글자 · 「정사 (표준·도전)」 칩 제거) · 두 버튼 모두 이름과 설명 사이 3px
+[5] 타이틀 그림 아래 부제(찢어진 시간의 틈 …) 뺌
 """
 
 OLD_LABEL = ('React.createElement("div", null, "단비의 역사 훈련장"), '
@@ -14,14 +15,24 @@ OLD_LABEL = ('React.createElement("div", null, "단비의 역사 훈련장"), '
 NEW_LABEL = ('React.createElement("div", null, "단비의 역사 훈련장"), '
              'React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, "역사 문제 풀고 유물 모으기")')
 
-# 정사 버튼: 「스토리(정사) 모드 / 한능검 · 정통 난이도 / [정사 (표준·도전)]」 세 줄이 길다(오너) → 「스토리 모드 / 정통 난이도」 두 줄 · 줄 사이 3px
+# 정사 버튼: 「스토리(정사) 모드 / 한능검 · 정통 난이도 / [정사 (표준·도전)]」 세 줄이 길다(오너) → 「스토리 모드 / 아케이드 액션」 두 줄 · 줄 사이 3px
 OLD_STORY = ('            /* @__PURE__ */ React.createElement("div", null, M.name),\n'
              '            /* @__PURE__ */ React.createElement("div", { className: "text-[9px] font-bold opacity-70" }, M.sub),\n'
              '            r41kModeChip(M)\n')
 NEW_STORY = ('            /* [R41 P5] P5-R 정사 버튼 두 줄 */ React.createElement("div", null, M.key === "jeongsa" ? "스토리 모드" : M.name),\n'
-             '            React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, M.key === "jeongsa" ? "정통 난이도" : M.sub)\n')
+             '            React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, M.key === "jeongsa" ? "아케이드 액션" : M.sub)\n')
 
-OLD_GO = 'setTimeout(() => { window.location.href = R41P_STUDY_URL; }, 120);'
+def _esc(t):
+    """esbuild 출력처럼 한글을 \\uXXXX 로 적는다(빌드의 원문 표기)."""
+    return ''.join((chr(92) + 'u%04X') % ord(c) if ord(c) > 127 else c for c in t)
+
+
+# 타이틀 그림 아래 부제 「찢어진 시간의 틈, 여섯 시대의 성물로 한반도의 정사를 되찾아라.」 빼기(오너)
+OLD_TAG = (', /* @__PURE__ */ React.createElement("div", { className: "absolute bottom-2 left-0 right-0 px-3 text-[10px] font-bold italic text-amber-100/90", '
+           'style: { textShadow: "0 1px 2px #000" } }, "' + _esc('찢어진 시간의 틈, 여섯 시대의 성물로 한반도의 정사를 되찾아라.') + '")')
+NEW_TAG = ' /* [R41 P5] P5-R 타이틀 부제 뺌 */'
+
+OLD_GO ='setTimeout(() => { window.location.href = R41P_STUDY_URL; }, 120);'
 NEW_GO = 'setTimeout(() => { window.location.href = R41P_STUDY_URL + "?from=game&t=" + Date.now(); }, 120);'
 
 
@@ -29,5 +40,6 @@ def apply_r(B):
     B.rep(OLD_LABEL, NEW_LABEL)
     B.rep(OLD_GO, NEW_GO)
     B.rep(OLD_STORY, NEW_STORY)
+    B.rep(OLD_TAG, NEW_TAG)
     B.rep("""          r41nPlay: (n, o) => {""", """          r41p5r: () => { var b = document.querySelector('[data-testid="study-btn"]'); return { btn: !!b, text: b ? b.textContent : "", url: R41P_STUDY_URL }; }, // [R41 P5] P5-R 검증
           r41nPlay: (n, o) => {""")

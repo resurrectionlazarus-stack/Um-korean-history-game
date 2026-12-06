@@ -36607,7 +36607,7 @@
             className: "rh-blink mt-5 px-8 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-sm tracking-[0.25em] shadow-lg active:scale-95"
           },
           titleLoad ? (titleLoad.pend ? "곧 시작 " : "불러오는 중 ") + titleLoad.p + "%" : "PRESS START"
-        ), /* @__PURE__ */ React.createElement("div", { className: "mt-3 text-[11px] font-black text-slate-200 tabular-nums" }, "HI-SCORE ", /* @__PURE__ */ React.createElement("span", { className: "text-amber-300" }, hiScore.toLocaleString())), /* @__PURE__ */ React.createElement("div", { className: "absolute bottom-2 left-0 right-0 px-3 text-[10px] font-bold italic text-amber-100/90", style: { textShadow: "0 1px 2px #000" } }, "\uCC22\uC5B4\uC9C4 \uC2DC\uAC04\uC758 \uD2C8, \uC5EC\uC12F \uC2DC\uB300\uC758 \uC131\uBB3C\uB85C \uD55C\uBC18\uB3C4\uC758 \uC815\uC0AC\uB97C \uB418\uCC3E\uC544\uB77C.")),
+        ), /* @__PURE__ */ React.createElement("div", { className: "mt-3 text-[11px] font-black text-slate-200 tabular-nums" }, "HI-SCORE ", /* @__PURE__ */ React.createElement("span", { className: "text-amber-300" }, hiScore.toLocaleString())) /* [R41 P5] P5-R 타이틀 부제 뺌 */),
         cutsceneBanner && /* @__PURE__ */ React.createElement("div", { className: "absolute inset-0 z-30 pointer-events-none flex items-center justify-center bg-slate-950/60" }, /* @__PURE__ */ React.createElement("div", { className: "w-full bg-gradient-to-r from-amber-600 via-rose-600 to-indigo-900 border-y-4 border-yellow-300 py-4 px-6 shadow-2xl transform -skew-y-2" }, /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-black text-yellow-200 tracking-widest uppercase" }, "\u2726 ", cutsceneBanner.heroTitle, " \xB7 \uC9C4(\u771E) \uAC01\uC131 \uC624\uC758 \u2726"), /* @__PURE__ */ React.createElement("div", { className: "text-xl sm:text-2xl font-black text-white my-0.5", style: { textShadow: "0 1px 2px rgba(0,0,0,0.6)" } }, cutsceneBanner.ultName), /* @__PURE__ */ React.createElement("div", { className: "text-xs font-bold text-amber-100 italic" }, cutsceneBanner.quote)))
       ), /* @__PURE__ */ React.createElement("div", { className: wide ? "fixed inset-0 z-30 pointer-events-none" : "flex-1 bg-slate-950 p-3 flex flex-col justify-start gap-2" }, gameState === "TITLE" ? /* @__PURE__ */ React.createElement(
         "div",
@@ -36636,7 +36636,7 @@
               className: `py-2 rounded-xl border font-black text-[11px] leading-tight active:scale-95 ${r39ModeUi === M.key ? "bg-slate-100 text-slate-950 border-white" : "bg-slate-900/70 text-slate-300 border-slate-600"}`
             },
             /* [R41 P5] P5-R 정사 버튼 두 줄 */ React.createElement("div", null, M.key === "jeongsa" ? "스토리 모드" : M.name),
-            React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, M.key === "jeongsa" ? "정통 난이도" : M.sub)
+            React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, M.key === "jeongsa" ? "아케이드 액션" : M.sub)
           ))
         ),
         /* @__PURE__ */ React.createElement(
