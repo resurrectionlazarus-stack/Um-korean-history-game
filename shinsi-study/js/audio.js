@@ -1,5 +1,5 @@
 /* 단비의 역사 훈련장 — 배경 음악 · 결과 알림음 (SHINSI_STUDY_AUDIO_11)
- * 처음에는 꺼져 있다. 🔇/🔊 버튼으로 켜면 이 기기에 기억한다(shinsi_study_sound_v1).
+ * 처음에는 켜져 있다(브라우저 정책상 첫 터치부터 난다). 🔇/🔊 버튼으로 끄면 이 기기에 기억한다(shinsi_study_sound_v1).
  * 화면마다 곡: 홈 · 단원 · 낱말 카드 · 설정 = study_home / 문제 = 단원 시대별 5곡 / 수장고 = study_vault / 퍼즐 = study_puzzle
  * 결과 화면 = 음악을 낮추고 알림음 한 번(8개 이상 + 유물 · 5~7개 · 4개 이하). 곡 바꿈 = 1초 크로스페이드 · 음량 35%.
  * 효과음 S01 ~ S05(오너 생성 · 일레븐랩스): 정답 = 도장 · 오답 = 붓 · 누르기 = 톡 · 성물 끼우기 = 찰칵 · 새 유물 = 비단 + 풍경.
@@ -16,7 +16,7 @@
   var SFX = { stamp: 0.55, brush: 0.5, tap: 0.4, equip: 0.85, relic_new: 0.6 };   // 결과 알림음(J01 ~ 03) 언저리 크기 · 톡은 가장 작게
   var buf = {}, loading = false;
   var log = { bgm: [], jingle: [], sfx: [] };
-  try { on = window.localStorage.getItem(KEY) === '1'; } catch (e) {}
+  try { var sv = window.localStorage.getItem(KEY); on = sv == null ? true : sv === '1'; } catch (e) { on = true; }   // 처음엔 켜짐(첫 터치부터 소리) · 한 번 끄면 기억
 
   function now() { return ctx ? ctx.currentTime : 0; }
   function mkCtx() {
