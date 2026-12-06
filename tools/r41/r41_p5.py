@@ -634,3 +634,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_q(B)
+    # P5-R(본편에 「신시 역사 훈련장」 개편 녹이기 — 메뉴 버튼 이름 · 부적 표시 제거 · 캐시 우회 주소 · 고지 문구) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5r.py
+    spec = importlib.util.spec_from_file_location("r41_p5r", os.path.join(HERE, "r41_p5r.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_r(B)
