@@ -38,7 +38,8 @@ NEW_GO = '''  // [R41 P5] P5-T 훈련장 · 수장고 = 본편 위 전체 화면
     R41T_STAT.close++;
     try { R40_SV = r40Load(); R40_SV_REV++; R41T_STAT.reload++; } catch (e) {} // 수장고에서 바꾼 끼운 성물
     R41T_HOLD = false;
-    document.documentElement.classList.remove("r41t-hide"); // 본편 화면 다시 보이기(페이드 아래에서)
+    document.documentElement.classList.remove("r41t-hide"); // 본편 화면 다시 보이기(페이드 아래에서) · 래퍼는 다시 fixed
+    m.style.top = "";
     try { if (R41T_HOOK.sfx) R41T_HOOK.sfx.resumeAudio(); } catch (e) {}
     try { if (R41T_HOOK.bump) R41T_HOOK.bump(); } catch (e) {} // 부적 수 · 성물 줄 다시 그리기
     m.classList.remove("on");
@@ -64,7 +65,11 @@ NEW_GO = '''  // [R41 P5] P5-T 훈련장 · 수장고 = 본편 위 전체 화면
       m.appendChild(f);
       document.body.appendChild(m);
       document.documentElement.classList.add("r41t-lock");
-      setTimeout(() => { if (R41T_HOLD) document.documentElement.classList.add("r41t-hide"); }, 280); // 덮인 뒤 본편 화면을 그리지 않는다(아이폰 버벅임)
+      setTimeout(() => { // 덮인 뒤: 본편 화면을 그리지 않고(아이폰 버벅임) · 래퍼를 fixed → absolute 로(아이폰은 fixed 상자 안 iframe 을 제때 다시 그리지 않는다)
+        if (!R41T_HOLD) return;
+        m.style.top = (window.scrollY || 0) + "px";
+        document.documentElement.classList.add("r41t-hide");
+      }, 280);
       R41T_STAT.open++;
       R41T_HOLD = true;
       try { if (R41T_HOOK.sfx) R41T_HOOK.sfx.suspendAudio(); } catch (e) {}

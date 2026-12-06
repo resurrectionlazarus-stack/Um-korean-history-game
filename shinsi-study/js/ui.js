@@ -32,14 +32,10 @@
     requestAnimationFrame(function () { c.classList.add('on'); });
     setTimeout(function () { location.href = url; }, 230);
   }
-  /* 스크롤: 본편 오버레이(iframe) 안에서는 #app 이 스크롤 상자다 — 아이폰은 iframe 문서 스크롤(window.scrollTo)을 늦게 반영해
-     다음 문제로 넘어갈 때 예전 아래쪽 위치가 0.5초쯤 남아 빈 화면이 보였다. 상자 scrollTop 은 바로 반영된다. */
-  function getY() { return EMBED ? root.scrollTop : window.scrollY; }
-  function setY(y, smooth) {
-    if (EMBED) { if (smooth && root.scrollTo) root.scrollTo({ top: y, behavior: 'smooth' }); else root.scrollTop = y; }
-    else if (smooth) window.scrollTo({ top: y, behavior: 'smooth' });
-    else window.scrollTo(0, y);
-  }
+  /* 스크롤은 늘 즉시(behavior smooth 금지): 아이폰 iframe 안에서 부드러운 스크롤을 걸면 그 구간을 그리지 않아
+     문제를 푼 뒤 한지색 빈 화면이 남았다(s20 · s21 실기기). */
+  function getY() { return window.scrollY || document.documentElement.scrollTop || 0; }
+  function setY(y) { window.scrollTo(0, y); }
   function screen(cls, keep) {
     var y = getY();
     if (!keep) setY(0);   // 지우기 전에 먼저 맨 위로(문서가 줄어든 뒤 남는 빈 자리 방지)
@@ -312,7 +308,7 @@
       var last = R.i >= n - 1;
       var nb = h('div.next-bar', h('button.btn', { 'data-testid': 'next', onclick: next }, last ? '결과 보기' : '다음 문제'));
       s.appendChild(nb);
-      if (R.justAnswered) setTimeout(function () { setY(EMBED ? root.scrollHeight : document.documentElement.scrollHeight, true); }, 60);
+      if (R.justAnswered) setY(document.documentElement.scrollHeight);   // 해설까지 즉시(같은 프레임 — 그리기 한 번)
     }
     R.justAnswered = false;
   }
@@ -562,7 +558,7 @@
           h('p.res-sub', res.score + ' / ' + res.max + (res.misses ? ' · 실수 ' + res.misses : '')),
           h('div.btn-row', h('button.btn', { onclick: function () { route(); } }, '한 번 더'), h('button.btn.line', { onclick: function () { go('puzzle'); } }, '퍼즐 목록')));
         stage.appendChild(card);
-        setTimeout(function () { card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
+        setTimeout(function () { card.scrollIntoView({ block: 'nearest' }); }, 60);
       }
     });
   }
