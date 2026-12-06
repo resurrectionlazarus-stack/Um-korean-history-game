@@ -226,11 +226,24 @@
       R.combo >= 2 ? h('span.combo', '연속 ' + R.combo) : h('span', q.points + '점')));
 
     s.appendChild(sourceView(st));
-    s.appendChild(h('div.helpers',
+    var helpers = h('div.helpers',
       h('button.chipbtn' + (R.panel === 'easy' ? '.on' : ''), { onclick: function () { togglePanel('easy'); } }, '쉬운 말로'),
-      st.phase !== 'result' ? h('button.chipbtn' + (R.panel === 'hint' ? '.on' : ''), { onclick: function () { togglePanel('hint'); } }, '힌트') : null));
+      st.phase !== 'result' ? h('button.chipbtn' + (R.panel === 'hint' ? '.on' : ''), { onclick: function () { togglePanel('hint'); } }, '힌트') : null);
+    var words = st.targets.filter(function (vid, k) { return SS.data.vocabById[vid] && st.targets.indexOf(vid) === k; });
+    if (words.length) helpers.appendChild(h('span.chipsep', { 'aria-hidden': 'true' }));
+    words.forEach(function (vid) {
+      helpers.appendChild(h('button.chipbtn.word' + (R.panel === 'w:' + vid ? '.on' : ''), { 'data-vid': vid, onclick: function () { togglePanel('w:' + vid); } }, SS.data.vocabById[vid].word));
+    });
+    s.appendChild(helpers);
     var pv = panelView(st);
-    if (pv) s.appendChild(pv);
+    if (pv) {
+      s.appendChild(pv);
+      var on = helpers.querySelector('.chipbtn.on');
+      if (on) {
+        var x = on.getBoundingClientRect(), bx = pv.getBoundingClientRect();
+        pv.style.setProperty('--tail', Math.max(14, Math.round(x.left + x.width / 2 - bx.left)) + 'px');
+      }
+    }
 
     s.appendChild(h('p.ask', q.step2_quiz.question));
     var list = h('ol.choices');

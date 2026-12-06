@@ -83,10 +83,14 @@ p, h1, h2, h3 { text-wrap: pretty; }
 .vw { font: inherit; letter-spacing: inherit; border-bottom: 1.5px dotted var(--ink); padding: 0 1px; }
 .vw.on { background: var(--line); }
 mark.clue { background: var(--clue); color: inherit; padding: 1px 0; }
-.helpers { display: flex; gap: 6px; margin: 8px 0 0; }
+.helpers { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; }
+.chipsep { width: 1px; height: 16px; background: var(--line2); margin: 0 2px; }
+.chipbtn.word { font-family: var(--serif); color: var(--ink); letter-spacing: 0; border-style: dashed; }
+.chipbtn.word.on { border-style: solid; background: var(--clue); }
 .chipbtn { padding: 6px 11px; border: 1px solid var(--line2); border-radius: 99px; font-size: 12.5px; color: var(--sub); background: var(--card); }
 .chipbtn.on { border-color: var(--ink); color: var(--ink); }
-.panel { margin: 8px 0 0; padding: 12px 14px; background: #FFFDF8; border: 1px solid var(--line); border-radius: var(--r); font-size: 14px; line-height: 1.7; }
+.panel { position: relative; margin: 12px 0 0; padding: 12px 14px; background: #FFFDF8; border: 1px solid var(--line2); border-radius: var(--r); font-size: 14px; line-height: 1.7; }
+.panel::before { content: ''; position: absolute; top: -7px; left: calc(var(--tail, 24px) - 6px); width: 12px; height: 12px; background: #FFFDF8; border-left: 1px solid var(--line2); border-top: 1px solid var(--line2); transform: rotate(45deg); }
 .panel .w { font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: 0; }
 .panel .hj { color: var(--sub); margin-left: 6px; font-family: var(--serif); }
 .panel .hjb { color: var(--sub); font-size: 13px; margin: 2px 0 0; }
@@ -220,4 +224,14 @@ mark.clue { background: var(--clue); color: inherit; padding: 1px 0; }
 .toast.gold { background: var(--card); color: var(--ink); border: 1px solid var(--seal); }
 .toast.out { opacity: 0; transform: translateY(-8px); }
 
-@media (prefers-reduced-motion: reduce) { .stamp-in, .shake { animation: none; } }
+/* 가로로 든 휴대폰 — 세로로 돌려 달라는 안내(훈련장은 세로 화면 기준) */
+.rotate { display: none; position: fixed; inset: 0; z-index: 100; background: var(--bg); flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; }
+.rotate .phone { width: 34px; height: 56px; border: 2px solid var(--ink); border-radius: 7px; margin-bottom: 6px; animation: turn 2.4s ease-in-out infinite; }
+.rotate b { font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: 0; }
+.rotate p { margin: 0; font-size: 13.5px; color: var(--sub); }
+.rotate button { margin-top: 8px; font-size: 12.5px; color: var(--sub); text-decoration: underline; padding: 8px; }
+@keyframes turn { 0%, 30% { transform: rotate(-90deg); } 60%, 100% { transform: rotate(0); } }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rotate { display: flex; } }
+body.land-ok .rotate { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .stamp-in, .shake, .rotate .phone { animation: none; } }
