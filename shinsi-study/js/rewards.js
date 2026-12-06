@@ -21,7 +21,9 @@
     { tag: 'HERO_GANGGAMCHAN', name: '강감찬', era: '귀주의 영웅' },
     { tag: 'HERO_SEJONG', name: '세종대왕', era: '한글의 성군' },
     { tag: 'HERO_YISUNSHIN', name: '이순신', era: '바다의 수호자' },
-    { tag: 'HERO_AHNJUNGGEUN', name: '안중근', era: '하얼빈의 의사' }
+    { tag: 'HERO_AHNJUNGGEUN', name: '안중근', era: '하얼빈의 의사' },
+    { tag: 'HERO_YUGWANSUN', name: '유관순', era: '아우내의 만세' },
+    { tag: 'HERO_KIMGU', name: '김구', era: '임시 정부의 주석' }
   ];
   var heroByTag = {};
   HEROES.forEach(function (h) { heroByTag[h.tag] = h; });

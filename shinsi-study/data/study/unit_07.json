@@ -1,0 +1,2795 @@
+{
+  "schema_version": "2.0",
+  "program_name": "신시 초등 한국사 실력 훈련",
+  "disclaimer": "본 학습 콘텐츠는 교육 목적의 자체 창작 문항으로 구성되어 있으며, 국사편찬위원회 및 한국사능력검정시험과 어떠한 공식 제휴·승인 관계도 없습니다.",
+  "unit_meta": {
+    "unit_id": "unit_07",
+    "unit_number": 7,
+    "title": "조선의 건국과 양란 극복",
+    "era_code": "ERA_05_JOSEON_EARLY",
+    "hero_tag": "HERO_SEJONG",
+    "total_questions": 50,
+    "total_points": 100,
+    "total_vocab": 30,
+    "storage_keys": {
+      "progress": "shinsi_study_progress_v2",
+      "wrong_queue": "shinsi_wrong_queue_v2",
+      "vocab_mastery": "shinsi_vocab_mastery_v2",
+      "hero_unlocks": "shinsi_hero_unlocks_v2",
+      "revive_talisman": "shinsi_danbi_talisman_count"
+    }
+  },
+  "vocab_items": [
+    {
+      "vid": "V181",
+      "word": "한양",
+      "hanja": "漢陽",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "한강 북쪽에 자리 잡아 새 유교 왕조의 수도로 정해진 도읍지",
+      "distractor_meanings": [
+        "예성강 가까이에 자리 잡아 고려의 수도로 번성했던 도읍지",
+        "대동강 유역에 위치해 북방 진출의 거점이 되었던 도읍지"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "漢",
+          "hun_eum": "한수 한"
+        },
+        {
+          "char": "陽",
+          "hun_eum": "볕 양"
+        }
+      ],
+      "danbi_tip": "한양은 한반도 중앙에 위치하고 한강 수운과 산세 방어에 유리해 1394년 조선의 수도가 되었어!"
+    },
+    {
+      "vid": "V182",
+      "word": "경복궁",
+      "hanja": "景福宮",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "새 왕조가 큰 복을 누리며 번영하기를 바라는 뜻을 담아 지은 법궁",
+      "distractor_meanings": [
+        "임금의 위패를 모시고 제사를 지내기 위해 도성 동쪽에 세운 사당",
+        "유생들이 모여 유교 경전을 배우고 익히던 조선 최고 국립 대학"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "景",
+          "hun_eum": "볕 경"
+        },
+        {
+          "char": "福",
+          "hun_eum": "복 복"
+        },
+        {
+          "char": "宮",
+          "hun_eum": "집 궁"
+        }
+      ],
+      "danbi_tip": "정도전이 이름을 지은 경복궁은 조선 건국과 함께 지어진 으뜸 궁궐(법궁)이란다!"
+    },
+    {
+      "vid": "V183",
+      "word": "의정부",
+      "hanja": "議政府",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "영의정·좌의정·우의정의 세 정승이 모여 나라의 중대한 정책을 의논하던 최고 관청",
+      "distractor_meanings": [
+        "왕의 명령을 출납하며 국왕 곁에서 비서 업무를 맡던 관청",
+        "반역죄 같은 국가의 중대한 범죄를 다스리던 국왕 직속 사법 관청"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "議",
+          "hun_eum": "의논할 의"
+        },
+        {
+          "char": "政",
+          "hun_eum": "정사 정"
+        },
+        {
+          "char": "府",
+          "hun_eum": "마을 부"
+        }
+      ],
+      "danbi_tip": "의정부는 3정승의 합의체로, 의정부 서사제가 시행될 때 국정 심의의 중심 역할을 맡았어!"
+    },
+    {
+      "vid": "V184",
+      "word": "육조",
+      "hanja": "六曹",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "이·호·예·병·형·공의 여섯 분야로 나누어 나라의 행정 실무를 집행하던 중앙 관청",
+      "distractor_meanings": [
+        "관리의 비리를 감찰하고 왕에게 직언하며 권력을 견제하던 언론 관청",
+        "역사 기록을 편찬하고 왕조 실록을 보관하던 역사 편찬 관청"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "六",
+          "hun_eum": "여섯 육"
+        },
+        {
+          "char": "曹",
+          "hun_eum": "무리 조"
+        }
+      ],
+      "danbi_tip": "육조는 인사·재정·외교·군사·형벌·토목 등 조선의 행정 실무를 나누어 맡았단다!"
+    },
+    {
+      "vid": "V185",
+      "word": "삼사",
+      "hanja": "三司",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "사헌부·사간원·홍문관으로 이루어져 권력 독점을 막고 정치의 잘못을 비판하던 언론 기구",
+      "distractor_meanings": [
+        "화폐와 곡식의 출납 및 국가 회계 업무를 전담하던 재정 기구",
+        "국경의 군사 방어와 외적 침입 대응을 총괄하던 군사 회의 기구"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "三",
+          "hun_eum": "석 삼"
+        },
+        {
+          "char": "司",
+          "hun_eum": "맡을 사"
+        }
+      ],
+      "danbi_tip": "고려의 삼사는 회계 기구였지만, 조선의 삼사는 권력을 견제하는 언론 기구였다는 점이 달라!"
+    },
+    {
+      "vid": "V186",
+      "word": "호패법",
+      "hanja": "號牌法",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "열여섯 살 이상의 남자에게 신분증 패를 지니게 하여 인구와 조세·군역을 파악하던 제도",
+      "distractor_meanings": [
+        "지방 유력자의 자제를 수도에 머물게 하여 지방 반란을 막던 제도",
+        "억울하게 노비가 된 사람을 가려내어 양인으로 되돌려 주던 제도"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "號",
+          "hun_eum": "이름 호"
+        },
+        {
+          "char": "牌",
+          "hun_eum": "패 패"
+        },
+        {
+          "char": "法",
+          "hun_eum": "법 법"
+        }
+      ],
+      "danbi_tip": "태종 때 시행된 호패법은 백성의 이동을 통제하고 세금과 군역 대상자를 정확히 파악하기 위한 제도야!"
+    },
+    {
+      "vid": "V187",
+      "word": "집현전",
+      "hanja": "集賢殿",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "뛰어난 학자들을 모아 학문을 연구하고 정책 자문과 경연을 담당하던 학술 기관",
+      "distractor_meanings": [
+        "지방 고을에 세워 유교 경전을 가르치고 선현에게 제사를 지내던 학교",
+        "무과 시험을 통과한 장수들을 훈련시키고 병법을 연구하던 군영"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "集",
+          "hun_eum": "모을 집"
+        },
+        {
+          "char": "賢",
+          "hun_eum": "어질 현"
+        },
+        {
+          "char": "殿",
+          "hun_eum": "전각 전"
+        }
+      ],
+      "danbi_tip": "세종대왕 때 학문 연구의 중심지였던 집현전은 훗날 세조 때 폐지되었다가 성종 때 홍문관으로 이어졌어!"
+    },
+    {
+      "vid": "V188",
+      "word": "훈민정음",
+      "hanja": "訓民正音",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "백성을 가르치는 바른 소리라는 뜻을 담아 창제된 우리 고유의 소리글자",
+      "distractor_meanings": [
+        "한자의 음과 뜻을 빌려 우리말 문장을 적어 내던 신라 시대의 표기법",
+        "농민들이 우리 풍토에 맞게 농사짓는 법을 정리해 펴낸 농업 지침서"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "訓",
+          "hun_eum": "가르칠 훈"
+        },
+        {
+          "char": "民",
+          "hun_eum": "백성 민"
+        },
+        {
+          "char": "正",
+          "hun_eum": "바를 정"
+        },
+        {
+          "char": "音",
+          "hun_eum": "소리 음"
+        }
+      ],
+      "danbi_tip": "세종대왕이 1443년에 창제하고 1446년에 반포한 훈민정음에는 깊은 애민과 자주 정신이 담겨 있단다!"
+    },
+    {
+      "vid": "V189",
+      "word": "측우기",
+      "hanja": "測雨器",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "농사에 중요한 비가 내린 양을 정확하게 재기 위해 만든 과학 기구",
+      "distractor_meanings": [
+        "해 그림자의 위치로 낮 시간과 계절을 알아내는 오목 해시계",
+        "하늘의 별자리와 해·달의 움직임을 관측하던 천문 관측 기구"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "測",
+          "hun_eum": "잴 측"
+        },
+        {
+          "char": "雨",
+          "hun_eum": "비 우"
+        },
+        {
+          "char": "器",
+          "hun_eum": "그릇 기"
+        }
+      ],
+      "danbi_tip": "세종 때 만들어진 측우기는 전국의 강우량을 과학적으로 측정해 농업과 세금 정책에 활용했어!"
+    },
+    {
+      "vid": "V190",
+      "word": "앙부일구",
+      "hanja": "仰釜日晷",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "하늘을 우러러보는 솥 모양으로 만들어 그림자로 시각과 절기를 알린 해시계",
+      "distractor_meanings": [
+        "물 흐르는 힘으로 시각마다 저절로 종과 북을 울려 시간을 알린 물시계",
+        "강수량을 재어 전국의 가뭄과 홍수를 파악하던 빗물 측정 기구"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "仰",
+          "hun_eum": "우러를 앙"
+        },
+        {
+          "char": "釜",
+          "hun_eum": "가마 부"
+        },
+        {
+          "char": "日",
+          "hun_eum": "날 일"
+        },
+        {
+          "char": "晷",
+          "hun_eum": "해그림자 구"
+        }
+      ],
+      "danbi_tip": "세종 때 장영실 등이 만든 앙부일구는 글자를 모르는 백성도 시간을 알 수 있게 십이지신 그림을 새겼단다!"
+    },
+    {
+      "vid": "V191",
+      "word": "자격루",
+      "hanja": "自擊漏",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "물이 차오르는 원리를 이용해 정해진 시각마다 스스로 종과 북을 쳐 시간을 알린 물시계",
+      "distractor_meanings": [
+        "오목한 솥 모양 반구에 해 그림자가 비치는 위치를 보고 시간을 읽는 해시계",
+        "무거운 돌을 적은 힘으로 들어 올려 성벽을 쌓는 데 쓰던 도르래 기계"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "自",
+          "hun_eum": "스스로 자"
+        },
+        {
+          "char": "擊",
+          "hun_eum": "칠 격"
+        },
+        {
+          "char": "漏",
+          "hun_eum": "샐 루"
+        }
+      ],
+      "danbi_tip": "장영실이 만든 자동 물시계 자격루 덕분에 해가 진 밤이나 흐린 날에도 정확한 표준 시각을 알 수 있었어!"
+    },
+    {
+      "vid": "V192",
+      "word": "사군육진",
+      "hanja": "四郡六鎭",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "북방 유목 세력을 몰아내고 압록강과 두만강 유역에 설치한 국경 방어 거점",
+      "distractor_meanings": [
+        "거란과의 외교 담판으로 압록강 동쪽에 확보한 여섯 개의 전략 고을",
+        "여진족을 몰아낸 뒤 고려 예종 때 동북 국경에 쌓은 아홉 개의 성"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "四",
+          "hun_eum": "넉 사"
+        },
+        {
+          "char": "郡",
+          "hun_eum": "고을 군"
+        },
+        {
+          "char": "六",
+          "hun_eum": "여섯 육"
+        },
+        {
+          "char": "鎭",
+          "hun_eum": "진압할 진"
+        }
+      ],
+      "danbi_tip": "세종 때 최윤덕의 4군과 김종서의 6진 개척으로 오늘날 한반도의 압록강·두만강 국경선이 확정되었단다!"
+    },
+    {
+      "vid": "V193",
+      "word": "경국대전",
+      "hanja": "經國大典",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "나라의 통치 조직과 법률·제도 전반을 체계적으로 정리해 완성한 기본 법전",
+      "distractor_meanings": [
+        "임금의 일과와 국정 기록을 날짜순으로 정리해 보관한 역사 실록",
+        "우리나라의 풍토에 맞는 농사법을 조사해 엮어 낸 농업 기술서"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "經",
+          "hun_eum": "지날 경"
+        },
+        {
+          "char": "國",
+          "hun_eum": "나라 국"
+        },
+        {
+          "char": "大",
+          "hun_eum": "큰 대"
+        },
+        {
+          "char": "典",
+          "hun_eum": "법 전"
+        }
+      ],
+      "danbi_tip": "세조 때 편찬을 시작해 성종 때 완성된 경국대전은 유교적 법치 국가 조선의 뼈대가 되었어!"
+    },
+    {
+      "vid": "V194",
+      "word": "훈구파",
+      "hanja": "勳舊派",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "왕위 교체 과정에서 큰 공을 세워 고위 관직과 넓은 토지를 독점한 보수적 지배 세력",
+      "distractor_meanings": [
+        "지방에서 성리학을 연구하며 도덕 정치와 향촌 자치를 강조한 개혁 세력",
+        "원나라와 결탁해 대농장을 넓히며 고려 말 정권을 장악한 친원 세력"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "勳",
+          "hun_eum": "공 훈"
+        },
+        {
+          "char": "舊",
+          "hun_eum": "옛 구"
+        },
+        {
+          "char": "派",
+          "hun_eum": "갈래 파"
+        }
+      ],
+      "danbi_tip": "세조의 집권을 도우며 공신이 된 훈구파는 중앙의 권력과 재산을 독점하며 사림파와 대립했단다!"
+    },
+    {
+      "vid": "V195",
+      "word": "사림파",
+      "hanja": "士林派",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "지방 중소 지주 기반의 성리학자들로 도덕 정치와 언론 견제를 중시한 신흥 정치 세력",
+      "distractor_meanings": [
+        "계유정난의 공신으로 중앙 권력과 대농장을 장악한 보수 관료 세력",
+        "무신 정변을 일으켜 정방과 교정도감으로 국정을 장악한 무관 세력"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "士",
+          "hun_eum": "선비 사"
+        },
+        {
+          "char": "林",
+          "hun_eum": "수풀 림"
+        },
+        {
+          "char": "派",
+          "hun_eum": "갈래 파"
+        }
+      ],
+      "danbi_tip": "성종 때부터 본격 등용된 사림파는 삼사의 언론직에 진출해 훈구파의 비리를 날카롭게 비판했어!"
+    },
+    {
+      "vid": "V196",
+      "word": "사화",
+      "hanja": "士禍",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "중앙의 보수 공신 세력과 외척의 반발로 선비들이 큰 화를 입고 숙청당한 정치 사건",
+      "distractor_meanings": [
+        "문신 중심의 차별에 반발한 무신들이 정변을 일으켜 정권을 장악한 사건",
+        "외국의 침략을 막기 위해 백성들이 스스로 군대를 일으켜 맞선 항전 사건"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "士",
+          "hun_eum": "선비 사"
+        },
+        {
+          "char": "禍",
+          "hun_eum": "재앙 화"
+        }
+      ],
+      "danbi_tip": "연산군~명종 시기 네 차례 일어난 무오·갑자·기묘·을사사화로 사림이 큰 피해를 입었단다!"
+    },
+    {
+      "vid": "V197",
+      "word": "서원",
+      "hanja": "書院",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "뛰어난 유학자에게 제사를 지내고 지방의 선비들을 가르치던 사립 교육 기관",
+      "distractor_meanings": [
+        "국가가 수도 한양에 세워 유생들에게 경전을 가르치던 최고 국립 대학",
+        "지방 고을마다 관청이 세워 중등 유교 교육을 담당하던 공립 학교"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "書",
+          "hun_eum": "글 서"
+        },
+        {
+          "char": "院",
+          "hun_eum": "집 원"
+        }
+      ],
+      "danbi_tip": "중종 때 세워진 백운동 서원이 명종 때 최초의 사액 서원인 소수 서원이 되며 널리 퍼졌어!"
+    },
+    {
+      "vid": "V198",
+      "word": "향약",
+      "hanja": "鄕約",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "고을 사람들이 서로 돕고 잘못을 바로잡으며 지켜 나가던 향촌 자치 규약",
+      "distractor_meanings": [
+        "이웃 나라와 제한된 무역을 허락하기 위해 맺던 외교 통상 약조",
+        "나라의 통치 조직과 법률 전반을 체계적으로 정리한 국가 기본 법전"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "鄕",
+          "hun_eum": "시골 향"
+        },
+        {
+          "char": "約",
+          "hun_eum": "맺을 약"
+        }
+      ],
+      "danbi_tip": "사림은 서원과 함께 향약을 보급하여 지방 향촌 사회의 질서와 주도권을 단단히 다졌단다!"
+    },
+    {
+      "vid": "V199",
+      "word": "붕당",
+      "hanja": "朋黨",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "학문적 계보와 정치적 견해가 같은 선비들이 모여 이룬 정치 집단",
+      "distractor_meanings": [
+        "지방에서 성을 쌓고 독자적인 군사와 경제력을 거느린 무장 세력",
+        "전쟁 시기에 적군과 맞서 싸우기 위해 백성들이 자발적으로 모은 부대"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "朋",
+          "hun_eum": "벗 붕"
+        },
+        {
+          "char": "黨",
+          "hun_eum": "무리 당"
+        }
+      ],
+      "danbi_tip": "선조 때 사림이 정권을 잡은 뒤 이조 전랑 임명 문제 등으로 동인과 서인으로 나뉘며 붕당 정치가 시작되었어!"
+    },
+    {
+      "vid": "V200",
+      "word": "임진왜란",
+      "hanja": "壬辰倭亂",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "1592년부터 7년간 일본의 대규모 침략에 맞서 싸운 전쟁",
+      "distractor_meanings": [
+        "1636년 청나라의 침략을 받아 남한산성에서 항전한 전쟁",
+        "13세기 몽골의 침략에 맞서 강화도로 천도해 싸운 장기 전쟁"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "壬",
+          "hun_eum": "북방 임"
+        },
+        {
+          "char": "辰",
+          "hun_eum": "별 진"
+        },
+        {
+          "char": "倭",
+          "hun_eum": "왜나라 왜"
+        },
+        {
+          "char": "亂",
+          "hun_eum": "어지러울 란"
+        }
+      ],
+      "danbi_tip": "임진왜란은 수군의 승리, 의병과 관군의 활약, 조명 연합군의 반격으로 끝내 극복했단다!"
+    },
+    {
+      "vid": "V201",
+      "word": "의병",
+      "hanja": "義兵",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "나라가 외적의 침략을 받았을 때 백성들이 스스로 일어나 꾸린 군대",
+      "distractor_meanings": [
+        "국가가 월급을 주며 포수·사수·살수로 편성해 훈련하던 정규 상비군",
+        "임금의 곁에서 궁궐 안의 경비와 호위만을 전담하던 친위 군대"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "義",
+          "hun_eum": "옳을 의"
+        },
+        {
+          "char": "兵",
+          "hun_eum": "군사 병"
+        }
+      ],
+      "danbi_tip": "임진왜란 때 곽재우·고경명·조헌 등의 의병과 서산·사명대사의 승병이 향토 지리를 살려 활약했어!"
+    },
+    {
+      "vid": "V202",
+      "word": "거북선",
+      "hanja": "-",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "등판에 쇠못을 꽂고 사방에 화포를 배치해 적진으로 돌격하던 조선의 돌격 전함",
+      "distractor_meanings": [
+        "갑판 위가 열려 있어 활과 화포로 원거리 전투를 벌이던 주력 판옥선",
+        "세금으로 거둔 곡식을 강과 바다를 따라 수도로 나르던 조운선"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [],
+      "danbi_tip": "사천 해전에 처음 투입된 거북선은 지붕이 덮여 있어 적의 접근전을 막으며 적진을 무너뜨렸단다!"
+    },
+    {
+      "vid": "V203",
+      "word": "학익진",
+      "hanja": "鶴翼陣",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "학이 날개를 활짝 편 모양으로 배를 배치해 적 함대를 에워싸 공격하던 해전 진법",
+      "distractor_meanings": [
+        "배를 한 줄로 길게 세워 좁은 해협을 빠르게 돌파하던 일자 진법",
+        "성벽 둘레에 깊은 물길을 파고 적의 접근을 막던 육지 방어 진법"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "鶴",
+          "hun_eum": "학 학"
+        },
+        {
+          "char": "翼",
+          "hun_eum": "날개 익"
+        },
+        {
+          "char": "陣",
+          "hun_eum": "진 칠 진"
+        }
+      ],
+      "danbi_tip": "이순신 장군이 한산도 앞바다에서 학익진으로 왜군 함대를 포위해 대승을 거두었어!"
+    },
+    {
+      "vid": "V204",
+      "word": "한산도",
+      "hanja": "閑山島",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "남해 제해권을 장악하는 결정적 해전이 펼쳐졌던 경남 통영 앞바다의 섬",
+      "distractor_meanings": [
+        "고려가 몽골 침입에 맞서 수도를 옮겨 장기 항전을 펼쳤던 서해의 섬",
+        "통일 신라 시대에 해적을 소탕하고 해상 무역을 장악했던 남해의 섬"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "閑",
+          "hun_eum": "한가할 한"
+        },
+        {
+          "char": "山",
+          "hun_eum": "뫼 산"
+        },
+        {
+          "char": "島",
+          "hun_eum": "섬 도"
+        }
+      ],
+      "danbi_tip": "1592년 한산도 대첩으로 남해 제해권을 쥐면서 곡창 지대인 전라도와 바닷길 보급로를 지켜 냈단다!"
+    },
+    {
+      "vid": "V205",
+      "word": "행주대첩",
+      "hanja": "幸州大捷",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "한강 변의 작은 산성에서 관군과 의병, 백성들이 힘을 합쳐 대군을 물리친 승리",
+      "distractor_meanings": [
+        "경남 진주성에서 적의 공격을 막아 내며 호남 진출을 저지한 육지 승리",
+        "평양성 전투에서 조명 연합군이 적군을 몰아내고 성을 되찾은 승리"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "幸",
+          "hun_eum": "다행 행"
+        },
+        {
+          "char": "州",
+          "hun_eum": "고을 주"
+        },
+        {
+          "char": "大",
+          "hun_eum": "큰 대"
+        },
+        {
+          "char": "捷",
+          "hun_eum": "이길 첩"
+        }
+      ],
+      "danbi_tip": "1593년 권율 장군이 화차와 신기전을 활용해 거둔 행주대첩은 임진왜란 3대 대첩 가운데 하나야!"
+    },
+    {
+      "vid": "V206",
+      "word": "명량대첩",
+      "hanja": "鳴梁大捷",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "물살이 거센 좁은 해협에서 열세 척의 배로 수많은 적함을 물리친 기적의 해전 승리",
+      "distractor_meanings": [
+        "남해 노량 앞바다에서 퇴각하던 적 함대를 끝까지 추격해 격파한 해전",
+        "통영 한산도 앞바다에서 학익진으로 적 함대를 포위해 무찌른 해전"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "鳴",
+          "hun_eum": "울 명"
+        },
+        {
+          "char": "梁",
+          "hun_eum": "들보 량"
+        },
+        {
+          "char": "大",
+          "hun_eum": "큰 대"
+        },
+        {
+          "char": "捷",
+          "hun_eum": "이길 첩"
+        }
+      ],
+      "danbi_tip": "1597년 정유재란 때 이순신 장군이 울돌목의 거센 물살을 이용해 13척으로 130여 척을 막아 냈어!"
+    },
+    {
+      "vid": "V207",
+      "word": "통신사",
+      "hanja": "通信使",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "전쟁 이후 국교를 회복한 이웃 나라의 요청으로 파견되어 외교와 문화를 전한 사절단",
+      "distractor_meanings": [
+        "청나라 수도 베이징에 파견되어 문물과 외교 업무를 맡던 사절단",
+        "개항 이후 근대 문물과 무기 제조법을 배우기 위해 파견된 시찰단"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "通",
+          "hun_eum": "통할 통"
+        },
+        {
+          "char": "信",
+          "hun_eum": "믿을 신"
+        },
+        {
+          "char": "使",
+          "hun_eum": "부릴 사"
+        }
+      ],
+      "danbi_tip": "임진왜란 뒤 일본 에도 막부의 요청으로 파견된 조선 통신사는 양국의 평화와 문화 교류에 크게 기여했단다!"
+    },
+    {
+      "vid": "V208",
+      "word": "광해군",
+      "hanja": "光海君",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "전쟁 직후의 복구 사업과 명·후금 사이의 실리적 중립 외교를 펼친 조선 제15대 임금",
+      "distractor_meanings": [
+        "반정으로 즉위해 친명배금 정책을 펴다가 두 차례 호란을 겪은 임금",
+        "세조의 집권을 도운 훈구파를 견제하며 경국대전을 완성한 임금"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "光",
+          "hun_eum": "빛 광"
+        },
+        {
+          "char": "海",
+          "hun_eum": "바다 해"
+        },
+        {
+          "char": "君",
+          "hun_eum": "임금 군"
+        }
+      ],
+      "danbi_tip": "광해군은 동의보감 편찬과 경기도 대동법 시범 실시, 명·후금 사이의 중립 외교로 전후 위기를 다스렸어!"
+    },
+    {
+      "vid": "V209",
+      "word": "병자호란",
+      "hanja": "丙子胡亂",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "1636년 군신 관계를 요구하며 쳐들어온 청나라에 맞서 싸운 전쟁",
+      "distractor_meanings": [
+        "1627년 후금이 형제 관계를 요구하며 침략해 일어난 전쟁",
+        "1592년 일본이 명나라 정벌의 길을 빌리라며 쳐들어온 전쟁"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "丙",
+          "hun_eum": "남녘 병"
+        },
+        {
+          "char": "子",
+          "hun_eum": "아들 자"
+        },
+        {
+          "char": "胡",
+          "hun_eum": "오랑캐 호"
+        },
+        {
+          "char": "亂",
+          "hun_eum": "어지러울 란"
+        }
+      ],
+      "danbi_tip": "1636년 병자호란 때 남한산성에서 47일간 항전했으나 끝내 삼전도에서 청과 군신 관계를 맺었단다!"
+    },
+    {
+      "vid": "V210",
+      "word": "남한산성",
+      "hanja": "南漢山城",
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "easy_meaning": "한양 동남쪽 산악 지대에 쌓아 외적의 침입 시 왕실이 피란해 항전하던 산성",
+      "distractor_meanings": [
+        "정조가 개혁의 이상을 담아 거중기를 이용해 쌓은 경기 남부의 계획 성곽",
+        "고구려가 당 태종의 대규모 침략을 80여 일간 막아 낸 요동의 산성"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "南",
+          "hun_eum": "남녘 남"
+        },
+        {
+          "char": "漢",
+          "hun_eum": "한수 한"
+        },
+        {
+          "char": "山",
+          "hun_eum": "뫼 산"
+        },
+        {
+          "char": "城",
+          "hun_eum": "재 성"
+        }
+      ],
+      "danbi_tip": "병자호란 때 인조가 강화도로 피란하지 못하고 남한산성에 들어가 47일간 맞서 싸웠어!"
+    }
+  ],
+  "questions": [
+    {
+      "qid": "SH_U07_Q01",
+      "number": 1,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "조선 건국과 한양 천도·정도전의 설계",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "1394년 새 도읍 [[V181]]에 [[V182]]이 세워졌다. 유교 통치 질서를 세우기 위해 궁궐 이름과 새 나라의 법전을 설계한 학자가 있었다.",
+        "easy_translation": "새 도읍과 으뜸 궁궐을 설계하고 유교 정치의 틀을 마련한 조선 건국 공신의 활동을 알아보자.",
+        "target_vocab_ids": [
+          "V181",
+          "V182"
+        ],
+        "clue_highlight_phrases": [
+          "1394년 새 도읍 한양에 경복궁이 세워졌다",
+          "궁궐 이름과 새 나라의 법전을 설계한 학자"
+        ]
+      },
+      "step2_quiz": {
+        "question": "경복궁 등 궁궐의 이름을 짓고 새 나라의 통치 방향을 설계한 인물과 대표 저서로 옳은 것은 무엇인가요?",
+        "choices": [
+          "정도전으로, 『조선경국전』을 지어 재상 중심의 유교 정치 체제를 주장했어요.",
+          "최승로로, 시무 28조를 올려 불교 폐단을 지적하고 지방 12목 설치를 건의했어요.",
+          "김종서로, 두만강 유역에 6진을 개척하고 여진족의 침입을 막아 냈어요.",
+          "정몽주로, 고려 왕조를 지키며 점진적인 개혁을 이루자고 주장했어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "한양 도성과 경복궁을 설계하고 『조선경국전』·『불씨잡변』을 지은 조선의 설계자는 정도전이야!",
+        "explanation": "정도전은 한양 천도와 경복궁 건설을 주도하고 『조선경국전』을 저술해 재상 중심의 유교적 통치 체제를 설계했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q02",
+      "number": 2,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "훈민정음 창제·반포의 애민과 자주 정신",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "15세기 [[V187]] 학자들은 함께 연구에 힘썼다. 어려운 한자 때문에 뜻을 펴지 못하는 백성들을 위해 1443년 [[V188]]이 창제되었다.",
+        "easy_translation": "1443년 창제되어 1446년 반포된 우리 글자에 담긴 정신과 특징을 알아보자.",
+        "target_vocab_ids": [
+          "V187",
+          "V188"
+        ],
+        "clue_highlight_phrases": [
+          "어려운 한자 때문에 뜻을 펴지 못하는 백성들을 위해",
+          "1443년 훈민정음이 창제되었다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "훈민정음 창제와 반포에 담긴 정신과 특징으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "중국 한자의 글자 수를 더 늘려 양반들만 비밀 문서를 쓰도록 만들었어요.",
+          "우리말이 중국과 다르다는 자주 정신과 백성을 사랑하는 애민 정신이 담겼으며, 발음 기관을 본뜬 과학적 문자예요.",
+          "신라 시대의 향찰을 그대로 이어받아 한자의 음과 뜻만 빌려 적는 방식이에요.",
+          "임진왜란 이후 왜군과의 외교 문서를 작성하기 위해 처음 만들어졌어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "백성을 아끼는 애민 정신과 우리말에 맞는 글자를 만든 자주 정신, 발음 기관을 본뜬 과학성이 핵심이야!",
+        "explanation": "세종대왕이 1443년 창제하고 1446년 반포한 훈민정음은 애민·자주 정신을 바탕으로 발음 기관의 모양을 본떠 만든 과학적이고 배우기 쉬운 문자예요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q03",
+      "number": 3,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "태종 이방원의 호패법·사병 혁파·신문고",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "15세기 초 한양 백성들은 허리에 작은 나무패를 찼다. 나라가 [[V186]]을 시행해 인구와 세금, 군역 대상자를 정확히 파악하려 한 것이다.",
+        "easy_translation": "16세 이상 남자에게 신분증 패를 차게 한 제도를 시행한 왕이 왕권 강화를 위해 펼친 또 다른 정책을 찾아보자.",
+        "target_vocab_ids": [
+          "V186"
+        ],
+        "clue_highlight_phrases": [
+          "호패법을 시행해 인구와 세금, 군역 대상자를 정확히 파악하려"
+        ]
+      },
+      "step2_quiz": {
+        "question": "호패법을 시행한 조선의 왕이 왕권을 강화하고 백성의 억울함을 풀기 위해 함께 추진한 정책으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "집현전을 설치하고 훈민정음을 창제해 백성에게 보급했어요.",
+          "압록강과 두만강 일대에 4군과 6진을 개척해 국경을 확정했어요.",
+          "공신과 왕족의 사병을 혁파해 군사권을 모으고, 백성의 억울함을 듣는 신문고를 설치했어요.",
+          "『경국대전』을 완성하고 홍문관을 설치해 사림을 등용했어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "호패법·사병 혁파·6조 직계제·신문고 설치는 모두 강력한 왕권을 다진 태종 이방원의 업적이야!",
+        "explanation": "태종 이방원은 호패법으로 인구와 재정 기반을 파악하고, 사병을 혁파해 군사권을 장악했으며 신문고를 설치해 백성의 억울함을 살폈어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q04",
+      "number": 4,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "태종의 6조 직계제와 세종의 의정부 서사제 비교",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "조선 초기에는 국정 보고 방식이 여러 번 바뀌었다. [[V184]]가 [[V183]]를 거치지 않고 왕에게 바로 보고하는 방식과, 정승들의 논의를 거쳐 보고하는 방식이 번갈아 쓰였다.",
+        "easy_translation": "6조가 왕에게 직접 보고하는 제도와 의정부를 거쳐 보고하는 제도의 성격과 시행 왕을 바르게 연결해 보자.",
+        "target_vocab_ids": [
+          "V184",
+          "V183"
+        ],
+        "clue_highlight_phrases": [
+          "육조가 의정부를 거치지 않고 왕에게 바로 보고하는 방식",
+          "정승들의 논의를 거쳐 보고하는 방식"
+        ]
+      },
+      "step2_quiz": {
+        "question": "조선 초기 6조 직계제와 의정부 서사제의 성격 및 시행 왕을 바르게 연결한 것은 무엇인가요?",
+        "choices": [
+          "6조 직계제는 재상의 권한을 키우는 제도였고, 의정부 서사제는 왕이 독단으로 결정하는 제도였어요.",
+          "태종이 의정부 서사제를 처음 시행했고, 세종이 6조 직계제로 바꾸어 왕권을 독점했어요.",
+          "두 제도 모두 육조를 폐지하고 사헌부와 사간원이 행정 실무를 직접 맡았어요.",
+          "태종과 세조는 왕권 강화를 위해 6조 직계제를, 세종은 왕권과 신권의 조화를 위해 의정부 서사제를 시행했어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "왕권 강화(태종·세조)는 '6조 직계제', 왕권과 신권의 조화(세종)는 '의정부 서사제'로 구분하면 명확해!",
+        "explanation": "태종과 세조는 의정부의 권한을 줄이고 왕권을 강화하려 6조 직계제를 시행했고, 세종은 왕권과 신권의 조화를 이루기 위해 의정부 서사제를 운영했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q05",
+      "number": 5,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "조선 언론 3사(사헌부·사간원·홍문관)의 역할",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "조선의 [[V185]]는 권력이 한쪽에 쏠리지 않도록 서로 감시하고 왕에게도 바른말을 올리는 기구들이었다.",
+        "easy_translation": "조선 중앙 정치에서 언론과 견제 기능을 맡은 삼사의 구성 기구와 각 역할을 알아보자.",
+        "target_vocab_ids": [
+          "V185"
+        ],
+        "clue_highlight_phrases": [
+          "권력이 한쪽에 쏠리지 않도록 서로 감시하고 왕에게도 바른말을 올리는 기구들"
+        ]
+      },
+      "step2_quiz": {
+        "question": "조선의 삼사를 이루는 세 관청과 각각의 역할을 바르게 연결한 것은 무엇인가요?",
+        "choices": [
+          "사헌부(관리 감찰), 사간원(왕에게 간쟁), 홍문관(학문 연구와 경연 자문)이에요.",
+          "의정부(정책 의결), 승정원(왕명 출납), 의금부(국왕 직속 사법)예요.",
+          "중서문하성(정책 결정), 상서성(행정 집행), 중추원(군사 기밀)이에요.",
+          "교정도감(국정 총괄), 정방(인사권 장악), 도병마사(국방 회의)예요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "감찰의 '사헌부', 왕에게 직언하는 '사간원', 학문 자문과 경연의 '홍문관'이 조선의 언론 삼사야!",
+        "explanation": "조선의 삼사는 관리 감찰을 맡는 사헌부, 왕에게 간쟁하는 사간원, 학문 연구와 왕의 자문을 맡는 홍문관으로 구성되어 권력의 독점과 부정을 견제했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q06",
+      "number": 6,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "장영실의 앙부일구와 자격루 발명",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "한양 종로 네거리에 설치된 [[V190]]와 궁궐 안의 [[V191]]는 낮에는 해 그림자로, 밤이나 흐린 날에는 물의 흐름으로 백성에게 정확한 시각을 알렸다.",
+        "easy_translation": "해시계와 자동 물시계를 제작해 백성의 생활과 농사에 도움을 준 대표적인 과학자와 시대를 알아보자.",
+        "target_vocab_ids": [
+          "V190",
+          "V191"
+        ],
+        "clue_highlight_phrases": [
+          "한양 종로 네거리에 설치된 앙부일구와 궁궐 안의 자격루",
+          "백성에게 정확한 시각을 알렸다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "노비 출신임에도 뛰어난 재능을 인정받아 앙부일구·자격루·혼천의 등을 제작한 조선 전기의 과학자는 누구인가요?",
+        "choices": [
+          "정약용이에요.",
+          "장영실이에요.",
+          "김정호예요.",
+          "최무선이에요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "관노비 출신이었으나 세종대왕이 재능을 알아보고 등용해 자격루·앙부일구 등을 만든 과학자는 장영실이야!",
+        "explanation": "장영실은 관노비 출신이었으나 세종에게 발탁되어 앙부일구, 자격루, 혼천의 등 조선 전기 과학 기술을 빛낸 발명품들을 제작했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q07",
+      "number": 7,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "측우기 발명과 『농사직설』·『칠정산』의 자주적 과학·농업",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "전국 관아 마당에 [[V189]]가 놓였다. 이 시기에는 비의 양을 재는 기구뿐 아니라 우리 땅과 하늘에 맞춘 농서와 역법서도 함께 편찬되었다.",
+        "easy_translation": "측우기 발명과 함께 우리 풍토에 맞는 농사법과 한양 기준의 천체 운행을 정리해 펴낸 두 책을 찾아보자.",
+        "target_vocab_ids": [
+          "V189"
+        ],
+        "clue_highlight_phrases": [
+          "전국 관아 마당에 측우기가 놓였다",
+          "우리 땅과 하늘에 맞춘 농서와 역법서"
+        ]
+      },
+      "step2_quiz": {
+        "question": "측우기가 발명된 세종 시기에 우리 실정에 맞게 편찬된 농서와 한양 기준의 역법서로 옳은 것은 무엇인가요?",
+        "choices": [
+          "원나라 농서인 『농상집요』와 청나라 달력인 시헌력이에요.",
+          "『목민심서』와 『대동여지도』예요.",
+          "우리 풍토의 농법을 담은 『농사직설』과 한양 기준 천체 역법서 『칠정산』이에요.",
+          "『동의보감』과 『조선경국전』이에요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "경험 많은 늙은 농부의 지혜를 모은 『농사직설』과 한양을 기준으로 천체 운동을 계산한 『칠정산』이 세종의 자주적 성과야!",
+        "explanation": "세종 시기에는 측우기 발명과 함께 우리 풍토에 맞는 농사법을 담은 『농사직설』과 최초로 한양 기준 천체 운행을 계산한 역법서 『칠정산』이 편찬되었어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q08",
+      "number": 8,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "세종 때 최윤덕의 4군과 김종서의 6진 개척",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "북쪽 국경 지대에 [[V192]]이 새로 설치되었다. 여진족의 약탈을 막고 압록강과 두만강 유역의 땅을 되찾은 뒤 남쪽 백성들을 옮겨 살게 하였다.",
+        "easy_translation": "압록강과 두만강 일대에 4군과 6진을 개척한 두 장군과 그 역사적 결과를 알아보자.",
+        "target_vocab_ids": [
+          "V192"
+        ],
+        "clue_highlight_phrases": [
+          "북쪽 국경 지대에 사군육진",
+          "압록강과 두만강 유역의 땅을 되찾은 뒤"
+        ]
+      },
+      "step2_quiz": {
+        "question": "4군과 6진을 각각 개척한 장군과 이로써 확정된 조선의 북방 국경선으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "윤관과 강감찬으로, 청천강에서 영흥만까지의 국경선을 확정했어요.",
+          "이종무와 박위로, 대동강에서 원산만까지의 국경선을 확정했어요.",
+          "이성계와 최영으로, 요동 반도까지 조선의 영토로 편입했어요.",
+          "압록강 상류 4군의 최윤덕과 두만강 하류 6진의 김종서로, 오늘날 한반도의 국경선이 확정되었어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "압록강 4군은 '최윤덕', 두만강 6진은 '김종서'가 개척해 압록강~두만강의 오늘날 국경선이 확정되었단다!",
+        "explanation": "세종 때 최윤덕이 압록강 유역에 4군을, 김종서가 두만강 유역에 6진을 개척하고 사민 정책을 펼쳐 오늘날과 같은 한반도 북방 국경선이 확정되었어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q09",
+      "number": 9,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "세종 때 이종무의 쓰시마섬 정벌과 3포 개항·계해약조",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "세종 때 [[V183]] 대신들은 일본에 대해 두 가지 정책을 함께 썼다. 해안을 괴롭히는 왜구 소굴을 토벌하는 강경책과 제한된 무역을 허락하는 회유책이다.",
+        "easy_translation": "세종 때 왜구의 근거지를 토벌한 장군과 이후 제한된 무역을 허용하며 맺은 약조를 알아보자.",
+        "target_vocab_ids": [
+          "V183"
+        ],
+        "clue_highlight_phrases": [
+          "왜구 소굴을 토벌하는 강경책",
+          "제한된 무역을 허락하는 회유책"
+        ]
+      },
+      "step2_quiz": {
+        "question": "세종 때 왜구에 대해 펼친 강경책과 회유책의 내용으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "이종무를 보내 쓰시마섬을 정벌하고, 이후 부산포·제포·염포의 3포를 열어 계해약조로 제한적 무역을 허용했어요.",
+          "최무선을 보내 진포에서 왜구를 물리치고, 일본과의 모든 교역을 영구히 금지했어요.",
+          "장보고를 보내 완도에 청해진을 설치하고, 일본 사신의 입국을 전면 막았어요.",
+          "강감찬을 보내 쓰시마섬을 정벌하고, 쓰시마섬에 6진을 설치해 직접 다스렸어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "강경책은 이종무의 쓰시마섬(대마도) 정벌, 회유책은 3포 개항과 계해약조(무역량 제한)야!",
+        "explanation": "세종은 왜구 토벌을 위해 이종무에게 쓰시마섬을 정벌하게 한 뒤, 부산포·제포·염포의 3포를 개항하고 계해약조를 맺어 제한된 범위에서 무역을 허용하는 교린 정책을 펼쳤어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q10",
+      "number": 10,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "세조의 계유정난과 6조 직계제 부활·직전법",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "15세기 중엽 계유정난으로 집권한 왕은 학술 기구인 [[V187]]을 없애고 [[V184]]가 왕에게 직접 보고하는 방식을 되살려 강력한 왕권을 휘둘렀다.",
+        "easy_translation": "계유정난으로 즉위해 집현전을 폐지하고 6조 직계제를 부활시킨 왕이 시행한 토지 제도를 알아보자.",
+        "target_vocab_ids": [
+          "V187",
+          "V184"
+        ],
+        "clue_highlight_phrases": [
+          "계유정난으로 집권한 왕",
+          "집현전을 없애고 육조가 왕에게 직접 보고하는 방식을 되살려"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 왕이 부족해진 토지 문제를 해결하기 위해 현직 관리에게만 수조권을 지급하도록 시행한 토지 제도는 무엇인가요?",
+        "choices": [
+          "과전법이에요.",
+          "직전법이에요.",
+          "대동법이에요.",
+          "영정법이에요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "세조는 과전법의 세습 폐단으로 나눠 줄 땅이 부족해지자, 현직 관리에게만 토지를 주는 '직전법'을 시행했어!",
+        "explanation": "세조는 계유정난으로 집권한 뒤 집현전과 경연을 폐지하고 6조 직계제를 부활시켰으며, 현직 관리에게만 수조권을 지급하는 직전법을 실시했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q11",
+      "number": 11,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "성종의 경국대전 완성과 홍문관 설치",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "15세기 후반 조선의 기본 법전 [[V193]]이 완성되었다. 이 시기에는 집현전의 기능을 잇는 홍문관이 설치되면서 언론 기구 [[V185]] 체제도 완성되었다.",
+        "easy_translation": "경국대전을 완성하고 홍문관을 설치해 조선의 유교적 통치 체제를 마무리한 왕의 업적을 알아보자.",
+        "target_vocab_ids": [
+          "V193",
+          "V185"
+        ],
+        "clue_highlight_phrases": [
+          "조선의 기본 법전 경국대전이 완성되었다",
+          "홍문관이 설치되면서 언론 기구 삼사 체제도 완성되었다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "『경국대전』을 완성하고 홍문관을 설치하며 조선의 통치 제도를 마무리한 왕과 또 다른 업적으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "태조로, 한양으로 천도하고 경복궁을 지었어요.",
+          "태종으로, 사병을 혁파하고 호패법을 처음 시행했어요.",
+          "성종으로, 국가가 직접 세금을 거두어 관리에게 주는 관수관급제를 실시하고 사림을 등용하기 시작했어요.",
+          "세조로, 계유정난을 일으키고 집현전과 경연을 폐지했어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "『경국대전』 완성, 홍문관 설치, 관수관급제 실시, 사림 등용 시작은 모두 조선 제도를 완성한 성종의 업적이야!",
+        "explanation": "성종은 세조 때 시작된 『경국대전』을 완성·반포하고 홍문관을 설치해 삼사 체제를 갖추었으며, 관수관급제 실시와 사림 등용으로 유교 통치 질서를 확립했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q12",
+      "number": 12,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "훈구파와 사림파의 대립 구도",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "15세기 말 조선 조정에서는 두 정치 세력이 맞섰다. 권력을 독점하던 [[V194]]를 견제하기 위해 등용된 [[V195]]가 언론직에 자리 잡으며 갈등이 깊어졌다.",
+        "easy_translation": "훈구파와 사림파가 정치·경제적 기반과 통치 방식에서 어떤 차이를 보이며 대립했는지 알아보자.",
+        "target_vocab_ids": [
+          "V194",
+          "V195"
+        ],
+        "clue_highlight_phrases": [
+          "권력을 독점하던 훈구파를 견제하기 위해 등용된 사림파"
+        ]
+      },
+      "step2_quiz": {
+        "question": "훈구파와 사림파의 성격 및 대립 배경을 바르게 비교한 설명은 무엇인가요?",
+        "choices": [
+          "훈구파는 지방 중소 지주 출신으로 향촌 자치를 중시했고, 사림파는 세조의 집권을 도운 중앙 공신 세력이었어요.",
+          "두 세력 모두 성리학을 버리고 불교 중심의 정치를 펼치자고 주장했어요.",
+          "사림파가 먼저 사화를 일으켜 훈구파를 모두 지방 서원으로 쫓아냈어요.",
+          "훈구파는 중앙 고위직과 대토지를 장악한 공신 세력이었고, 사림파는 지방 중소 지주 기반의 성리학자로 삼사에 진출해 훈구파의 비리를 비판했어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "중앙 대지주·공신 세력인 '훈구파'와 지방 중소 지주·삼사 언론 중심의 '사림파'가 맞서며 훗날 4대 사화로 이어졌단다!",
+        "explanation": "세조의 집권을 도우며 권력과 대토지를 독점한 훈구파에 맞서, 성종 때 등용된 지방 중소 지주 기반의 사림파가 삼사 언론직에서 훈구파의 비리를 비판하면서 치열한 대립이 벌어졌어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q13",
+      "number": 13,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "조선 초기(태조~성종) 통치 체제 정비 흐름 종합",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "태조부터 성종까지 [[V183]]와 [[V184]] 사이의 권한 변화가 거듭된 끝에, 기본 법전 [[V193]]이 반포되며 조선의 제도가 굳어졌다.",
+        "easy_translation": "태조·태종·세종·세조·성종으로 이어진 조선 초기 주요 정책들을 시간 순서에 맞게 바르게 연결해 보자.",
+        "target_vocab_ids": [
+          "V183",
+          "V184",
+          "V193"
+        ],
+        "clue_highlight_phrases": [
+          "의정부와 육조 사이의 권한 변화가 거듭된 끝에",
+          "기본 법전 경국대전이 반포되며"
+        ]
+      },
+      "step2_quiz": {
+        "question": "태조부터 성종까지 조선 초기 통치 체제가 정비된 순서와 왕별 업적을 바르게 연결한 것은 무엇인가요?",
+        "choices": [
+          "태조(한양 천도) → 태종(6조 직계제·호패법) → 세종(의정부 서사제·집현전) → 세조(6조 직계제 부활·직전법) → 성종(『경국대전』 완성·홍문관 설치)",
+          "태조(『경국대전』 완성) → 세종(호패법 시행) → 태종(훈민정음 창제) → 성종(계유정난)",
+          "태종(한양 천도) → 태조(직전법 실시) → 세조(집현전 설치) → 세종(홍문관 설치)",
+          "태조(관수관급제) → 태종(의정부 서사제) → 세종(사병 혁파) → 세조(『경국대전』 완성)"
+        ],
+        "answer_index": 0,
+        "danbi_hint": "태조(한양) → 태종(6조 직계제·호패법) → 세종(의정부 서사제·집현전) → 세조(직전법) → 성종(『경국대전』 완성) 순서야!",
+        "explanation": "조선 초기 체제는 태조(한양 천도) → 태종(6조 직계제·호패법) → 세종(의정부 서사제·집현전) → 세조(6조 직계제 부활·직전법) → 성종(『경국대전』 완성·홍문관 설치) 순으로 완성되었어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q14",
+      "number": 14,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "세종 시대의 문자·과학·농업·영토 업적 종합 판별",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V188]] 창제와 [[V189]] 발명, 북방 [[V192]] 개척까지 — 세종 시대의 업적 가운데 사실과 모두 맞는 설명을 찾아보자.",
+        "easy_translation": "세종 대왕 시기의 문자·과학·농업·영토 업적에 관한 설명 중 오류가 전혀 없는 문장을 찾아보자.",
+        "target_vocab_ids": [
+          "V188",
+          "V189",
+          "V192"
+        ],
+        "clue_highlight_phrases": [
+          "훈민정음 창제와 측우기 발명, 북방 사군육진 개척까지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "세종 대왕 시기의 업적에 대한 설명 중 역사적 사실과 완전히 일치하는 것은 무엇인가요?",
+        "choices": [
+          "『경국대전』을 완성해 반포했고, 사병을 혁파하며 신문고를 처음 설치했어요.",
+          "훈민정음을 창제하고 앙부일구·자격루·측우기와 『농사직설』·『칠정산』을 만들었으며, 4군 6진 개척과 쓰시마섬 정벌을 이루었어요.",
+          "집현전을 폐지하고 직전법을 실시했으며, 성균관 앞에 탕평비를 세웠어요.",
+          "거중기를 설계해 수원 화성을 쌓았고, 『대동여지도』를 목판으로 인쇄했어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "훈민정음, 앙부일구·자격루·측우기, 『농사직설』·『칠정산』, 4군 6진, 쓰시마섬 정벌이 모두 세종 시대의 업적이야!",
+        "explanation": "세종 시기에는 훈민정음 창제, 앙부일구·자격루·측우기 발명, 『농사직설』·『칠정산』 편찬, 최윤덕·김종서의 4군 6진 개척, 이종무의 쓰시마섬 정벌이 모두 이루어졌어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q15",
+      "number": 15,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "15세기 조선 전기 중앙 체제와 정치 세력 종합 판별",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V181]] 도성 안 중앙 관청의 견제 원리와 [[V194]]·[[V195]]의 대립까지 — 조선 전기에 관한 문장 가운데 틀린 내용이 없는 것을 골라 보자.",
+        "easy_translation": "15세기 조선 전기의 수도·정치 기구·지배 세력에 관한 설명 중 역사적 사실과 완전히 일치하는 것을 찾아보자.",
+        "target_vocab_ids": [
+          "V181",
+          "V194",
+          "V195"
+        ],
+        "clue_highlight_phrases": [
+          "한양 도성 안 중앙 관청의 견제 원리",
+          "훈구파·사림파의 대립까지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "15세기 조선 전기의 정치 제도와 세력에 대한 설명 중 역사적 사실과 완전히 일치하는 것은 무엇인가요?",
+        "choices": [
+          "조선의 삼사는 고려의 삼사와 똑같이 화폐와 곡식의 출납만 담당하는 회계 기구였어요.",
+          "태종은 한양 천도를 반대해 수도를 개경으로 영구히 옮겼고, 호패법을 폐지했어요.",
+          "한양을 수도로 삼아 의정부·6조와 언론 3사의 견제 체제를 갖추었고, 성종 때부터 훈구파를 견제하려 사림파가 본격 등용되었어요.",
+          "훈구파와 사림파는 모두 고려 말 위화도 회군을 반대한 온건파 세력에서 갈라져 나왔어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "한양 도성, 의정부·6조와 언론 3사의 견제 체제, 성종 때 훈구파 견제를 위한 사림파 등용이 모두 정확한 문장을 찾아봐!",
+        "explanation": "조선은 한양을 수도로 삼아 의정부·6조와 사헌부·사간원·홍문관의 언론 3사 체제를 확립했고, 성종 때부터 훈구파를 견제하기 위해 지방의 사림파가 본격적으로 등용되었어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q16",
+      "number": 16,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "4대 사화와 조광조의 기묘사화",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "16세기 초 [[V196]]가 네 차례 이어졌다. 그중에는 중종 때 급진적인 개혁을 추진하던 인물이 훈구 세력의 반발로 숙청당한 사건도 있었다.",
+        "easy_translation": "중종 때 급진 개혁을 펼치다 훈구 세력의 반발로 기묘사화를 겪은 인물과 개혁 내용을 알아보자.",
+        "target_vocab_ids": [
+          "V196"
+        ],
+        "clue_highlight_phrases": [
+          "16세기 초 사화가 네 차례 이어졌다",
+          "중종 때 급진적인 개혁을 추진하던 인물"
+        ]
+      },
+      "step2_quiz": {
+        "question": "중종 때 개혁 정치를 펼치다 기묘사화로 숙청된 인물과 그가 추진한 개혁으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "조광조로, 거짓 공신을 가리는 위훈 삭제와 추천제인 현량과 실시, 소격서 폐지를 추진했어요.",
+          "정도전으로, 『조선경국전』을 짓고 한양 천도와 경복궁 건설을 주도했어요.",
+          "최승로로, 시무 28조를 올려 불교 행사를 줄이고 지방 12목 설치를 건의했어요.",
+          "김종서로, 두만강 유역에 6진을 개척하고 여진족의 침입을 막아 냈어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "중종의 신임을 얻어 위훈 삭제·현량과·소격서 폐지·향약 보급을 추진하다 기묘사화로 화를 입은 인물은 조광조야!",
+        "explanation": "조광조는 중종 때 현량과 실시, 소격서 폐지, 위훈 삭제 등 급진적 개혁을 추진하다가 훈구 세력의 반발로 1519년 기묘사화를 겪었어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q17",
+      "number": 17,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "사림의 향촌 기반 서원과 향약(소수 서원)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "사림은 여러 차례 화를 입고도 지방에서 다시 세력을 키웠다. 선현에게 제사 지내고 제자를 기르는 [[V197]]과 마을 자치 규약인 [[V198]]이 든든한 바탕이 되었다.",
+        "easy_translation": "사림이 지방 향촌 사회의 주도권을 넓히는 데 바탕이 된 교육 기관과 최초의 사액 서원을 알아보자.",
+        "target_vocab_ids": [
+          "V197",
+          "V198"
+        ],
+        "clue_highlight_phrases": [
+          "제자를 기르는 서원과 마을 자치 규약인 향약"
+        ]
+      },
+      "step2_quiz": {
+        "question": "중종 때 주세붕이 세운 백운동 서원이 명종 때 이황의 건의로 왕에게 현판을 받아 최초의 사액 서원이 된 곳은 어디인가요?",
+        "choices": [
+          "도산 서원이에요.",
+          "소수 서원이에요.",
+          "성균관이에요.",
+          "집현전이에요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "주세붕이 세운 백운동 서원이 명종 때 '소수 서원'이라는 현판과 토지·서적을 하사받으며 최초의 사액 서원이 되었단다!",
+        "explanation": "중종 때 주세붕이 세운 백운동 서원은 명종 때 이황의 건의로 '소수 서원'이라는 현판을 받아 최초의 사액 서원이 되었고, 서원과 향약은 사림 세력 성장의 기반이 되었어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q18",
+      "number": 18,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "임진왜란 발발과 이순신의 거북선 활약",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "1592년 [[V200]]이 일어났다. 육지에서 밀려 선조가 의주까지 피란한 위기 속에서도, 바다에서는 [[V202]]과 판옥선이 왜군 함대를 거세게 몰아붙였다.",
+        "easy_translation": "1592년 전쟁 초반 육지의 위기를 뒤집고 바다에서 연승을 거두며 나라를 지킨 수군 지휘관을 알아보자.",
+        "target_vocab_ids": [
+          "V200",
+          "V202"
+        ],
+        "clue_highlight_phrases": [
+          "1592년 임진왜란이 일어났다",
+          "거북선과 판옥선이 왜군 함대를 거세게 몰아붙였다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "옥포 해전 첫 승리에 이어 사천 해전에서 거북선을 처음 투입하며 남해 바다를 지켜 낸 조선의 장군은 누구인가요?",
+        "choices": [
+          "권율이에요.",
+          "김시민이에요.",
+          "이순신이에요.",
+          "최무선이에요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "옥포·사천·당포·한산도 해전에서 연승을 거두며 거북선으로 적진을 돌파한 명장은 이순신 장군이야!",
+        "explanation": "이순신 장군은 1592년 임진왜란 발발 직후 옥포 해전에서 첫 승을 거두고, 사천 해전에 거북선을 처음 투입해 남해 바다를 수호했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q19",
+      "number": 19,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "선조 때 붕당 정치의 시작(동인과 서인)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "16세기 후반 선조 때 중앙 정권을 장악한 사림은 인사권을 쥔 이조 전랑 자리와 외척 청산 문제를 두고 [[V199]]으로 갈라졌다. 새로운 정치 방식이 열렸다.",
+        "easy_translation": "선조 때 사림이 두 갈래로 나뉘며 시작된 붕당 정치의 초기 모습과 특징을 알아보자.",
+        "target_vocab_ids": [
+          "V199"
+        ],
+        "clue_highlight_phrases": [
+          "인사권을 쥔 이조 전랑 자리와 외척 청산 문제를 두고 붕당으로 갈라졌다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "선조 때 사림이 처음 나뉜 두 붕당의 이름과 초기 붕당 정치의 성격으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "훈구와 사림으로 나뉘어 무오사화와 갑자사화를 일으켰어요.",
+          "노론과 소론으로 나뉘어 영조의 탕평 정치를 처음 시작했어요.",
+          "주화파와 척화파로 나뉘어 남한산성 항전 여부를 다투었어요.",
+          "동인과 서인으로 나뉘었으며, 초기에는 공론을 바탕으로 서로의 존재를 인정하며 견제와 균형을 이루었어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "선조 때 김효원의 '동인'과 심의겸의 '서인'으로 갈라지며 시작된 초기 붕당 정치는 공론과 상호 견제를 중시했어!",
+        "explanation": "선조 때 사림은 이조 전랑 임명 문제와 척신 정치 청산 문제를 계기로 동인과 서인으로 나뉘었으며, 초기 붕당 정치는 공론에 바탕을 둔 상호 견제와 균형을 추구했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q20",
+      "number": 20,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "한산도 대첩과 학익진의 전략적 의의",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "1592년 여름 [[V204]] 앞바다에서 해전이 벌어졌다. 조선 수군은 왜군 함대를 넓은 바다로 유인한 뒤 [[V203]]을 펼쳐 적선 수십 척을 크게 격파하였다.",
+        "easy_translation": "한산도 앞바다에서 학익진으로 거둔 대승이 전쟁 전체의 흐름을 바꾼 전략적 의의를 알아보자.",
+        "target_vocab_ids": [
+          "V204",
+          "V203"
+        ],
+        "clue_highlight_phrases": [
+          "한산도 앞바다에서 해전이 벌어졌다",
+          "학익진을 펼쳐 적선 수십 척을 크게 격파하였다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "한산도 대첩의 승리가 임진왜란의 전세에 가져온 가장 큰 전략적 효과는 무엇인가요?",
+        "choices": [
+          "남해의 제해권을 완전히 장악해 왜군의 수륙 병진 작전을 좌절시키고 곡창 지대인 전라도를 지켜 냈어요.",
+          "왜군 지휘부가 곧바로 한양에서 철수해 전쟁이 1592년 여름에 완전히 끝났어요.",
+          "조선 수군이 곧바로 일본 에도 성을 점령해 도쿠가와 이에야스를 사로잡았어요.",
+          "명나라 군대가 참전을 포기하고 압록강 너머로 모두 되돌아가게 되었어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "남해 바닷길을 막아 왜군의 식량·무기 보급로(수륙 병진)를 끊고, 곡창 지대인 전라도를 지켜 낸 것이 핵심이야!",
+        "explanation": "한산도 대첩에서 학익진으로 대승을 거두면서 조선 수군이 남해 제해권을 장악해 왜군의 수륙 병진 작전을 막고 곡창 지대인 전라도를 수호했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q21",
+      "number": 21,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "임진왜란 육지 대승 권율의 행주대첩과 김시민의 진주대첩",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "한강 변 산성에서 거둔 [[V205]]은 한산도 대첩, 경남 진주성 전투와 함께 임진왜란 3대 대첩으로 꼽히는 육지 승리이다.",
+        "easy_translation": "행주대첩과 진주대첩을 각각 승리로 이끈 조선의 두 육군 장군을 바르게 짝지어 보자.",
+        "target_vocab_ids": [
+          "V205"
+        ],
+        "clue_highlight_phrases": [
+          "한강 변 산성에서 거둔 행주대첩",
+          "경남 진주성 전투와 함께 임진왜란 3대 대첩"
+        ]
+      },
+      "step2_quiz": {
+        "question": "임진왜란 3대 대첩 가운데 육지에서 거둔 진주대첩과 행주대첩의 지휘관을 바르게 연결한 것은 무엇인가요?",
+        "choices": [
+          "진주대첩 - 권율 / 행주대첩 - 김시민",
+          "진주대첩 - 김시민 / 행주대첩 - 권율",
+          "진주대첩 - 신립 / 행주대첩 - 송상현",
+          "진주대첩 - 강홍립 / 행주대첩 - 임경업"
+        ],
+        "answer_index": 1,
+        "danbi_hint": "1592년 진주성에서 호남 진입을 막은 장군은 '김시민', 1593년 행주산성에서 한양 수복 발판을 연 장군은 '권율'이야!",
+        "explanation": "김시민 장군이 1592년 진주대첩으로 왜군의 호남 진출을 저지했고, 권율 장군이 1593년 행주대첩에서 대승을 거두어 한양 탈환의 계기를 마련했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q22",
+      "number": 22,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "임진왜란 의병(곽재우)과 승병(서산·사명대사)의 활약",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V200]]으로 전국이 위태로울 때 고향을 지키려 [[V201]]이 일어났다. 양반과 농민은 물론 산사의 승려들까지 무기를 들고 싸움에 나섰다.",
+        "easy_translation": "임진왜란 때 전국 각지에서 게릴라전으로 활약한 의병장과 승병장을 바르게 찾아보자.",
+        "target_vocab_ids": [
+          "V200",
+          "V201"
+        ],
+        "clue_highlight_phrases": [
+          "고향을 지키려 의병이 일어났다",
+          "산사의 승려들까지 무기를 들고 싸움에 나섰다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "임진왜란 당시 의병과 승병을 이끌고 활약한 인물과 활동으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "최익현과 유인석이 을사늑약에 맞서 전국에서 의병을 일으켰어요.",
+          "김윤후가 처인성에서 몽골 장수 살리타를 사살하며 항전했어요.",
+          "경남 의령의 홍의장군 곽재우가 의병을 일으켰고, 서산대사 휴정과 사명대사 유정이 승병을 이끌었어요.",
+          "전봉준이 동학 농민군을 이끌고 황토현과 황룡촌에서 승리했어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "붉은 비단옷을 입고 의령에서 활약한 '곽재우'와 묘향산·금강산에서 승병을 일으킨 '휴정(서산대사)·유정(사명대사)'이야!",
+        "explanation": "임진왜란 때 곽재우가 경남 의령에서 홍의장군으로 활약했고, 휴정(서산대사)과 유정(사명대사) 등이 승병을 이끌며 향토 지리를 살린 유격전으로 왜군을 괴롭혔어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q23",
+      "number": 23,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "정유재란 명량대첩과 노량해전",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "1597년 정유재란의 최대 고비를 넘긴 [[V206]]은 칠천량 패배 뒤 남은 13척의 배로 130여 척의 적함을 막아 낸 극적인 승리였다.",
+        "easy_translation": "정유재란 때 명량대첩으로 해상 주도권을 되찾은 뒤 7년 전쟁의 마지막을 장식한 해전을 알아보자.",
+        "target_vocab_ids": [
+          "V206"
+        ],
+        "clue_highlight_phrases": [
+          "1597년 정유재란의 최대 고비를 넘긴 명량대첩",
+          "남은 13척의 배로 130여 척의 적함을 막아 낸"
+        ]
+      },
+      "step2_quiz": {
+        "question": "명량대첩으로 서해 진출을 막아 낸 뒤 1598년 퇴각하는 왜군을 추격해 격파하며 전쟁을 끝맺은 마지막 해전은 무엇인가요?",
+        "choices": [
+          "옥포 해전이에요.",
+          "기벌포 해전이에요.",
+          "진포 대첩이에요.",
+          "이순신 장군이 끝까지 싸우다 순국한 노량 해전이에요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "1598년 11월 철수하던 왜군 함대를 크게 무찌르며 이순신 장군이 전사한 마지막 싸움은 '노량 해전'이야!",
+        "explanation": "1597년 명량대첩으로 남해 제해권을 되찾은 조선 수군은 1598년 노량 해전에서 퇴각하는 왜군을 크게 격파하며 7년 전쟁을 마무리했고, 이 전투에서 이순신 장군이 순국했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q24",
+      "number": 24,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "임진왜란 이후 일본 에도 막부 성립과 조선 통신사 파견",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "17세기 초 바다를 건너 일본으로 [[V207]]가 향하였다. 전쟁 뒤 일본에 새로 들어선 에도 막부가 평화와 국교 회복을 요청하면서 파견된 대규모 사절단이었다.",
+        "easy_translation": "임진왜란 이후 일본에 파견된 조선 통신사가 양국 관계에서 맡았던 역할을 알아보자.",
+        "target_vocab_ids": [
+          "V207"
+        ],
+        "clue_highlight_phrases": [
+          "바다를 건너 일본으로 통신사가 향하였다",
+          "새로 들어선 에도 막부가 평화와 국교 회복을 요청"
+        ]
+      },
+      "step2_quiz": {
+        "question": "17세기 이후 일본 에도 막부의 요청으로 파견된 조선 통신사의 역할과 의의로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "조선과 일본 사이의 평화 외교를 다지고, 조선의 성리학·문학·의학·예술 등 선진 문화를 일본에 널리 전파했어요.",
+          "일본의 서양식 군함과 대포를 수입해 조선 수군에 배치하는 군사 사절단이었어요.",
+          "명나라와 연합해 일본 에도 막부를 정벌하기 위해 보낸 비밀 정찰대였어요.",
+          "조선의 모든 항구를 일본 상인에게 무관세로 열어 주는 조약을 체결했어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "조선 통신사는 에도 막부 쇼군 취임을 축하하는 외교 사절이자, 조선의 수준 높은 문화를 전한 문화 사절단이었단다!",
+        "explanation": "임진왜란 이후 에도 막부의 요청으로 파견된 조선 통신사는 양국의 평화적 외교 관계를 유지하고 조선의 학문과 문화를 일본에 전하는 가교 역할을 했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q25",
+      "number": 25,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "광해군의 전후 복구(동의보감·대동법)와 중립 외교",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "17세기 초 [[V208]]은 전쟁 뒤 복구에 힘썼다. 허준의 『동의보감』 편찬과 경기도 대동법 시범 실시에 더해, 명과 후금 사이에서 지혜로운 외교를 펼쳤다.",
+        "easy_translation": "광해군이 명나라와 새로 일어난 후금 사이에서 전쟁을 피하려고 펼친 외교 정책의 내용을 알아보자.",
+        "target_vocab_ids": [
+          "V208"
+        ],
+        "clue_highlight_phrases": [
+          "광해군은 전쟁 뒤 복구에 힘썼다",
+          "명과 후금 사이에서 지혜로운 외교를 펼쳤다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "광해군이 명과 후금의 대립 속에서 조선의 안전을 지키기 위해 펼친 실리 외교의 내용으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "후금과의 모든 외교를 끊고 명나라와 함께 만주 전역을 먼저 공격했어요.",
+          "명나라 요청으로 강홍립 부대를 파병하면서도 상황에 따라 유연하게 대처하게 하는 중립 외교를 펼쳤어요.",
+          "명나라 사신을 처형하고 후금 황제에게 곧바로 군신 관계를 맹세했어요.",
+          "일본 에도 막부의 군대를 한양으로 불러들여 북쪽 국경을 대신 지키게 했어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "광해군은 강홍립에게 '형세를 보아 대처하라'는 밀명을 내려 후금과의 불필요한 전쟁을 피하는 중립 외교를 펼쳤어!",
+        "explanation": "광해군은 전후 복구가 시급한 상황에서 명과 후금 사이의 실리적 중립 외교를 펼쳤고, 사르후 전투에 파병된 강홍립이 후금에 투항해 조선이 전쟁에 휘말리는 것을 막았어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q26",
+      "number": 26,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "인조반정(친명배금)과 정묘호란·병자호란 발발",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "1623년 인조반정 이후 조선의 외교 노선이 크게 바뀌었다. 명나라와의 의리를 내세워 북방 강국을 배척하다가 두 차례 큰 전란을 겪었고, 1636년에는 [[V209]]이 일어났다.",
+        "easy_translation": "인조반정 이후 외교 정책의 변화가 정묘호란과 병자호란으로 이어진 배경을 알아보자.",
+        "target_vocab_ids": [
+          "V209"
+        ],
+        "clue_highlight_phrases": [
+          "1623년 인조반정 이후 조선의 외교 노선이 크게 바뀌었다",
+          "명나라와의 의리를 내세워 북방 강국을 배척하다가"
+        ]
+      },
+      "step2_quiz": {
+        "question": "인조반정 이후 서인 정권이 내세운 외교 정책과 두 차례 호란의 결과로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "중립 외교를 더욱 강화해 청나라와 평화롭게 무역하며 전쟁을 완전히 피했어요.",
+          "친청배명 정책을 펼쳐 명나라를 공격하고 만주 영토를 나누어 가졌어요.",
+          "친명배금 정책을 펼쳐 1627년 정묘호란과 1636년 병자호란이 일어났고, 결국 청과 군신 관계를 맺었어요.",
+          "일본과 군사 동맹을 맺어 청나라 군대를 압록강 밖으로 몰아냈어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "서인 정권이 광해군의 중립 외교를 버리고 '친명배금'을 내세우면서 정묘호란(형제 관계)과 병자호란(군신 관계)이 일어났어!",
+        "explanation": "인조반정으로 집권한 서인 정권은 친명배금 정책을 추진해 1627년 정묘호란(후금과 형제 관계)과 1636년 병자호란(청과 군신 관계)을 겪게 되었어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q27",
+      "number": 27,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "남한산성 항전(주화파 vs 척화파)과 삼전도의 굴욕·북벌 운동",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "매서운 겨울, [[V210]] 안에서 뜨거운 논쟁이 벌어졌다. 청과 화해해 나라를 보존하자는 쪽과 끝까지 싸워 의리를 지키자는 쪽이 맞선 끝에, 결국 삼전도에서 항복하였다.",
+        "easy_translation": "남한산성 안에서 맞섰던 주화파와 척화파의 대표 인물, 그리고 전쟁 뒤 효종 때 추진된 운동을 알아보자.",
+        "target_vocab_ids": [
+          "V210"
+        ],
+        "clue_highlight_phrases": [
+          "남한산성 안에서 뜨거운 논쟁",
+          "청과 화해해 나라를 보존하자는 쪽과 끝까지 싸워 의리를 지키자는 쪽"
+        ]
+      },
+      "step2_quiz": {
+        "question": "남한산성 안의 주화파·척화파 대표 인물과 병자호란 이후 효종 때 추진된 운동을 바르게 연결한 것은 무엇인가요?",
+        "choices": [
+          "주화파 김상헌, 척화파 최명길이며 전쟁 뒤 청나라의 문물을 배우는 북학 운동을 즉시 시행했어요.",
+          "주화파 송시열, 척화파 이완이며 전쟁 뒤 일본을 정벌하는 남벌 운동을 추진했어요.",
+          "주화파 이순신, 척화파 권율이며 전쟁 뒤 4군 6진을 새로 개척했어요.",
+          "주화파 최명길, 척화파 김상헌이며 삼전도의 굴욕 이후 효종과 송시열·이완이 청을 치자는 북벌 운동을 추진했어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "화친을 주장한 주화파는 '최명길', 결사 항전을 외친 척화파는 '김상헌'! 전쟁 뒤 효종·송시열은 '북벌 운동'을 준비했어!",
+        "explanation": "남한산성 항전 때 최명길(주화파)과 김상헌(척화파)이 대립하다 결국 삼전도에서 항복했고, 이후 즉위한 효종은 송시열·이완 등과 함께 청에 복수하자는 북벌 운동을 추진했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q28",
+      "number": 28,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "사화에서 서원·향약 기반 성장 및 붕당 정치 전개 종합",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "네 차례 [[V196]]를 겪고도 [[V197]]을 바탕으로 살아남은 사림이 마침내 정권을 잡아 [[V199]] 정치를 열었다. 16세기 조선 정치의 큰 흐름을 되짚어 보자.",
+        "easy_translation": "4대 사화 이후 사림이 서원과 향약을 토대로 정국을 주도하며 붕당 정치로 이어진 역사적 흐름을 바르게 파악해 보자.",
+        "target_vocab_ids": [
+          "V196",
+          "V197",
+          "V199"
+        ],
+        "clue_highlight_phrases": [
+          "네 차례 사화를 겪고도 서원을 바탕으로 살아남은 사림",
+          "붕당 정치를 열었다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "16세기 사화에서 붕당 정치로 이어진 흐름에 대한 설명 중 역사적 사실과 완전히 일치하는 것은 무엇인가요?",
+        "choices": [
+          "사림은 무오·갑자·기묘·을사사화로 큰 타격을 입었으나 지방의 서원과 향약을 기반으로 세력을 키워 선조 때 중앙 정권을 장악하고 동인·서인으로 나뉘었어요.",
+          "기묘사화에서 훈구파가 완전히 몰락하면서 연산군 때부터 곧바로 동인과 서인의 붕당 정치가 시작되었어요.",
+          "서원과 향약은 훈구파가 사림의 향촌 진출을 막기 위해 전국에 세운 국립 기관이었어요.",
+          "을사사화는 조광조의 위훈 삭제에 반발한 훈구파가 일으킨 사건으로, 이후 사림은 역사에서 사라졌어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "4대 사화(무오·갑자·기묘·을사) 시련 → 서원·향약으로 향촌 기반 확대 → 선조 때 사림 집권과 동인·서인 붕당 정치 시작 흐름이야!",
+        "explanation": "사림은 네 차례 사화로 시련을 겪었지만 서원과 향약을 통해 지방에서 세력을 꾸준히 키워 선조 때 중앙 정권을 잡았고, 이후 동인과 서인으로 갈라지며 붕당 정치가 시작되었어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q29",
+      "number": 29,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "임진왜란 전개 순서와 동아시아 변화 종합",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "1592년 [[V200]] 발발부터 [[V204]] 앞바다 승리와 육지 대첩, 정유재란을 거쳐 전후 [[V207]] 파견까지 — 굵직한 사건을 시간 순서대로 맞춰 보자.",
+        "easy_translation": "임진왜란 발발과 주요 승전, 정유재란, 전후 조선 통신사 파견까지의 사건을 시간 순서대로 바르게 나열해 보자.",
+        "target_vocab_ids": [
+          "V200",
+          "V204",
+          "V207"
+        ],
+        "clue_highlight_phrases": [
+          "1592년 임진왜란 발발부터",
+          "한산도 앞바다 승리와 육지 대첩, 정유재란을 거쳐 전후 통신사 파견까지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "임진왜란의 전개와 전후 변화 과정을 일어난 시간 순서대로 가장 바르게 나열한 것은 무엇인가요?",
+        "choices": [
+          "명량대첩 → 한산도 대첩 → 행주대첩 → 노량 해전 → 통신사 파견",
+          "한산도 대첩(1592) → 행주대첩(1593) → 정유재란 명량대첩(1597) → 노량 해전(1598) → 에도 막부 성립 및 통신사 파견(1607)",
+          "행주대첩 → 노량 해전 → 한산도 대첩 → 명량대첩 → 통신사 파견",
+          "통신사 파견 → 한산도 대첩 → 행주대첩 → 명량대첩 → 노량 해전"
+        ],
+        "answer_index": 1,
+        "danbi_hint": "1592년 한산도 대첩 → 1593년 행주대첩 → 1597년 명량대첩 → 1598년 노량 해전 → 전후 에도 막부·통신사 파견 순서야!",
+        "explanation": "임진왜란은 1592년 한산도 대첩과 1593년 행주대첩으로 전세를 뒤집었고, 1597년 정유재란 명량대첩과 1598년 노량 해전으로 끝난 뒤 1607년부터 일본 에도 막부에 통신사가 파견되었어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q30",
+      "number": 30,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "광해군 중립 외교~병자호란·남한산성·효종 북벌 종합 판별",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V208]]의 실리 외교가 무너진 뒤 [[V209]]과 [[V210]] 항전으로 이어진 17세기 조선 외교의 흐름 가운데 사실과 완전히 맞는 문장을 골라 보자.",
+        "easy_translation": "광해군의 중립 외교에서 인조반정, 병자호란과 남한산성 항전, 효종의 북벌 운동까지의 사실 중 오류가 없는 문장을 찾아보자.",
+        "target_vocab_ids": [
+          "V208",
+          "V209",
+          "V210"
+        ],
+        "clue_highlight_phrases": [
+          "광해군의 실리 외교가 무너진 뒤",
+          "병자호란과 남한산성 항전으로 이어진"
+        ]
+      },
+      "step2_quiz": {
+        "question": "17세기 광해군 시기부터 효종 시기까지의 대외 관계에 대한 설명 중 역사적 사실과 완전히 일치하는 것은 무엇인가요?",
+        "choices": [
+          "광해군이 친명배금 정책을 고집하다 병자호란을 일으켰고, 인조가 반정 뒤 중립 외교로 전환해 전쟁을 막았어요.",
+          "병자호란 때 인조가 강화도로 무사히 피란해 47일간 버텨 내며 청나라 군대를 완전히 격퇴했어요.",
+          "정묘호란 때 청과 군신 관계를 맺었고, 병자호란 때 후금과 형제 관계를 맺었어요.",
+          "광해군이 명·후금 사이에서 중립 외교를 펼쳤으나 인조반정 뒤 친명배금 정책으로 바뀌며 정묘·병자호란이 일어났고, 남한산성 항전과 삼전도의 굴욕 뒤 효종이 북벌 운동을 추진했어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "광해군(중립 외교) → 인조반정(친명배금) → 정묘호란·병자호란(남한산성·삼전도) → 효종(북벌 운동) 순서를 확인해 봐!",
+        "explanation": "광해군의 중립 외교는 인조반정 이후 친명배금 정책으로 바뀌면서 정묘호란과 병자호란을 불렀고, 남한산성 항전과 삼전도의 굴욕 이후 효종 때 북벌 운동이 추진되었어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q31",
+      "number": 31,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "조선 전기 공립 교육 기관(향교·4부 학당·성균관)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V181]] 도성과 지방 고을에는 조선의 공립 학교들이 세워졌다. 기본 법전 [[V193]]에도 유교 인재를 기르는 교육 체계가 뚜렷이 적혀 있다.",
+        "easy_translation": "조선이 유교 인재를 길러 내기 위해 수도와 지방에 세운 단계별 공립 교육 기관을 알아보자.",
+        "target_vocab_ids": [
+          "V181",
+          "V193"
+        ],
+        "clue_highlight_phrases": [
+          "한양 도성과 지방 고을에는 조선의 공립 학교들",
+          "유교 인재를 기르는 교육 체계"
+        ]
+      },
+      "step2_quiz": {
+        "question": "조선 전기 지방 중등 교육, 한양 중등 교육, 최고 국립 교육을 각각 맡은 공립 기관을 바르게 짝지은 것은 무엇인가요?",
+        "choices": [
+          "서원 - 집현전 - 주자감이에요.",
+          "서당 - 국학 - 국자감이에요.",
+          "지방 향교 - 한양 4부 학당 - 최고 국립 대학 성균관이에요.",
+          "사학 12도 - 홍문관 - 태학이에요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "지방 고을의 공립 중등 학교는 '향교', 한양은 '4부 학당', 최고 국립 대학은 '성균관'이야!",
+        "explanation": "조선은 지방 군현마다 향교를, 한양에는 4부 학당을 두어 중등 교육을 맡겼으며 최고 국립 대학으로 성균관을 운영했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q32",
+      "number": 32,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "『조선왕조실록』 4대 사고 분산 보관과 전주사고본",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V182]] 춘추관에서 편찬된 역사 기록은 여러 곳에 나누어 보관하였다. [[V200]]으로 대부분이 불탔지만, 지방 한 곳에 둔 기록만은 끝까지 살아남았다.",
+        "easy_translation": "조선의 역대 왕 기록을 전국 네 곳에 나누어 보관한 이유와 전쟁 속에서 유일하게 살아남은 보관소를 알아보자.",
+        "target_vocab_ids": [
+          "V182",
+          "V200"
+        ],
+        "clue_highlight_phrases": [
+          "임진왜란으로 대부분이 불탔지만, 지방 한 곳에 둔 기록만은 끝까지 살아남았다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "『조선왕조실록』을 전국 4대 사고에 나누어 보관한 까닭과 임진왜란 때 유일하게 보존된 곳으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "전쟁이나 화재로 기록이 모두 사라지는 것을 막기 위해서였고, 전주 사고본이 내장산으로 옮겨져 보존되었어요.",
+          "외국 사신들에게 실록을 나누어 팔기 위해서였고, 한양 춘추관본만 온전히 남았어요.",
+          "임금이 살아 있는 동안 직접 고쳐 쓰기 위해서였고, 성주 사고본만 살아남았어요.",
+          "지방 호족들이 각자 역사서를 따로 쓰기 위해서였고, 충주 사고본만 남았어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "춘추관·충주·성주·전주 4대 사고 가운데 임진왜란 때 전주 사고본만 선비들의 노력으로 지켜 냈단다!",
+        "explanation": "『조선왕조실록』은 전란과 화재에 대비해 4대 사고에 분산 보관했으며, 임진왜란 때 유일하게 남은 전주 사고본 덕분에 후대에 다시 인쇄해 전할 수 있었어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q33",
+      "number": 33,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "태종 시기 『혼일강리역대국도지도』의 가치",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V189]] 발명보다 앞선 태종 시기, [[V181]]에서 커다란 세계 지도가 제작되었다. 중국과 조선은 물론 멀리 유럽과 아프리카까지 그려져 있다.",
+        "easy_translation": "1402년 태종 때 제작되어 유럽과 아프리카까지 담긴 현존 동양 최고 세계 지도의 이름을 알아보자.",
+        "target_vocab_ids": [
+          "V189",
+          "V181"
+        ],
+        "clue_highlight_phrases": [
+          "태종 시기",
+          "유럽과 아프리카까지 그려져 있다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "1402년 태종 때 제작된 현존하는 동양에서 가장 오래된 세계 지도는 무엇인가요?",
+        "choices": [
+          "김정호의 『대동여지도』예요.",
+          "정상기의 『동국지도』예요.",
+          "태조 때 돌에 새긴 『천상열차분야지도』예요.",
+          "이회와 권근 등이 제작에 참여한 『혼일강리역대국도지도』예요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "중국과 조선을 크게 그리고 유럽·아프리카까지 담은 동양 최고 세계 지도는 『혼일강리역대국도지도』야!",
+        "explanation": "1402년 태종 때 제작된 『혼일강리역대국도지도』는 아시아뿐 아니라 유럽과 아프리카까지 수록된 현존 동양 최고의 세계 지도예요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q34",
+      "number": 34,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "안견의 「몽유도원도」와 조선 전기 분청사기·백자",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V187]]과 [[V188]]으로 문화가 꽃피던 15세기에는 화가 안견이 그린 환상적인 산수화와 소박하고 단아한 도자기들이 만들어졌다.",
+        "easy_translation": "15세기 조선 전기의 대표 화가 안견의 그림과 당시 유행한 도자기 양식을 바르게 찾아보자.",
+        "target_vocab_ids": [
+          "V187",
+          "V188"
+        ],
+        "clue_highlight_phrases": [
+          "화가 안견이 그린 환상적인 산수화",
+          "소박하고 단아한 도자기들"
+        ]
+      },
+      "step2_quiz": {
+        "question": "안견이 안평대군의 꿈 이야기를 바탕으로 그린 대표 산수화와 조선 전기에 유행한 도자기로 옳은 것은 무엇인가요?",
+        "choices": [
+          "정선의 「인왕제색도」와 고려 상감청자예요.",
+          "안견의 「몽유도원도」와 소박한 분청사기 및 단아한 백자예요.",
+          "김홍도의 「씨름」과 신석기 빗살무늬 토기예요.",
+          "신윤복의 「단오풍정」과 청동기 민무늬 토기예요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "안평대군이 꿈속에서 본 복숭아꽃 마을을 그린 「몽유도원도」와 분청사기·순백자가 조선 전기 예술의 대표작이야!",
+        "explanation": "15세기 화가 안견은 안평대군의 꿈을 그린 「몽유도원도」를 남겼고, 조선 전기에는 소박한 분청사기와 유교적 검소함을 담은 백자가 널리 제작되었어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q35",
+      "number": 35,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "조선 지방 행정 8도와 모든 군현 수령 파견",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V184]]의 행정 명령은 지방으로 전해졌다. [[V193]] 체제 아래 조선은 전국을 8도로 나누어 관찰사를 보내고, 모든 군현에 수령을 파견하였다.",
+        "easy_translation": "조선이 전국의 모든 군현에 중앙 관리인 수령을 파견하면서 나타난 지방 사회의 변화를 알아보자.",
+        "target_vocab_ids": [
+          "V184",
+          "V193"
+        ],
+        "clue_highlight_phrases": [
+          "전국을 8도로 나누어 관찰사를 보내고",
+          "모든 군현에 수령을 파견하였다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "조선이 모든 군현에 수령을 파견하면서 고려 시대와 달라진 지방 사회의 변화로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "지방관이 없는 속현과 향·부곡·소가 전국적으로 크게 늘어났어요.",
+          "속현과 특수 행정 구역이 사라져 중앙 집권이 강화되었고, 향리는 수령을 보좌하는 실무자로 지위가 낮아졌어요.",
+          "관찰사가 사라지고 지방 호족들이 스스로 성주가 되어 군대를 길렀어요.",
+          "수령이 자기 고향에만 평생 머물며 관직을 자손에게 세습하게 되었어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "모든 고을에 수령이 파견되면서 고려의 속현이 사라졌고, 향리는 수령 밑에서 행정을 돕는 아전으로 격하되었어!",
+        "explanation": "조선은 8도에 관찰사를 두고 모든 군현에 수령을 파견해 속현을 없애며 중앙 집권을 강화했고, 이로 인해 고려 때 강했던 향리의 지위는 수령 보좌역으로 낮아졌어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q36",
+      "number": 36,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "지방 자치 기구 유향소와 중앙 통제 기구 경재소",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "지방 양반들은 [[V198]]과 함께 고을 일을 의논하던 자치 기구를 두었다. [[V195]]의 향촌 기반이 되었던 이 기구를 중앙에서 연락·통제하기 위한 관청도 한양에 따로 두었다.",
+        "easy_translation": "지방 양반들이 수령을 보좌하고 향리를 감찰하던 자치 기구와 이를 중앙에서 통제하던 기구의 이름을 알아보자.",
+        "target_vocab_ids": [
+          "V198",
+          "V195"
+        ],
+        "clue_highlight_phrases": [
+          "고을 일을 의논하던 자치 기구",
+          "중앙에서 연락·통제하기 위한 관청도 한양에 따로 두었다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "조선 전기 향촌 양반들의 자치 기구와 이를 한양에서 통제·연락하던 중앙 기구를 바르게 짝지은 것은 무엇인가요?",
+        "choices": [
+          "사심관과 기인 제도예요.",
+          "의정부와 승정원이에요.",
+          "비변사와 훈련도감이에요.",
+          "지방 자치 기구인 유향소와 중앙 통제 기구인 경재소예요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "지방 양반들의 자치 모임은 '유향소', 서울에 두어 유향소를 감독·연락하던 기구는 '경재소'란다!",
+        "explanation": "조선의 유향소는 지방 양반이 수령을 자문하고 향리를 감찰하던 자치 기구였고, 중앙 정부는 한양에 경재소를 두어 유향소를 연락하고 통제했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q37",
+      "number": 37,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "임진왜란 중 훈련도감 설치와 비변사의 최고 정무 기구화",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V200]]을 거치며 조선의 군사·정치 조직이 크게 바뀌었다. 기존의 5위와 진관 체제가 흔들리자 새 상비군이 생겼고, [[V183]]의 권한도 임시 군사 기구로 넘어갔다.",
+        "easy_translation": "임진왜란 중에 새로 설치된 상비군 부대와 국정 최고 기구로 커진 관청의 역할을 알아보자.",
+        "target_vocab_ids": [
+          "V200",
+          "V183"
+        ],
+        "clue_highlight_phrases": [
+          "임진왜란을 거치며 조선의 군사·정치 조직이 크게 바뀌었다",
+          "의정부의 권한도 임시 군사 기구로 넘어갔다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "임진왜란 중에 설치된 새 상비군과 국정 최고 기구로 기능이 확대된 관청으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "포수·사수·살수의 3수병 급료병으로 꾸린 훈련도감이 설치되었고, 비변사가 국정 전반을 다루는 최고 기구로 커졌어요.",
+          "별무반이 신설되어 여진족을 정벌했고, 도병마사가 국정 최고 기구가 되었어요.",
+          "삼별초가 창설되어 강화도를 지켰고, 교정도감이 왕명을 대신 집행했어요.",
+          "9서당 10정이 새로 편성되었고, 집사부가 모든 행정 업무를 독점했어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "임진왜란 중 류성룡의 건의로 '훈련도감(포수·사수·살수 3수병)'이 설치되었고, '비변사'가 의정부 권한을 흡수했어!",
+        "explanation": "임진왜란 중 급료병인 포수·사수·살수로 구성된 훈련도감이 설치되어 5군영의 시작이 되었고, 원래 국방 임시 기구였던 비변사가 의정부를 대신하는 최고 정무 기구로 커졌어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q38",
+      "number": 38,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "조선 전기의 신분 질서(양천제와 반상제)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V186]]에 적힌 신분 표기와 [[V193]]의 신분 조항을 비교해 보면, 법으로는 크게 두 신분만 나누었지만 실제 사회는 네 계층으로 나뉘어 운영되었다.",
+        "easy_translation": "조선 전기 법제상의 신분 구분과 실제 사회의 네 신분 계층이 어떻게 구성되었는지 알아보자.",
+        "target_vocab_ids": [
+          "V186",
+          "V193"
+        ],
+        "clue_highlight_phrases": [
+          "법으로는 크게 두 신분만 나누었지만",
+          "실제 사회는 네 계층으로 나뉘어 운영되었다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "조선 전기 법제상의 신분 구분과 실제 사회의 4신분 구성을 바르게 연결한 것은 무엇인가요?",
+        "choices": [
+          "법제상 성골·진골제였으며, 실제로는 6두품부터 1두품까지로 나뉘었어요.",
+          "법제상 귀족과 호족으로 나뉘었고, 실제로는 문신과 무신 두 계층만 있었어요.",
+          "법제상 양인과 천인의 양천제였으나, 실제로는 양반·중인·상민·천민의 4계층 반상제로 굳어졌어요.",
+          "법제상 모든 백성이 평등한 시민이었고, 노비와 천민 계층은 처음부터 존재하지 않았어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "법전에는 양인·천인의 '양천제'로 적혀 있었지만, 실제로는 양반·중인·상민·천민으로 나뉜 '반상제'였단다!",
+        "explanation": "조선은 법제상 양인과 천인으로 나누는 양천제를 표방했으나, 실제로는 양반·중인·상민·천민의 4신분으로 구분되는 반상제가 자리 잡았어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q39",
+      "number": 39,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "16세기 성리학 대가 이황의 사상과 업적",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "안동 도산에는 고즈넉한 [[V197]]이 있다. 16세기 영남 [[V195]]를 이끈 대학자가 임금에게 올린 그림 도식과 도덕 철학은 바다 건너 일본에도 큰 영향을 주었다.",
+        "easy_translation": "안동 도산서원을 중심으로 활동하며 임금에게 도덕 수양서를 올리고 일본 성리학에도 영향을 준 학자를 알아보자.",
+        "target_vocab_ids": [
+          "V197",
+          "V195"
+        ],
+        "clue_highlight_phrases": [
+          "안동 도산에는 고즈넉한 서원",
+          "임금에게 올린 그림 도식과 도덕 철학은 바다 건너 일본에도 큰 영향을 주었다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 대학자의 이름과 대표적인 저서·사상으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "이황으로, 근본 원리인 '이(理)'를 중시했고 선조에게 『성학십도』를 지어 바쳤어요.",
+          "이이로, 현실 개혁을 강조하며 선조에게 『성학집요』와 10만 양병설을 올렸어요.",
+          "정약용으로, 『목민심서』를 지어 지방 수령이 지켜야 할 도리를 정리했어요.",
+          "박제가로, 『북학의』를 지어 청나라의 선진 문물을 배우자고 주장했어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "도산서원, 예안 향약, 주리론, 선조에게 바친 10가지 도식 『성학십도』는 퇴계 이황의 대표 업적이야!",
+        "explanation": "퇴계 이황은 도덕적 원리(이)를 중시하는 주리론을 체계화해 영남학파의 스승이 되었고, 『성학십도』를 지었으며 그의 학문은 일본 성리학 발전에도 큰 영향을 끼쳤어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q40",
+      "number": 40,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "16세기 성리학 대가 이이의 사상과 현실 개혁",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "황해도 해주에서 [[V198]]을 보급하던 16세기 기호 [[V195]]의 대학자는 국방과 민생의 현실 개혁을 강조하며 외적의 침입에 미리 대비하자고 주장하였다.",
+        "easy_translation": "해주 향약을 보급하고 현실 개혁과 국방 강화를 강조한 16세기 성리학 대가의 이름과 저서를 찾아보자.",
+        "target_vocab_ids": [
+          "V198",
+          "V195"
+        ],
+        "clue_highlight_phrases": [
+          "황해도 해주에서 향약을 보급하던",
+          "국방과 민생의 현실 개혁을 강조하며 외적의 침입에 미리 대비하자고 주장하였다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "현실 개혁과 국방 강화를 강조한 이 대학자의 이름과 대표 저서·주장으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "이황으로, 『성학십도』를 지어 임금 스스로 도덕을 닦을 것을 강조했어요.",
+          "조광조로, 현량과 실시와 소격서 폐지를 주장하다 기묘사화를 겪었어요.",
+          "이이로, 『성학집요』와 『동호문답』을 지었고 외적 침입에 대비해 10만 양병설을 주장했어요.",
+          "유형원으로, 『반계수록』을 지어 신분에 따른 토지 분배를 주장했어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "해주 향약, 『성학집요』·『동호문답』·『격몽요결』, 그리고 왜란 대비 10만 양병설은 율곡 이이의 업적이야!",
+        "explanation": "율곡 이이는 현실적 개혁을 중시하는 주기론을 발전시켜 기호학파의 스승이 되었고, 『성학집요』·『동호문답』을 저술하고 10만 양병설과 수미법을 주장했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q41",
+      "number": 41,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "임진왜란 초기 항전(부산진·동래성·탄금대)과 조명 연합군 평양성 탈환",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "1592년 [[V200]] 초반, 남쪽 관문에서 끝까지 싸운 장수들과 [[V201]]의 항전이 이어졌다. 이듬해에는 명나라 군대와 함께 북쪽 큰 성을 되찾았다.",
+        "easy_translation": "임진왜란 초반 부산진·동래성·탄금대 항전과 1593년 조명 연합군의 반격 성과를 바르게 연결해 보자.",
+        "target_vocab_ids": [
+          "V200",
+          "V201"
+        ],
+        "clue_highlight_phrases": [
+          "1592년 임진왜란 초반",
+          "이듬해에는 명나라 군대와 함께 북쪽 큰 성을 되찾았다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "임진왜란 초반 주요 항전 인물과 1593년 조명 연합군의 승리로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "김시민이 부산진에서, 권율이 동래성에서 전사했고, 조명 연합군이 의주를 탈환했어요.",
+          "강홍립이 탄금대에서 배수진을 쳤고, 조명 연합군이 사비성을 되찾았어요.",
+          "곽재우가 동래성에서 전사했고, 조명 연합군이 남한산성을 되찾았어요.",
+          "부산진의 정발, 동래성의 송상현, 충주 탄금대의 신립이 맞서 싸웠고, 1593년 조명 연합군이 평양성을 탈환했어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "부산진 정발 → 동래성 송상현 → 충주 탄금대 신립의 초기 항전 뒤, 1593년 조명 연합군이 평양성을 되찾았어!",
+        "explanation": "임진왜란 초반 정발(부산진)·송상현(동래성)·신립(충주 탄금대)이 분전했고, 이후 1593년 1월 조명 연합군이 평양성을 탈환하며 육지 전세를 반전시켰어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q42",
+      "number": 42,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "임진왜란의 사회·경제·문화적 영향",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "7년간 이어진 [[V200]]이 끝난 뒤 훗날 [[V207]]가 오가며 평화를 되찾았지만, 전쟁은 조선과 일본의 사회와 문화에 깊은 흔적을 남겼다.",
+        "easy_translation": "임진왜란이 조선의 사회·경제 구조와 일본의 문화 발전에 끼친 영향을 알아보자.",
+        "target_vocab_ids": [
+          "V200",
+          "V207"
+        ],
+        "clue_highlight_phrases": [
+          "7년간 이어진 임진왜란이 끝난 뒤",
+          "전쟁은 조선과 일본의 사회와 문화에 깊은 흔적을 남겼다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "임진왜란 이후 조선과 일본에서 나타난 변화로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "조선의 농지가 크게 늘어나고 양반 신분 질서가 한층 더 엄격하게 굳어졌어요.",
+          "조선은 농지 황폐화와 재정 부족 속에 공명첩·납속책으로 신분제가 흔들렸고, 일본은 끌려간 조선 도공과 학자들 덕분에 도자기와 성리학이 발달했어요.",
+          "일본은 전쟁 배상금으로 조선에 은을 바치고 에도 막부를 곧바로 해체했어요.",
+          "조선의 모든 문화유산이 온전히 보존되었고, 한양 경복궁도 피해가 전혀 없었어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "조선은 공명첩·납속책 발급으로 신분제 동요가 시작되었고, 일본은 조선 도공과 학자(강항 등)로 도자기·성리학이 발전했어!",
+        "explanation": "임진왜란 뒤 조선은 경복궁 소실과 농지 황폐화를 겪으며 재정 확보를 위한 공명첩·납속책으로 신분제가 동요했고, 일본은 조선에서 건너간 도공과 성리학자 덕분에 도자기와 성리학이 발달했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q43",
+      "number": 43,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "1627년 정묘호란과 정봉수·이립의 의병 항전",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V208]]이 물러난 지 4년 뒤인 1627년, 후금이 쳐들어와 조정이 강화도로 피란하였다. 평안도 일대에서는 [[V201]]이 일어나 적의 보급로를 끊었다.",
+        "easy_translation": "1627년 정묘호란 때 용골산성과 의주에서 후금군에 맞서 싸운 의병장들과 전쟁의 결말을 알아보자.",
+        "target_vocab_ids": [
+          "V208",
+          "V201"
+        ],
+        "clue_highlight_phrases": [
+          "1627년, 후금이 쳐들어와 조정이 강화도로 피란하였다",
+          "평안도 일대에서는 의병이 일어나"
+        ]
+      },
+      "step2_quiz": {
+        "question": "1627년 정묘호란 때 평안도에서 항전한 의병장들과 이 전쟁의 결과로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "정봉수가 용골산성에서, 이립이 의주에서 의병을 이끌고 항전했으며 결국 후금과 형제 관계를 맺고 화의했어요.",
+          "곽재우가 의령에서, 김시민이 진주성에서 싸웠으며 후금이 만주로 완전히 쫓겨났어요.",
+          "최명길이 남한산성에서 싸웠으며, 후금과 군신 관계를 맺고 삼전도에서 항복했어요.",
+          "이순신이 명량 해협에서 후금 함대를 격파하고 4군 6진을 되찾았어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "1627년 정묘호란에서는 정봉수(용골산성)·이립(의주)의 의병이 활약했고, 후금과 '형제 관계'를 맺었단다!",
+        "explanation": "1627년 정묘호란 때 인조는 강화도로 피란했고 평안도에서 정봉수(용골산성)·이립(의주)의 의병이 활약한 끝에 조선과 후금은 형제 관계를 맺고 화의했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q44",
+      "number": 44,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "1636년 병자호란 임경업 백마산성 항전과 강화도 함락",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "1636년 [[V209]] 때 청군이 의주 백마산성의 명장을 피해 빠르게 남하하자, 인조는 강화도로 가지 못하고 [[V210]]에 갇혀 버렸다.",
+        "easy_translation": "병자호란 때 백마산성을 굳게 지켜 청군이 피해 지나가게 만든 장군과 남한산성 항복의 결정적 계기를 알아보자.",
+        "target_vocab_ids": [
+          "V209",
+          "V210"
+        ],
+        "clue_highlight_phrases": [
+          "청군이 의주 백마산성의 명장을 피해 빠르게 남하하자",
+          "인조는 강화도로 가지 못하고 남한산성에 갇혀 버렸다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "백마산성을 지키며 청군을 떨게 한 장군과 남한산성의 인조가 끝내 항복을 결심하게 된 직접적 계기는 무엇인가요?",
+        "choices": [
+          "권율 장군이며, 행주산성이 불타면서 항복했어요.",
+          "김종서 장군이며, 두만강 6진이 무너지면서 항복했어요.",
+          "임경업 장군이며, 왕자와 신하들이 피란해 있던 강화도가 청군에 함락되면서 항복을 결심했어요.",
+          "최윤덕 장군이며, 명나라 원군이 평양성에서 패배하면서 항복했어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "백마산성을 지킨 명장은 '임경업'! 그리고 왕실 가족이 있던 '강화도'가 함락되자 인조가 끝내 항복했단다!",
+        "explanation": "병자호란 때 청군은 임경업이 지키는 백마산성을 피해 한양으로 곧장 진격했고, 47일간 버티던 인조는 왕자와 대신들이 피란한 강화도가 함락되자 끝내 삼전도에서 항복했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q45",
+      "number": 45,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "효종의 북벌 준비와 나선 정벌 파병",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V209]]과 [[V210]]의 아픔을 딛고 효종은 군사를 키웠다. 북벌을 위해 길러 둔 정예 조총 부대가 뜻밖에도 북쪽 헤이룽강 일대로 출동하였다.",
+        "easy_translation": "효종이 북벌을 위해 길러 둔 조총 부대를 청나라 요청으로 파병해 거둔 승리의 이름을 알아보자.",
+        "target_vocab_ids": [
+          "V209",
+          "V210"
+        ],
+        "clue_highlight_phrases": [
+          "북벌을 위해 길러 둔 정예 조총 부대",
+          "북쪽 헤이룽강 일대로 출동하였다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "효종 때 청나라의 요청으로 변급과 신류가 이끄는 조총 부대를 두 차례 파병해 러시아군을 격퇴한 사건은 무엇인가요?",
+        "choices": [
+          "동북 9성 축조예요.",
+          "나선 정벌이에요.",
+          "쓰시마섬 정벌이에요.",
+          "요동 정벌이에요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "당시 러시아를 '나선'이라 불렀고, 북벌용으로 키운 조선 조총 부대가 러시아군을 물리친 사건이 '나선 정벌'이야!",
+        "explanation": "효종 때 북벌을 위해 양성한 조선의 정예 조총 부대는 청의 요청으로 두 차례 출동해 헤이룽강 일대의 러시아군을 격퇴했는데, 이를 나선 정벌이라고 해요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q46",
+      "number": 46,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "조선 전기 과거제(문과·무과·잡과)의 특징",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V193]]에 실린 조선의 과거 시험 규정에 따르면 [[V185]] 같은 핵심 관직에 오르려면 반드시 문과에 합격해야 했다. 고려 시대와 뚜렷이 달라진 시험 과목도 있었다.",
+        "easy_translation": "문과·무과·잡과로 운영된 조선 과거제가 고려의 과거제와 어떻게 달랐는지 알아보자.",
+        "target_vocab_ids": [
+          "V193",
+          "V185"
+        ],
+        "clue_highlight_phrases": [
+          "조선의 과거 시험 규정",
+          "고려 시대와 뚜렷이 달라진 시험 과목도 있었다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "조선 시대의 과거 제도가 고려 시대의 과거 제도와 구별되는 가장 뚜렷한 특징은 무엇인가요?",
+        "choices": [
+          "고려에는 없던 승과를 새로 만들어 불교 승려를 대거 관료로 뽑았어요.",
+          "음서 제도의 혜택을 고려보다 훨씬 넓혀 5품 이상 자제는 시험 없이 정승이 되었어요.",
+          "노비와 백정 등 천민에게도 문과와 잡과 응시 자격을 전면 개방했어요.",
+          "불교 승려를 뽑는 승과를 폐지하고, 무관을 선발하는 무과를 본격적으로 시행했어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "숭유억불의 조선은 고려의 '승과'를 없애고, 고려 말까지 거의 시행되지 않던 '무과'를 본격 시행했단다!",
+        "explanation": "조선은 유교 국가의 성격에 따라 고려의 승과를 폐지하고 무과를 본격 시행해 문과·무과·잡과 체제로 운영했으며, 음서의 대상도 고려(5품 이상)보다 축소(2품 이상)했어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q47",
+      "number": 47,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "고려와 조선의 중앙·지방·과거 제도 종합 비교",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V184]]와 언론 [[V185]]를 갖추고 [[V193]]으로 법제를 완성한 조선은 앞선 고려와 여러 면에서 뚜렷한 차이를 보였다.",
+        "easy_translation": "고려와 조선의 삼사 성격, 지방 행정 구역, 과거 제도를 정확히 대조한 설명을 찾아보자.",
+        "target_vocab_ids": [
+          "V184",
+          "V185",
+          "V193"
+        ],
+        "clue_highlight_phrases": [
+          "앞선 고려와 여러 면에서 뚜렷한 차이를 보였다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "고려와 조선의 중앙·지방·과거 제도를 비교한 설명 중 오류가 전혀 없는 것은 무엇인가요?",
+        "choices": [
+          "고려의 삼사는 언론 기구였고, 조선의 삼사는 화폐와 곡식 출납을 맡는 회계 기구였어요.",
+          "고려는 전국 8도의 모든 군현에 수령을 파견했고, 조선은 5도 양계에 수많은 속현을 두었어요.",
+          "고려는 5도 양계와 속현이 많았고 승과를 둔 반면, 조선은 언론 기구 삼사와 8도·모든 군현 수령 파견, 무과 본격 시행을 이루었어요.",
+          "고려와 조선 모두 모든 고을에 지방관을 보내지 못해 지방 향리의 권한이 조선 시대에 훨씬 더 강해졌어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "고려(회계 삼사·5도 양계·속현·승과) vs 조선(언론 삼사·8도·모든 군현 수령·무과)의 대조가 완벽한 보기를 찾아봐!",
+        "explanation": "고려는 회계 기구 삼사, 5도 양계와 속현, 승과가 특징이었고, 조선은 언론 기구 삼사, 8도와 모든 군현 수령 파견, 승과 폐지 및 무과 본격 시행으로 중앙 집권을 한층 높였어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q48",
+      "number": 48,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "15~16세기 사림 정치와 성리학 심화 흐름 종합",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V194]]와의 충돌로 [[V196]]를 겪고도 향촌 기반을 다져 마침내 [[V199]] 정치를 열기까지 — 15~16세기 사림 세력의 성장 흐름을 정확히 골라 보자.",
+        "easy_translation": "훈구파와 사림파의 대립부터 사화, 서원과 향약, 이황·이이의 성리학 심화, 붕당 형성까지의 흐름을 바르게 파악해 보자.",
+        "target_vocab_ids": [
+          "V194",
+          "V196",
+          "V199"
+        ],
+        "clue_highlight_phrases": [
+          "훈구파와의 충돌로 사화를 겪고도",
+          "붕당 정치를 열기까지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "15~16세기 사림 정치와 성리학 발전 과정에 대한 설명으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "성종 때 등용된 사림이 네 차례 사화를 겪고도 서원·향약으로 세력을 키웠고, 이황·이이의 성리학 심화를 거쳐 선조 때 정권을 잡고 동인·서인으로 나뉘었어요.",
+          "이황과 이이가 계유정난에 참여해 훈구파를 결성하고, 서원과 향약을 모두 철폐했어요.",
+          "선조 때 동인과 서인이 먼저 갈라진 뒤, 그 갈등 때문에 연산군과 중종 시기에 4대 사화가 일어났어요.",
+          "기묘사화에서 사림이 훈구파를 완전히 축출하면서 조선 전기 내내 붕당이 생기지 않았어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "성종 사림 등용 → 4대 사화 → 서원·향약 기반 확대 → 이황·이이 성리학 심화 → 선조 사림 집권·동인/서인 분화 순서야!",
+        "explanation": "성종 때 등용된 사림은 훈구파와 충돌해 4대 사화를 겪었으나 서원·향약을 토대로 성장했고, 16세기 이황·이이의 성리학 심화를 거쳐 선조 때 정권을 장악한 뒤 동인·서인으로 나뉘었어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q49",
+      "number": 49,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "임진왜란이 조선 국내와 동아시아에 끼친 변화 종합",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V200]] 때 [[V204]] 앞바다의 승리로 나라를 지켜 낸 뒤, 조선 국내 제도와 [[V207]]가 오간 동아시아 질서가 크게 바뀌었다.",
+        "easy_translation": "임진왜란이 조선 내부의 정치·군사·신분 구조와 중국·일본의 동아시아 정세에 끼친 변화를 종합해 보자.",
+        "target_vocab_ids": [
+          "V200",
+          "V204",
+          "V207"
+        ],
+        "clue_highlight_phrases": [
+          "한산도 앞바다의 승리로 나라를 지켜 낸 뒤",
+          "조선 국내 제도와 통신사가 오간 동아시아 질서가 크게 바뀌었다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "임진왜란이 조선 국내와 동아시아 정세에 끼친 영향을 모두 바르게 정리한 것은 무엇인가요?",
+        "choices": [
+          "조선에서는 비변사가 폐지되고 의정부가 강화되었으며, 중국에서는 명나라가 만주까지 영토를 넓혔어요.",
+          "일본에서는 도요토미 정권이 천 년간 이어졌고, 조선은 신분제가 더욱 굳어져 공명첩을 금지했어요.",
+          "명나라가 후금을 멸망시켰고, 조선은 일본과의 모든 교류를 끊어 통신사를 한 번도 보내지 않았어요.",
+          "조선에서는 비변사 권한 강화·훈련도감 설치·공명첩에 의한 신분제 동요가 나타났고, 동아시아에서는 일본 에도 막부 성립·통신사 파견과 만주 여진족의 후금 성장이 이루어졌어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "국내(비변사 강화·훈련도감·공명첩 신분제 동요)와 동아시아(에도 막부·통신사·명 쇠퇴와 후금 건국)가 모두 담긴 문장을 찾아봐!",
+        "explanation": "임진왜란으로 조선에서는 비변사 최고 기구화·훈련도감 설치·신분제 동요가 일어났고, 동아시아에서는 명나라가 쇠퇴한 틈에 여진족이 후금을 세웠으며 일본에는 에도 막부가 들어서 통신사가 파견되었어요."
+      }
+    },
+    {
+      "qid": "SH_U07_Q50",
+      "number": 50,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_05_JOSEON_EARLY",
+      "hero_tag": "HERO_SEJONG",
+      "topic_keyword": "조선 건국부터 효종 북벌·나선 정벌까지 연대순·인과 추론",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "[[V188]] 반포부터 [[V208]]의 실리 외교, [[V209]]과 북벌에 이르기까지 — 조선 전기와 양란의 주요 사건을 시간순으로 맞춰 보자.",
+        "easy_translation": "1392년 조선 건국부터 17세기 중엽 효종의 북벌과 나선 정벌까지의 핵심 사건을 시간 순서대로 바르게 나열해 보자.",
+        "target_vocab_ids": [
+          "V188",
+          "V208",
+          "V209"
+        ],
+        "clue_highlight_phrases": [
+          "훈민정음 반포부터 광해군의 실리 외교, 병자호란과 북벌에 이르기까지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "조선 전기부터 17세기 중엽까지의 주요 사건을 일어난 시간 순서대로 가장 바르게 나열한 것은 무엇인가요?",
+        "choices": [
+          "조선 건국 → 『경국대전』 완성 → 훈민정음 반포 → 병자호란 → 임진왜란 → 기묘사화",
+          "조선 건국(1392) → 훈민정음 반포(1446) → 『경국대전』 완성(1485) → 기묘사화(1519) → 임진왜란(1592) → 광해군 중립 외교 → 병자호란(1636) → 효종 북벌·나선 정벌",
+          "조선 건국 → 기묘사화 → 훈민정음 반포 → 『경국대전』 완성 → 광해군 중립 외교 → 임진왜란 → 병자호란",
+          "훈민정음 반포 → 조선 건국 → 임진왜란 → 『경국대전』 완성 → 병자호란 → 광해군 중립 외교"
+        ],
+        "answer_index": 1,
+        "danbi_hint": "1392 건국 → 1446 훈민정음 → 1485 경국대전 → 1519 기묘사화 → 1592 임진왜란 → 광해군 중립 외교 → 1636 병자호란 → 효종 북벌·나선 정벌 순서야!",
+        "explanation": "조선은 1392년 건국 후 1446년 훈민정음 반포, 1485년 『경국대전』 완성, 1519년 기묘사화, 1592년 임진왜란, 광해군 중립 외교, 1636년 병자호란, 효종의 북벌·나선 정벌 순으로 이어졌어요."
+      }
+    }
+  ]
+}
