@@ -8,6 +8,7 @@
 [3] START 밑 고지는 원래 문구(「단비의 역사 훈련장」) 그대로
 [4] 정사 버튼 「스토리 모드 / 아케이드 액션」 두 줄(한능검 글자 · 「정사 (표준·도전)」 칩 제거) · 두 버튼 모두 이름과 설명 사이 3px
 [5] 타이틀 그림 아래 부제(찢어진 시간의 틈 …) 뺌
+[6] 시공 서고 | 무쌍 모드 줄 숨김(DOM 은 남김 — QA / check40 이 library-btn 을 기다림) → 수장고 버튼(../shinsi-study/?from=vault&t=…#vault) · 타이틀은 늘 정사 모드
 """
 
 OLD_LABEL = ('React.createElement("div", null, "단비의 역사 훈련장"), '
@@ -35,11 +36,27 @@ NEW_TAG = ' /* [R41 P5] P5-R 타이틀 부제 뺌 */'
 OLD_GO ='setTimeout(() => { window.location.href = R41P_STUDY_URL; }, 120);'
 NEW_GO = 'setTimeout(() => { window.location.href = R41P_STUDY_URL + "?from=game&t=" + Date.now(); }, 120);'
 
+# [6] 시공 서고 | 무쌍 모드 줄을 화면에서 뺀다(오너). QA 하니스 · check40 이 library-btn 을 기다리므로 DOM 에는 남기고 숨긴다.
+OLD_ROW = '"data-r41p": "menu-row" }, '
+NEW_ROW = '"data-r41p": "menu-row", style: { display: "none" }, "aria-hidden": "true" }, '
+# 그 자리에 수장고 — 본편 성물 + 훈련장 유물을 함께 보는 훈련장 #vault(가로 그대로 · 뒤로 = 본편)
+OLD_MENU_C = '        /* [R41 P5] P5-P 타이틀 메뉴 2×2'
+NEW_MENU_C = ('        /* [R41 P5] P5-R 수장고 */ React.createElement("button", { onClick: () => { sfx("ui"); setTimeout(() => { window.location.href = R41P_STUDY_URL + "?from=vault&t=" + Date.now() + "#vault"; }, 120); }, '
+              '"data-testid": "vault-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, '
+              '"수장고", React.createElement("span", { className: "text-[9px] font-bold opacity-70", style: { marginLeft: "8px" } }, "본편 성물 · 훈련장 유물")),\n'
+              '        /* [R41 P5] P5-P 타이틀 메뉴 2×2')
+# 무쌍 버튼이 없으니 타이틀은 늘 정사(예전에 무쌍을 고른 저장값이 남아 있어도)
+OLD_MODE = 'const [r39ModeUi, setR39ModeUi] = useState(R39_MODE);'
+NEW_MODE = 'const [r39ModeUi, setR39ModeUi] = useState(() => r39SetMode("jeongsa")); /* [R41 P5] P5-R 무쌍 버튼 뺌 → 늘 정사 */'
+
 
 def apply_r(B):
     B.rep(OLD_LABEL, NEW_LABEL)
     B.rep(OLD_GO, NEW_GO)
     B.rep(OLD_STORY, NEW_STORY)
     B.rep(OLD_TAG, NEW_TAG)
-    B.rep("""          r41nPlay: (n, o) => {""", """          r41p5r: () => { var b = document.querySelector('[data-testid="study-btn"]'); return { btn: !!b, text: b ? b.textContent : "", url: R41P_STUDY_URL }; }, // [R41 P5] P5-R 검증
+    B.rep(OLD_ROW, NEW_ROW)
+    B.rep(OLD_MENU_C, NEW_MENU_C)
+    B.rep(OLD_MODE, NEW_MODE)
+    B.rep("""          r41nPlay: (n, o) => {""", """          r41p5r: () => { var b = document.querySelector('[data-testid="study-btn"]'); var v = document.querySelector('[data-testid="vault-btn"]'); return { btn: !!b, text: b ? b.textContent : "", vault: !!v, url: R41P_STUDY_URL }; }, // [R41 P5] P5-R 검증
           r41nPlay: (n, o) => {""")

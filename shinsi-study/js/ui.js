@@ -7,6 +7,7 @@
   var h = SS.h;
   var root, toastBox;
   var GAME_URL = '../shinsi-R41/';
+  var FROM_VAULT = /[?&]from=vault(&|$)/.test(location.search);   // 본편 타이틀 「수장고」로 들어옴 → 뒤로 = 본편
   var DANBI_IMG = '../shinsi-R41/assets/ui/portrait_danbi_idle.webp';
   var ROUND = 10;
   var NUMS = '①②③④';
@@ -30,7 +31,7 @@
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function topbar(title, back, aside) {
     return h('header.topbar',
-      back ? h('button.back', { onclick: function () { go(back); }, 'aria-label': '뒤로' }, '‹') : h('span'),
+      back ? h('button.back', { onclick: function () { if (back === '@game') location.href = GAME_URL; else go(back); }, 'aria-label': back === '@game' ? '본편으로' : '뒤로' }, '‹') : h('span'),
       h('h1', title), aside != null ? h('span.aside', aside) : h('span'));
   }
   function unitNo(u) { return two(u.meta.unit_number); }
@@ -403,7 +404,7 @@
   function viewVault() {
     var s = screen('vault');
     var sum = SS.vault.summary();
-    s.appendChild(topbar('수장고', 'home', sum.have + ' / ' + sum.total));
+    s.appendChild(topbar('수장고', FROM_VAULT ? '@game' : 'home', sum.have + ' / ' + sum.total));
     s.appendChild(h('p.pz-desc', '한 판에 ' + SS.vault.NEED + '문제 이상 맞히면 그 단원의 유물이 들어와요. 본편에서 모은 성물도 함께 보관돼요.'));
     s.appendChild(h('div.vault-legend',
       h('span', h('i', { style: { background: '#E8DFC9' } }), '훈련장'),
@@ -507,6 +508,7 @@
   /* ── 라우터 ── */
   function route() {
     var p = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
+    document.body.classList.toggle('land-free', p[0] === 'vault');   // 수장고는 가로로 봐도 된다
     switch (p[0]) {
       case 'unit': return viewUnit(p[1]);
       case 'round': return viewRound(p[1], p[2]);
