@@ -308,7 +308,7 @@
     var v = SS.data.vocabById[R.panel.slice(2)];
     if (!v) return null;
     return h('div.panel',
-      h('p', h('span.w', v.word), v.hanja && v.hanja !== '-' ? h('span.hj', v.hanja) : null),
+      h('p', h('span.mk' + (R.justAnswered ? '.still' : ''), h('span.w', v.word), v.hanja && v.hanja !== '-' ? h('span.hj', v.hanja) : null)),
       h('p', v.easy_meaning),
       v.hanja_breakdown && v.hanja_breakdown.length ? h('p.hjb', v.hanja_breakdown.map(function (c) { return c.char + ' ' + c.hun_eum; }).join(' · ')) : null);
   }

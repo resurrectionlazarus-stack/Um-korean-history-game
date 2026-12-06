@@ -95,6 +95,10 @@ mark.clue { background: var(--clue); color: inherit; padding: 1px 0; }
 .panel::before { content: ''; position: absolute; top: -7px; left: calc(var(--tail, 24px) - 6px); width: 12px; height: 12px; background: #FFFDF8; border-left: 1px solid var(--line2); border-top: 1px solid var(--line2); transform: rotate(45deg); }
 .panel .w { font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: 0; }
 .panel .hj { color: var(--sub); margin-left: 6px; font-family: var(--serif); }
+.panel .mk { padding: 0 5px; margin-left: -5px; background-image: linear-gradient(100deg, rgba(189, 226, 144, 0) 0, #BDE290 3%, #C8E7A2 50%, rgba(200, 231, 162, .85) 95%, rgba(189, 226, 144, 0) 100%);
+  background-repeat: no-repeat; background-size: 100% 62%; background-position: 0 92%; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: swipe .45s ease-out both; }
+.panel .mk.still { animation: none; }
+@keyframes swipe { from { background-size: 0% 62%; } to { background-size: 100% 62%; } }
 .panel .hjb { color: var(--sub); font-size: 13px; margin: 2px 0 0; }
 .panel p { margin: 0; }
 
@@ -236,4 +240,4 @@ mark.clue { background: var(--clue); color: inherit; padding: 1px 0; }
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rotate { display: flex; } }
 body.land-ok .rotate { display: none; }
 
-@media (prefers-reduced-motion: reduce) { .stamp-in, .shake, .rotate .phone { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .stamp-in, .shake, .rotate .phone, .panel .mk { animation: none; } }
