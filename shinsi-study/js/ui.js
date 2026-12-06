@@ -14,10 +14,17 @@
   var BAND = ['#8A6A2F', '#8A6A2F', '#5E7A55', '#5E7A55', '#4D6A86', '#4D6A86', '#6B4E7A', '#6B4E7A', '#7C4A5A', '#7C4A5A', '#7C4A5A'];
 
   function go(hash) { if (location.hash === '#' + hash) route(); else location.hash = hash; }
+  /* 전장으로: 먹색으로 덮고 넘어간다(흰 화면 깜빡임 대신 장면 전환) */
+  function leave(url) {
+    var c = h('div.leave-cover');
+    document.body.appendChild(c);
+    requestAnimationFrame(function () { c.classList.add('on'); });
+    setTimeout(function () { location.href = url; }, 230);
+  }
   function screen(cls, keep) {
     var y = window.scrollY;
     SS.clear(root);
-    var s = h('main.screen.' + cls);
+    var s = h('main.screen.' + cls + (keep ? '' : '.enter'));
     root.appendChild(s);
     window.scrollTo(0, keep ? y : 0);
     return s;
@@ -31,7 +38,7 @@
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function topbar(title, back, aside) {
     return h('header.topbar',
-      back ? h('button.back', { onclick: function () { if (back === '@game') location.href = GAME_URL; else go(back); }, 'aria-label': back === '@game' ? '전장으로' : '뒤로' }, '‹') : h('span'),
+      back ? h('button.back', { onclick: function () { if (back === '@game') leave(GAME_URL); else go(back); }, 'aria-label': back === '@game' ? '전장으로' : '뒤로' }, '‹') : h('span'),
       h('h1', title), aside != null ? h('span.aside', aside) : h('span'));
   }
   function unitNo(u) { return two(u.meta.unit_number); }
@@ -94,32 +101,43 @@
     s.appendChild(h('hr.rule'));
     s.appendChild(h('p.label', '단원'));
     var list = h('section.units');
+    var vm = SS.vault.mine(), vg = SS.vault.gameOwned();
     SS.data.units.forEach(function (u) {
       var sm = SS.engine.unitSummary(u.id);
       var done = sm.solved === sm.total;
+      var pct = Math.round(sm.solved * 100 / sm.total);
+      var rel = SS.vault.unitRelics(u.meta.unit_number), gems = h('span.gems');
+      rel.forEach(function (r) { gems.appendChild(h('i' + (SS.vault.status(r, vm, vg).owned ? '.on' : ''))); });
       list.appendChild(h('button.urow', { 'data-unit': u.id, onclick: function () { go('unit/' + u.id); } },
         h('span.band', { style: { background: band(u) } }),
         h('span.num', unitNo(u)),
-        h('span.nm', u.meta.title),
+        h('span.nmw', h('span.nm', u.meta.title),
+          h('span.meter', h('span.bar', h('i', { style: { width: pct + '%', background: band(u) } })), rel.length ? gems : null)),
         done ? h('span.pc', h('span.seal', { style: { width: '22px', height: '22px', fontSize: '12px' } }, '畢'))
-          : h('span.pc', Math.round(sm.solved * 100 / sm.total) + '%')));
+          : h('span.pc', pct + '%')));
     });
     s.appendChild(list);
     s.appendChild(h('div.foot-links',
-      h('a', { href: GAME_URL, 'data-testid': 'to-game' }, '‹ 전장으로'),
+      h('a', { href: GAME_URL, 'data-testid': 'to-game', onclick: function (e) { e.preventDefault(); leave(GAME_URL); } }, '‹ 전장으로'),
       h('button', { onclick: function () { go('settings'); } }, '설정')));
     if (!SS.store.persistent) s.appendChild(h('p.warn', '이 브라우저에서는 기록이 저장되지 않아요(사생활 보호 모드).'));
     s.appendChild(h('p.disclaimer', SS.data.disclaimer));
   }
 
   /* ── 단원 ── */
-  function relicCell(r, m, g) {
+  function relicCell(r, m, g, eq) {
     var stt = SS.vault.status(r, m, g);
     var glyph = /^\d/.test(r.name) ? r.name.split(' ')[0] : r.name.charAt(0);
-    var box = h('div.rbox' + (stt.owned ? '' : '.lock'),
-      h('span.glyph', { style: /^\d/.test(r.name) ? { fontSize: '15px' } : null }, stt.owned ? glyph : '?'),
-      stt.owned ? h('span.src' + (stt.game ? '.game' : ''), stt.game ? '전장' : '훈련장') : null);
-    return h('div.vcell' + (stt.owned ? '' : '.lock'), { 'data-relic': r.id }, box,
+    var on = !!(eq && stt.game && eq.indexOf(r.game) >= 0);
+    var art = null;
+    if (stt.game) { art = h('img', { src: SS.vault.gameArt(r.game), alt: '' }); }
+    var gl = h('span.glyph', { style: /^\d/.test(r.name) ? { fontSize: '15px' } : null }, stt.owned ? glyph : '?');
+    if (art) art.onerror = function () { art.replaceWith(gl); };
+    var box = h('div.rbox' + (stt.owned ? '' : '.lock') + (on ? '.eq' : ''),
+      art || gl,
+      stt.owned ? h('span.src' + (stt.game ? '.game' : ''), on ? '장착' : stt.game ? '전장' : '훈련장') : null);
+    return h((stt.owned && eq ? 'button.vcell.tap' : 'div.vcell') + (stt.owned ? '' : '.lock'),
+      { 'data-relic': r.id, onclick: stt.owned && eq ? function () { relicSheet(r, stt); } : null }, box,
       h('span.tag', r.name),
       stt.owned ? null : h('span.how', r.src === 'game' ? '전장에서' : SS.vault.NEED + '문제 이상'));
   }
@@ -401,24 +419,64 @@
   }
 
   /* ── 수장고 ── */
-  function viewVault() {
-    var s = screen('vault');
+  function viewVault(keep) {
+    var s = screen('vault', keep);
     var sum = SS.vault.summary();
     s.appendChild(topbar('수장고', FROM_VAULT ? '@game' : 'home', sum.have + ' / ' + sum.total));
     s.appendChild(h('p.pz-desc', '한 판에 ' + SS.vault.NEED + '문제 이상 맞히면 그 단원의 유물이 들어와요. 전장에서 얻은 성물도 함께 보관돼요.'));
     s.appendChild(h('div.vault-legend',
       h('span', h('i', { style: { background: '#E8DFC9' } }), '훈련장'),
       h('span', h('i', { style: { background: 'var(--seal-bg)' } }), '전장')));
-    var m = SS.vault.mine(), g = SS.vault.gameOwned();
+    var m = SS.vault.mine(), g = SS.vault.gameOwned(), eq = SS.vault.equipped();
+    s.appendChild(equipBar(g, eq));
     SS.data.units.forEach(function (u) {
       var rel = SS.vault.unitRelics(u.meta.unit_number);
       if (!rel.length) return;
       var have = rel.filter(function (r) { return SS.vault.status(r, m, g).owned; }).length;
       var vg = h('div.vgrid');
-      rel.forEach(function (r) { vg.appendChild(relicCell(r, m, g)); });
+      rel.forEach(function (r) { vg.appendChild(relicCell(r, m, g, eq)); });
       s.appendChild(h('section.vroom', { 'data-unit': u.id },
         h('div.vroom-head', h('span.num', unitNo(u)), h('span.nm', u.meta.title), h('span.cnt', have + ' / ' + rel.length)), vg));
     });
+  }
+
+  /* 전장 장착 칸 — 끼운 성물은 시대와 상관없이 전장의 모든 스테이지에서 효과를 낸다 */
+  function equipBar(g, eq) {
+    var n = SS.vault.slots(), haveGame = Object.keys(g).length;
+    var row = h('div.eq-slots', { style: { gridTemplateColumns: 'repeat(' + n + ', minmax(0, 1fr))' } });
+    for (var i = 0; i < n; i++) {
+      var gid = eq[i], r = gid ? SS.vault.RELICS.filter(function (x) { return x.game === gid; })[0] : null;
+      row.appendChild(r ? h('button.eq-slot.on', { 'data-eq': gid, onclick: (function (rr) { return function () { relicSheet(rr, SS.vault.status(rr)); }; })(r) },
+          h('img', { src: SS.vault.gameArt(gid), alt: '' }), h('span', r.name))
+        : h('div.eq-slot', h('span.empty', '빈 칸')));
+    }
+    return h('section.eq-bar', { 'data-testid': 'equip-bar' },
+      h('div.eq-head', h('b', '전장에 끼운 성물'), h('span', eq.length + ' / ' + n + '칸')),
+      row,
+      h('p.eq-hint', haveGame ? '전장 성물을 누르면 효과를 보고 끼우거나 뺄 수 있어요. 끼운 성물은 전장 타이틀 「캠페인」으로 출격할 때만 효과를 내요(스토리 모드는 성물 없이). 성물 4개 → 2칸 · 8개 → 3칸'
+        : '전장(스토리 모드)에서 스테이지를 깨면 성물이 들어와요. 여기서 끼우고 「캠페인」으로 출격하면 효과를 내요.'));
+  }
+  function relicSheet(r, stt) {
+    var gid = stt.game ? r.game : null;
+    var eq = SS.vault.equipped(), on = gid && eq.indexOf(gid) >= 0, full = gid && !on && eq.length >= SS.vault.slots();
+    var bg = h('div.sheet-bg', { onclick: function (e) { if (e.target === bg) close(); } });
+    function close() { bg.classList.add('out'); setTimeout(function () { bg.remove(); }, 180); }
+    var art = gid ? h('img.sheet-art', { src: SS.vault.gameArt(gid), alt: '' }) : h('div.sheet-art.glyph', r.name.charAt(0));
+    var body = h('div.sheet', { role: 'dialog', 'aria-label': r.name },
+      art,
+      h('h2.sheet-name', r.name),
+      h('p.sheet-src', gid ? '전장 성물' + (stt.study ? ' · 훈련장에서도 받음' : '') : '훈련장 유물'),
+      gid ? h('div.sheet-eff', h('b', '전장 효과 · 캠페인에서만'), h('span', SS.vault.GAME_EFF[gid] || '')) : h('p.sheet-note', '한 판에 ' + SS.vault.NEED + '문제 이상 맞혀서 받은 유물이에요.'),
+      gid ? h('button.btn' + (on ? '.line' : ''), { 'data-testid': 'equip-toggle', disabled: !!full, onclick: function () {
+        var res = SS.vault.toggleEquip(gid);
+        if (!res.ok) { toast(res.why === 'full' ? '칸이 가득 찼어요. 하나를 먼저 빼 주세요' : '바꾸지 못했어요'); return; }
+        close();
+        toast(res.on ? r.name + ' — 전장에 끼웠어요' : r.name + ' — 뺐어요', res.on ? 'gold' : null);
+        viewVault(true);
+      } }, on ? '빼기' : full ? '칸이 가득 찼어요' : '끼우기') : null,
+      h('button.sheet-close', { onclick: close }, '닫기'));
+    bg.appendChild(body);
+    document.body.appendChild(bg);
   }
 
   /* ── 낱말 카드 ── */

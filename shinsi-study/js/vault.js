@@ -1,6 +1,7 @@
 /* 단비의 역사 훈련장 — 수장고 (유물 수집)
  * 훈련장: 한 판 10문제 중 8개 이상 맞히면 그 단원의 유물 한 점.
- * 본편: localStorage['shinsi.save.v1'].unlockedRelics 를 읽기만 한다(본편 저장은 절대 고치지 않음).
+ * 전장: localStorage['shinsi.save.v1'].unlockedRelics 를 읽고, 장착(equippedRelics)만 고친다(전장 r40Slots 와 같은 칸 규칙 ·
+ *       전장은 불러올 때 다시 걸러 쓰므로 어긋나도 안전). 그 밖의 전장 저장값은 건드리지 않는다.
  * src: 'study' 훈련장에서만 · 'game' 본편에서만 · 'both' 어느 쪽에서 얻어도 같은 칸. game = 본편 성물 id. */
 (function (SS) {
   'use strict';
@@ -100,5 +101,40 @@
     return next;
   }
 
-  SS.vault = { RELICS: RELICS, byId: byId, NEED: NEED, mine: mine, gameOwned: gameOwned, status: status, unitRelics: unitRelics, summary: summary, award: award, KEY: KEY };
+  /* ── 전장 성물 장착 ── 전장 R40_RELICS 의 효과 글(전장 쪽을 고치면 여기도) */
+  var GAME_EFF = {
+    axe: '어퍼 · 강타의 가드 브레이크 피해 +35%', pottery: '적 15명 처치마다 체력 8% 회복', bell: '저스트 패링 때 주변에 번개 충격파',
+    bipa: '공중 공격 2 · 3타마다 관통 검기 발사', chilji: '15 HIT 이상이면 공격력 +15% · 치명타 +12%', hwarang: '돌진 쿨타임 −25% · 돌진 잔상이 한 번 더 때림',
+    balhae: '투사체 패링 반사 피해 ×2 · 각성 게이지 +15%', tripitaka: '구역마다 한 번 피격 무효 · 보스 반격 피해 40% 줄임', hwatong: '돌진 길에 늦게 터지는 화약 지뢰 2개',
+    hwacha: '4타 마무리 · 어퍼 때 유도 불화살 3발', jangtae: '저스트 패링 판정 넓힘 · 정면 투사체 피해 80% 줄임', taegukgi: '체력 35% 이하면 공격력 +35% · 각성 충전 ×1.5',
+    uibomb: '5타 마무리 때 의열 폭탄이 한 번 더 터짐'
+  };
+  function gameSave() { var sv = read(GAME_KEY, null); return sv && typeof sv === 'object' && !Array.isArray(sv) ? sv : null; }
+  function slots(sv) {
+    sv = sv || gameSave();
+    if (!sv) return 1;
+    var n = sv.cracks ? (sv.cracks.sealedCount | 0) : 0, c = Array.isArray(sv.unlockedRelics) ? sv.unlockedRelics.length : 0;
+    return Math.max(n >= 8 ? 3 : n >= 3 ? 2 : 1, c >= 8 ? 3 : c >= 4 ? 2 : 1);
+  }
+  function equipped(sv) {
+    sv = sv || gameSave();
+    var own = sv && Array.isArray(sv.unlockedRelics) ? sv.unlockedRelics : [];
+    return (sv && Array.isArray(sv.equippedRelics) ? sv.equippedRelics : []).filter(function (id) { return own.indexOf(id) >= 0; }).slice(0, slots(sv));
+  }
+  /* 끼우기 / 빼기: { ok, on, eq } · 칸이 차면 { ok: false, why: 'full' } */
+  function toggleEquip(gid) {
+    var sv = gameSave();
+    if (!sv || !Array.isArray(sv.unlockedRelics) || sv.unlockedRelics.indexOf(gid) < 0) return { ok: false, why: 'none' };
+    var eq = equipped(sv), i = eq.indexOf(gid);
+    if (i >= 0) eq.splice(i, 1);
+    else if (eq.length >= slots(sv)) return { ok: false, why: 'full' };
+    else eq.push(gid);
+    sv.equippedRelics = eq;
+    try { window.localStorage.setItem(GAME_KEY, JSON.stringify(sv)); } catch (e) { return { ok: false, why: 'save' }; }
+    SS.emit('relic:equip', { id: gid, on: i < 0 });
+    return { ok: true, on: i < 0, eq: eq };
+  }
+  function gameArt(gid) { return '../shinsi-R41/assets/relic/r41_holy_' + gid + '.webp'; }
+
+  SS.vault = { GAME_EFF: GAME_EFF, slots: slots, equipped: equipped, toggleEquip: toggleEquip, gameArt: gameArt, RELICS: RELICS, byId: byId, NEED: NEED, mine: mine, gameOwned: gameOwned, status: status, unitRelics: unitRelics, summary: summary, award: award, KEY: KEY };
 })(window.ShinsiStudy = window.ShinsiStudy || {});

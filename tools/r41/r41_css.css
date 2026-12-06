@@ -89,7 +89,7 @@
   [data-r41ui] .fixed.inset-0.z-50 .text-3xl.tracking-\[0\.35em\],[data-r41ui] .fixed.inset-0.z-50 .text-4xl.tracking-widest{font-family:var(--r41serif)}
 
   /* ── 타이틀 메뉴 · 시공 서고 */
-  [data-r41ui] [data-testid="library-btn"],[data-r41ui] [data-testid="vault-btn"],[data-r41ui] [data-testid="study-btn"],[data-r41ui] [data-testid="resume-btn"],[data-r41ui] [data-testid="mode-select"] button{border-radius:0;clip-path:var(--r41cut8);border-color:var(--gl);background:#120e14;color:var(--pp)}
+  [data-r41ui] [data-testid="library-btn"],[data-r41ui] [data-testid="vault-btn"],[data-r41ui] [data-testid="campaign-btn"],[data-r41ui] [data-testid="study-btn"],[data-r41ui] [data-testid="resume-btn"],[data-r41ui] [data-testid="mode-select"] button{border-radius:0;clip-path:var(--r41cut8);border-color:var(--gl);background:#120e14;color:var(--pp)}
   [data-r41ui] [data-testid="mode-select"] button[aria-pressed="true"]{background:var(--bl0);border-color:var(--gh);color:#fff}
   [data-r41ui] [data-testid="resume-btn"]{border-color:var(--gd);color:var(--gh)}
   [data-r41ui] button.tracking-\[0\.3em\],[data-r41ui] [data-testid="title-screen"] button.rh-blink{border-radius:0;clip-path:var(--r41cut12);background-image:none;background-color:var(--gd);color:#160d04;box-shadow:none}
@@ -337,3 +337,39 @@
   [data-r41mob="1"] [data-r41k-ctl] button[aria-label="일시정지"]{width:auto!important;padding:0 9px!important;display:inline-flex!important}
   [data-r41j-pause] [data-r41q-top]{position:sticky;top:-12px;z-index:2;background:#0b090d;padding:6px 0}
   [data-r41mob="1"] [data-testid="title-screen"] .mt-3.tabular-nums{visibility:hidden}
+  /* [R41 P5] P5-S 성물 발동 카드 · HUD 칩 튐 · 출격 배너 · 훈련장 전환 덮개 */
+  #r41s-fx{position:fixed;left:calc(env(safe-area-inset-left) + 10px);top:max(calc(env(safe-area-inset-top) + 130px),32vh);z-index:60;display:grid;gap:6px;pointer-events:none}
+  .r41s-card{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:10px;background:rgba(12,10,8,.9);border:1px solid var(--c);box-shadow:0 2px 14px -4px var(--c);color:#fff;animation:r41sIn .3s cubic-bezier(.2,1.4,.4,1) both;transition:opacity .4s,transform .4s}
+  .r41s-card.out{opacity:0;transform:translateX(-14px)}
+  .r41s-ic{width:34px;height:34px;object-fit:contain;flex:none;font-size:22px;line-height:34px;text-align:center;filter:drop-shadow(0 1px 5px var(--c,#fbbf24))}
+  .r41s-card b{display:block;font:900 13px/1.2 system-ui,sans-serif;color:var(--c)}
+  .r41s-card span{display:block;font:700 11px/1.3 system-ui,sans-serif;color:#f1f5f9;margin-top:2px}
+  @keyframes r41sIn{from{opacity:0;transform:translateX(-26px) scale(.9)}to{opacity:1;transform:none}}
+  [data-relic-chip]{display:inline-block}
+  .r41s-pop{animation:r41sPop .6s ease-out}
+  @keyframes r41sPop{0%{transform:scale(1)}30%{transform:scale(1.9);filter:drop-shadow(0 1px 5px #fde68a) brightness(1.4)}100%{transform:scale(1)}}
+  #r41s-banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 19%);transform:translateX(-50%);z-index:60;pointer-events:none;min-width:250px;max-width:min(92vw,440px);padding:10px 14px 8px;border-radius:12px;background:rgba(12,10,8,.9);border:1px solid rgba(251,191,36,.6);box-shadow:0 3px 22px -8px rgba(251,191,36,.7);color:#fff;animation:r41sDrop .35s ease-out both;transition:opacity .5s}
+  #r41s-banner.out{opacity:0}
+  .r41s-bh{font:900 11px/1 system-ui,sans-serif;color:#fbbf24;letter-spacing:.14em;margin-bottom:7px;text-align:center}
+  .r41s-row{display:flex;align-items:center;gap:9px;padding:3px 0}
+  .r41s-row .r41s-ic{width:30px;height:30px;line-height:30px}
+  .r41s-row b{display:block;font:900 12.5px/1.25 system-ui,sans-serif;color:#fde68a}
+  .r41s-row span{display:block;font:700 11px/1.35 system-ui,sans-serif;color:#cbd5e1}
+  .r41s-none{font:700 12px/1.4 system-ui,sans-serif;color:#e2e8f0;text-align:center}
+  @keyframes r41sDrop{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+  #r41s-cover{position:fixed;inset:0;z-index:9999;background:#F7F3EA;opacity:0;transition:opacity .24s ease-in;pointer-events:all}
+  #r41s-cover.on{opacity:1}
+  @media (prefers-reduced-motion:reduce){.r41s-card,#r41s-banner,.r41s-pop{animation:none}}
+  /* [R41 P5] P5-S 캠페인 — 단비 옆 끼운 성물 아이콘 · 캠페인 창(탭 · 기록 칸 숨김) */
+  .r41s-deck{display:flex;gap:3px;margin-top:3px;pointer-events:none}
+  .r41s-mini{flex:none;width:20px;height:20px;display:grid;place-items:center;background:rgba(14,9,5,.85);border:1px solid #b45309;opacity:.92}
+  .r41s-mini img{width:17px;height:17px;object-fit:contain}
+  [data-r41s-camp="1"] [data-testid="lib-tabs"],[data-r41s-camp="1"] .mt-3.pt-2.border-t{display:none!important}
+  .r41s-camphead{margin:2px 0 8px}
+  .r41s-camptx{font:700 11px/1.45 system-ui,sans-serif;color:#cbd5e1;margin-bottom:6px}
+  .r41s-camprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border:1px solid rgba(251,191,36,.45);background:rgba(20,14,8,.7)}
+  .r41s-camprow b{font:900 11px/1 system-ui,sans-serif;color:#fbbf24;margin-right:2px}
+  .r41s-campitem{display:inline-flex;align-items:center;gap:4px;font:800 11px/1.2 system-ui,sans-serif;color:#fde68a}
+  .r41s-campitem img{width:22px;height:22px;object-fit:contain}
+  .r41s-campnone{font:700 11px/1 system-ui,sans-serif;color:#94a3b8}
+  .r41s-campgo{margin-left:auto;padding:4px 8px;border:1px solid #fbbf24;color:#fde68a;font:900 10.5px/1 system-ui,sans-serif;background:#1c1208}

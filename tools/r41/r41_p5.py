@@ -639,3 +639,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_r(B)
+    # P5-S(성물 발동 이펙트 · 출격 배너 · 성물 수로 장착 칸 · 훈련장 전환 덮개) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5s.py
+    spec = importlib.util.spec_from_file_location("r41_p5s", os.path.join(HERE, "r41_p5s.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_s(B)

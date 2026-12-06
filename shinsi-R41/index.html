@@ -285,7 +285,7 @@
   [data-r41ui] .fixed.inset-0.z-50 .text-3xl.tracking-\[0\.35em\],[data-r41ui] .fixed.inset-0.z-50 .text-4xl.tracking-widest{font-family:var(--r41serif)}
 
   /* ── 타이틀 메뉴 · 시공 서고 */
-  [data-r41ui] [data-testid="library-btn"],[data-r41ui] [data-testid="vault-btn"],[data-r41ui] [data-testid="study-btn"],[data-r41ui] [data-testid="resume-btn"],[data-r41ui] [data-testid="mode-select"] button{border-radius:0;clip-path:var(--r41cut8);border-color:var(--gl);background:#120e14;color:var(--pp)}
+  [data-r41ui] [data-testid="library-btn"],[data-r41ui] [data-testid="vault-btn"],[data-r41ui] [data-testid="campaign-btn"],[data-r41ui] [data-testid="study-btn"],[data-r41ui] [data-testid="resume-btn"],[data-r41ui] [data-testid="mode-select"] button{border-radius:0;clip-path:var(--r41cut8);border-color:var(--gl);background:#120e14;color:var(--pp)}
   [data-r41ui] [data-testid="mode-select"] button[aria-pressed="true"]{background:var(--bl0);border-color:var(--gh);color:#fff}
   [data-r41ui] [data-testid="resume-btn"]{border-color:var(--gd);color:var(--gh)}
   [data-r41ui] button.tracking-\[0\.3em\],[data-r41ui] [data-testid="title-screen"] button.rh-blink{border-radius:0;clip-path:var(--r41cut12);background-image:none;background-color:var(--gd);color:#160d04;box-shadow:none}
@@ -533,6 +533,42 @@
   [data-r41mob="1"] [data-r41k-ctl] button[aria-label="일시정지"]{width:auto!important;padding:0 9px!important;display:inline-flex!important}
   [data-r41j-pause] [data-r41q-top]{position:sticky;top:-12px;z-index:2;background:#0b090d;padding:6px 0}
   [data-r41mob="1"] [data-testid="title-screen"] .mt-3.tabular-nums{visibility:hidden}
+  /* [R41 P5] P5-S 성물 발동 카드 · HUD 칩 튐 · 출격 배너 · 훈련장 전환 덮개 */
+  #r41s-fx{position:fixed;left:calc(env(safe-area-inset-left) + 10px);top:max(calc(env(safe-area-inset-top) + 130px),32vh);z-index:60;display:grid;gap:6px;pointer-events:none}
+  .r41s-card{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:10px;background:rgba(12,10,8,.9);border:1px solid var(--c);box-shadow:0 2px 14px -4px var(--c);color:#fff;animation:r41sIn .3s cubic-bezier(.2,1.4,.4,1) both;transition:opacity .4s,transform .4s}
+  .r41s-card.out{opacity:0;transform:translateX(-14px)}
+  .r41s-ic{width:34px;height:34px;object-fit:contain;flex:none;font-size:22px;line-height:34px;text-align:center;filter:drop-shadow(0 1px 5px var(--c,#fbbf24))}
+  .r41s-card b{display:block;font:900 13px/1.2 system-ui,sans-serif;color:var(--c)}
+  .r41s-card span{display:block;font:700 11px/1.3 system-ui,sans-serif;color:#f1f5f9;margin-top:2px}
+  @keyframes r41sIn{from{opacity:0;transform:translateX(-26px) scale(.9)}to{opacity:1;transform:none}}
+  [data-relic-chip]{display:inline-block}
+  .r41s-pop{animation:r41sPop .6s ease-out}
+  @keyframes r41sPop{0%{transform:scale(1)}30%{transform:scale(1.9);filter:drop-shadow(0 1px 5px #fde68a) brightness(1.4)}100%{transform:scale(1)}}
+  #r41s-banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 19%);transform:translateX(-50%);z-index:60;pointer-events:none;min-width:250px;max-width:min(92vw,440px);padding:10px 14px 8px;border-radius:12px;background:rgba(12,10,8,.9);border:1px solid rgba(251,191,36,.6);box-shadow:0 3px 22px -8px rgba(251,191,36,.7);color:#fff;animation:r41sDrop .35s ease-out both;transition:opacity .5s}
+  #r41s-banner.out{opacity:0}
+  .r41s-bh{font:900 11px/1 system-ui,sans-serif;color:#fbbf24;letter-spacing:.14em;margin-bottom:7px;text-align:center}
+  .r41s-row{display:flex;align-items:center;gap:9px;padding:3px 0}
+  .r41s-row .r41s-ic{width:30px;height:30px;line-height:30px}
+  .r41s-row b{display:block;font:900 12.5px/1.25 system-ui,sans-serif;color:#fde68a}
+  .r41s-row span{display:block;font:700 11px/1.35 system-ui,sans-serif;color:#cbd5e1}
+  .r41s-none{font:700 12px/1.4 system-ui,sans-serif;color:#e2e8f0;text-align:center}
+  @keyframes r41sDrop{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+  #r41s-cover{position:fixed;inset:0;z-index:9999;background:#F7F3EA;opacity:0;transition:opacity .24s ease-in;pointer-events:all}
+  #r41s-cover.on{opacity:1}
+  @media (prefers-reduced-motion:reduce){.r41s-card,#r41s-banner,.r41s-pop{animation:none}}
+  /* [R41 P5] P5-S 캠페인 — 단비 옆 끼운 성물 아이콘 · 캠페인 창(탭 · 기록 칸 숨김) */
+  .r41s-deck{display:flex;gap:3px;margin-top:3px;pointer-events:none}
+  .r41s-mini{flex:none;width:20px;height:20px;display:grid;place-items:center;background:rgba(14,9,5,.85);border:1px solid #b45309;opacity:.92}
+  .r41s-mini img{width:17px;height:17px;object-fit:contain}
+  [data-r41s-camp="1"] [data-testid="lib-tabs"],[data-r41s-camp="1"] .mt-3.pt-2.border-t{display:none!important}
+  .r41s-camphead{margin:2px 0 8px}
+  .r41s-camptx{font:700 11px/1.45 system-ui,sans-serif;color:#cbd5e1;margin-bottom:6px}
+  .r41s-camprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border:1px solid rgba(251,191,36,.45);background:rgba(20,14,8,.7)}
+  .r41s-camprow b{font:900 11px/1 system-ui,sans-serif;color:#fbbf24;margin-right:2px}
+  .r41s-campitem{display:inline-flex;align-items:center;gap:4px;font:800 11px/1.2 system-ui,sans-serif;color:#fde68a}
+  .r41s-campitem img{width:22px;height:22px;object-fit:contain}
+  .r41s-campnone{font:700 11px/1 system-ui,sans-serif;color:#94a3b8}
+  .r41s-campgo{margin-left:auto;padding:4px 8px;border:1px solid #fbbf24;color:#fde68a;font:900 10.5px/1 system-ui,sans-serif;background:#1c1208}
 </style>
 <script id="ios-zoom-v2">
   ["gesturestart", "gesturechange", "gestureend"].forEach(function (ev) {
@@ -2865,7 +2901,7 @@
   var R40_GRADES = ["C", "B", "A", "S"];
   var R40_SLOT_AT = [0, 3, 8]; // 균열 봉인 누계 0 → 1슬롯 · 3 → 2슬롯 · 8 → 3슬롯
   var r40SlotsAt = (n) => n >= R40_SLOT_AT[2] ? 3 : n >= R40_SLOT_AT[1] ? 2 : 1;
-  var r40Slots = (sv) => r40SlotsAt(sv && sv.cracks ? sv.cracks.sealedCount | 0 : 0);
+  var r40Slots = (sv) => Math.max(r40SlotsAt(sv && sv.cracks ? sv.cracks.sealedCount | 0 : 0), sv && Array.isArray(sv.unlockedRelics) ? (sv.unlockedRelics.length >= 8 ? 3 : sv.unlockedRelics.length >= 4 ? 2 : 1) : 1); // [R41 P5] P5-S 균열(서고)을 숨겼으니 성물 수로도 칸이 는다: 4개 2칸 · 8개 3칸
   // ── 영구 장착 성물 12종(전투 효과는 Phase 2 · 해금 = 그 스테이지 클리어)
   var R40_RELICS = [
     { id: "axe", n: 1, name: "석장리 주먹도끼", icon: "🪨", stage: 1, key: "guardBreak", eff: "어퍼 · 강타의 가드 브레이크 피해 +35%" },
@@ -3050,8 +3086,125 @@
   };
   var R40_PENDING = null; // 타이틀에서 예약한 시작 방식 — engineReset 끝에서 적용: { kind: "resume" | "deploy" | "rush", ... }
   // ═══════════ [R40 P2] 성물 12종 전투 효과 · 역사의 갈림길(모듈 범위) ═══════════
-  var r40Has = (id) => R40_SV.equippedRelics.indexOf(id) >= 0; // 장착 성물(최대 3개 · 할당 없음)
-  var r40Cnt = (g, k, n) => { const c = g.r40fx || (g.r40fx = {}); c[k] = (c[k] || 0) + (n || 1); }; // 검증용 발동 횟수
+  var r40Has = (id) => R41S_CAMP && R40_SV.equippedRelics.indexOf(id) >= 0; /* [R41 P5] P5-S 캠페인에서만 */ // 장착 성물(최대 3개 · 할당 없음)
+  var r40Cnt = (g, k, n) => { const c = g.r40fx || (g.r40fx = {}); c[k] = (c[k] || 0) + (n || 1); r41sCnt(g, k); }; // 검증용 발동 횟수 · [R41 P5] P5-S 발동 이펙트
+  // ═══════════ [R41 P5] P5-S 성물 발동 이펙트 · 출격 배너(모듈 범위 — 빛 고리는 App 범위 r40Tick 에서) ═══════════
+  // [짧은 효과, 색, 같은 성물 다시 보이기까지 ms]
+  var R41S_FX = {
+    axe: ["가드 브레이크 피해 +35%", "#fbbf24", 3200], pottery: ["체력 8% 회복", "#86efac", 0], bell: ["번개 충격파", "#7dd3fc", 1500],
+    bipa: ["관통 검기", "#fde68a", 3000], chilji: ["15 HIT · 공격력 +15%", "#fca5a5", 0], hwarang: ["돌진 잔상 타격", "#f9a8d4", 2500],
+    balhae: ["반사 피해 ×2", "#c4b5fd", 1500], tripitaka: ["피격 무효", "#fde68a", 0], hwatong: ["화약 지뢰", "#fb923c", 2500],
+    hwacha: ["유도 불화살 3발", "#f97316", 2500], jangtae: ["정면 투사체 피해 −80%", "#a3e635", 2500], taegukgi: ["위기 · 공격력 +35%", "#93c5fd", 0],
+    uibomb: ["의열 폭탄", "#f87171", 2500]
+  };
+  var R41S_KEY = { axe: "axe", pottery: "pottery", bell: "bell", bipa: "bipa", hwarang: "hwarang", balhae: "balhae", reflect: "balhae", tripitaka: "tripitaka", mine: "hwatong", arrows: "hwacha" };
+  var R41S_LAST = {};
+  var R41S_CAMP = false; // 캠페인 출격일 때만 성물 효과(스토리 · 보스러시 = 끔)
+  var R41S_LOG = { fx: {}, banner: 0, bannerIds: [], hint: 0 };
+  var r41sNow = () => window.performance && performance.now ? performance.now() : Date.now();
+  var r41sEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  var r41sIcon = (R, cls) => { const url = r41HolyUrl(R.id); const e = r41sEl(url ? "img" : "span", cls, url ? null : R.icon); if (url) { e.src = url; e.alt = ""; } return e; };
+  var r41sRelicFx = (g, id) => {
+    const F = R41S_FX[id], R = r40RelicById(id);
+    if (!F || !R) return;
+    const now = r41sNow();
+    if (now - (R41S_LAST[id] == null ? -1e9 : R41S_LAST[id]) < Math.max(1200, F[2])) return;
+    R41S_LAST[id] = now;
+    R41S_LOG.fx[id] = (R41S_LOG.fx[id] || 0) + 1;
+    if (g) (g.r41sQ || (g.r41sQ = [])).push(id);
+    try {
+      document.querySelectorAll('[data-relic-chip="' + id + '"],[data-r41s-mini="' + id + '"]').forEach((chip) => { chip.classList.remove("r41s-pop"); void chip.offsetWidth; chip.classList.add("r41s-pop"); });
+      let box = document.getElementById("r41s-fx");
+      if (!box) { box = r41sEl("div"); box.id = "r41s-fx"; box.setAttribute("aria-live", "polite"); document.body.appendChild(box); }
+      while (box.children.length >= 2) box.removeChild(box.firstChild);
+      const card = r41sEl("div", "r41s-card");
+      card.setAttribute("data-r41s-card", id);
+      card.style.setProperty("--c", F[1]);
+      const tx = r41sEl("div");
+      tx.appendChild(r41sEl("b", null, R.name + " 발동"));
+      tx.appendChild(r41sEl("span", null, F[0]));
+      card.appendChild(r41sIcon(R, "r41s-ic"));
+      card.appendChild(tx);
+      box.appendChild(card);
+      setTimeout(() => card.classList.add("out"), 1500);
+      setTimeout(() => card.remove(), 1950);
+    } catch (e) {}
+  };
+  var r41sCnt = (g, k) => { const id = R41S_KEY[k]; if (id) r41sRelicFx(g, id); };
+  // 숫자만 바뀌는 칠지도(15 HIT) · 태극기(체력 35% 이하)는 들어가는 순간 한 번
+  var r41sWatch = (g, st) => {
+    if (!g || !st) return 1;
+    const c = r40Has("chilji") && st.combo >= 15;
+    if (c && !g.r41sCh) r41sRelicFx(g, "chilji");
+    g.r41sCh = c;
+    const t = r40Has("taegukgi") && r40LowHp(st);
+    if (t && !g.r41sTg) r41sRelicFx(g, "taegukgi");
+    g.r41sTg = t;
+    return 1;
+  };
+  var r41sBanner = () => {
+    if (!R41S_CAMP) return;
+    const eq = R40_SV.equippedRelics.map(r40RelicById).filter(Boolean);
+    const have = R40_SV.unlockedRelics.length;
+    if (!eq.length && !have) return;
+    try {
+      const old = document.getElementById("r41s-banner");
+      if (old) old.remove();
+      const bn = r41sEl("div");
+      bn.id = "r41s-banner";
+      bn.appendChild(r41sEl("div", "r41s-bh", "장착 성물"));
+      if (eq.length) {
+        R41S_LOG.banner++;
+        R41S_LOG.bannerIds = eq.map((R) => R.id);
+        eq.forEach((R) => {
+          const row = r41sEl("div", "r41s-row");
+          const tx = r41sEl("div");
+          tx.appendChild(r41sEl("b", null, R.name));
+          tx.appendChild(r41sEl("span", null, R.eff));
+          row.appendChild(r41sIcon(R, "r41s-ic"));
+          row.appendChild(tx);
+          bn.appendChild(row);
+        });
+      } else {
+        R41S_LOG.hint++;
+        bn.appendChild(r41sEl("div", "r41s-none", "끼운 성물이 없어요 — 타이틀 「수장고」에서 끼울 수 있어요"));
+      }
+      document.body.appendChild(bn);
+      setTimeout(() => bn.classList.add("out"), 2600);
+      setTimeout(() => bn.remove(), 3150);
+    } catch (e) {}
+  };
+  // 단비 옆 작은 아이콘(캠페인일 때만)
+  var r41sDeckMini = () => {
+    if (!R41S_CAMP) return null;
+    const eq = R40_SV.equippedRelics.map(r40RelicById).filter(Boolean);
+    if (!eq.length) return null;
+    return React.createElement("div", { className: "r41s-deck", "data-testid": "deck-mini" }, eq.map((R) => {
+      const url = r41HolyUrl(R.id);
+      return React.createElement("span", { key: R.id, className: "r41s-mini", "data-r41s-mini": R.id, title: R.name + " — " + R.eff }, url ? React.createElement("img", { src: url, alt: R.name }) : R.icon);
+    }));
+  };
+  // 캠페인 창 머리: 끼운 성물 줄 + 수장고로
+  var r41sCampHead = () => {
+    const eq = R40_SV.equippedRelics.map(r40RelicById).filter(Boolean);
+    return React.createElement("div", { className: "r41s-camphead", "data-testid": "camp-head" },
+      React.createElement("div", { className: "r41s-camptx" }, "깬 스테이지를 골라 다시 출격해요. 캠페인에서만 끼운 성물 효과가 켜져요."),
+      React.createElement("div", { className: "r41s-camprow" },
+        React.createElement("b", null, "끼운 성물"),
+        eq.length ? eq.map((R) => React.createElement("span", { key: R.id, className: "r41s-campitem" }, r41HolyUrl(R.id) ? React.createElement("img", { src: r41HolyUrl(R.id), alt: "" }) : R.icon, R.name))
+          : React.createElement("span", { className: "r41s-campnone" }, "없음"),
+        React.createElement("button", { className: "r41s-campgo", "data-testid": "camp-vault", onClick: () => r41sGo(R41P_STUDY_URL + "?from=vault&t=" + Date.now() + "#vault") }, "수장고에서 바꾸기")));
+  };
+  // 훈련장 · 수장고로 넘어갈 때 한지색으로 덮고 간다(흰 화면 깜빡임 대신 장면 전환)
+  var r41sGo = (url) => {
+    try {
+      const c = r41sEl("div");
+      c.id = "r41s-cover";
+      document.body.appendChild(c);
+      requestAnimationFrame(() => c.classList.add("on"));
+    } catch (e) {}
+    setTimeout(() => { window.location.href = url; }, 260);
+  };
   var R40_BR = null; // 이번 스테이지에서 고른 갈림길 효과(fx) — 스테이지가 바뀌면 null
   // 갈림길 4종 — Z1 클리어 직후 2택. fx: hpK(남은 구역 일반 적 체력) · atkK · takenK(받는 피해) · shotK(적 투사체 피해) · critAdd · heal(최대 체력 비율) · ult · ultOnKill · arrowFin(피니시 불화살) · ambush(구역 돌입 때 경직 틱) · jangtaeK(장태 밀기 피해)
   var R40_BRANCHES = {
@@ -3070,13 +3223,13 @@
   };
   var r40LowHp = (st) => st.hp <= st.maxHp * 0.35;
   // 피해식에 곱하는 배율(매 타격 · 할당 없음): 칠지도(15 HIT+) · 태극기(체력 35% 이하) · 갈림길
-  var r40AtkK = (g, st) => r41BuffAtk() * (r40Has("chilji") && st.combo >= 15 ? 1.15 : 1) * (r40Has("taegukgi") && r40LowHp(st) ? 1.35 : 1) * (R40_BR && R40_BR.atkK ? R40_BR.atkK : 1) * (g.r40atkBuff || 1);
+  var r40AtkK = (g, st) => r41sWatch(g, st) * r41BuffAtk() * (r40Has("chilji") && st.combo >= 15 ? 1.15 : 1) * (r40Has("taegukgi") && r40LowHp(st) ? 1.35 : 1) * (R40_BR && R40_BR.atkK ? R40_BR.atkK : 1) * (g.r40atkBuff || 1);
   var r40CritAdd = (g, st) => (r40Has("chilji") && st.combo >= 15 ? 0.12 : 0) + (R40_BR && R40_BR.critAdd ? R40_BR.critAdd : 0);
   var r40UltK = (g, st) => r40Has("taegukgi") && r40LowHp(st) ? 1.5 : 1;
   // 받는 피해: 팔만대장경 호부(보스 · 중간보스 강타 −40%) · 갈림길
   var r40TakenK = (g, heavy) => r41BuffTaken() * (heavy && r40Has("tripitaka") ? 0.6 : 1) * (R40_BR && R40_BR.takenK ? R40_BR.takenK : 1);
   // 적 투사체 피해: 녹두장군 장태(정면에서 오는 것 −80%) · 갈림길(한산도 −50%)
-  var r40ShotK = (g, s, p) => (r40Has("jangtae") && (s.vx > 0 ? -1 : 1) === p.facing ? 0.2 : 1) * (R40_BR && R40_BR.shotK ? R40_BR.shotK : 1);
+  var r40ShotK = (g, s, p) => (r40Has("jangtae") && (s.vx > 0 ? -1 : 1) === p.facing ? (r41sRelicFx(g, "jangtae"), 0.2) : 1) * (R40_BR && R40_BR.shotK ? R40_BR.shotK : 1);
   var R39_MODES = {
     // [R40 P7] 스토리(정사) 모드가 1순위 · 기본 선택, 무쌍 모드가 2순위(표의 순서 = 타이틀 버튼 순서)
     jeongsa: { key: "jeongsa", name: "스토리(정사) 모드", sub: "한능검 · 정통 난이도", tag: "정사", hp: 1.2, dmg: 1.25, guardDR: 0.75, comboBreak: 25, parryUlt: 40, drop: 0.6, color: "#a78bfa" },
@@ -21959,6 +22112,7 @@
       g.r40mines = [];
       g.r40arrows = [];
       g.r40stageMaxCombo = 0;
+      g.r41sBn = 0; g.r41sCh = g.r41sTg = false; // [R41 P5] P5-S
       g._r39stageLock = true;
       switchEraDirectly(S.era);
       g._r39stageLock = false;
@@ -21982,7 +22136,7 @@
     const r40Checkpoint = (g, stage) => {
       const stats = {};
       R40_RUN_FIELDS.forEach((k) => { if (g.stats[k] !== void 0) stats[k] = g.stats[k]; });
-      const run = { v: 1, t: Date.now(), stage, mode: R39_MODE, stats, equipped: R40_SV.equippedRelics.slice(), items: Object.assign({}, g.stats.items || {}) };
+      const run = { v: 1, t: Date.now(), stage, mode: R39_MODE, stats, equipped: R40_SV.equippedRelics.slice(), camp: R41S_CAMP, /* [R41 P5] P5-S */ items: Object.assign({}, g.stats.items || {}) };
       r40SaveRun(run);
       g.r40run = run;
       r40Bump();
@@ -22057,12 +22211,14 @@
         g.stats.hp = g.stats.maxHp;
         g.stats.powerAtEraStart = g.stats.atk + g.stats.level * 38;
         g.r40resumed = P.run;
+        R41S_CAMP = !!P.run.camp; // [R41 P5] P5-S 캠페인에서 찍은 체크포인트만 성물 켬
         r40StageOpening(g, P.run.stage); // [R40 P3]
         addTimer(30, () => setCompanionBubble("▶ 이어하기 — STAGE " + r41No(P.run.stage) + "부터 다시 출발해요!", 150));
       } else if (P.kind === "deploy") {
         r39SetStage(P.stage);
         r40StageBaseline(g, P.stage);
         g.r40deployed = P.stage;
+        R41S_CAMP = true; // [R41 P5] P5-S 캠페인 출격 = 성물 켬
         r40StageOpening(g, P.stage); // [R40 P3]
       } else if (P.kind === "rush") {
         g.r40rush = { startTick: 0, limitTicks: 180 * 60, idx: 0, bosses: P.picks.slice(), wins: 0, log: [], pairs: r40ShufflePairs(), ended: false };
@@ -22183,6 +22339,8 @@
     const r40ResultOkRef = useRef(null);
     r40ResultOkRef.current = r40ResultOk;
     const r40Tick = (g) => { // 매 PLAYING 틱(r39TickAll 에서)
+      if (g.r41sQ && g.r41sQ.length && g.player) { const p = g.player; g.r41sQ.splice(0).forEach((id) => { const F = R41S_FX[id]; if (!F) return; addLight(p.x, p.z, (p.y || 0) + 60, 170, F[1], 0.8, 14); addShock(p.x, p.z, F[1], 140, 16); }); } // [R41 P5] P5-S 성물 발동 빛 고리
+      if (!g.r40rush && !r40CineRef.current) { g.r41sBn = (g.r41sBn || 0) + 1; if (g.r41sBn === 45) r41sBanner(); } // [R41 P5] P5-S 출격 배너(플레이 0.75초 뒤)
       if (g.stats.combo > (g.r40stageMaxCombo || 0)) g.r40stageMaxCombo = g.stats.combo;
       const R = g.r40rush;
       if (R && !R.ended && R.startTick) {
@@ -22286,7 +22444,7 @@
     const R40_TABS = [["campaign", "연표 캠페인"], ["deck", "성물 덱"], ["cracks", "시공의 균열"], ["rush", "보스러시"]];
     const r40Btn = (label, on, cls, extra) => H40("button", Object.assign({ onClick: on, className: "px-2 py-1 rounded-lg border font-black text-[10px] active:scale-95 " + (cls || "bg-slate-800 border-slate-600 text-slate-200") }, extra || {}), label);
     const r40CampaignView = (sv) => H40("div", null,
-      H40("div", { className: "text-[10px] text-slate-400 font-bold mb-1" }, "한능검 연표 두문자 — 카드를 눌러 해금된 스테이지로 바로 출격 · 금빛 = 클리어 · 등급 S/A/B/C · ⏳ 연표 봉인 성공/시도"),
+      r41sCampHead(), /* [R41 P5] P5-S 캠페인 머리 */
       H40("div", { className: "flex gap-2 overflow-x-auto pb-2", "data-testid": "campaign-row", "data-r40-scroll": "1", style: { WebkitOverflowScrolling: "touch" } },
         R41_ORDER.map((id41) => R39_STAGES[id41]).map((S) => { // [R41 P3] 화면 순서 11장
           const st = sv.stages[S.id];
@@ -22361,9 +22519,9 @@
       else if (tab === "deck") body = r40DeckView(sv);
       else if (tab === "cracks") body = L.trial ? r40CrackTrialView(L.trial) : r40CracksView(sv, L);
       else body = r40RushView(sv);
-      return H40("div", { className: "fixed inset-0 z-50 bg-slate-950/95 text-slate-100 flex flex-col", style: { pointerEvents: "auto", paddingTop: "env(safe-area-inset-top)", paddingLeft: "env(safe-area-inset-left)", paddingRight: "env(safe-area-inset-right)" }, "data-testid": "library", "data-r40-scroll": "1" },
+      return H40("div", { className: "fixed inset-0 z-50 bg-slate-950/95 text-slate-100 flex flex-col", style: { pointerEvents: "auto", paddingTop: "env(safe-area-inset-top)", paddingLeft: "env(safe-area-inset-left)", paddingRight: "env(safe-area-inset-right)" }, "data-testid": "library", "data-r40-scroll": "1", "data-r41s-camp": L.camp41 ? "1" : "0" },
         H40("div", { className: "flex items-center justify-between gap-2 px-3 py-2 border-b border-slate-800" },
-          H40("div", { className: "font-black text-amber-300 text-sm truncate" }, "📚 시공 서고", H40("span", { className: "ml-2 text-[9px] text-slate-400 font-bold" }, "클리어 " + Object.values(sv.stages).filter((s) => s.clears > 0).length + "/10 · 성물 " + sv.unlockedRelics.length + "/12 · 봉인 " + sv.cracks.sealedCount + (sv.titles.length ? " · 「" + sv.titles[sv.titles.length - 1] + "」" : ""))),
+          H40("div", { className: "font-black text-amber-300 text-sm truncate" }, L.camp41 ? "캠페인" : "📚 시공 서고", L.camp41 ? null : H40("span", { className: "ml-2 text-[9px] text-slate-400 font-bold" }, "클리어 " + Object.values(sv.stages).filter((s) => s.clears > 0).length + "/10 · 성물 " + sv.unlockedRelics.length + "/12 · 봉인 " + sv.cracks.sealedCount + (sv.titles.length ? " · 「" + sv.titles[sv.titles.length - 1] + "」" : ""))),
           r40Btn("닫기 ✕", () => { sfx("ui"); setR40Lib(null); }, "bg-slate-800 border-slate-500 shrink-0", { "data-testid": "lib-close" })),
         H40("div", { className: "grid grid-cols-4 gap-1 px-2 py-1.5", "data-testid": "lib-tabs" }, R40_TABS.map(([k, nm]) => r40Btn(nm, () => { sfx("ui"); setR40Lib({ tab: k, io: L.io, msg: null }); }, tab === k ? "bg-amber-400 text-slate-950 border-amber-300" : "bg-slate-900 border-slate-700 text-slate-300", { key: k, "data-tab": k, "aria-pressed": tab === k }))),
         H40("div", { className: "flex-1 overflow-y-auto overflow-x-hidden px-3 pb-3", style: { WebkitOverflowScrolling: "touch" } }, body,
@@ -22624,7 +22782,7 @@
     };
     // HUD 상단 — 장착 성물 미니 아이콘 + 고른 갈림길
     const r40RelicChips = () => {
-      const eq = R40_SV.equippedRelics;
+      const eq = R41S_CAMP ? R40_SV.equippedRelics : []; // [R41 P5] P5-S 캠페인에서만
       if (!eq.length && !hud.r40br) return null;
       return H40("span", { className: "flex items-center gap-0.5 shrink-0", "data-testid": "relic-chips" },
         eq.map((id) => { const R = r40RelicById(id); return R ? H40("span", { key: id, title: R.name + " — " + R.eff, "data-relic-chip": id, className: "text-[11px] leading-none" }, r41HolyUrl(R.id) ? H40("img", { src: r41HolyUrl(R.id), alt: R.name, style: R41_ICO.chip }) : R.icon) : null; }),
@@ -25261,6 +25419,7 @@
     };
     const r41UiBomb = (g, x, z) => {
       if (!r40Has("uibomb")) return;
+      r41sRelicFx(g, "uibomb"); // [R41 P5] P5-S
       addTimer(9, () => { const g3 = gameRef.current; r41Blast(g3, x, z, 0.85); g3.r41uibomb = (g3.r41uibomb || 0) + 1; });
     };
     // 필살기: ult_cast 자세 + 대형 수묵 FX(몸 뒤 층에 그린다) · 화면 섬광은 낮춘다(주인공이 하얗게 뭉개지지 않게)
@@ -27294,6 +27453,7 @@
       g.r40pair = null;
       g.r40stageRevives = 0;
       g.r40stageMaxCombo = 0;
+      g.r41sBn = 0; g.r41sCh = g.r41sTg = false; R41S_CAMP = false; // [R41 P5] P5-S 새 게임 = 스토리(성물 끔) — 출격 · 이어하기는 r40ApplyPending 에서 다시 정한다
       switchEraDirectly(1);
       setSolvedQuizCount(0);
       setLiberationColorMode(false);
@@ -32059,7 +32219,7 @@
           r40import: (t) => { const r = r40Import(t); r40Bump(); return r; },
           r40grade: () => r40GradeOf(gameRef.current),
           // [R40 P2] 성물 · 갈림길 검증
-          r40give: (ids) => { r40Save((sv) => { (ids || []).forEach((id) => { if (r40RelicById(id) && !sv.unlockedRelics.includes(id)) sv.unlockedRelics.push(id); }); sv.equippedRelics = (ids || []).filter((id) => r40RelicById(id)).slice(0, 3); }); r40Bump(); return R40_SV.equippedRelics.slice(); },
+          r40give: (ids) => { R41S_CAMP = !!(ids && ids.length); r40Save((sv) => { (ids || []).forEach((id) => { if (r40RelicById(id) && !sv.unlockedRelics.includes(id)) sv.unlockedRelics.push(id); }); sv.equippedRelics = (ids || []).filter((id) => r40RelicById(id)).slice(0, 3); }); r40Bump(); return R40_SV.equippedRelics.slice(); },
           r40fx: () => { const g = gameRef.current; return { fx: Object.assign({}, g.r40fx || {}), br: R40_BR, brName: g.r40brName || null, branch: Object.assign({}, g.r40branch || {}), mines: (g.r40mines || []).length, arrows: (g.r40arrows || []).length, shieldKey: g.r40shieldKey, kills: g.r40kills || 0, cdDash: g.player.cdDash, atkK: r40AtkK(g, g.stats), critAdd: r40CritAdd(g, g.stats), ultK: r40UltK(g, g.stats), state: syncRef.current.gameState, projectiles: g.projectiles.length, echoHits: g.r40echoHits || 0, ambush: g.r40ambush || 0 }; },
           r40branch: () => r40BranchOffer(gameRef.current),
           r40branchPick: (i) => r40BranchPick(i),
@@ -32111,6 +32271,7 @@
           r41p5o: () => { const g = gameRef.current, H = r41HA(g); return { stat: Object.assign({}, R41O_STAT), shift: R41O_RUN_SHIFT, hunter: { run3: R27_HUNTER_FRAMES.run3.slice() }, gunDraw: Object.assign({}, R41_GUNDRAW, { last: R41_GUNDRAW.last }), kwb: Object.assign({}, R41_KWB_STAT), muz41: JSON.parse(JSON.stringify(R41_MUZ41.st11_kimwonbong || {})), hero: H ? { name: H.name, anchorX: H.anchorX, weapon: !!H.weapon, pdx: Object.assign({}, H.poseDX) } : null }; }, // [R41 P5] P5-O 검증
           r41p5p: () => ({ url: R41P_STUDY_URL, talisman: r41pTalisman(), btn: !!document.querySelector('[data-testid="study-btn"]') }), // [R41 P5] P5-P 검증
           r41p5q: () => ({ stat: Object.assign({}, R41Q_STAT), top: !!document.querySelector('[data-r41q-top]'), note: !!document.querySelector('[data-r41q-note]') }), // [R41 P5] P5-Q 검증
+          r41p5s: (o) => { o = o || {}; const g = gameRef.current; if (o.fx) { R41S_LAST[o.fx] = null; r41sRelicFx(g, o.fx); } if (o.banner) r41sBanner(); return { camp: R41S_CAMP, has: r40Has(R40_SV.equippedRelics[0] || ""), mini: document.querySelectorAll("[data-r41s-mini]").length, log: JSON.parse(JSON.stringify(R41S_LOG)), slots: r40Slots(R40_SV), eq: R40_SV.equippedRelics.slice(), have: R40_SV.unlockedRelics.length, cards: document.querySelectorAll(".r41s-card").length, banner: !!document.getElementById("r41s-banner") }; }, // [R41 P5] P5-S 검증
           r41p5r: () => { var b = document.querySelector('[data-testid="study-btn"]'); var v = document.querySelector('[data-testid="vault-btn"]'); return { btn: !!b, text: b ? b.textContent : "", vault: !!v, url: R41P_STUDY_URL }; }, // [R41 P5] P5-R 검증
           r41nPlay: (n, o) => { sfx(n, o || {}); return true; },
           r41gCineAt: (i, sec) => { const R = r40CineRef.current; if (!R || !R.shots || !R.shots[i]) return false; R.i = i; R.t0 = performance.now() - (sec || 0) * 1000; R.fired = 99; setR40Cine(r40CineCap(R)); return true; },
@@ -36491,7 +36652,7 @@
             className: "bg-gradient-to-r from-amber-500 to-yellow-300 h-full transition-all duration-150",
             style: { width: `${hud.exp / hud.maxExp * 100}%` }
           }
-        ))))), r41ComboEl(hud), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2" }, hud.danbi41 ? /* @__PURE__ */ React.createElement("img", { src: hud.danbi41, alt: "", "data-testid": "hud-danbi", "data-alert": hud.danbiAlert41 ? "1" : "0", style: { width: 36, height: 36, flex: "none", borderRadius: 10 } }) : /* @__PURE__ */ React.createElement("div", { className: "w-7 h-7 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 text-white font-black flex items-center justify-center text-xs shadow" }, "\u2728"), /* @__PURE__ */ React.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React.createElement("div", { className: "flex justify-between text-[10px] font-black" }, /* @__PURE__ */ React.createElement("span", { className: "text-sky-200 truncate" }, eraData.companionTitle), /* @__PURE__ */ React.createElement("span", { className: "text-sky-400" }, "AUTO")), r41lSlots(hud) /* [R41 P5] P5-L 성물 슬롯 */)))),
+        ))))), r41ComboEl(hud), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2" }, hud.danbi41 ? /* @__PURE__ */ React.createElement("img", { src: hud.danbi41, alt: "", "data-testid": "hud-danbi", "data-alert": hud.danbiAlert41 ? "1" : "0", style: { width: 36, height: 36, flex: "none", borderRadius: 10 } }) : /* @__PURE__ */ React.createElement("div", { className: "w-7 h-7 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 text-white font-black flex items-center justify-center text-xs shadow" }, "\u2728"), /* @__PURE__ */ React.createElement("div", { className: "flex-1 min-w-0" }, /* @__PURE__ */ React.createElement("div", { className: "flex justify-between text-[10px] font-black" }, /* @__PURE__ */ React.createElement("span", { className: "text-sky-200 truncate" }, eraData.companionTitle), /* @__PURE__ */ React.createElement("span", { className: "text-sky-400" }, "AUTO")), r41lSlots(hud) /* [R41 P5] P5-L 성물 슬롯 */, r41sDeckMini() /* [R41 P5] P5-S 끼운 성물(캠페인) */)))),
         /* @__PURE__ */ React.createElement("div", { className: `absolute top-2.5 right-2.5 z-10 flex flex-col items-end gap-2 pointer-events-none ${gameState === "TITLE" ? "hidden" : ""}`, style: compact ? { transform: "scale(0.78)", transformOrigin: "top right" } : void 0 }, r41KoEl(hud), /* @__PURE__ */ React.createElement("div", { className: "rounded-lg p-1.5 w-[155px]", style: hudFrame(currentEra) }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between text-[9px] font-black text-slate-300 mb-1" }, /* @__PURE__ */ React.createElement("span", { className: "flex items-center gap-1 text-amber-300" }, /* @__PURE__ */ React.createElement(Compass, { className: "w-3 h-3" }), " WORLD RADAR"), /* @__PURE__ */ React.createElement("span", { className: "tabular-nums" }, Math.floor(hud.radar.playerX), "m")), /* @__PURE__ */ React.createElement("div", { className: "relative w-full h-3.5 bg-slate-900 rounded overflow-hidden border border-slate-800" }, hud.radar.enemies.map((ex, idx) => /* @__PURE__ */ React.createElement(
           "div",
           {
@@ -36617,14 +36778,14 @@
         },
         /* [R40 P1] 이어하기(중단 저장이 있을 때) · 시공 서고 */
         r40RunUi ? /* @__PURE__ */ React.createElement("button", { onClick: () => { sfx("coin"); r40Resume(); }, "data-testid": "resume-btn", className: "w-full max-w-xs py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/70 text-emerald-100 font-black text-xs active:scale-95" }, "▶ 이어하기 (STAGE " + r41No(r40RunUi.stage) + " · " + (R39_MODES[r40RunUi.mode] || R39_MODES.musou).tag + " · " + r40Fmt(r40RunUi.stats.score) + "점)") : null,
-        /* [R41 P5] P5-R 수장고 */ React.createElement("button", { onClick: () => { sfx("ui"); setTimeout(() => { window.location.href = R41P_STUDY_URL + "?from=vault&t=" + Date.now() + "#vault"; }, 120); }, "data-testid": "vault-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, "수장고", React.createElement("span", { className: "text-[9px] font-bold opacity-70", style: { marginLeft: "8px" } }, "전장 성물 · 훈련장 유물")),
+        /* [R41 P5] P5-S 맨 윗줄 [캠페인 | 수장고] */ React.createElement("div", { className: "w-full max-w-xs grid grid-cols-2 gap-2", "data-r41s": "menu-top" }, React.createElement("button", { onClick: () => { sfx("ui"); setR40Lib({ tab: "campaign", camp41: true }); }, "data-testid": "campaign-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, "캠페인", React.createElement("span", { className: "text-[9px] font-bold opacity-70", style: { display: "block", marginTop: "3px" } }, "깬 스테이지 · 성물 효과 ON")), /* [R41 P5] P5-R 수장고 */ React.createElement("button", { onClick: () => { sfx("ui"); r41sGo(R41P_STUDY_URL + "?from=vault&t=" + Date.now() + "#vault"); /* [R41 P5] P5-S */ }, "data-testid": "vault-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, "수장고", React.createElement("span", { className: "text-[9px] font-bold opacity-70", style: { display: "block", marginTop: "3px" } }, "성물 끼우기 · 유물 보기"))),
         /* [R41 P5] P5-P 타이틀 메뉴 2×2 — 서고 | 무쌍 / 정사 | 단비의 역사 훈련장(../shinsi-study/) */
         /* @__PURE__ */ React.createElement("div", { className: "w-full max-w-xs grid grid-cols-2 gap-2", "data-r41p": "menu-row", style: { display: "none" }, "aria-hidden": "true" }, React.createElement("button", { onClick: () => { sfx("ui"); setR40Lib({ tab: "campaign" }); }, "data-testid": "library-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, "시공 서고"), React.createElement("button", { onClick: () => { sfx("ui"); setR39ModeUi(r39SetMode("musou")); }, "data-mode": "musou", "data-r41p-mode": "1", "aria-pressed": r39ModeUi === "musou", className: `py-2 rounded-xl border font-black text-[11px] leading-tight active:scale-95 ${r39ModeUi === "musou" ? "bg-slate-100 text-slate-950 border-white" : "bg-slate-900/70 text-slate-300 border-slate-600"}` }, "무쌍 모드 · 쉬움")),
         /* [R39 P2] 난이도 2트랙 — 무쌍(스토리 · 초등) / 정사(D&D2 · 한능검). 선택은 localStorage에 남는다 */
         /* @__PURE__ */ React.createElement(
           "div",
           { className: "w-full max-w-xs grid grid-cols-2 gap-2", "data-testid": "mode-select" },
-          Object.values(R39_MODES).map((M) => M.key === "musou" ? React.createElement("button", { key: "study", onClick: () => { sfx("ui"); setTimeout(() => { window.location.href = R41P_STUDY_URL + "?from=game&t=" + Date.now(); }, 120); }, "data-testid": "study-btn", className: "py-2 rounded-xl border font-black text-[11px] leading-tight active:scale-95 bg-slate-900/70 text-slate-300 border-slate-600" }, React.createElement("div", null, "단비의 역사 훈련장"), React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, "역사 문제 풀고 유물 모으기")) : /* @__PURE__ */ React.createElement(
+          Object.values(R39_MODES).map((M) => M.key === "musou" ? React.createElement("button", { key: "study", onClick: () => { sfx("ui"); r41sGo(R41P_STUDY_URL + "?from=game&t=" + Date.now()); /* [R41 P5] P5-S */ }, "data-testid": "study-btn", className: "py-2 rounded-xl border font-black text-[11px] leading-tight active:scale-95 bg-slate-900/70 text-slate-300 border-slate-600" }, React.createElement("div", null, "단비의 역사 훈련장"), React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, "역사 문제 풀고 유물 모으기")) : /* @__PURE__ */ React.createElement(
             "button",
             {
               key: M.key,
