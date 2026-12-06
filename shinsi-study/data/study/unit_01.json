@@ -1,0 +1,2686 @@
+{
+  "schema_version": "2.0",
+  "program_name": "신시 초등 한국사 실력 훈련",
+  "disclaimer": "본 학습 콘텐츠는 교육 목적의 자체 창작 문항으로 구성되어 있으며, 국사편찬위원회 및 한국사능력검정시험과 어떠한 공식 제휴·승인 관계도 없습니다.",
+  "unit_meta": {
+    "unit_id": "unit_01",
+    "unit_number": 1,
+    "title": "선사 시대와 고조선",
+    "era_code": "ERA_01_PREHISTORY",
+    "hero_tag": "HERO_GEUNCHOGO",
+    "total_questions": 50,
+    "total_points": 100,
+    "total_vocab": 30,
+    "storage_keys": {
+      "progress": "shinsi_study_progress_v2",
+      "wrong_queue": "shinsi_wrong_queue_v2",
+      "vocab_mastery": "shinsi_vocab_mastery_v2",
+      "hero_unlocks": "shinsi_hero_unlocks_v2",
+      "revive_talisman": "shinsi_danbi_talisman_count"
+    }
+  },
+  "vocab_items": [
+    {
+      "vid": "V001",
+      "word": "뗀석기",
+      "hanja": "-",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "돌과 돌을 서로 부딪쳐 깨뜨려 날을 만든 석기",
+      "distractor_meanings": [
+        "숫돌에 문질러 매끄럽게 다듬은 석기",
+        "불에 달군 쇠붙이를 두드려 만든 무기"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [],
+      "danbi_tip": "돌을 깨뜨려 떼어 낸 뗀석기는 구석기 시대 사냥과 채집에 널리 쓰였어!"
+    },
+    {
+      "vid": "V002",
+      "word": "간석기",
+      "hanja": "-",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "거친 돌을 숫돌에 갈아 날카롭고 매끈하게 다듬은 석기",
+      "distractor_meanings": [
+        "진흙을 빚어 가마에 구워 만든 그릇",
+        "동물을 잡기 위해 나무 끝에 꽂은 뼈바늘"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [],
+      "danbi_tip": "돌을 갈아서 만든 간석기는 신석기 시대 농사와 생활에 아주 쓸모 있었단다!"
+    },
+    {
+      "vid": "V003",
+      "word": "농경",
+      "hanja": "農耕",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "땅을 일구어 곡식이나 채소를 심고 가꾸는 농사일",
+      "distractor_meanings": [
+        "들판의 야생 열매를 찾아 거두어 모으는 일",
+        "바다나 강가에서 물고기와 조개를 잡는 일"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "農",
+          "hun_eum": "농사 농"
+        },
+        {
+          "char": "耕",
+          "hun_eum": "밭 갈 경"
+        }
+      ],
+      "danbi_tip": "직접 곡식을 심고 기르면서 사람들이 한자리에 오래 머물며 마을을 이루었어!"
+    },
+    {
+      "vid": "V004",
+      "word": "목축",
+      "hanja": "牧畜",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "소·돼지·개 같은 가축을 기르고 돌보는 일",
+      "distractor_meanings": [
+        "숲속의 들짐승을 쫓아가 사냥하는 일",
+        "곡식을 갈아 가루로 만드는 일"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "牧",
+          "hun_eum": "칠 목"
+        },
+        {
+          "char": "畜",
+          "hun_eum": "가축 축"
+        }
+      ],
+      "danbi_tip": "가축을 기르게 되면서 고기와 가죽을 꾸준히 얻을 수 있게 되었지!"
+    },
+    {
+      "vid": "V005",
+      "word": "정착",
+      "hanja": "定着",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "떠돌지 않고 한곳에 자리를 잡아 오래 머물며 사는 일",
+      "distractor_meanings": [
+        "먹이를 찾아 여러 지역으로 옮겨 다니는 일",
+        "다른 나라와 물건을 주고받으며 교역하는 일"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "定",
+          "hun_eum": "정할 정"
+        },
+        {
+          "char": "着",
+          "hun_eum": "붙을 착"
+        }
+      ],
+      "danbi_tip": "신석기 시대에 농경과 목축이 시작되면서 강가와 바닷가에 움집을 짓고 정착 생활을 했어!"
+    },
+    {
+      "vid": "V006",
+      "word": "움집",
+      "hanja": "-",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "땅바닥을 얕게 판 뒤 기둥을 세우고 풀이나 흙으로 지붕을 덮은 집",
+      "distractor_meanings": [
+        "높은 기둥 위에 지어 습기를 피하는 고상 가옥",
+        "온돌과 기와를 갖추어 지은 궁궐 건물"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [],
+      "danbi_tip": "움집 안에는 불을 피워 난방과 요리를 하던 화덕자리가 마련되어 있었어!"
+    },
+    {
+      "vid": "V007",
+      "word": "가락바퀴",
+      "hanja": "-",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "돌이나 흙을 둥글게 빚어 가운데 구멍을 뚫어 실을 꼬아 뽑던 도구",
+      "distractor_meanings": [
+        "곡식 이삭을 잘라 거두는 반달 모양 돌칼",
+        "밭을 깊이 갈아엎기 위해 소에 매달던 쇠쟁기"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [],
+      "danbi_tip": "신석기 사람들은 가락바퀴로 실을 뽑고 뼈바늘로 꿰매어 직접 옷을 지어 입었단다!"
+    },
+    {
+      "vid": "V008",
+      "word": "빗살무늬",
+      "hanja": "-",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "토기 겉면에 빗으로 긁은 듯한 빗금이나 점선을 새긴 무늬",
+      "distractor_meanings": [
+        "도자기 표면을 파내고 흰 흙을 메워 넣은 상감 무늬",
+        "기와 끝에 연꽃 모양을 도드라지게 찍어 낸 무늬"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [],
+      "danbi_tip": "빗살무늬 토기는 밑이 뾰족해서 강가 모래땅에 꽂아 세우기 좋았단다!"
+    },
+    {
+      "vid": "V009",
+      "word": "청동기",
+      "hanja": "青銅器",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "구리에 주석 등을 섞어 만든 합금으로 제작한 도구와 무기",
+      "distractor_meanings": [
+        "순수한 흙을 빚어 말린 뒤 불에 구운 그릇",
+        "돌을 쪼개어 뾰족하게 다듬은 사냥 도구"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "青",
+          "hun_eum": "푸를 청"
+        },
+        {
+          "char": "銅",
+          "hun_eum": "구리 동"
+        },
+        {
+          "char": "器",
+          "hun_eum": "그릇 기"
+        }
+      ],
+      "danbi_tip": "청동기는 구하기 귀해서 주로 지배층의 무기나 제사 도구로 쓰였어!"
+    },
+    {
+      "vid": "V010",
+      "word": "계급",
+      "hanja": "階級",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "사회 안에서 지위나 권한의 차이에 따라 나뉜 층위",
+      "distractor_meanings": [
+        "서로 다른 나라 사이에 맺은 평화 약속",
+        "계절마다 바뀌는 농사달력 순서"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "階",
+          "hun_eum": "섬돌 계"
+        },
+        {
+          "char": "級",
+          "hun_eum": "등급 급"
+        }
+      ],
+      "danbi_tip": "청동기 시대에 빈부 차이가 생기면서 다스리는 사람과 다스림을 받는 사람이 나뉘었지!"
+    },
+    {
+      "vid": "V011",
+      "word": "사유재산",
+      "hanja": "私有財産",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "공동체가 아니라 개인이나 가정이 따로 소유하는 재물",
+      "distractor_meanings": [
+        "마을 사람들이 함께 쓰고 나누는 공용 창고의 곡식",
+        "외국 사신에게 선물로 보내는 나라의 특산물"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "私",
+          "hun_eum": "사사 사"
+        },
+        {
+          "char": "有",
+          "hun_eum": "있을 유"
+        },
+        {
+          "char": "財",
+          "hun_eum": "재물 재"
+        },
+        {
+          "char": "産",
+          "hun_eum": "낳을 산"
+        }
+      ],
+      "danbi_tip": "남는 곡식이 생겨나면서 개인이 재산을 갖는 사유재산 제도가 자리 잡았단다!"
+    },
+    {
+      "vid": "V012",
+      "word": "고인돌",
+      "hanja": "-",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "커다란 덮개돌을 받침돌 위에 올려 만든 옛날 돌무덤 양식",
+      "distractor_meanings": [
+        "돌을 둥글게 쌓아 신호 불을 피우던 봉수대",
+        "흙벽돌을 층층이 쌓아 올린 불교 탑"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [],
+      "danbi_tip": "거대한 고인돌을 옮겨 세우려면 많은 사람이 필요했기에 청동기 족장의 힘을 짐작할 수 있어!"
+    },
+    {
+      "vid": "V013",
+      "word": "비파형동검",
+      "hanja": "琵琶形銅劍",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "악기 비파처럼 칼날 아랫부분이 둥글고 넓게 생긴 청동 칼",
+      "distractor_meanings": [
+        "칼몸이 가늘고 곧게 뻗은 철제 긴 칼",
+        "돌을 숫돌에 매끄럽게 갈아 만든 사냥용 단검"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "琵",
+          "hun_eum": "비파 비"
+        },
+        {
+          "char": "琶",
+          "hun_eum": "비파 파"
+        },
+        {
+          "char": "形",
+          "hun_eum": "모양 형"
+        },
+        {
+          "char": "銅",
+          "hun_eum": "구리 동"
+        },
+        {
+          "char": "劍",
+          "hun_eum": "칼 검"
+        }
+      ],
+      "danbi_tip": "비파형 동검은 탁자식 고인돌과 함께 고조선의 세력 범위를 알려 주는 대표 유물이야!"
+    },
+    {
+      "vid": "V014",
+      "word": "반달돌칼",
+      "hanja": "-",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "반달 모양으로 만든 돌칼로 곡식의 이삭을 자르는 수확 도구",
+      "distractor_meanings": [
+        "동물의 뼈를 갈아 만든 낚시 바늘",
+        "불씨를 옮겨 담던 뾰족한 토기"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [],
+      "danbi_tip": "가운데 구멍 두 개에 끈을 끼워 손가락에 걸고 벼나 조의 이삭을 잘라 거두었단다!"
+    },
+    {
+      "vid": "V015",
+      "word": "민무늬토기",
+      "hanja": "-",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "겉면에 특별한 무늬를 새기지 않고 수수하게 빚어 구운 흙그릇",
+      "distractor_meanings": [
+        "겉면에 빗금 무늬를 촘촘히 새긴 뾰족한 그릇",
+        "표면을 파내고 흰 흙과 검은 흙을 채워 넣은 청자"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [],
+      "danbi_tip": "청동기 시대에는 밑이 납작하고 무늬가 없는 민무늬 토기가 곡식 저장에 널리 쓰였어!"
+    },
+    {
+      "vid": "V016",
+      "word": "철기",
+      "hanja": "鐵器",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "철광석에서 뽑아낸 단단한 쇠로 만든 도구와 무기",
+      "distractor_meanings": [
+        "조개껍데기나 짐승 뼈를 갈아 만든 바늘",
+        "소나무 가지를 엮어 만든 사냥 덫"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "鐵",
+          "hun_eum": "쇠 철"
+        },
+        {
+          "char": "器",
+          "hun_eum": "그릇 기"
+        }
+      ],
+      "danbi_tip": "단단한 철제 농기구 덕분에 더 넓은 땅을 갈아엎어 수확량을 크게 늘릴 수 있었어!"
+    },
+    {
+      "vid": "V017",
+      "word": "세형동검",
+      "hanja": "細形銅劍",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "칼몸이 가늘고 날카롭게 다듬어져 한반도에서 독자 제작한 청동 칼",
+      "distractor_meanings": [
+        "칼날 아랫부분이 악기처럼 불룩하게 퍼진 청동 칼",
+        "나무 자루에 돌날을 묶어 쓰던 사냥용 창"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "細",
+          "hun_eum": "가늘 세"
+        },
+        {
+          "char": "形",
+          "hun_eum": "모양 형"
+        },
+        {
+          "char": "銅",
+          "hun_eum": "구리 동"
+        },
+        {
+          "char": "劍",
+          "hun_eum": "칼 검"
+        }
+      ],
+      "danbi_tip": "철기 시대에 한반도에서 거푸집으로 직접 주조한 세형 동검은 독자적 청동기 문화를 보여 줘!"
+    },
+    {
+      "vid": "V018",
+      "word": "제정일치",
+      "hanja": "祭政一致",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "하늘에 제사를 지내는 일과 나라의 정치를 한 사람이 함께 맡는 형태",
+      "distractor_meanings": [
+        "임금과 재상이 국정을 나누어 의논하는 형태",
+        "백성이 직접 투표를 통해 대표를 뽑는 형태"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "祭",
+          "hun_eum": "제사 제"
+        },
+        {
+          "char": "政",
+          "hun_eum": "정사 정"
+        },
+        {
+          "char": "一",
+          "hun_eum": "한 일"
+        },
+        {
+          "char": "致",
+          "hun_eum": "이를 치"
+        }
+      ],
+      "danbi_tip": "제사와 정치가 하나로 합쳐진 모습은 고조선의 지도자 호칭에서 잘 드러난단다!"
+    },
+    {
+      "vid": "V019",
+      "word": "단군왕검",
+      "hanja": "檀君王儉",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "제사장과 정치적 군장의 성격을 함께 담은 건국 지도자 호칭",
+      "distractor_meanings": [
+        "지방 고을의 세금을 거두던 관찰사 호칭",
+        "바다 무역을 관리하던 해상 사령관 호칭"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "檀",
+          "hun_eum": "박달나무 단"
+        },
+        {
+          "char": "君",
+          "hun_eum": "임금 군"
+        },
+        {
+          "char": "王",
+          "hun_eum": "임금 왕"
+        },
+        {
+          "char": "儉",
+          "hun_eum": "검소할 검"
+        }
+      ],
+      "danbi_tip": "단군은 제사장의 뜻, 왕검은 정치 지도자의 뜻을 담아 고조선의 성격을 보여 줘!"
+    },
+    {
+      "vid": "V020",
+      "word": "홍익인간",
+      "hanja": "弘益人間",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "세상 사람들을 널리 이롭게 한다는 건국 정신",
+      "distractor_meanings": [
+        "한 가문이 대대로 권력을 독점한다는 원칙",
+        "이웃 나라의 영토를 먼저 빼앗는다는 전략"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "弘",
+          "hun_eum": "넓을 홍"
+        },
+        {
+          "char": "益",
+          "hun_eum": "더할 익"
+        },
+        {
+          "char": "人",
+          "hun_eum": "사람 인"
+        },
+        {
+          "char": "間",
+          "hun_eum": "사이 간"
+        }
+      ],
+      "danbi_tip": "널리 인간을 이롭게 한다는 홍익인간은 고조선의 건국 이념이야!"
+    },
+    {
+      "vid": "V021",
+      "word": "세습",
+      "hanja": "世襲",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "지위나 권력, 재산을 대대로 자손에게 물려주는 일",
+      "distractor_meanings": [
+        "시험을 치러 가장 뛰어난 인재를 새로 뽑는 일",
+        "여러 부족 대표가 돌아가며 지도자를 맡는 일"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "世",
+          "hun_eum": "대 세"
+        },
+        {
+          "char": "襲",
+          "hun_eum": "물려받을 습"
+        }
+      ],
+      "danbi_tip": "고조선은 기원전 3세기 무렵 부왕과 준왕처럼 왕위를 부자 사이에 세습할 만큼 강해졌어!"
+    },
+    {
+      "vid": "V022",
+      "word": "중계무역",
+      "hanja": "中繼貿易",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "두 지역이나 나라 사이에서 물건의 거래를 이어 주며 이익을 얻는 무역",
+      "distractor_meanings": [
+        "자기 나라 안에서만 물건을 바꾸어 쓰는 자급자족 경제",
+        "외국과의 모든 거래를 법으로 막아 두는 통상 금지"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "中",
+          "hun_eum": "가운데 중"
+        },
+        {
+          "char": "繼",
+          "hun_eum": "이을 계"
+        },
+        {
+          "char": "貿",
+          "hun_eum": "바꿀 무"
+        },
+        {
+          "char": "易",
+          "hun_eum": "바꿀 역"
+        }
+      ],
+      "danbi_tip": "위만조선은 중국 한나라와 한반도 남쪽 진나라 사이에서 중계무역으로 큰 부를 쌓았어!"
+    },
+    {
+      "vid": "V023",
+      "word": "멸망",
+      "hanja": "滅亡",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "나라나 세력이 무너져 완전히 사라짐",
+      "distractor_meanings": [
+        "새로운 도읍을 정해 나라를 처음 세움",
+        "이웃 나라와 동맹을 맺어 세력을 넓힘"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "滅",
+          "hun_eum": "꺼질 멸"
+        },
+        {
+          "char": "亡",
+          "hun_eum": "망할 망"
+        }
+      ],
+      "danbi_tip": "고조선은 기원전 108년 한나라의 침략에 맞서 싸우다 왕검성이 함락되며 멸망했단다!"
+    },
+    {
+      "vid": "V024",
+      "word": "유적",
+      "hanja": "遺跡",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "옛사람들이 집을 짓고 살거나 활동한 흔적이 남아 있는 터",
+      "distractor_meanings": [
+        "옛사람들이 손으로 만들어 쓰던 작은 도구와 그릇",
+        "후대 사람들이 상상력으로 지어낸 전설 이야기"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "遺",
+          "hun_eum": "남길 유"
+        },
+        {
+          "char": "跡",
+          "hun_eum": "자취 적"
+        }
+      ],
+      "danbi_tip": "연천 전곡리나 서울 암사동처럼 옛사람의 발자취가 고스란히 남은 장소를 유적이라 불러!"
+    },
+    {
+      "vid": "V025",
+      "word": "유물",
+      "hanja": "遺物",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "옛사람들이 만들거나 사용하다가 오늘날까지 남아 전해지는 물건",
+      "distractor_meanings": [
+        "옛날 집터와 무덤이 모여 있는 넓은 땅의 자리",
+        "임금의 명령을 전국에 알리기 위해 붙인 문서"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "遺",
+          "hun_eum": "남길 유"
+        },
+        {
+          "char": "物",
+          "hun_eum": "물건 물"
+        }
+      ],
+      "danbi_tip": "주먹도끼, 빗살무늬 토기, 세형 동검 같은 유물을 살피면 글자가 없던 시대도 알 수 있어!"
+    },
+    {
+      "vid": "V026",
+      "word": "채집",
+      "hanja": "採集",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "산과 들에서 자연적으로 자란 열매나 뿌리를 따서 모으는 일",
+      "distractor_meanings": [
+        "씨앗을 직접 땅에 뿌리고 가꾸어 수확하는 일",
+        "가축을 우리에 가두어 먹이를 주며 기르는 일"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "採",
+          "hun_eum": "캘 채"
+        },
+        {
+          "char": "集",
+          "hun_eum": "모을 집"
+        }
+      ],
+      "danbi_tip": "농사가 시작되기 전 구석기인들은 사냥과 채집으로 먹을거리를 구하며 살았단다!"
+    },
+    {
+      "vid": "V027",
+      "word": "수렵",
+      "hanja": "狩獵",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "산과 들에서 야생 짐승을 쫓아 잡는 사냥 활동",
+      "distractor_meanings": [
+        "강가에서 그물을 던져 물고기를 잡는 활동",
+        "흙을 빚어 불에 구워 그릇을 만드는 활동"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "狩",
+          "hun_eum": "사냥 수"
+        },
+        {
+          "char": "獵",
+          "hun_eum": "사냥 렵"
+        }
+      ],
+      "danbi_tip": "구석기 시대 사람들은 뗀석기 창과 찍개를 들고 무리를 지어 수렵을 했어!"
+    },
+    {
+      "vid": "V028",
+      "word": "벼농사",
+      "hanja": "-",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "물이 고인 논이나 습지에 벼를 심어 쌀을 거두어들이는 농사",
+      "distractor_meanings": [
+        "마른 밭에 조와 수수만 심어 기르는 밭농사",
+        "들짐승을 길들여 가죽과 고기를 얻는 목축"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [],
+      "danbi_tip": "청동기 시대에 일부 저습지에서 벼농사가 시작되면서 곡식 생산량이 크게 늘었단다!"
+    },
+    {
+      "vid": "V029",
+      "word": "제사장",
+      "hanja": "祭司長",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "하늘이나 신에게 올리는 제사 의식을 앞장서서 주관하는 사람",
+      "distractor_meanings": [
+        "성벽을 쌓고 군사 훈련을 지휘하는 무관",
+        "시장에서 물건 값을 정하고 세금을 걷는 관리"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "祭",
+          "hun_eum": "제사 제"
+        },
+        {
+          "char": "司",
+          "hun_eum": "맡을 사"
+        },
+        {
+          "char": "長",
+          "hun_eum": "어른 장"
+        }
+      ],
+      "danbi_tip": "선사 시대와 고조선에서는 제사장이 풍요와 안전을 빌며 큰 권위를 누렸어!"
+    },
+    {
+      "vid": "V030",
+      "word": "족장",
+      "hanja": "族長",
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "easy_meaning": "한 부족이나 씨족 집단을 이끌고 다스리는 우두머리",
+      "distractor_meanings": [
+        "다른 나라에 파견되어 외교를 맡는 사신",
+        "과거 시험을 통과해 임명된 지방 수령"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "族",
+          "hun_eum": "겨레 족"
+        },
+        {
+          "char": "長",
+          "hun_eum": "어른 장"
+        }
+      ],
+      "danbi_tip": "청동기 시대의 힘센 족장은 청동 무기와 거울을 지니고 죽어서는 고인돌에 묻혔지!"
+    }
+  ],
+  "questions": [
+    {
+      "qid": "SH_U01_Q01",
+      "number": 1,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "구석기 시대 도구와 이동 생활",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비의 숲속 탐험 일지: 아주 먼 옛날 사람들은 돌을 서로 쳐서 날을 세운 [[V001]]를 쥐고 사냥감과 열매를 구했어.",
+        "easy_translation": "단비의 일지 속 사람들은 돌을 깨뜨린 도구를 쓰며 사냥과 채집으로 먹고살았어.",
+        "target_vocab_ids": [
+          "V001"
+        ],
+        "clue_highlight_phrases": [
+          "돌을 서로 쳐서 날을 세운 뗀석기",
+          "사냥감과 열매를 구했어"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 시대에 살았던 사람들의 생활 모습으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "벼 이삭을 베어 낼 때 반달돌칼을 휘둘렀어요.",
+          "마을 언덕에 커다란 고인돌 무덤을 세웠어요.",
+          "먹이를 따라 동굴이나 강가의 막집을 오가며 이동 생활을 했어요.",
+          "단단한 쇠쟁기를 소에 매달아 밭을 깊이 갈았어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "한곳에 머무르지 않고 먹잇감을 따라 동굴과 막집을 옮겨 다녔단다!",
+        "explanation": "뗀석기를 사용한 구석기 시대 사람들은 사냥과 채집을 하며 동굴이나 막집에서 이동 생활을 했어요. 반달돌칼과 고인돌은 청동기 시대, 쇠쟁기는 철기 시대 이후와 관련 있어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q02",
+      "number": 2,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "신석기 시대 농경과 토기",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 강가 마을을 살펴보니 사람들이 씨앗을 뿌리는 [[V003]]과 가축을 기르는 [[V004]]을 시작하며 [[V006]]에 모여 살았어.",
+        "easy_translation": "사람들이 직접 농사를 짓고 가축을 기르며 강가 마을에 정착해 살기 시작한 시기의 특징을 알아보자.",
+        "target_vocab_ids": [
+          "V003",
+          "V004",
+          "V006"
+        ],
+        "clue_highlight_phrases": [
+          "농경과 가축을 기르는 목축을 시작",
+          "움집에 모여 살았어"
+        ]
+      },
+      "step2_quiz": {
+        "question": "단비가 본 이 강가 마을 사람들이 사용했던 대표 그릇이나 생활 모습으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "끝이 뾰족한 빗살무늬 토기에 곡식과 음식을 보관했어요.",
+          "청동 방울과 거울을 흔들며 제사를 주관했어요.",
+          "거대한 덮개돌을 올린 탁자식 고인돌을 만들었어요.",
+          "단단한 철제 무기를 갖추고 주변 마을을 정복했어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "강가 모래땅에 꽂아 쓰기 좋았던 빗살무늬 토기를 떠올려 봐!",
+        "explanation": "농경과 목축이 시작되고 움집에 정착한 시대는 신석기 시대예요. 신석기인들은 빗살무늬 토기에 곡식을 보관했어요. 청동 방울과 고인돌은 청동기, 철제 무기는 철기 시대의 모습이에요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q03",
+      "number": 3,
+      "difficulty": "easy",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "신석기 시대 의생활 도구",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "근초고왕이 단비에게 물었어. \"숫돌에 매끈하게 갈아 만든 [[V002]]를 쓰고 강가에 [[V006]]을 지어 살던 사람들은 겨울을 나기 위해 어떤 도구로 옷을 지어 입었느냐?\"",
+        "easy_translation": "간석기를 쓰고 강가 움집에 살던 시기의 사람들이 옷을 만들기 위해 썼던 도구를 맞혀 보자.",
+        "target_vocab_ids": [
+          "V002",
+          "V006"
+        ],
+        "clue_highlight_phrases": [
+          "매끈하게 갈아 만든 간석기",
+          "강가에 움집을 지어 살던 사람들"
+        ]
+      },
+      "step2_quiz": {
+        "question": "근초고왕이 물어본 시기의 사람들이 실을 뽑고 옷을 짓는 데 사용한 도구로 알맞은 것은 무엇인가요?",
+        "choices": [
+          "주먹도끼와 찍개",
+          "비파형 동검과 거친무늬 거울",
+          "반달돌칼과 붉은 간토기",
+          "가락바퀴와 뼈바늘"
+        ],
+        "answer_index": 3,
+        "danbi_hint": "실을 뽑는 둥근 바퀴 모양 도구와 짐승 뼈로 만든 바늘을 찾아보렴!",
+        "explanation": "간석기와 움집으로 대표되는 신석기 시대 사람들은 가락바퀴로 실을 뽑고 뼈바늘로 꿰매어 옷을 지어 입었어요. 주먹도끼·찍개는 구석기, 비파형 동검과 반달돌칼은 청동기 시대 유물이에요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q04",
+      "number": 4,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "청동기 시대 계급 발생과 족장 출현",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 야트막한 언덕 위 거대한 [[V012]] 앞에 멈춰 섰어. [[V009]] 무기를 지닌 지배자가 등장하고 사람들 사이에 [[V010]]이 생겨난 변화가 느껴졌지.",
+        "easy_translation": "큰 돌무덤이 세워지고 지배자와 일반 백성으로 나뉘게 된 시기의 사회 모습을 살펴보자.",
+        "target_vocab_ids": [
+          "V012",
+          "V009",
+          "V010"
+        ],
+        "clue_highlight_phrases": [
+          "거대한 고인돌",
+          "청동기 무기를 지닌 지배자",
+          "사람들 사이에 계급이 생겨난 변화"
+        ]
+      },
+      "step2_quiz": {
+        "question": "고인돌이 세워지고 계급이 나타난 시기의 사회 모습으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "모든 사람이 똑같이 재산을 나누어 가지며 평등하게 살았어요.",
+          "농사 수확량이 늘어 빈부 차이가 커지고, 힘센 족장이 부족을 다스렸어요.",
+          "글자를 적어 기록한 역사서를 펴내고 국립 대학을 세웠어요.",
+          "바다 건너 상인들과 은병 화폐를 주고받으며 무역했어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "잉여 농산물이 생기면서 빈부 격차가 벌어지고 부족을 이끄는 족장이 나타났지!",
+        "explanation": "청동기 시대에는 농업 생산력이 높아져 남는 곡식이 생기면서 빈부 차이가 커졌고, 강력한 권력을 지닌 족장이 등장해 거대한 고인돌을 남겼어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q05",
+      "number": 5,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "청동기 시대 벼농사와 민무늬 토기",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비와 근초고왕이 황금빛 들판을 바라보았어. 농부들이 손가락에 끈을 끼운 [[V014]]을 쥐고 곡식 이삭을 정성껏 베어 내고 있었지.",
+        "easy_translation": "손가락에 끼우는 반달 모양 돌칼로 곡식 이삭을 수확하던 시기의 또 다른 생활 모습을 찾아보자.",
+        "target_vocab_ids": [
+          "V014"
+        ],
+        "clue_highlight_phrases": [
+          "반달돌칼을 쥐고 곡식 이삭을 정성껏 베어 내고"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 도구를 사용해 곡식을 수확하던 시기의 생활 모습으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "동굴에 살며 뗀석기로 매머드와 사슴을 사냥했어요.",
+          "바닥이 뾰족한 빗살무늬 토기에 도토리를 담아 두었어요.",
+          "일부 저습지에서 벼농사가 시작되었고, 겉면이 매끈한 민무늬 토기를 썼어요.",
+          "소를 이용한 쟁기질이 전국으로 퍼지고 철제 농기구를 썼어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "반달돌칼과 벼농사, 민무늬 토기는 청동기 시대의 단짝 친구들이란다!",
+        "explanation": "반달돌칼은 청동기 시대의 대표적인 수확 도구예요. 청동기 시대에는 일부 저습지에서 벼농사가 시작되었고, 빗살무늬 토기 대신 민무늬 토기가 널리 쓰였어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q06",
+      "number": 6,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "철기 문화 보급과 농업·정치 변화",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 붉게 달아오른 대장간 앞에서 [[V016]] 농기구와 무기가 널리 보급되던 장면을 기록했어. 이전보다 훨씬 단단한 금속이 사람들의 삶을 바꾸고 있었지.",
+        "easy_translation": "단단한 쇠로 만든 농기구와 무기가 퍼지면서 일어난 사회 변화를 골라 보자.",
+        "target_vocab_ids": [
+          "V016"
+        ],
+        "clue_highlight_phrases": [
+          "철기 농기구와 무기가 널리 보급되던 장면"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 금속 문화가 널리 퍼지면서 나타난 변화로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "깊이 갈 수 있는 쇠농기구 덕분에 농산물이 늘고, 여러 나라가 성장했어요.",
+          "처음으로 돌을 깨뜨려 주먹도끼를 만들기 시작했어요.",
+          "농사를 포기하고 사냥과 열매 채집만으로 살게 되었어요.",
+          "바다를 건너는 증기선을 만들어 외국과 무역했어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "단단한 쇠농기구로 수확량이 늘고, 쇠무기로 정복 활동이 활발해지며 여러 나라가 자라났어!",
+        "explanation": "철기 문화가 보급되면서 철제 농기구로 농업 생산력이 크게 늘었고, 철제 무기를 바탕으로 세력 통합이 빨라지며 한반도와 만주에 여러 나라가 성장했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q07",
+      "number": 7,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "고조선의 건국과 세력 범위",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 우리 역사 최초의 국가를 찾아 시간 여행을 떠났어. 제사와 정치가 하나였던 [[V018]]의 모습을 지녔고, [[V020]]을 건국 이념으로 삼은 나라였지.",
+        "easy_translation": "하늘에 제사를 지내는 일과 정치를 함께 맡고, 사람을 널리 이롭게 한다는 뜻을 품었던 최초의 나라에 대해 알아보자.",
+        "target_vocab_ids": [
+          "V018",
+          "V020"
+        ],
+        "clue_highlight_phrases": [
+          "우리 역사 최초의 국가",
+          "제정일치의 모습",
+          "홍익인간을 건국 이념으로 삼은 나라"
+        ]
+      },
+      "step2_quiz": {
+        "question": "단비가 찾아간 우리 역사 최초의 나라에 대한 설명으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "전국을 9주 5소경으로 나누어 지방을 다스렸어요.",
+          "한양을 도읍으로 삼고 경복궁을 세웠어요.",
+          "수도를 상경성으로 정하고 해동성국이라 불렸어요.",
+          "비파형 동검과 탁자식 고인돌이 분포한 지역을 중심으로 세력을 키웠어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "우리 역사 최초의 나라 고조선의 문화 범위는 비파형 동검과 탁자식 고인돌로 알 수 있단다!",
+        "explanation": "제정일치와 홍익인간 이념이 전해지는 최초의 국가는 고조선이에요. 고조선은 청동기 문화를 바탕으로 랴오닝과 한반도 서북부의 비파형 동검·탁자식 고인돌 분포 지역을 중심으로 성장했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q08",
+      "number": 8,
+      "difficulty": "hard",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "고조선 8조법과 사회 모습",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "근초고왕이 단비에게 물었어. \"고조선에서는 사람을 해치면 벌을 주고, 남의 물건을 훔치면 크게 갚게 하여 [[V011]]과 생명을 지켰다고 하더구나.\"",
+        "easy_translation": "고조선에서 사람의 생명과 개인의 재산을 지키기 위해 정해 둔 법의 특징을 살펴보자.",
+        "target_vocab_ids": [
+          "V011"
+        ],
+        "clue_highlight_phrases": [
+          "사람을 해치면 벌을 주고",
+          "사유재산과 생명을 지켰다고"
+        ]
+      },
+      "step2_quiz": {
+        "question": "근초고왕이 말한 고조선의 법(8조법)을 통해 알 수 있는 당시 사회의 모습으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "신라처럼 왕족과 귀족을 나누는 골품제가 자리 잡았어요.",
+          "계급과 노비가 존재했고, 곡식으로 죗값을 치를 만큼 농경과 화폐 개념이 있었어요.",
+          "모든 토지를 나라가 거두어 백성에게 똑같이 나누어 주었어요.",
+          "시험을 치러 관리를 선발하는 과거 제도가 시행되었어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "도둑질한 자를 노비로 삼거나 50만 전으로 용서받게 한 조항에서 계급·노비·화폐를 읽을 수 있어!",
+        "explanation": "고조선의 8조법 가운데 전해지는 3개 조항을 보면 생명 존중과 농경 기반, 사유재산 보호뿐 아니라 노비와 계급이 존재하고 화폐를 사용했던 사회 모습을 알 수 있어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q09",
+      "number": 9,
+      "difficulty": "hard",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "위만조선의 발전과 한나라 항전",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 고조선 후기의 기록을 펼쳤어. 위만이 집권한 뒤 철기 문화를 본격적으로 받아들이고 이웃 지역 사이에서 [[V022]]으로 크게 번성했지만, 끝내 외세의 침략을 받아 [[V023]]에 이르렀지.",
+        "easy_translation": "철기 문화를 바탕으로 번성하다가 외부의 공격으로 무너진 위만조선 시기의 역사적 사실을 골라 보자.",
+        "target_vocab_ids": [
+          "V022",
+          "V023"
+        ],
+        "clue_highlight_phrases": [
+          "철기 문화를 본격적으로 받아들이고",
+          "중계무역으로 크게 번성",
+          "외세의 침략을 받아 멸망에 이르렀지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "위만 집권 이후 번성하다가 멸망하기까지의 고조선에 있었던 사실로 옳은 것은 무엇인가요?",
+        "choices": [
+          "중국 한나라 무제의 대규모 침략에 맞서 왕검성에서 1년 가까이 항전했어요.",
+          "한강 유역을 차지하려고 백제와 신라가 손을 잡고 맞섰어요.",
+          "거란군의 침입을 외교 담판으로 막아내고 강동 6주를 얻었어요.",
+          "수도를 평양성으로 옮기고 남쪽으로 영토를 넓혔어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "위만조선의 중계무역 독점을 경계한 한나라 무제가 쳐들어오자 왕검성에서 끝까지 맞서 싸웠단다!",
+        "explanation": "고조선은 위만 집권 이후 철기 문화와 중계무역으로 번성했으나, 이를 견제한 한나라 무제의 침략을 받아 왕검성에서 1년 가까이 항전한 끝에 기원전 108년 멸망했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q10",
+      "number": 10,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "선사 시대부터 고조선까지의 시대 흐름 종합",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 탐험 수첩을 펼치며 [[V008]] 토기, 거대한 [[V012]], 그리고 [[V019]]의 건국 이야기가 이어지는 시대 흐름을 함께 정리해 보자고 했어.",
+        "easy_translation": "탐험 수첩에 모인 토기, 돌무덤, 건국 이야기를 바탕으로 선사 시대부터 고조선까지의 흐름을 바르게 짝지어 보자.",
+        "target_vocab_ids": [
+          "V008",
+          "V012",
+          "V019"
+        ],
+        "clue_highlight_phrases": [
+          "빗살무늬 토기, 거대한 고인돌",
+          "단군왕검의 건국 이야기"
+        ]
+      },
+      "step2_quiz": {
+        "question": "선사 시대부터 고조선까지의 변화 흐름을 가장 바르게 설명한 것은 무엇인가요?",
+        "choices": [
+          "구석기 시대에 고인돌을 처음 세웠고, 신석기 시대에 철제 농기구가 널리 쓰였어요.",
+          "신석기 시대에 농경과 빗살무늬 토기가 나타났고, 청동기 문화를 바탕으로 고조선이 세워졌어요.",
+          "청동기 시대에는 뗀석기만 사용해 사냥했고, 고조선은 처음부터 철로 만든 농기구만 썼어요.",
+          "신석기 시대에 벼농사와 계급이 먼저 생겨났고, 고인돌은 구석기 동굴 앞에 세운 무덤이에요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "구석기(뗀석기) → 신석기(농경·빗살무늬 토기) → 청동기(고인돌·고조선) 순서를 차근차근 맞춰 봐!",
+        "explanation": "신석기 시대에 농경과 빗살무늬 토기가 등장했고, 이어진 청동기 시대에 벼농사·계급·고인돌이 나타나며 청동기 문화를 바탕으로 고조선이 건국되었어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q11",
+      "number": 11,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "구석기 시대 불의 사용",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 오래전 동굴 앞 모닥불을 보며 기록했어. 당시 사람들은 숲에서 열매를 따는 [[V026]]과 들짐승을 잡는 [[V027]]을 함께 하며 추위를 이겨 냈지.",
+        "easy_translation": "동굴 앞에서 모닥불을 피우고 사냥과 열매 따기로 살아가던 시기의 생활 변화를 살펴보자.",
+        "target_vocab_ids": [
+          "V026",
+          "V027"
+        ],
+        "clue_highlight_phrases": [
+          "동굴 앞 모닥불",
+          "열매를 따는 채집과 들짐승을 잡는 수렵"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 시기에 사람들이 불을 이용하게 되면서 생활에 일어난 변화로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "고기와 음식을 익혀 먹고, 사나운 짐승의 위협을 막아 냈어요.",
+          "쇠광석을 녹여 단단한 철제 쟁기와 칼을 대량으로 만들었어요.",
+          "가마에서 높은 열로 상감청자를 구워 외국에 수출했어요.",
+          "화로에 구리와 주석을 녹여 비파형 동검을 처음 주조했어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "불 덕분에 음식을 익혀 먹어 건강해지고, 추위와 맹수로부터 몸을 지킬 수 있었단다!",
+        "explanation": "구석기 시대 사람들은 불을 사용하면서 음식을 익혀 먹고 추위와 사나운 짐승을 막아 낼 수 있었어요. 청동기와 철기 제작, 청자 생산은 훨씬 뒤의 시대예요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q12",
+      "number": 12,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "구석기 대표 유적지와 평등한 무리 사회",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 연천 전곡리와 공주 석장리의 [[V024]]을 둘러보았어. 그곳에서 주먹도끼와 찍개 같은 [[V025]]이 발견되었는데, 당시 사람들은 무리를 지어 사냥감을 나누어 먹었지.",
+        "easy_translation": "주먹도끼와 찍개가 발견된 오래된 유적에서 살았던 사람들의 사회 특징을 찾아보자.",
+        "target_vocab_ids": [
+          "V024",
+          "V025"
+        ],
+        "clue_highlight_phrases": [
+          "연천 전곡리와 공주 석장리의 유적",
+          "주먹도끼와 찍개 같은 유물"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 유적에 살았던 사람들의 사회 모습으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "힘센 족장이 부족을 다스리고 거대한 고인돌을 쌓았어요.",
+          "왕 아래에 상과 대부 같은 관직을 두어 나라를 다스렸어요.",
+          "신분이나 계급의 구분 없이 무리를 이루어 평등하게 생활했어요.",
+          "세금을 걷어 중앙 창고에 모으고 법으로 죄인을 처벌했어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "먹을거리를 함께 구해 똑같이 나누어 먹던 평등한 무리 사회를 떠올려 봐!",
+        "explanation": "연천 전곡리와 공주 석장리는 대표적인 구석기 유적이에요. 구석기 시대에는 계급이나 사유재산이 없는 평등한 무리 사회를 이루었어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q13",
+      "number": 13,
+      "difficulty": "easy",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "구석기 후기 뗀석기의 발달(슴베찌르개)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "근초고왕이 단비에게 뾰족하게 다듬은 돌 [[V025]]을 보여 주었어. 후기로 갈수록 돌을 정교하게 떼어 내어 나무 자루에 묶어 쓰는 [[V027]] 도구가 발달했거든.",
+        "easy_translation": "돌을 떼어 내어 자루에 묶어 쓰던 사냥 도구가 발달한 시기의 석기 특징을 알아보자.",
+        "target_vocab_ids": [
+          "V025",
+          "V027"
+        ],
+        "clue_highlight_phrases": [
+          "돌을 정교하게 떼어 내어 나무 자루에 묶어 쓰는 수렵 도구"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 시기에 쓰인 대표적인 석기와 그 쓰임새를 바르게 짝지은 것은 무엇인가요?",
+        "choices": [
+          "반달돌칼 - 벼와 조의 이삭을 잘라 수확했어요.",
+          "슴베찌르개 - 자루에 묶어 창이나 작살처럼 사냥에 사용했어요.",
+          "돌보습 - 밭의 흙을 일구어 씨앗을 심는 데 썼어요.",
+          "간돌검 - 청동기 지배층의 권위를 상징하는 무기로 썼어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "돌 아래쪽 뾰족한 슴베 부분을 나무 자루에 끼워 묶던 사냥 도구를 찾아보렴!",
+        "explanation": "후기 구석기 시대에는 하나의 돌에서 여러 날을 떼어 만든 슴베찌르개를 나무 자루에 묶어 창이나 작살처럼 사냥에 활용했어요. 돌보습은 신석기, 반달돌칼과 간돌검은 청동기 유물이에요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q14",
+      "number": 14,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "신석기 정착 생활과 움집 구조",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 강가 모래 언덕에서 [[V005]] 생활을 시작한 마을을 찾아냈어. 동그란 [[V006]] 안으로 들어가 보니 한가운데 불을 피우던 자리가 남아 있었지.",
+        "easy_translation": "강가에 자리 잡고 둥근 집을 지어 오래 머물며 살기 시작한 시기의 집 구조를 알아보자.",
+        "target_vocab_ids": [
+          "V005",
+          "V006"
+        ],
+        "clue_highlight_phrases": [
+          "정착 생활을 시작한 마을",
+          "동그란 움집"
+        ]
+      },
+      "step2_quiz": {
+        "question": "단비가 찾아낸 이 마을의 집과 생활 모습에 대한 설명으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "기둥 위에 높은 마루를 올린 기와집에서 겨울을 났어요.",
+          "바닥에 구들을 놓은 온돌방과 대청마루를 꾸몄어요.",
+          "지붕을 씌우지 않고 산속 바위 그늘에서만 잠을 잤어요.",
+          "집 한가운데에 화덕을 두고, 바닥이나 출입구 옆에 식량 저장 구덩이를 팠어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "움집 한가운데 화덕에서 불을 쬐고, 저장 구덩이에 식량을 보관했단다!",
+        "explanation": "신석기 시대의 원형 움집은 난방과 취사를 위한 화덕을 중앙에 두고, 출입구 부근에 곡식 등을 보관하는 저장 구덩이를 마련했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q15",
+      "number": 15,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "신석기 대표 유적지(암사동·동삼동)와 어로·밭농사",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 한강 변 서울 암사동과 바닷가 부산 동삼동의 [[V024]]을 탐방했어. 이곳 사람들은 조·피·수수 같은 밭작물 [[V003]]과 물고기잡이를 함께 하며 살았단다.",
+        "easy_translation": "강가와 바닷가 유적에서 밭작물을 기르고 물고기를 잡으며 살던 시기의 흔적을 찾아보자.",
+        "target_vocab_ids": [
+          "V024",
+          "V003"
+        ],
+        "clue_highlight_phrases": [
+          "서울 암사동과 바닷가 부산 동삼동의 유적",
+          "조·피·수수 같은 밭작물 농경"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 유적들이 만들어진 시대의 생활 흔적으로 알맞은 것은 무엇인가요?",
+        "choices": [
+          "바닷가에 조개껍데기가 쌓인 조개더미가 남고, 그물추와 낚시 바늘을 썼어요.",
+          "거대한 돌널무덤 안에 중국 화폐인 명도전과 오수전을 함께 묻었어요.",
+          "넓은 논에 모내기법을 도입해 1년에 두 번씩 곡식을 거두었어요.",
+          "왕이 머무는 흙성인 풍납토성을 쌓고 수도를 방어했어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "바닷가 유적에 쌓인 조개더미(패총)와 물고기잡이 도구인 그물추·낚시 바늘을 기억해 봐!",
+        "explanation": "서울 암사동과 부산 동삼동은 대표적인 신석기 유적이에요. 이 시기에는 조·피·수수 밭농사와 함께 그물추·뼈낚시 바늘을 이용한 어로가 활발해 바닷가에 조개더미가 남았어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q16",
+      "number": 16,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "신석기 원시 신앙(애니미즘·토테미즘·샤머니즘)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 한곳에 [[V005]]해 농사를 짓던 마을의 의식을 지켜보았어. 태양과 큰 나무에 영혼이 깃들어 있다고 믿고, 하늘과 이어 주는 [[V029]]의 기도를 중요하게 여겼지.",
+        "easy_translation": "농사를 짓기 시작하면서 자연 현상과 하늘의 뜻을 중시하게 된 시기의 신앙 모습을 골라 보자.",
+        "target_vocab_ids": [
+          "V005",
+          "V029"
+        ],
+        "clue_highlight_phrases": [
+          "태양과 큰 나무에 영혼이 깃들어 있다고 믿고",
+          "제사장의 기도"
+        ]
+      },
+      "step2_quiz": {
+        "question": "자연물과 하늘을 섬기던 이 시대의 원시 신앙에 대한 설명으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "부처님의 가르침을 믿는 불교를 나라의 공식 종교로 삼았어요.",
+          "공자의 가르침을 배우는 유교 경전을 국립 대학에서 가르쳤어요.",
+          "마을마다 선현에게 제사를 지내는 사립 서원을 세웠어요.",
+          "곰이나 호랑이 같은 특정 동식물을 부족의 수호신으로 섬기는 토테미즘이 나타났어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "자연물에 영혼이 있다고 믿는 애니미즘, 특정 동식물을 섬기는 토테미즘, 무당을 믿는 샤머니즘이 함께 나타났어!",
+        "explanation": "신석기 시대에는 농경이 시작되며 날씨와 자연에 대한 관심이 커져 애니미즘, 토테미즘, 샤머니즘 같은 원시 신앙이 등장했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q17",
+      "number": 17,
+      "difficulty": "easy",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "신석기 의생활·치레걸이와 농기구",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 강가 마을에서 실을 뽑던 [[V007]] 옆에 놓인 조개껍데기 팔찌와 가면 [[V025]]을 발견했어. 옷을 짓는 기술과 함께 몸을 꾸미는 문화도 자라났던 거야.",
+        "easy_translation": "실을 뽑는 도구와 조개껍데기 장신구가 함께 발견된 시기에 쓰인 다른 도구를 찾아보자.",
+        "target_vocab_ids": [
+          "V007",
+          "V025"
+        ],
+        "clue_highlight_phrases": [
+          "실을 뽑던 가락바퀴",
+          "조개껍데기 팔찌와 가면 유물"
+        ]
+      },
+      "step2_quiz": {
+        "question": "가락바퀴와 조개껍데기 가면이 함께 출토되는 시대에 볼 수 있었던 또 다른 모습은 무엇인가요?",
+        "choices": [
+          "구리와 주석을 섞어 만든 청동 방울로 의식을 치렀어요.",
+          "한나라와 교류하며 철제 무기 제조 기술을 익혔어요.",
+          "돌을 갈아 만든 돌보습과 돌낫으로 밭을 일구었어요.",
+          "거푸집을 이용해 가늘고 날카로운 청동 칼을 찍어 냈어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "돌을 갈아 만든 간석기 농기구인 돌보습·돌낫·갈돌과 갈판을 떠올려 봐!",
+        "explanation": "가락바퀴와 조개껍데기 가면은 신석기 시대 유물이에요. 이 시기에는 돌보습·돌낫·돌괭이 같은 간석기 농기구와 갈돌·갈판을 사용했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q18",
+      "number": 18,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "청동기 벼농사 시작과 구릉지 취락 변화",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "근초고왕이 단비에게 언덕 위 마을을 가리켰어. 일부 낮은 습지에서 [[V028]]가 시작되고, 마을 사람들은 겉면이 수수한 [[V015]]에 수확한 곡식을 담아 두었지.",
+        "easy_translation": "낮은 습지에서 벼를 기르기 시작하고 무늬 없는 토기를 쓰던 시기의 마을 입지와 집터 변화를 알아보자.",
+        "target_vocab_ids": [
+          "V028",
+          "V015"
+        ],
+        "clue_highlight_phrases": [
+          "일부 낮은 습지에서 벼농사가 시작",
+          "겉면이 수수한 민무늬토기"
+        ]
+      },
+      "step2_quiz": {
+        "question": "벼농사가 시작되고 민무늬 토기를 사용하던 시기의 마을과 집터 변화로 옳은 것은 무엇인가요?",
+        "choices": [
+          "사냥감을 쫓아 산속 동굴과 바위 그늘로만 옮겨 다녔어요.",
+          "강가에서 벗어나 야트막한 구릉지에 마을을 이루고, 집터가 직사각형 모양으로 바뀌었어요.",
+          "바닷가 모래밭에 뾰족한 빗살무늬 토기를 꽂아 두는 둥근 움집만 지었어요.",
+          "벽돌을 구워 궁궐을 세우고 성 밖으로 운하를 팠어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "뒤에 산을 두고 앞에 강이 흐르는 야트막한 언덕(배산임수)에 직사각형 집터가 늘어났단다!",
+        "explanation": "청동기 시대에는 벼농사와 민무늬 토기가 확산되었으며, 취락이 강가에서 야트막한 구릉지로 이동하고 움집 형태도 원형에서 직사각형(장방형)으로 변해 갔어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q19",
+      "number": 19,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "청동기 시대 도구 사용의 이중 구조",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 언덕 위 큰 집에서 [[V013]]을 허리에 찬 [[V030]]을 만났어. 이 시기 금속 도구는 무척 귀해서 아무나 가질 수 없었단다.",
+        "easy_translation": "귀한 청동 칼을 지닌 부족 우두머리가 등장한 시기에 금속과 돌 도구가 어떻게 쓰였는지 살펴보자.",
+        "target_vocab_ids": [
+          "V013",
+          "V030"
+        ],
+        "clue_highlight_phrases": [
+          "비파형동검을 허리에 찬 족장",
+          "이 시기 금속 도구는 무척 귀해서"
+        ]
+      },
+      "step2_quiz": {
+        "question": "비파형 동검이 쓰이던 시기의 도구 사용에 대한 설명으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "청동은 주로 지배층의 무기나 제사 도구로 쓰고, 농기구는 여전히 돌이나 나무로 만들었어요.",
+          "구리와 주석이 흔해서 모든 농부가 청동 쟁기와 청동 낫으로 밭을 갈았어요.",
+          "금속 도구가 나오면서 돌로 만든 반달돌칼과 간석기는 완전히 사라졌어요.",
+          "쇠로 만든 화포를 배에 싣고 바닷길의 해적을 물리쳤어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "청동은 구하기 어렵고 무르기 때문에 농기구 대신 지배층의 무기·제기로만 쓰였어!",
+        "explanation": "청동기 시대에는 청동 재료가 귀해 비파형 동검이나 거친무늬 거울 같은 지배층의 무기·제기에 주로 쓰였고, 일반 백성의 농기구는 반달돌칼 같은 간석기나 나무 도구를 계속 사용했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q20",
+      "number": 20,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "청동기 족장의 권위와 정복 전쟁·방어 시설",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 마을 광장에서 열린 큰 제사 의식을 지켜보았어. 부족을 이끄는 [[V030]]이 곧 하늘에 비는 [[V029]] 역할을 맡아 빛나는 청동 거울과 방울을 들어 올렸지.",
+        "easy_translation": "우두머리가 제사까지 주관하며 권위를 세우던 시기에 마을 사이에서 일어난 변화를 골라 보자.",
+        "target_vocab_ids": [
+          "V030",
+          "V029"
+        ],
+        "clue_highlight_phrases": [
+          "부족을 이끄는 족장이 곧 하늘에 비는 제사장 역할을 맡아",
+          "빛나는 청동 거울과 방울"
+        ]
+      },
+      "step2_quiz": {
+        "question": "청동 거울과 청동 방울을 지닌 지배자가 등장한 시기의 사회 변화로 옳은 것은 무엇인가요?",
+        "choices": [
+          "사람들이 한곳에 모이지 않고 가족 단위로 흩어져 이동 생활을 했어요.",
+          "신분 차별이 사라지고 누구나 똑같이 토지를 나누어 가졌어요.",
+          "부족 간 정복 전쟁이 잦아지면서 마을 둘레에 방어용 도랑과 목책을 설치했어요.",
+          "과거 시험으로 관리를 뽑아 지방 고을마다 파견했어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "남의 땅과 곡식을 빼앗는 싸움이 늘면서 마을 주변에 도랑(환호)과 나무 울타리(목책)를 둘렀단다!",
+        "explanation": "청동기 시대에는 사유재산과 권력을 넓히려는 부족 간 정복 활동이 활발해지면서, 부여 송국리나 울산 검단리 유적처럼 마을 외곽에 방어용 도랑(환호)과 목책을 설치했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q21",
+      "number": 21,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "선사 시대 바위그림(울주 반구대 암각화)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 울산 계곡 절벽의 오래된 [[V024]]을 올려다보았어. 바위 면에는 고래와 사슴, 사냥하는 모습뿐 아니라 [[V003]]의 풍요를 비는 무늬가 새겨져 있었지.",
+        "easy_translation": "울산 절벽 바위에 고래와 짐승, 사냥 장면을 정성껏 새겨 남긴 옛사람들의 마음을 알아보자.",
+        "target_vocab_ids": [
+          "V024",
+          "V003"
+        ],
+        "clue_highlight_phrases": [
+          "울산 계곡 절벽의 오래된 유적",
+          "고래와 사슴, 사냥하는 모습"
+        ]
+      },
+      "step2_quiz": {
+        "question": "울주 반구대 바위그림에 고래와 짐승을 정성껏 새긴 까닭으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "왕의 즉위를 기념해 연호와 법 조항을 백성에게 알리려 했어요.",
+          "외국 상인에게 바다의 항로와 무역항 위치를 표시해 주려 했어요.",
+          "불교 경전의 내용을 그림으로 풀어 승려들을 가르치려 했어요.",
+          "사냥과 물고기잡이가 잘되고 마을이 번성하기를 기원했어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "먹잇감이 풍부해지고 자손이 번창하기를 바라는 주술적 소망을 바위에 새긴 거야!",
+        "explanation": "울주 대곡리 반구대 암각화에는 고래와 사슴, 사냥·어로 장면이 새겨져 있으며, 사냥과 어로의 성공 및 풍요·다산을 기원하는 마음이 담겨 있어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q22",
+      "number": 22,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "청동기 무덤과 다양한 토기(붉은 간토기·미송리식 토기)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 한반도 곳곳에 남은 [[V012]]을 조사하며, 북쪽에는 굄돌을 세워 탁자처럼 만든 형태가 많고 무덤 곁에서 [[V015]]와 간돌검이 함께 나온다는 점을 적었어.",
+        "easy_translation": "탁자식 돌무덤과 간돌검, 무늬 없는 토기가 함께 발견되는 시대의 또 다른 토기 문화를 찾아보자.",
+        "target_vocab_ids": [
+          "V012",
+          "V015"
+        ],
+        "clue_highlight_phrases": [
+          "한반도 곳곳에 남은 고인돌",
+          "민무늬토기와 간돌검"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 무덤과 부장품들이 만들어지던 시기에 대한 설명으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "금속 활자로 불교 서적을 찍어 내어 절에 보관했어요.",
+          "붉은 간토기나 미송리식 토기 같은 다양한 흙그릇이 함께 제작되었어요.",
+          "돌을 깨뜨려 만든 주먹도끼만 쓰고 토기는 아직 만들지 못했어요.",
+          "상평통보 동전이 전국 장시에서 널리 유통되었어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "손잡이가 달린 미송리식 토기와 겉면을 붉게 문질러 구운 붉은 간토기가 이 시대의 대표 토기야!",
+        "explanation": "고인돌과 간돌검이 제작된 청동기 시대에는 민무늬 토기 외에도 붉은 간토기와 고조선의 대표 토기인 미송리식 토기가 함께 만들어졌어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q23",
+      "number": 23,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "철기 시대 세형 동검과 거푸집의 의의",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "근초고왕이 단비에게 날씬한 청동 칼을 보여 주었어. [[V016]]가 퍼진 뒤에도 한반도에서는 [[V017]]과 잔무늬 거울을 거푸집에 부어 독자적으로 만들었거든.",
+        "easy_translation": "쇠 도구가 퍼진 뒤에도 한반도에서 가늘게 다듬은 청동 칼과 잔무늬 거울을 직접 주조한 사실의 의미를 알아보자.",
+        "target_vocab_ids": [
+          "V016",
+          "V017"
+        ],
+        "clue_highlight_phrases": [
+          "철기가 퍼진 뒤에도",
+          "세형동검과 잔무늬 거울을 거푸집에 부어"
+        ]
+      },
+      "step2_quiz": {
+        "question": "세형 동검과 거푸집이 한반도에서 발견된다는 사실이 보여 주는 역사적 의미는 무엇인가요?",
+        "choices": [
+          "한반도에서 중국과 구별되는 독자적인 청동기 제작 기술이 발전했음을 알 수 있어요.",
+          "한반도에 철이 전혀 나지 않아 청동으로만 농기구를 만들었음을 보여 줘요.",
+          "청동기를 만드는 법이 잊혀져 중국에서 완제품만 수입했음을 뜻해요.",
+          "구석기 시대부터 이미 금속을 녹여 칼을 만들었음을 증명해요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "한반도 안에서 거푸집에 청동을 부어 세형 동검을 직접 만들었다는 점이 핵심 단서야!",
+        "explanation": "철기 시대에 한반도에서 세형 동검, 잔무늬 거울, 그리고 이를 주조하던 거푸집이 함께 발견되는 것은 중국과 구별되는 독자적 청동기 문화가 발전했음을 보여 줘요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q24",
+      "number": 24,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "철기 시대 중국 화폐와 창원 다호리 붓",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 평안도 일대 [[V016]] 유적지에서 칼 모양 동전인 명도전과 둥근 반량전, 그리고 경남 창원 다호리에서 나온 붓 [[V025]]을 발견했어.",
+        "easy_translation": "중국 옛 화폐인 명도전·반량전과 다호리 유적의 붓이 한반도에서 출토된 이유를 생각해 보자.",
+        "target_vocab_ids": [
+          "V016",
+          "V025"
+        ],
+        "clue_highlight_phrases": [
+          "칼 모양 동전인 명도전과 둥근 반량전",
+          "경남 창원 다호리에서 나온 붓 유물"
+        ]
+      },
+      "step2_quiz": {
+        "question": "명도전·반량전과 다호리 유적의 붓을 통해 알 수 있는 당시 사회 모습으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "아라비아 상인들이 한반도 남부 항구까지 직접 찾아와 향료를 팔았어요.",
+          "훈민정음이 널리 보급되어 백성들이 한글로 편지를 주고받았어요.",
+          "중국과 활발히 교류하며 한자가 전래되어 일부 지역에서 쓰이기 시작했어요.",
+          "서양의 증기선과 철도 기술이 처음으로 한반도에 소개되었어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "명도전·반량전은 중국과의 교류를, 붓은 문자인 한자가 전해졌음을 알려 주는 증거란다!",
+        "explanation": "철기 시대 유적에서 중국 화폐인 명도전·반량전·오수전이 출토되어 중국과의 활발한 교류를 알 수 있고, 창원 다호리 유적의 붓은 한자가 전래되어 사용되었음을 보여 줘요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q25",
+      "number": 25,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "철기 시대 무덤 양식(널무덤·독무덤)과 농업 생산력",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 [[V016]] 시대의 무덤터를 살펴보니, 땅을 파고 나무관을 묻은 널무덤이나 큰 항아리 두 개를 맞댄 독무덤 안에서 [[V017]]이 발견되었어.",
+        "easy_translation": "널무덤과 독무덤이 만들어지고 가늘고 날카로운 청동 칼이 함께 묻힌 시대의 경제 변화를 알아보자.",
+        "target_vocab_ids": [
+          "V016",
+          "V017"
+        ],
+        "clue_highlight_phrases": [
+          "땅을 파고 나무관을 묻은 널무덤이나 큰 항아리 두 개를 맞댄 독무덤",
+          "세형동검이 발견되었어"
+        ]
+      },
+      "step2_quiz": {
+        "question": "널무덤과 독무덤이 널리 쓰이던 시기의 경제·생활 변화로 옳은 것은 무엇인가요?",
+        "choices": [
+          "처음으로 불을 발견해 동굴 안에서 추위를 피하기 시작했어요.",
+          "돌을 갈아 만든 빗살무늬 토기와 돌보습으로 처음 농사를 지었어요.",
+          "고인돌만 유일한 무덤 양식으로 쓰이고 금속 무기는 사라졌어요.",
+          "쇠로 만든 괭이·낫·따비 등 철제 농기구가 보급되어 농업 생산력이 크게 늘었어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "철기 시대에는 널무덤·독무덤과 함께 단단한 철제 농기구가 널리 쓰였단다!",
+        "explanation": "철기 시대에는 고인돌이 점차 줄고 널무덤·독무덤이 널리 쓰였으며, 철제 괭이·낫·따비 등의 농기구가 보급되면서 농업 생산력이 크게 향상되었어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q26",
+      "number": 26,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "단군 신화가 실린 고려 시대 역사서",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 오래된 역사책을 펼치니 하늘의 아들 환웅과 웅녀 사이에서 태어난 [[V019]]이 [[V020]]의 뜻으로 나라를 열었다는 이야기가 적혀 있었어.",
+        "easy_translation": "환웅과 웅녀, 고조선 건국 이야기가 어느 역사책에 기록되어 전해지는지 알아보자.",
+        "target_vocab_ids": [
+          "V019",
+          "V020"
+        ],
+        "clue_highlight_phrases": [
+          "환웅과 웅녀 사이에서 태어난 단군왕검",
+          "홍익인간의 뜻으로 나라를 열었다는 이야기"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 건국 이야기가 실려 오늘날까지 전해 내려오게 한 고려 시대 역사서로 옳은 것은 무엇인가요?",
+        "choices": [
+          "김부식이 왕명을 받아 편찬한 『삼국사기』예요.",
+          "일연이 지은 『삼국유사』와 이승휴가 지은 『제왕운기』예요.",
+          "정도전이 새 나라의 법제를 정리한 『조선경국전』이에요.",
+          "유득공이 발해의 역사를 정리한 『발해고』예요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "고려 원 간섭기에 민족의 자부심을 높이며 단군 이야기를 실은 『삼국유사』와 『제왕운기』를 기억해 봐!",
+        "explanation": "고조선의 단군 건국 이야기는 고려 후기 승려 일연의 『삼국유사』와 문신 이승휴의 『제왕운기』 등에 실려 오늘날까지 전해져요. 『삼국사기』에는 단군 신화가 실려 있지 않아요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q27",
+      "number": 27,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "고조선의 왕위 세습과 중앙 관직(상·대부·장군)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "근초고왕이 단비에게 고조선의 성장을 설명해 주었어. [[V013]] 문화권을 바탕으로 성장한 고조선은 기원전 3세기 무렵 부왕과 준왕처럼 왕위를 부자 사이에 [[V021]]하며 강력한 왕국으로 커 갔지.",
+        "easy_translation": "기원전 3세기 무렵 부왕과 준왕이 왕위를 이어받으며 강력해진 고조선의 정치 체제를 살펴보자.",
+        "target_vocab_ids": [
+          "V013",
+          "V021"
+        ],
+        "clue_highlight_phrases": [
+          "부왕과 준왕처럼 왕위를 부자 사이에 세습하며",
+          "강력한 왕국으로 커 갔지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "부왕과 준왕이 왕위를 이어받던 시기의 고조선 정치 조직에 대한 설명으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "왕 아래에 상·대부·장군 같은 관직을 두어 나라를 체계적으로 다스렸어요.",
+          "마가·우가·저가·구가의 네 부족장이 사출도를 나누어 다스렸어요.",
+          "왕과 신하가 3정승 6조 체제로 나뉘어 의정부에서 회의를 열었어요.",
+          "화백 회의에서 진골 귀족들이 만장일치로 나라의 큰일을 결정했어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "고조선은 강력한 왕 아래에 '상·대부·장군' 같은 깔끔한 관직을 두었단다!",
+        "explanation": "고조선은 기원전 3세기 무렵 부왕·준왕 등 강력한 왕이 왕위를 세습하고, 그 아래에 상·대부·장군 등의 관직을 갖추었어요. 사출도는 부여, 화백 회의는 신라, 의정부·6조는 조선의 제도예요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q28",
+      "number": 28,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "고조선의 대외 항쟁(연 진개 침입)과 위만 집권",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 고조선의 대외 관계 지도를 펼쳤어. 왕위 [[V021]]을 이루며 성장하던 고조선은 한때 중국 연나라와 맞설 만큼 강했지만, 이후 연의 장수 진개가 쳐들어와 서쪽 땅을 잃기도 했지. 그래도 훗날 [[V022]]으로 다시 힘을 키웠단다.",
+        "easy_translation": "중국 연나라의 침입을 겪은 뒤 고조선의 정권이 바뀌고 다시 강해진 역사적 흐름을 알아보자.",
+        "target_vocab_ids": [
+          "V021",
+          "V022"
+        ],
+        "clue_highlight_phrases": [
+          "연의 장수 진개가 쳐들어와 서쪽 땅을 잃기도 했지",
+          "중계무역으로 다시 힘을 키웠단다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "고조선이 중국 연나라의 침입을 겪은 뒤 이어진 역사적 흐름으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "장수왕이 수도를 평양으로 옮기고 남진 정책을 펼쳤어요.",
+          "백제 성왕이 웅진에서 사비로 도읍을 옮기고 국호를 남부여로 바꾸었어요.",
+          "서희가 거란 장수 소손녕과 담판해 강동 6주를 되찾았어요.",
+          "진·한 교체기에 유이민을 이끌고 내려온 위만이 준왕을 몰아내고 왕위에 올랐어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "상투를 틀고 조선 옷을 입은 채 망명해 온 위만이 훗날 준왕을 몰아내고 집권했지!",
+        "explanation": "고조선은 연나라 장수 진개의 침입으로 서쪽 영토를 잃은 뒤, 기원전 2세기 초 진·한 교체기에 넘어온 위만이 준왕을 축출하고 왕위에 올라 위만조선을 열었어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q29",
+      "number": 29,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "위만조선의 영토 확장(진번·임둔 복속)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 고조선 말기의 변화를 정리했어. 위만이 왕이 된 뒤 [[V016]] 문화를 본격적으로 받아들이고, 한나라와 한반도 남쪽 진나라 사이에서 [[V022]]의 이익을 독차지했지.",
+        "easy_translation": "철기 문화를 본격 수용하고 중계무역으로 번성한 위만조선 시기에 펼친 세력 확장 활동을 찾아보자.",
+        "target_vocab_ids": [
+          "V016",
+          "V022"
+        ],
+        "clue_highlight_phrases": [
+          "위만이 왕이 된 뒤 철기 문화를 본격적으로 받아들이고",
+          "한나라와 한반도 남쪽 진나라 사이에서 중계무역의 이익을 독차지했지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "위만이 집권한 이후 고조선이 세력을 넓히며 벌인 활동으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "신라에 쳐들어온 왜군을 물리쳐 낙동강 유역까지 영향력을 넓혔어요.",
+          "주변의 진번과 임둔 같은 세력을 복속시켜 영토를 크게 확장했어요.",
+          "당나라와 동맹을 맺어 백제와 고구려를 차례로 무너뜨렸어요.",
+          "여진족을 몰아내고 두만강·압록강 일대에 4군 6진을 개척했어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "위만조선은 철제 무기의 힘으로 주변의 진번과 임둔을 복속시키며 영토를 넓혔단다!",
+        "explanation": "위만조선은 본격적인 철기 수용과 중계무역 번성을 바탕으로 주변의 진번과 임둔을 복속시키며 강력한 세력으로 성장했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q30",
+      "number": 30,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "고조선 멸망 이후 한군현 설치와 사회 변화",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 기원전 108년 고조선의 [[V023]] 이후 변화를 살펴보았어. 옛날에는 8개 조항으로 [[V011]]과 질서를 지키며 평온했던 사회가 외세의 지배 아래 크게 흔들리게 되었단다.",
+        "easy_translation": "왕검성이 함락되고 나라가 무너진 직후 옛 고조선 땅에서 벌어진 변화를 찾아보자.",
+        "target_vocab_ids": [
+          "V023",
+          "V011"
+        ],
+        "clue_highlight_phrases": [
+          "기원전 108년 고조선의 멸망 이후 변화",
+          "옛날에는 8개 조항으로 사유재산과 질서를 지키며"
+        ]
+      },
+      "step2_quiz": {
+        "question": "고조선이 멸망한 직후 옛 고조선 땅에서 일어난 변화로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "당나라가 평양에 안동도호부를 두고 고구려 유민을 통제했어요.",
+          "원나라가 쌍성총관부를 설치해 철령 이북 땅을 다스렸어요.",
+          "한나라가 낙랑군 등 여러 군현을 설치했고, 사회가 혼란해지며 법 조항이 60여 개로 늘어났어요.",
+          "신라가 전국을 9주 5소경으로 나누고 지방관을 파견했어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "한나라가 설치한 낙랑군 등 한군현의 간섭 속에 인심이 각박해지며 법 조항이 60여 조로 늘어났어!",
+        "explanation": "기원전 108년 고조선이 멸망한 뒤 한나라는 옛 고조선 땅에 낙랑군 등 한군현을 설치했고, 사회 풍속이 각박해지면서 기존 8조법이 60여 개 조항으로 늘어났어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q31",
+      "number": 31,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "구석기 뗀석기와 신석기 간석기 비교",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 시간 탐험 가방에서 두 가지 돌도구를 꺼냈어. 돌을 서로 쳐서 깨뜨린 [[V001]]와 숫돌에 문질러 매끄럽게 다듬은 [[V002]]를 나란히 비교해 보았지.",
+        "easy_translation": "단비가 깨뜨려 만든 돌도구와 갈아서 다듬은 돌도구를 나란히 놓고 두 시대의 차이를 살펴보았어.",
+        "target_vocab_ids": [
+          "V001",
+          "V002"
+        ],
+        "clue_highlight_phrases": [
+          "돌을 서로 쳐서 깨뜨린 뗀석기",
+          "숫돌에 문질러 매끄럽게 다듬은 간석기"
+        ]
+      },
+      "step2_quiz": {
+        "question": "두 돌도구가 주로 쓰였던 시대의 차이를 가장 바르게 설명한 것은 무엇인가요?",
+        "choices": [
+          "뗀석기를 쓰던 시대에는 농사를 지었고, 간석기를 쓰던 시대에는 사냥만 했어요.",
+          "뗀석기는 주먹도끼처럼 다용도로 쓰였고, 간석기는 돌낫·돌보습처럼 농사에 맞게 갈아 썼어요.",
+          "뗀석기는 청동기 지배층의 무기였고, 간석기는 철기 시대에 처음 나타났어요.",
+          "뗀석기와 간석기 모두 쇠를 녹여 거푸집에 부어 만든 금속 도구예요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "구석기 주먹도끼는 찍고 자르는 다용도 도구였고, 신석기 간석기는 밭을 갈고 곡식을 베는 용도로 정교해졌단다!",
+        "explanation": "구석기 시대의 뗀석기인 주먹도끼는 사냥과 채집 등 여러 용도로 쓰였고, 신석기 시대의 간석기는 돌보습·돌낫처럼 농경과 생활 목적에 맞게 정교하게 갈아 만들었어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q32",
+      "number": 32,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "구석기와 신석기의 평등 사회 유지",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "근초고왕이 단비에게 물었어. \"떠돌며 살던 구석기 시대에서 강가에 [[V005]]해 살던 신석기 시대로 바뀌었을 때, 사람들 사이에 [[V010]]이 바로 생겨났느냐?\"",
+        "easy_translation": "이동 생활에서 한곳에 머무는 생활로 바뀐 뒤 사회에 신분 차이가 곧바로 생겼는지 생각해 보자.",
+        "target_vocab_ids": [
+          "V005",
+          "V010"
+        ],
+        "clue_highlight_phrases": [
+          "강가에 정착해 살던 신석기 시대",
+          "사람들 사이에 계급이 바로 생겨났느냐"
+        ]
+      },
+      "step2_quiz": {
+        "question": "구석기 시대와 신석기 시대 사회의 공통점으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "두 시대 모두 거대한 고인돌 무덤을 세워 지배자를 기렸어요.",
+          "두 시대 모두 중국과 무역하며 철제 화폐를 널리 사용했어요.",
+          "두 시대 모두 족장이 세금을 걷고 법으로 죄인을 다스렸어요.",
+          "두 시대 모두 사유재산과 지배 계급이 없는 평등한 사회를 이루었어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "신석기 시대에도 아직 남는 곡식이 많지 않아 사유재산과 계급이 없었단다!",
+        "explanation": "구석기 시대의 무리 사회와 신석기 시대의 씨족·부족 사회는 모두 사유재산과 계급이 없는 평등한 공동체였어요. 계급과 고인돌은 청동기 시대에 나타나요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q33",
+      "number": 33,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "신석기 토기 변천(이른 민무늬·덧무늬·빗살무늬 토기)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 강가 움집터에서 여러 흙그릇 [[V025]]을 살펴보았어. 대표 격인 [[V008]] 토기보다 앞선 시기에는 겉면에 흙띠를 덧붙이거나 무늬가 거의 없는 토기도 만들어 썼단다.",
+        "easy_translation": "강가 움집터에서 발견된 여러 흙그릇의 변화 순서와 쓰임새를 살펴보자.",
+        "target_vocab_ids": [
+          "V025",
+          "V008"
+        ],
+        "clue_highlight_phrases": [
+          "강가 움집터에서 여러 흙그릇 유물",
+          "대표 격인 빗살무늬 토기보다 앞선 시기"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 시대에 만들어진 토기의 종류와 역할에 대한 설명으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "이른 민무늬 토기와 덧무늬 토기가 먼저 쓰였고, 이후 빗살무늬 토기가 널리 퍼져 식량을 저장했어요.",
+          "고려 상감청자가 먼저 만들어졌고, 나중에 빗살무늬 토기가 등장했어요.",
+          "모든 토기는 쇠로 만들어 불에 달궈 무기로만 사용했어요.",
+          "토기 밑바닥에 바퀴를 달아 곡식을 먼 나라로 실어 날랐어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "신석기 초기에는 이른 민무늬 토기와 덧무늬 토기가 먼저 쓰이다가 빗살무늬 토기가 대표 그릇으로 자리 잡았어!",
+        "explanation": "신석기 시대 초기에는 이른 민무늬 토기와 덧무늬 토기가 사용되었고, 중기 이후 전국적으로 빗살무늬 토기가 널리 쓰이며 곡식과 식량을 저장하고 조리하는 데 활용되었어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q34",
+      "number": 34,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "신석기 곡식 가공 도구(갈돌과 갈판)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 강가 움집 마을 마당에서 넓적한 돌판과 둥근 돌막대를 발견했어. 사람들은 [[V003]]으로 거둔 조와 피, 숲에서 [[V026]]한 도토리를 이 도구 위에 올려놓고 문질렀지.",
+        "easy_translation": "수확한 곡식과 주운 열매를 넓적한 돌 위에 올려 문질러 손질하던 도구를 찾아보자.",
+        "target_vocab_ids": [
+          "V003",
+          "V026"
+        ],
+        "clue_highlight_phrases": [
+          "넓적한 돌판과 둥근 돌막대",
+          "농경으로 거둔 조와 피, 숲에서 채집한 도토리"
+        ]
+      },
+      "step2_quiz": {
+        "question": "단비가 본 넓적한 돌판과 둥근 돌막대의 이름과 쓰임새로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "주먹도끼 - 나무를 베고 큰 짐승의 뼈를 내려치는 데 썼어요.",
+          "비파형 동검 - 부족 우두머리가 전쟁터에서 권위를 뽐낼 때 썼어요.",
+          "갈돌과 갈판 - 곡식이나 도토리의 껍질을 벗기고 가루로 빻는 데 썼어요.",
+          "거푸집 - 뜨겁게 녹인 청동을 부어 칼날 모양을 찍어 내는 데 썼어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "곡식을 올려 갈던 넓적한 돌판이 갈판, 손으로 잡고 문지르던 돌막대가 갈돌이야!",
+        "explanation": "신석기 시대 사람들은 갈판 위에 조·피 같은 곡식이나 도토리를 올려놓고 갈돌로 문질러 껍질을 벗기거나 가루로 빻아 음식을 만들어 먹었어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q35",
+      "number": 35,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "구석기 동굴·막집과 신석기 움집 주거 비교",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 두 시대의 집을 그림으로 비교했어. [[V027]]을 하며 옮겨 다니던 옛날 집과 달리, 강가나 바닷가에 자리 잡은 [[V006]]은 오래 머물며 지내기에 알맞았지.",
+        "easy_translation": "먹이를 찾아 이동할 때 지내던 거처와 한곳에 정착해 지은 집의 차이를 비교해 보자.",
+        "target_vocab_ids": [
+          "V027",
+          "V006"
+        ],
+        "clue_highlight_phrases": [
+          "수렵을 하며 옮겨 다니던 옛날 집",
+          "강가나 바닷가에 자리 잡은 움집"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이동 생활 시기와 정착 생활 시기의 주거 형태를 바르게 짝지은 것은 무엇인가요?",
+        "choices": [
+          "이동 생활 - 기와집 / 정착 생활 - 동굴",
+          "이동 생활 - 동굴·바위 그늘·막집 / 정착 생활 - 강가·바닷가의 움집",
+          "이동 생활 - 초가집 / 정착 생활 - 고인돌",
+          "이동 생활 - 움집 / 정착 생활 - 바위 그늘"
+        ],
+        "answer_index": 1,
+        "danbi_hint": "구석기에는 동굴·바위 그늘·막집을 옮겨 다녔고, 신석기에는 강가·바닷가에 움집을 지어 살았지!",
+        "explanation": "구석기 시대에는 이동 생활에 편리한 동굴·바위 그늘·막집에 살았고, 신석기 시대에는 농경과 어로에 유리한 강가·바닷가에 움집을 짓고 정착했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q36",
+      "number": 36,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "청동기 거친무늬 거울과 청동 방울의 용도",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 언덕 위 제단에서 햇빛을 반사하는 [[V009]] 거울과 맑은 소리가 나는 방울을 보았어. 마을의 [[V029]]은 이 귀한 물건들을 지니고 하늘에 풍요를 빌었단다.",
+        "easy_translation": "제단에서 거울과 방울을 지니고 의식을 치르던 지배자의 도구가 지닌 특징을 알아보자.",
+        "target_vocab_ids": [
+          "V009",
+          "V029"
+        ],
+        "clue_highlight_phrases": [
+          "햇빛을 반사하는 청동기 거울과 맑은 소리가 나는 방울",
+          "제사장은 이 귀한 물건들을 지니고"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 시기에 쓰인 거친무늬 거울과 청동 방울에 대한 설명으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "햇빛을 비추고 소리를 내어 하늘과 통하는 지배자의 신성한 권위를 드러내는 제사 도구였어요.",
+          "일반 백성들이 집집마다 두고 매일 얼굴을 비추며 단장하던 일상용품이었어요.",
+          "들판에서 곡식을 베고 땅을 갈아엎을 때 쓰던 대표적인 농기구였어요.",
+          "고구려가 수나라 군대를 물리친 뒤 승리를 기념해 만든 무기였어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "청동 거울로 햇빛을 비추고 방울을 흔들며 제사를 주관하던 족장의 권위를 떠올려 봐!",
+        "explanation": "청동기 시대의 거친무늬 거울과 청동 방울은 주로 제사 의식에 사용되어 하늘의 뜻을 잇는 지배자의 신성한 권위를 상징하는 도구였어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q37",
+      "number": 37,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "청동기 대표 취락 유적(부여 송국리·여주 흔암리)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "근초고왕이 단비를 충남 부여 송국리와 경기 여주 흔암리 [[V024]]으로 안내했어. 이곳 집터에서는 불에 탄 쌀알이 발견되어 일찍부터 [[V028]]가 이루어졌음을 알려 주었지.",
+        "easy_translation": "부여 송국리와 여주 흔암리 집터에서 불에 탄 쌀알이 나온 시기의 주거·취락 특징을 찾아보자.",
+        "target_vocab_ids": [
+          "V024",
+          "V028"
+        ],
+        "clue_highlight_phrases": [
+          "부여 송국리와 경기 여주 흔암리 유적",
+          "불에 탄 쌀알이 발견되어 일찍부터 벼농사가 이루어졌음을"
+        ]
+      },
+      "step2_quiz": {
+        "question": "부여 송국리와 여주 흔암리 유적이 만들어진 시기의 취락과 주거 변화로 옳은 것은 무엇인가요?",
+        "choices": [
+          "동굴 입구에 불을 피워 두고 사냥이 끝나면 곧바로 다른 산으로 떠났어요.",
+          "바닷가 조개더미 옆에만 뾰족한 빗살무늬 토기를 꽂아 두고 살았어요.",
+          "구릉지에 큰 마을이 형성되고, 집 안의 화덕이 중앙에서 한쪽 벽 쪽으로 옮겨 갔어요.",
+          "마을마다 성균관과 향교를 세워 유교 경전을 암송했어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "청동기 취락은 야트막한 구릉지에 자리 잡았고, 집이 점차 지상 가옥화되며 화덕이 벽 쪽으로 이동했단다!",
+        "explanation": "부여 송국리와 여주 흔암리는 탄화미가 출토된 대표적인 청동기 취락 유적이에요. 이 시기에는 배산임수의 구릉지에 큰 마을이 형성되고 집 안 화덕이 중앙에서 한쪽 벽으로 이동했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q38",
+      "number": 38,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "북방식 탁자식 vs 남방식 바둑판식 고인돌 비교",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 한반도 북부와 남부의 [[V012]]을 차례로 둘러보았어. 두 지역 모두 힘센 [[V030]]을 기리려 큰 덮개돌을 올렸지만, 아래쪽 받침돌을 세우는 모양에는 뚜렷한 차이가 있었지.",
+        "easy_translation": "한반도 북쪽과 남쪽에 분포한 큰 돌무덤의 생김새 차이를 바르게 구별해 보자.",
+        "target_vocab_ids": [
+          "V012",
+          "V030"
+        ],
+        "clue_highlight_phrases": [
+          "한반도 북부와 남부의 고인돌",
+          "아래쪽 받침돌을 세우는 모양에는 뚜렷한 차이"
+        ]
+      },
+      "step2_quiz": {
+        "question": "한반도 북부와 남부에 주로 분포한 고인돌의 모양을 바르게 연결한 것은 무엇인가요?",
+        "choices": [
+          "북부 - 땅속에 항아리를 묻은 독무덤 / 남부 - 벽돌로 쌓은 벽돌무덤",
+          "북부 - 받침돌이 없는 개석식 / 남부 - 흙으로 높게 쌓은 돌무지덧널무덤",
+          "북부 - 작은 돌을 깔아 둔 바둑판식 / 남부 - 긴 판석을 높게 세운 탁자식",
+          "북부 - 판석을 높게 세워 지상 무덤방을 만든 탁자식 / 남부 - 낮고 작은 받침돌을 둔 바둑판식"
+        ],
+        "answer_index": 3,
+        "danbi_hint": "북쪽에는 키 큰 탁자처럼 세운 탁자식 고인돌이, 남쪽에는 낮은 다리를 괸 바둑판식 고인돌이 많이 분포해!",
+        "explanation": "한반도 북부와 만주 지역에는 넓적한 판석을 세워 탁자 모양을 이룬 북방식(탁자식) 고인돌이, 한반도 남부에는 지하 무덤방 위에 작은 받침돌을 괴고 덮개돌을 올린 남방식(바둑판식) 고인돌이 주로 분포해요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q39",
+      "number": 39,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "청동기 붉은 간토기의 특징과 쓰임새",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 야트막한 구릉지 집터와 돌널무덤을 조사했어. 일상에서는 수수한 [[V015]]와 [[V014]]을 썼지만, 무덤이나 의식 자리에서는 겉면을 붉게 문질러 윤이 나는 특별한 토기도 함께 묻었단다.",
+        "easy_translation": "일상 토기와 수확 도구 외에 무덤이나 의식에서 쓰인 윤기 나는 붉은 토기에 대해 알아보자.",
+        "target_vocab_ids": [
+          "V015",
+          "V014"
+        ],
+        "clue_highlight_phrases": [
+          "일상에서는 수수한 민무늬토기와 반달돌칼",
+          "겉면을 붉게 문질러 윤이 나는 특별한 토기"
+        ]
+      },
+      "step2_quiz": {
+        "question": "단비가 무덤과 의식 자리에서 본 이 토기의 이름과 특징으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "빗살무늬 토기 - 밑이 뾰족해 강가 모래에 꽂아 쓰던 신석기 토기예요.",
+          "붉은 간토기 - 표면에 산화철을 바르고 매끄럽게 문질러 구운 청동기 시대 토기예요.",
+          "분청사기 - 조선 초기에 회청색 흙 위에 흰 흙을 발라 만든 도자기예요.",
+          "청화백자 - 조선 후기에 푸른 안료로 무늬를 그려 넣은 흰 도자기예요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "붉은빛이 돌도록 표면을 정성껏 문질러 광택을 낸 '붉은 간토기'를 찾아보렴!",
+        "explanation": "청동기 시대에는 일상용 민무늬 토기 외에도 산화철을 발라 매끄럽게 문질러 구운 붉은 간토기(홍도)를 만들어 의례나 무덤 부장품으로 사용했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q40",
+      "number": 40,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "철기 시대 중국 화폐(명도전·반량전·오수전) 출토 의미",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 한반도 서북부의 [[V016]] 시대 [[V024]]에서 칼 모양의 명도전과 둥글고 네모난 구멍이 뚫린 반량전·오수전을 찾아냈어. 모두 바다와 땅을 넘어 건너온 돈이었지.",
+        "easy_translation": "한반도 유적에서 발견된 명도전·반량전·오수전이 어느 지역과의 교류를 뜻하는지 찾아보자.",
+        "target_vocab_ids": [
+          "V016",
+          "V024"
+        ],
+        "clue_highlight_phrases": [
+          "철기 시대 유적에서 칼 모양의 명도전",
+          "반량전·오수전"
+        ]
+      },
+      "step2_quiz": {
+        "question": "명도전·반량전·오수전이 한반도 유적에서 출토된 사실을 통해 알 수 있는 역사적 내용은 무엇인가요?",
+        "choices": [
+          "연·진·한 등 중국 여러 왕조와 한반도 세력 사이에 활발한 교류가 있었음을 보여 줘요.",
+          "고려 숙종이 주전도감을 설치해 직접 화폐를 찍어 냈음을 보여 줘요.",
+          "신석기 사람들이 돌도끼를 팔아 외국의 동전을 모았음을 알려 줘요.",
+          "조선 후기 전국 5일장에서 상평통보가 유통된 모습을 보여 줘요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "명도전은 연나라, 반량전은 진나라, 오수전은 한나라의 중국 화폐란다!",
+        "explanation": "철기 시대 유적에서 연나라의 명도전, 진나라의 반량전, 한나라의 오수전 등 중국 화폐가 출토된 것은 당시 중국 여러 세력과 활발하게 교류했음을 입증해요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q41",
+      "number": 41,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "창원 다호리 유적 붓 출토와 한자 전래",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "근초고왕이 경남 창원 다호리의 [[V016]] 무덤에서 나온 귀한 [[V025]]을 보여 주었어. 옻칠한 그릇과 함께 붓이 가지런히 놓여 있어 당시 문화 수준을 엿볼 수 있었지.",
+        "easy_translation": "창원 다호리 무덤에서 옻칠 그릇과 함께 붓이 발견된 사실이 알려 주는 문화 변화를 살펴보자.",
+        "target_vocab_ids": [
+          "V016",
+          "V025"
+        ],
+        "clue_highlight_phrases": [
+          "경남 창원 다호리의 철기 무덤",
+          "옻칠한 그릇과 함께 붓"
+        ]
+      },
+      "step2_quiz": {
+        "question": "창원 다호리 유적에서 붓이 출토된 사실이 지니는 역사적 의미로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "당시 사람들이 한글을 익혀 소설책을 베껴 쓰기 시작했음을 뜻해요.",
+          "바위 절벽에 고래와 사슴 그림을 붓으로 그려 넣었음을 뜻해요.",
+          "불교 경전을 목판에 새겨 대량 인쇄하던 기술을 보여 줘요.",
+          "중국으로부터 한자가 전래되어 한반도 남부에서도 문자를 쓰기 시작했음을 보여 줘요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "글씨를 쓰는 도구인 붓이 발견되었다는 건 문자인 한자가 이미 전해져 쓰였다는 뜻이야!",
+        "explanation": "경남 창원 다호리 철기 시대 유적에서 붓이 출토된 것은 중국과 교류하며 한자가 한반도 남부 지역까지 전래되어 사용되었음을 보여 주는 중요한 증거예요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q42",
+      "number": 42,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "비파형 동검에서 세형 동검·잔무늬 거울로의 변화",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 두 청동 칼을 나란히 놓았어. 아래가 둥글고 넓은 [[V013]]과 달리, 한반도에서 새로 다듬은 [[V017]]은 날이 곧고 날씬했지. 함께 쓰인 거울의 무늬도 한층 촘촘해졌단다.",
+        "easy_translation": "청동 칼과 거울의 모양이 시대에 따라 어떻게 바뀌었는지 두 시기를 비교해 보자.",
+        "target_vocab_ids": [
+          "V013",
+          "V017"
+        ],
+        "clue_highlight_phrases": [
+          "아래가 둥글고 넓은 비파형동검",
+          "한반도에서 새로 다듬은 세형동검"
+        ]
+      },
+      "step2_quiz": {
+        "question": "비파형 동검에서 세형 동검으로 변화한 시기의 청동기 문화 특징으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "청동으로 쟁기와 호미를 대량 제작해 농사에 널리 사용했어요.",
+          "거푸집을 쓰지 않고 돌을 깨뜨려 칼 모양을 만들었어요.",
+          "실제 무기는 철로 만들고, 세형 동검과 잔무늬 거울은 의식용 도구로 한반도에서 독자 제작했어요.",
+          "만주 지역에서만 제작되고 한반도 안에서는 전혀 발견되지 않았어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "철기 시대에 접어들면 실전 무기는 철로 만들고, 청동기는 세형 동검·잔무늬 거울 같은 의식용 도구로 발전해!",
+        "explanation": "철기 시대에는 실제 무기와 농기구가 철제로 바뀌면서 청동기는 의식용 도구(의기화)로 변했고, 한반도에서 거푸집을 사용해 세형 동검과 잔무늬 거울을 독자적으로 주조했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q43",
+      "number": 43,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "단군 신화의 농경·토테미즘 역사적 해석",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 고조선 건국 이야기를 꼼꼼히 읽어 보았어. [[V018]]의 지배자와 [[V020]]의 뜻 외에도 바람·비·구름을 다스리는 신하들과 곰·호랑이 부족 이야기가 담겨 있었지.",
+        "easy_translation": "건국 이야기 속에 나오는 바람·비·구름의 신하와 곰·호랑이가 당시 사회의 어떤 모습을 상징하는지 해석해 보자.",
+        "target_vocab_ids": [
+          "V018",
+          "V020"
+        ],
+        "clue_highlight_phrases": [
+          "바람·비·구름을 다스리는 신하들",
+          "곰·호랑이 부족 이야기"
+        ]
+      },
+      "step2_quiz": {
+        "question": "단군 건국 이야기의 풍백·우사·운사와 곰·호랑이 내용을 역사적으로 바르게 해석한 것은 무엇인가요?",
+        "choices": [
+          "날씨를 중시한 농경 사회였고, 특정 동물을 숭배하는 토테미즘 부족들이 결합했음을 보여 줘요.",
+          "구석기 시대에 동물과 사람이 함께 동굴에서 사냥하던 모습을 뜻해요.",
+          "바다 무역을 장악한 해적 세력이 기상 관측소를 세웠음을 뜻해요.",
+          "조선 세종 때 측우기를 발명해 강수량을 잰 일을 상징해요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "바람·비·구름은 농사에 꼭 필요한 날씨를, 곰과 호랑이는 동물을 수호신으로 믿던 토테미즘 부족을 뜻해!",
+        "explanation": "단군 신화 속 풍백·우사·운사는 날씨에 민감한 농경 사회였음을, 곰과 호랑이 이야기는 토테미즘을 지닌 부족들이 환웅 부족과 결합하며 고조선이 성립되었음을 반영해요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q44",
+      "number": 44,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "고조선 8조법 3개 조항의 개별 해석",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "근초고왕이 고조선 8조법의 세 조항을 하나씩 짚어 주었어. 사람을 죽이면 사형에 처하고, 남을 다치게 하면 곡식으로 갚으며, 도둑질하면 노비로 삼거나 큰돈을 내게 해 [[V010]] 질서와 [[V011]]을 지켰지.",
+        "easy_translation": "고조선 8조법의 세 조항이 각각 당시 사회의 어떤 특징을 뜻하는지 바르게 짝지어 보자.",
+        "target_vocab_ids": [
+          "V010",
+          "V011"
+        ],
+        "clue_highlight_phrases": [
+          "남을 다치게 하면 곡식으로 갚으며",
+          "도둑질하면 노비로 삼거나 큰돈을 내게 해"
+        ]
+      },
+      "step2_quiz": {
+        "question": "고조선 8조법의 개별 조항과 그 의미를 바르게 연결한 것은 무엇인가요?",
+        "choices": [
+          "사람을 죽이면 사형에 처한다 - 신분 차별이 전혀 없는 평등 사회임을 뜻해요.",
+          "남을 다치게 하면 곡식으로 갚는다 - 농경 사회였고 사람의 노동력을 중요하게 여겼음을 뜻해요.",
+          "도둑질한 자를 노비로 삼는다 - 화폐가 전혀 없고 물물교환만 했음을 뜻해요.",
+          "50만 전을 내면 용서한다 - 나라의 모든 땅이 왕의 소유였음을 뜻해요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "다친 사람의 손해를 곡식으로 배상하게 한 조항은 농경 사회와 노동력 중시를 보여 준단다!",
+        "explanation": "8조법에서 살인 사형은 생명 존중, 상해 곡식 배상은 농경 사회와 노동력 중시, 절도 노비화 및 50만 전 배상은 사유재산 보호·계급과 노비 존재·화폐 사용을 각각 뜻해요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q45",
+      "number": 45,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "위만 집권의 성격과 고조선 계승성",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 위만이 왕위에 오르던 장면을 기록했어. 준왕의 [[V021]] 왕조를 무너뜨린 위만은 이후 [[V022]]으로 나라를 크게 키웠지만, 나라 이름과 풍속은 기존 고조선의 것을 그대로 이어받았지.",
+        "easy_translation": "위만이 정권을 잡은 뒤에도 이전 나라의 정체성을 이어받았음을 보여 주는 증거를 찾아보자.",
+        "target_vocab_ids": [
+          "V021",
+          "V022"
+        ],
+        "clue_highlight_phrases": [
+          "준왕의 세습 왕조를 무너뜨린 위만",
+          "나라 이름과 풍속은 기존 고조선의 것을 그대로 이어받았지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "위만이 세운 정권이 고조선을 계승한 우리 역사임을 보여 주는 근거로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "수도를 한양으로 옮기고 국호를 대한 제국으로 바꾸었어요.",
+          "고조선 사람을 모두 쫓아내고 한나라 관리로만 조정을 채웠어요.",
+          "청동기를 금지하고 신석기 시대의 빗살무늬 토기만 쓰게 했어요.",
+          "상투를 틀고 조선 옷을 입었으며 '조선' 국호를 유지하고 토착민을 높은 관직에 등용했어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "위만이 망명할 때부터 상투와 조선 옷차림을 했고, 집권 후에도 '조선' 국호와 토착 지배층을 그대로 유지했단다!",
+        "explanation": "위만은 상투를 틀고 조선 옷을 입은 채 들어왔으며, 집권 뒤에도 '조선'이라는 국호를 그대로 유지하고 기존 고조선 토착민을 높은 관직에 등용해 고조선을 계승했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q46",
+      "number": 46,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "우거왕의 왕검성 항전과 고조선 멸망",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 기원전 108년 고조선의 마지막 전투 기록을 펼쳤어. [[V022]]을 두고 한나라와 갈등이 깊어지자, 우거왕과 백성들은 왕검성에서 1년 가까이 버티며 [[V023]]을 막으려 싸웠단다.",
+        "easy_translation": "왕검성 항전 끝에 고조선이 무너진 원인과 그 뒤 일어난 변화를 알아보자.",
+        "target_vocab_ids": [
+          "V022",
+          "V023"
+        ],
+        "clue_highlight_phrases": [
+          "우거왕과 백성들은 왕검성에서 1년 가까이 버티며",
+          "멸망을 막으려 싸웠단다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "우거왕 시기 고조선의 왕검성 항전과 멸망에 대한 설명으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "고구려 장수왕의 남진 공격으로 왕검성이 하루 만에 무너졌어요.",
+          "신라와 당나라 연합군이 사비성을 공격해 우거왕이 항복했어요.",
+          "오랜 항전 끝에 지배층 내부 분열이 겹쳐 왕검성이 함락되었고, 이후 한군현이 설치되었어요.",
+          "고조선이 한나라 수도를 정복하고 중국 전역을 다스리게 되었어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "왕검성에서 1년 가까이 잘 맞서 싸웠지만, 지배층의 분열로 우거왕이 피살되며 끝내 함락되었어!",
+        "explanation": "기원전 109년 한 무제의 침략에 맞서 우거왕과 백성들이 왕검성에서 1년 가까이 항전했으나, 지배층 내부 분열로 기원전 108년 함락되었고 이후 한군현이 설치되었어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q47",
+      "number": 47,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "선사 시대에서 고조선 건국까지의 인과관계 추론",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "근초고왕이 단비의 탐험 일지를 보며 말했어. \"[[V003]]이 시작되어 [[V005]] 생활이 자리 잡고, 훗날 [[V011]]이 생겨나기까지 모든 변화는 꼬리에 꼬리를 물고 이어졌구나.\"",
+        "easy_translation": "도구와 농사의 발달이 인간의 생활 방식과 사회 구조를 어떤 순서와 원인으로 바꾸어 놓았는지 추론해 보자.",
+        "target_vocab_ids": [
+          "V003",
+          "V005",
+          "V011"
+        ],
+        "clue_highlight_phrases": [
+          "농경이 시작되어 정착 생활이 자리 잡고",
+          "사유재산이 생겨나기까지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "선사 시대에서 최초의 국가가 세워지기까지의 인과관계를 가장 바르게 연결한 것은 무엇인가요?",
+        "choices": [
+          "농경 시작과 정착 → 청동기·벼농사로 잉여 생산물 증가 → 사유재산·계급 발생 → 족장 출현과 고조선 건국",
+          "계급과 고인돌 먼저 출현 → 구석기 이동 생활 시작 → 농경 포기 → 고조선 건국",
+          "철기 화폐 유통 → 뗀석기 처음 제작 → 빗살무늬 토기 발명 → 족장 소멸",
+          "고조선 건국 → 사유재산과 계급이 처음 사라짐 → 신석기 움집 생활 시작 → 동굴로 복귀"
+        ],
+        "answer_index": 0,
+        "danbi_hint": "농경과 정착이 먼저 시작되고, 청동기 시대 잉여 생산물이 쌓이면서 사유재산·계급·국가로 이어졌단다!",
+        "explanation": "신석기 시대의 농경과 정착 생활을 거쳐 청동기 시대에 벼농사와 농업 발달로 잉여 생산물이 늘면서 사유재산과 계급이 발생했고, 강력한 족장이 등장해 고조선이 건국되었어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q48",
+      "number": 48,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "고조선 건국부터 멸망까지의 연대순 추론",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 [[V019]]의 건국부터 왕위 [[V021]]의 확립, 정권 교체, 그리고 왕검성 함락과 [[V023]]까지 고조선의 긴 역사를 시간 순서대로 정리하려 해.",
+        "easy_translation": "고조선이 세워져 발전하다가 무너지기까지의 주요 사건들을 일어난 순서대로 바르게 배열해 보자.",
+        "target_vocab_ids": [
+          "V019",
+          "V021",
+          "V023"
+        ],
+        "clue_highlight_phrases": [
+          "단군왕검의 건국부터 왕위 세습의 확립",
+          "왕검성 함락과 멸망까지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "고조선의 역사적 사건들을 시간 순서대로 가장 바르게 나열한 것은 무엇인가요?",
+        "choices": [
+          "한군현 설치 → 위만의 집권 → 부왕·준왕의 왕위 세습 → 청동기 기반 건국",
+          "위만의 집권 → 청동기 기반 건국 → 한 무제의 침략 → 부왕·준왕의 왕위 세습",
+          "청동기 기반 건국 → 부왕·준왕의 왕위 세습 → 위만의 집권과 중계무역 → 한 무제 침략과 왕검성 함락",
+          "부왕·준왕의 왕위 세습 → 한 무제 침략과 왕검성 함락 → 청동기 기반 건국 → 위만의 집권"
+        ],
+        "answer_index": 2,
+        "danbi_hint": "단군조선(청동기) → 부왕·준왕 왕위 세습 → 위만조선(철기·중계무역) → 한 무제 침략·왕검성 함락 순서야!",
+        "explanation": "고조선은 청동기 문화를 바탕으로 건국된 뒤 기원전 3세기 부왕·준왕의 왕위 세습을 이루었고, 기원전 2세기 초 위만이 집권해 중계무역으로 번성하다가 기원전 108년 한 무제의 침략으로 멸망했어요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q49",
+      "number": 49,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "청동기 시대와 철기 시대 유물 종합 구분",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비와 근초고왕이 [[V009]] 시대와 [[V016]] 시대의 유물 상자를 정리하고 있어. 특히 한반도에서 직접 주조한 [[V017]]이 어느 상자에 들어가야 하는지 헷갈리지 않게 살펴보았지.",
+        "easy_translation": "청동기 시대와 철기 시대에 대표적으로 쓰인 무기·거울·무덤·교류 유물을 정확히 구분해 보자.",
+        "target_vocab_ids": [
+          "V009",
+          "V016",
+          "V017"
+        ],
+        "clue_highlight_phrases": [
+          "청동기 시대와 철기 시대의 유물 상자",
+          "한반도에서 직접 주조한 세형동검"
+        ]
+      },
+      "step2_quiz": {
+        "question": "청동기 시대와 철기 시대의 대표 유물 묶음을 가장 바르게 구분한 것은 무엇인가요?",
+        "choices": [
+          "청동기: 세형 동검·명도전·널무덤 / 철기: 비파형 동검·고인돌·반달돌칼",
+          "청동기: 비파형 동검·거친무늬 거울·고인돌 / 철기: 세형 동검·잔무늬 거울·거푸집·명도전",
+          "청동기: 빗살무늬 토기·가락바퀴·주먹도끼 / 철기: 반달돌칼·민무늬 토기·탁자식 고인돌",
+          "청동기: 창원 다호리 붓·독무덤·오수전 / 철기: 비파형 동검·붉은 간토기·움집"
+        ],
+        "answer_index": 1,
+        "danbi_hint": "세형 동검·잔무늬 거울·거푸집은 '청동'으로 만들었지만 철기 시대에 한반도에서 독자 제작한 유물이라는 점이 함정이야!",
+        "explanation": "비파형 동검·거친무늬 거울·고인돌은 청동기 시대 유물이며, 세형 동검·잔무늬 거울·거푸집·명도전은 철기 시대의 대표적인 유물이에요."
+      }
+    },
+    {
+      "qid": "SH_U01_Q50",
+      "number": 50,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_01_PREHISTORY",
+      "hero_tag": "HERO_GEUNCHOGO",
+      "topic_keyword": "선사 시대부터 고조선까지 핵심 사실 종합 판별",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 선사 시대와 고조선 탐험을 마치며 마지막 점검표를 꺼냈어. [[V001]] 사냥 시절부터 [[V004]]의 시작, [[V028]]와 국가 성립까지 핵심 사실을 틀리지 않게 골라 보자.",
+        "easy_translation": "구석기부터 고조선까지 각 시대의 도구·생활·국가 특징 가운데 역사적 사실과 완전히 일치하는 설명을 찾아보자.",
+        "target_vocab_ids": [
+          "V001",
+          "V004",
+          "V028"
+        ],
+        "clue_highlight_phrases": [
+          "뗀석기 사냥 시절부터 목축의 시작",
+          "벼농사와 국가 성립까지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "선사 시대부터 고조선까지의 역사 사실 가운데 내용에 오류가 전혀 없는 문장은 무엇인가요?",
+        "choices": [
+          "구석기 시대에는 빗살무늬 토기에 쌀을 담아 동굴에 보관하고, 계급 사회를 이루었어요.",
+          "신석기 시대에는 벼농사와 청동 무기가 널리 퍼지면서 거대한 고인돌 무덤을 세웠어요.",
+          "청동기 시대에는 쇠로 만든 농기구가 보급되었고, 창원 다호리에서 붓이 출토되었어요.",
+          "구석기 이동 생활과 신석기 농경·정착을 거쳐, 청동기 문화를 바탕으로 계급이 분화하며 고조선이 건국되었어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "구석기(이동), 신석기(농경·정착), 청동기(계급 분화·고조선 건국)의 연결이 모두 맞는 문장을 찾아봐!",
+        "explanation": "구석기 시대의 이동 생활과 신석기 시대의 농경·정착을 거쳐, 청동기 문화를 바탕으로 사유재산과 계급이 분화하며 우리 역사 최초의 국가인 고조선이 건국되었어요."
+      }
+    }
+  ]
+}

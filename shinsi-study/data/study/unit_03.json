@@ -1,0 +1,2762 @@
+{
+  "schema_version": "2.0",
+  "program_name": "신시 초등 한국사 실력 훈련",
+  "disclaimer": "본 학습 콘텐츠는 교육 목적의 자체 창작 문항으로 구성되어 있으며, 국사편찬위원회 및 한국사능력검정시험과 어떠한 공식 제휴·승인 관계도 없습니다.",
+  "unit_meta": {
+    "unit_id": "unit_03",
+    "unit_number": 3,
+    "title": "삼국의 성립과 항쟁",
+    "era_code": "ERA_02_THREE_KINGDOMS",
+    "hero_tag": "HERO_GWANGGAETO",
+    "total_questions": 50,
+    "total_points": 100,
+    "total_vocab": 30,
+    "storage_keys": {
+      "progress": "shinsi_study_progress_v2",
+      "wrong_queue": "shinsi_wrong_queue_v2",
+      "vocab_mastery": "shinsi_vocab_mastery_v2",
+      "hero_unlocks": "shinsi_hero_unlocks_v2",
+      "revive_talisman": "shinsi_danbi_talisman_count"
+    }
+  },
+  "vocab_items": [
+    {
+      "vid": "V061",
+      "word": "율령",
+      "hanja": "律令",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "죄를 다스리는 형벌 규칙과 나라를 운영하는 행정 법령",
+      "distractor_meanings": [
+        "하늘에 제사를 지낼 때 부르는 축문과 노래 가사",
+        "이웃 나라와 물건을 주고받기 위해 정한 무역 가격표"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "律",
+          "hun_eum": "법 률"
+        },
+        {
+          "char": "令",
+          "hun_eum": "명령 령"
+        }
+      ],
+      "danbi_tip": "고구려 소수림왕과 백제 고이왕, 신라 법흥왕은 율령을 반포해 중앙 집권 국가의 틀을 세웠단다!"
+    },
+    {
+      "vid": "V062",
+      "word": "태학",
+      "hanja": "太學",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "유교 경전과 학문을 가르쳐 인재를 기르던 국립 최고 교육 기관",
+      "distractor_meanings": [
+        "전쟁에 나갈 군사들에게 말타기와 활쏘기만 가르치던 훈련장",
+        "곡식과 옷감을 저장해 두고 가난한 백성을 돕던 구휼 창고"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "太",
+          "hun_eum": "클 태"
+        },
+        {
+          "char": "學",
+          "hun_eum": "배울 학"
+        }
+      ],
+      "danbi_tip": "고구려 소수림왕이 372년에 수도에 세운 태학은 우리 역사 기록상 최초의 국립 대학이야!"
+    },
+    {
+      "vid": "V063",
+      "word": "불교",
+      "hanja": "佛敎",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "석가모니의 가르침을 바탕으로 깨달음과 자비를 실천하는 종교",
+      "distractor_meanings": [
+        "자연의 산과 강, 나무에 영혼이 깃들어 있다고 믿는 원시 신앙",
+        "관리의 등급과 복장 색깔을 정해 신분 질서를 나누는 행정 제도"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "佛",
+          "hun_eum": "부처 불"
+        },
+        {
+          "char": "敎",
+          "hun_eum": "가르칠 교"
+        }
+      ],
+      "danbi_tip": "삼국은 불교를 받아들여 왕실의 권위를 높이고 백성의 마음을 하나로 통합했어!"
+    },
+    {
+      "vid": "V064",
+      "word": "연호",
+      "hanja": "年號",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "임금이 즉위하거나 새 출발을 알리며 해를 세기 위해 붙이던 독자적인 이름",
+      "distractor_meanings": [
+        "지방 고을의 크기에 따라 나누어 붙이던 행정 구역 명칭",
+        "전쟁에서 큰 공을 세운 장군에게 내려 주던 명예 칭호"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "年",
+          "hun_eum": "해 년"
+        },
+        {
+          "char": "號",
+          "hun_eum": "이름 호"
+        }
+      ],
+      "danbi_tip": "광개토대왕이 '영락'이라는 독자적인 연호를 쓴 것은 중국과 대등한 자주 의식의 표현이야!"
+    },
+    {
+      "vid": "V065",
+      "word": "영토",
+      "hanja": "領土",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "한 나라의 통치권이 미치는 땅의 범위",
+      "distractor_meanings": [
+        "바다 건너 이웃 나라로 물건을 보내는 해상 항로",
+        "성벽 둘레에 적의 접근을 막으려고 파 놓은 깊은 물웅덩이"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "領",
+          "hun_eum": "거느릴 령"
+        },
+        {
+          "char": "土",
+          "hun_eum": "흙 토"
+        }
+      ],
+      "danbi_tip": "삼국 시대에는 한강 유역과 만주 일대의 영토를 차지하기 위한 치열한 경쟁이 펼쳐졌단다!"
+    },
+    {
+      "vid": "V066",
+      "word": "천도",
+      "hanja": "遷都",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "나라의 수도를 다른 지역으로 옮기는 일",
+      "distractor_meanings": [
+        "이웃 나라와 평화를 약속하며 국경선을 새로 긋는 일",
+        "왕이 지방을 돌아보며 백성의 삶을 살피는 순행 활동"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "遷",
+          "hun_eum": "옮길 천"
+        },
+        {
+          "char": "都",
+          "hun_eum": "도읍 도"
+        }
+      ],
+      "danbi_tip": "고구려 장수왕의 평양 천도와 백제의 웅진·사비 천도는 삼국 항쟁의 큰 전환점이 되었어!"
+    },
+    {
+      "vid": "V067",
+      "word": "남진정책",
+      "hanja": "南進政策",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "북쪽에 자리 잡은 나라가 남쪽 지역으로 세력과 영토를 넓히려던 정책",
+      "distractor_meanings": [
+        "남쪽 나라가 북쪽의 옛 땅을 되찾기 위해 북쪽으로 진출하던 정책",
+        "외국과의 교류를 끊고 나라 문을 굳게 닫아 두던 통상 거부 정책"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "南",
+          "hun_eum": "남녘 남"
+        },
+        {
+          "char": "進",
+          "hun_eum": "나아갈 진"
+        },
+        {
+          "char": "政",
+          "hun_eum": "정사 정"
+        },
+        {
+          "char": "策",
+          "hun_eum": "꾀 책"
+        }
+      ],
+      "danbi_tip": "5세기 장수왕이 평양 천도와 함께 펼친 남진정책은 백제와 신라가 손을 잡는 계기가 되었지!"
+    },
+    {
+      "vid": "V068",
+      "word": "진대법",
+      "hanja": "賑貸法",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "곡식이 떨어지는 봄에 국가가 양식을 빌려주고 가을 추수 뒤에 갚게 한 구휼 제도",
+      "distractor_meanings": [
+        "전쟁에서 공을 세운 군사에게 넓은 토지를 나누어 주던 포상 제도",
+        "흉년이 들었을 때 지방 귀족의 토지를 모두 거두어들이던 몰수 법령"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "賑",
+          "hun_eum": "구제할 진"
+        },
+        {
+          "char": "貸",
+          "hun_eum": "빌려줄 대"
+        },
+        {
+          "char": "法",
+          "hun_eum": "법 법"
+        }
+      ],
+      "danbi_tip": "고구려 고국천왕 때 재상 을파소의 건의로 시행된 진대법은 농민이 노비가 되는 것을 막아 주었어!"
+    },
+    {
+      "vid": "V069",
+      "word": "전사",
+      "hanja": "戰死",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "전쟁터에서 적과 맞서 싸우다가 목숨을 잃음",
+      "distractor_meanings": [
+        "전쟁을 멈추고 서로 화해하는 조약을 맺음",
+        "전투에서 승리해 포로와 무기를 빼앗아 돌아옴"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "戰",
+          "hun_eum": "싸움 전"
+        },
+        {
+          "char": "死",
+          "hun_eum": "죽을 사"
+        }
+      ],
+      "danbi_tip": "치열한 삼국 항쟁 속에서 고구려 고국원왕과 백제 개로왕·성왕이 전투 중 전사하는 비극도 있었단다!"
+    },
+    {
+      "vid": "V070",
+      "word": "관등제",
+      "hanja": "官等制",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "관리들의 지위와 서열을 여러 등급으로 나누어 정해 놓은 제도",
+      "distractor_meanings": [
+        "백성들이 내는 곡식 세금의 비율을 풍흉에 따라 나누던 제도",
+        "지방의 작은 성들을 크기순으로 분류해 군사를 배치하던 제도"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "官",
+          "hun_eum": "벼슬 관"
+        },
+        {
+          "char": "等",
+          "hun_eum": "무리 등"
+        },
+        {
+          "char": "制",
+          "hun_eum": "법도 제"
+        }
+      ],
+      "danbi_tip": "백제 고이왕의 16관등제와 신라 법흥왕의 17관등제는 중앙 집권 체제를 다지는 핵심이었어!"
+    },
+    {
+      "vid": "V071",
+      "word": "좌평",
+      "hanja": "佐平",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "나랏일을 여섯 부서로 나누어 맡아 다스리던 최고위 관직",
+      "distractor_meanings": [
+        "지방 고을의 세금만 거두어 중앙으로 보내던 하급 관리",
+        "하늘에 제사를 지내고 길흉을 점치던 종교 제사장"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "佐",
+          "hun_eum": "도울 좌"
+        },
+        {
+          "char": "平",
+          "hun_eum": "평평할 평"
+        }
+      ],
+      "danbi_tip": "백제 고이왕은 16관등 가운데 가장 높은 1품으로 6좌평을 두어 행정 업무를 나누어 맡겼단다!"
+    },
+    {
+      "vid": "V072",
+      "word": "정사암",
+      "hanja": "政事巖",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "귀족들이 모여 재상을 뽑고 나라의 큰일을 의논하던 바위와 회의 장소",
+      "distractor_meanings": [
+        "전쟁의 승리를 기념해 영토 경계에 세워 두던 큰 돌비석",
+        "왕과 귀족의 무덤 입구를 막아 두던 거대한 덮개돌"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "政",
+          "hun_eum": "정사 정"
+        },
+        {
+          "char": "事",
+          "hun_eum": "일 사"
+        },
+        {
+          "char": "巖",
+          "hun_eum": "바위 암"
+        }
+      ],
+      "danbi_tip": "백제에서는 재상 후보 이름을 적은 상자를 정사암 바위 위에 올려 두었다가 표식이 남은 이를 뽑았대!"
+    },
+    {
+      "vid": "V073",
+      "word": "담로",
+      "hanja": "擔魯",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "지방의 주요 거점에 왕족을 파견해 다스리게 한 행정 구역",
+      "distractor_meanings": [
+        "수도의 궁궐을 지키기 위해 성벽 둘레에 설치한 군사 초소",
+        "바닷가 항구에 외국 상인들이 머물도록 세운 교역 숙소"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "擔",
+          "hun_eum": "멜 담"
+        },
+        {
+          "char": "魯",
+          "hun_eum": "노나라 로"
+        }
+      ],
+      "danbi_tip": "백제 무령왕은 지방의 22개 담로에 왕족을 파견해 흔들리던 지방 통제력을 되살렸어!"
+    },
+    {
+      "vid": "V074",
+      "word": "벽돌무덤",
+      "hanja": "-",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "흙을 구워 만든 벽돌을 차곡차곡 쌓아 무덤방을 꾸민 고분 양식",
+      "distractor_meanings": [
+        "커다란 자연석 판석을 세워 덮개돌을 얹은 선사 시대 돌무덤",
+        "나무 덧널 위에 자갈돌과 흙을 산처럼 높게 덮어 올린 무덤"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [],
+      "danbi_tip": "공주 무령왕릉은 중국 남조 양나라의 영향을 받아 연꽃무늬 벽돌로 쌓은 대표적인 벽돌무덤이야!"
+    },
+    {
+      "vid": "V075",
+      "word": "화백회의",
+      "hanja": "和白會議",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "귀족들이 모여 만장일치로 나라의 중대한 일을 결정하던 회의 기구",
+      "distractor_meanings": [
+        "시험을 통해 새 관리를 뽑아 임명장을 수여하던 궁궐 의식",
+        "가을 추수 뒤에 백성들이 광장에 모여 춤추고 노래하던 축제"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "和",
+          "hun_eum": "화목할 화"
+        },
+        {
+          "char": "白",
+          "hun_eum": "흰 백"
+        },
+        {
+          "char": "會",
+          "hun_eum": "모일 회"
+        },
+        {
+          "char": "議",
+          "hun_eum": "의논할 의"
+        }
+      ],
+      "danbi_tip": "신라의 화백회의는 귀족 대표인 상대등이 이끌며 한 사람이라도 반대하면 통과되지 않는 만장일치제였어!"
+    },
+    {
+      "vid": "V076",
+      "word": "골품제",
+      "hanja": "骨品制",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "혈통에 따라 개인의 신분과 관직 승진의 한계를 엄격히 나누어 놓은 신분 제도",
+      "distractor_meanings": [
+        "시험 성적에 따라 누구나 높은 관리로 오를 수 있는 과거 제도",
+        "풍년과 흉년에 맞추어 곡식 세금을 다르게 거두는 조세 제도"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "骨",
+          "hun_eum": "뼈 골"
+        },
+        {
+          "char": "品",
+          "hun_eum": "물건 품"
+        },
+        {
+          "char": "制",
+          "hun_eum": "법도 제"
+        }
+      ],
+      "danbi_tip": "신라의 골품제는 성골·진골과 6두품~1두품으로 나뉘어 관직뿐 아니라 집 크기와 옷 색깔까지 정해 놓았어!"
+    },
+    {
+      "vid": "V077",
+      "word": "상대등",
+      "hanja": "上大等",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "귀족 회의를 이끌며 귀족 전체를 대표하던 최고 관직",
+      "distractor_meanings": [
+        "지방 마을에 파견되어 농사일을 감독하던 하급 관리",
+        "하늘에 제사를 지내며 길흉을 점치던 종교 제사장"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "上",
+          "hun_eum": "위 상"
+        },
+        {
+          "char": "大",
+          "hun_eum": "큰 대"
+        },
+        {
+          "char": "等",
+          "hun_eum": "무리 등"
+        }
+      ],
+      "danbi_tip": "신라 법흥왕 때 설치된 상대등은 화백회의를 주재하며 귀족 세력의 중심 역할을 맡았단다!"
+    },
+    {
+      "vid": "V078",
+      "word": "화랑도",
+      "hanja": "花郞徒",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "청소년들이 무술과 학문, 도덕을 함께 닦으며 인재를 기르던 수련 단체",
+      "distractor_meanings": [
+        "바닷길에서 해적을 막고 무역을 관리하던 해상 수비대",
+        "왕실의 역사 기록과 문서를 보관하던 궁궐 도서관"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "花",
+          "hun_eum": "꽃 화"
+        },
+        {
+          "char": "郞",
+          "hun_eum": "사내 랑"
+        },
+        {
+          "char": "徒",
+          "hun_eum": "무리 도"
+        }
+      ],
+      "danbi_tip": "신라 진흥왕이 국가 조직으로 개편한 화랑도는 김유신 같은 뛰어난 인재들을 길러 냈어!"
+    },
+    {
+      "vid": "V079",
+      "word": "순수비",
+      "hanja": "巡狩碑",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "임금이 새로 넓힌 영토와 지방을 직접 돌아본 일을 기념해 세운 돌비석",
+      "distractor_meanings": [
+        "외국과의 통상을 거부한다는 다짐을 새겨 길목에 세운 비석",
+        "무덤 주인공의 생애와 사망 날짜를 적어 무덤 안에 넣는 돌판"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "巡",
+          "hun_eum": "돌 순"
+        },
+        {
+          "char": "狩",
+          "hun_eum": "사냥 수"
+        },
+        {
+          "char": "碑",
+          "hun_eum": "비석 비"
+        }
+      ],
+      "danbi_tip": "신라 진흥왕은 창녕·북한산·황초령·마운령에 순수비를 세워 넓어진 영토를 알렸단다!"
+    },
+    {
+      "vid": "V080",
+      "word": "복속",
+      "hanja": "服屬",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "약한 나라나 세력이 강한 나라의 지배 아래로 들어가 따름",
+      "distractor_meanings": [
+        "두 나라가 대등한 자격으로 서로 돕기로 약속을 맺음",
+        "빼앗겼던 옛 영토를 전쟁에서 이겨 다시 되찾아 옴"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "服",
+          "hun_eum": "복종할 복"
+        },
+        {
+          "char": "屬",
+          "hun_eum": "붙을 속"
+        }
+      ],
+      "danbi_tip": "지증왕 때 이사부가 우산국을 복속시켰고, 가야 연맹의 소국들도 차례로 신라에 복속되었어!"
+    },
+    {
+      "vid": "V081",
+      "word": "동맹군",
+      "hanja": "同盟軍",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "공동의 목표를 이루기 위해 둘 이상의 나라가 약속을 맺고 함께 꾸린 군대",
+      "distractor_meanings": [
+        "나라의 명령 없이 백성들이 스스로 모여 만든 민간 의병",
+        "임금의 곁에서 궁궐 안의 경비만 전담하는 친위 부대"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "同",
+          "hun_eum": "한가지 동"
+        },
+        {
+          "char": "盟",
+          "hun_eum": "맹세 맹"
+        },
+        {
+          "char": "軍",
+          "hun_eum": "군사 군"
+        }
+      ],
+      "danbi_tip": "648년 신라와 당나라가 손을 잡아 꾸린 나당 동맹군은 백제와 고구려를 차례로 공격했단다!"
+    },
+    {
+      "vid": "V082",
+      "word": "격퇴",
+      "hanja": "擊退",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "쳐들어온 적의 군대를 힘껏 싸워 물리치고 쫓아냄",
+      "distractor_meanings": [
+        "적의 요구를 받아들여 성문을 열고 항복 문서를 넘김",
+        "전쟁을 피하려고 이웃 나라에 사신을 보내 선물을 바침"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "擊",
+          "hun_eum": "칠 격"
+        },
+        {
+          "char": "退",
+          "hun_eum": "물러날 퇴"
+        }
+      ],
+      "danbi_tip": "고구려는 살수대첩과 안시성 전투에서 거대한 수·당의 침략군을 멋지게 격퇴했어!"
+    },
+    {
+      "vid": "V083",
+      "word": "유인",
+      "hanja": "誘引",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "적을 꾀어내어 아군에게 유리한 곳으로 끌어들이는 전술",
+      "distractor_meanings": [
+        "성문을 굳게 걸어 잠그고 바깥으로 나가지 않는 수비 전술",
+        "먼 곳에서 화포와 활만 쏘며 접근을 막는 원거리 공격"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "誘",
+          "hun_eum": "꾈 유"
+        },
+        {
+          "char": "引",
+          "hun_eum": "끌 인"
+        }
+      ],
+      "danbi_tip": "을지문덕 장군은 거짓 항복 편지로 수나라 대군을 살수까지 유인해 크게 물리쳤단다!"
+    },
+    {
+      "vid": "V084",
+      "word": "항전",
+      "hanja": "抗戰",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "적의 공격이나 침략에 굴복하지 않고 끝까지 맞서 싸움",
+      "distractor_meanings": [
+        "전쟁이 끝난 뒤 국경 지역에서 물건을 주고받는 평화 무역",
+        "새해가 밝을 때 군사들이 궁궐 앞에서 펼치는 열병 행사"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "抗",
+          "hun_eum": "겨룰 항"
+        },
+        {
+          "char": "戰",
+          "hun_eum": "싸움 전"
+        }
+      ],
+      "danbi_tip": "안시성 백성들의 80여 일 항전과 계백 결사대의 황산벌 항전은 뜨거운 나라 사랑을 보여 줘!"
+    },
+    {
+      "vid": "V085",
+      "word": "도읍",
+      "hanja": "都邑",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "한 나라의 임금이 머물며 정치를 펼치는 중심 도시이자 수도",
+      "distractor_meanings": [
+        "국경 바깥에 적의 움직임을 살피려고 세운 작은 망루",
+        "농사철에만 사람들이 잠시 모여 일하던 들판의 임시 막사"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "都",
+          "hun_eum": "도읍 도"
+        },
+        {
+          "char": "邑",
+          "hun_eum": "고을 읍"
+        }
+      ],
+      "danbi_tip": "고구려의 평양, 백제의 한성·웅진·사비, 신라의 금성(경주)이 삼국 시대의 대표 도읍이었어!"
+    },
+    {
+      "vid": "V086",
+      "word": "전성기",
+      "hanja": "全盛期",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "나라의 힘과 문화가 가장 크게 번성하고 떨치던 시기",
+      "distractor_meanings": [
+        "외세의 침략을 받아 영토가 줄어들고 국력이 기울던 시기",
+        "나라가 처음 세워져 아직 제도가 갖추어지지 않은 초기 단계"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "全",
+          "hun_eum": "온전할 전"
+        },
+        {
+          "char": "盛",
+          "hun_eum": "성할 성"
+        },
+        {
+          "char": "期",
+          "hun_eum": "기약할 기"
+        }
+      ],
+      "danbi_tip": "삼국은 한강 유역을 차지한 순서대로 4세기 백제, 5세기 고구려, 6세기 신라가 차례로 전성기를 맞았단다!"
+    },
+    {
+      "vid": "V087",
+      "word": "국호",
+      "hanja": "國號",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "한 나라의 정체성과 뜻을 담아 공식적으로 부르는 나라 이름",
+      "distractor_meanings": [
+        "임금이 즉위할 때 연도를 세기 위해 붙이던 고유 연호",
+        "전쟁에서 승리한 장군의 이름을 새겨 세우던 기념 비문"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "國",
+          "hun_eum": "나라 국"
+        },
+        {
+          "char": "號",
+          "hun_eum": "이름 호"
+        }
+      ],
+      "danbi_tip": "신라 지증왕은 '신라'로 국호를 확정했고, 백제 성왕은 사비 천도 뒤 '남부여'로 국호를 바꾸었어!"
+    },
+    {
+      "vid": "V088",
+      "word": "모전석탑",
+      "hanja": "模塼石塔",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "단단한 돌을 벽돌 모양으로 다듬어 차곡차곡 쌓아 올린 탑",
+      "distractor_meanings": [
+        "소나무 기둥과 기와를 짜 맞추어 높게 세운 나무 탑",
+        "흙으로 빚은 벽돌을 가마에 구워 쌓아 만든 전탑"
+      ],
+      "puzzle_hanja_eligible": false,
+      "hanja_breakdown": [
+        {
+          "char": "模",
+          "hun_eum": "본뜰 모"
+        },
+        {
+          "char": "塼",
+          "hun_eum": "벽돌 전"
+        },
+        {
+          "char": "石",
+          "hun_eum": "돌 석"
+        },
+        {
+          "char": "塔",
+          "hun_eum": "탑 탑"
+        }
+      ],
+      "danbi_tip": "신라 선덕여왕 때 지은 분황사 모전석탑은 현존하는 가장 오래된 신라 석탑이란다!"
+    },
+    {
+      "vid": "V089",
+      "word": "금관",
+      "hanja": "金冠",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "금으로 정교하게 만들어 왕이나 지배자의 머리에 쓰던 관",
+      "distractor_meanings": [
+        "전쟁터에서 화살과 칼을 막기 위해 쓰던 철제 투구",
+        "향기를 피워 제사상에 올리던 청동 제사 그릇"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "金",
+          "hun_eum": "쇠 금"
+        },
+        {
+          "char": "冠",
+          "hun_eum": "갓 관"
+        }
+      ],
+      "danbi_tip": "경주 천마총 등에서 출토된 신라 금관은 나뭇가지와 사슴뿔 모양 장식에 곡옥이 달려 있어!"
+    },
+    {
+      "vid": "V090",
+      "word": "향로",
+      "hanja": "香爐",
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "easy_meaning": "향을 피워 올려 제사나 의식을 경건하게 치르는 데 쓰던 그릇",
+      "distractor_meanings": [
+        "곡식과 물을 담아 땅속에 묻어 두던 커다란 항아리",
+        "쇠광석을 녹여 칼과 창을 주조하던 대장간 화로"
+      ],
+      "puzzle_hanja_eligible": true,
+      "hanja_breakdown": [
+        {
+          "char": "香",
+          "hun_eum": "향기 향"
+        },
+        {
+          "char": "爐",
+          "hun_eum": "화로 로"
+        }
+      ],
+      "danbi_tip": "부여 능산리에서 발견된 백제 금동대향로는 불교와 도교 사상이 어우러진 최고의 공예품이야!"
+    }
+  ],
+  "questions": [
+    {
+      "qid": "SH_U03_Q01",
+      "number": 1,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "고구려 고국천왕과 을파소의 진대법",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 2세기 후반 고구려의 따뜻한 민생 정책을 들려주었어. 당시 재상 을파소의 건의로 [[V068]]을 시행해 굶주린 백성들을 도왔단다.",
+        "easy_translation": "2세기 후반 고구려에서 재상 을파소의 건의로 굶주린 농민을 돕기 위해 시행된 제도의 배경과 목적을 알아보자.",
+        "target_vocab_ids": [
+          "V068"
+        ],
+        "clue_highlight_phrases": [
+          "재상 을파소의 건의로 진대법을 시행해"
+        ]
+      },
+      "step2_quiz": {
+        "question": "을파소의 건의로 이 제도를 시행한 고구려 왕과 그 목적으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "고국천왕으로, 가난한 농민이 귀족의 노비가 되는 것을 막아 민생과 왕권을 안정시키려 했어요.",
+          "장수왕으로, 평양 천도에 반발하는 백성들에게 토지를 나누어 주려 했어요.",
+          "미천왕으로, 낙랑군에서 빼앗은 곡식을 이웃 나라에 비싸게 팔아 이익을 남기려 했어요.",
+          "고국원왕으로, 백제와의 전쟁 비용을 마련하려고 농민에게 세금을 두 배로 걷으려 했어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "봄에 빌려주고 가을에 갚는 춘대추납의 진대법은 고국천왕 때 농민을 보호해 귀족 세력 확대를 막으려는 뜻이 담겼어!",
+        "explanation": "고구려 고국천왕은 국상 을파소의 건의를 받아들여 진대법을 실시함으로써, 굶주린 농민이 귀족의 노비로 전락하는 것을 막고 왕권의 기반인 자영농을 보호했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q02",
+      "number": 2,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "고구려 소수림왕의 체제 정비",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 자신의 큰아버지인 선왕의 공적을 들려주었어. 나라의 기틀을 다지기 위해 [[V061]]을 반포하고 인재를 기르는 [[V062]]을 세웠으며, 백성의 마음을 하나로 모으려 [[V063]]를 받아들였단다.",
+        "easy_translation": "광개토대왕이 들려준 이야기 속 선왕이 법과 교육, 종교의 기틀을 세워 나라를 단단하게 만든 일을 살펴보자.",
+        "target_vocab_ids": [
+          "V061",
+          "V062",
+          "V063"
+        ],
+        "clue_highlight_phrases": [
+          "율령을 반포하고 인재를 기르는 태학을 세웠으며",
+          "불교를 받아들였단다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "광개토대왕이 들려준 이 세 가지 업적을 이루어 고구려 전성기의 바탕을 마련한 왕은 누구인가요?",
+        "choices": [
+          "미천왕이에요.",
+          "소수림왕이에요.",
+          "동천왕이에요.",
+          "영류왕이에요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "고국원왕이 전사한 위기를 딛고 불교 수용·태학 설립·율령 반포로 나라를 추스른 왕을 떠올려 봐!",
+        "explanation": "4세기 후반 소수림왕은 전진에서 불교를 받아들이고, 태학을 설립하며, 율령을 반포해 중앙 집권 체제를 완성함으로써 광개토대왕 전성기의 발판을 놓았어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q03",
+      "number": 3,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "광개토대왕의 연호와 영토 확장",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 만주 벌판을 가리키며 단비에게 말했어. \"나는 중국과 대등한 자주 국가임을 알리려 독자적인 [[V064]]를 정하고, 요동과 만주 일대까지 [[V065]]를 크게 넓혔단다.\"",
+        "easy_translation": "광개토대왕이 중국과 대등한 자부심을 담아 사용한 연호와 대표적인 정복 활동을 찾아보자.",
+        "target_vocab_ids": [
+          "V064",
+          "V065"
+        ],
+        "clue_highlight_phrases": [
+          "독자적인 연호를 정하고",
+          "요동과 만주 일대까지 영토를 크게 넓혔단다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "광개토대왕이 독자적으로 정해 사용한 연호와 활동으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "'건원'이라는 연호를 쓰고 금관가야를 병합했어요.",
+          "'광덕'이라는 연호를 쓰고 과거 제도를 실시했어요.",
+          "'영락'이라는 연호를 쓰고 백제를 압박해 한강 이북 땅을 차지했어요.",
+          "'천수'라는 연호를 쓰고 후삼국을 하나로 통일했어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "우리 역사상 최초의 독자 연호인 '영락'을 쓰고 만주와 한강 이북까지 영토를 넓힌 정복 군주야!",
+        "explanation": "광개토대왕은 '영락'이라는 독자적인 연호를 사용했고, 백제를 공격해 한강 이북을 차지했으며 만주와 요동 일대까지 크게 영토를 넓혔어요. '건원'은 신라 법흥왕, '광덕'은 고려 광종, '천수'는 태조 왕건의 연호예요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q04",
+      "number": 4,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "고구려 미천왕의 낙랑군 축출",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 고조선 멸망 뒤 대동강 유역에 오래 남아 있던 외세 세력을 몰아낸 선대 왕의 이야기를 전해 주었어. 서안평을 차지하고 대동강 일대까지 [[V065]]를 되찾으면서 고구려가 크게 뻗어 나갔지.",
+        "easy_translation": "4세기 초 서안평을 차지하고 대동강 유역의 외세 군현을 몰아낸 고구려 왕과 그 역사적 결과를 알아보자.",
+        "target_vocab_ids": [
+          "V065"
+        ],
+        "clue_highlight_phrases": [
+          "서안평을 차지하고 대동강 일대까지 영토를 되찾으면서"
+        ]
+      },
+      "step2_quiz": {
+        "question": "4세기 초 서안평을 점령하고 대동강 유역의 외세 군현을 몰아낸 고구려 왕과 그 결과로 옳은 것은 무엇인가요?",
+        "choices": [
+          "태조왕으로, 동해안의 옥저를 정복하고 계루부의 왕위 세습을 이루었어요.",
+          "동천왕으로, 위나라 관구검의 침입을 단숨에 물리치고 중국 북부를 차지했어요.",
+          "고국천왕으로, 5부 체제를 행정적 5부로 바꾸고 진대법을 시행했어요.",
+          "미천왕으로, 313년 낙랑군을 축출해 대동강 유역을 확보하고 백제와 국경을 맞대게 되었어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "313년 대동강 유역의 낙랑군을 몰아내며 고구려의 남하 길을 연 왕은 미천왕이야!",
+        "explanation": "고구려 미천왕은 서안평을 점령하고 313년 낙랑군을 축출하여 대동강 유역을 확보했으며, 이로써 남쪽의 백제와 직접 국경을 맞대고 경쟁하게 되었어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q05",
+      "number": 5,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "고국원왕 전사와 백제 근초고왕의 4세기 전성기",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 할아버지의 안타까운 기억을 들려주었어. 4세기 후반 남쪽의 강성한 왕이 평양성까지 쳐들어오면서 고구려의 고국원왕이 전투 중에 [[V069]]하고, 한반도 서남부 일대의 [[V065]] 패권이 남쪽으로 기울었단다.",
+        "easy_translation": "4세기 후반 평양성을 공격해 고구려 고국원왕을 전사시킨 남쪽 나라 왕의 또 다른 업적을 찾아보자.",
+        "target_vocab_ids": [
+          "V069",
+          "V065"
+        ],
+        "clue_highlight_phrases": [
+          "고구려의 고국원왕이 전투 중에 전사하고",
+          "한반도 서남부 일대의 영토 패권"
+        ]
+      },
+      "step2_quiz": {
+        "question": "평양성을 공격해 고국원왕을 물리치며 4세기 전성기를 이끈 백제 왕의 또 다른 업적으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "마한의 남은 세력을 통합하고, 왜와 교류하며 칠지도를 전해 주었으며 고흥에게 『서기』를 편찬하게 했어요.",
+          "동진에서 온 마라난타를 맞이해 백제에 처음으로 불교를 받아들였어요.",
+          "수도를 웅진에서 사비로 옮기고 국호를 남부여로 바꾸었어요.",
+          "지방 22개 요충지에 왕족을 보내 흔들린 지방 통제력을 되살렸어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "4세기 백제 전성기를 연 근초고왕은 마한 정복, 평양성 공격, 칠지도 교류, 역사서 『서기』 편찬으로 유명해!",
+        "explanation": "4세기 후반 평양성을 공격해 고국원왕을 전사시킨 왕은 백제 근초고왕이에요. 근초고왕은 마한을 통합하고 왜와 교류하며 칠지도를 전했으며, 박사 고흥에게 역사서 『서기』를 편찬하게 했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q06",
+      "number": 6,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "광개토대왕의 신라 구원과 호우명 그릇",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 400년의 원정 기억을 꺼냈어. 신라 내물마립간이 급히 도움을 청하자 기병과 보병 5만을 보내 왜군을 몰아냈지. 이 일 덕분에 한반도 남부까지 고구려의 영향력이 닿았고, 훗날 경주 무덤에서 내 [[V064]]와 이름이 새겨진 청동 그릇이 발견되었단다.",
+        "easy_translation": "400년 신라를 구원한 원정의 증거로 경주 무덤에서 발견된 청동 그릇과 이 사건의 역사적 결과를 알아보자.",
+        "target_vocab_ids": [
+          "V064"
+        ],
+        "clue_highlight_phrases": [
+          "신라 내물마립간이 급히 도움을 청하자",
+          "경주 무덤에서 내 연호와 이름이 새겨진 청동 그릇"
+        ]
+      },
+      "step2_quiz": {
+        "question": "광개토대왕의 신라 구원을 증명하는 유물과 이 사건으로 일어난 한반도 남부의 변화로 옳은 것은 무엇인가요?",
+        "choices": [
+          "칠지도 - 백제가 왜의 군대를 이끌고 경주를 점령하는 결과를 낳았어요.",
+          "호우명 그릇 - 신라에 고구려의 영향력이 커졌고, 왜와 연결되었던 금관가야가 큰 타격을 입어 쇠퇴했어요.",
+          "충주 고구려비 - 백제가 한강 유역을 되찾은 뒤 세운 경계 비석이에요.",
+          "무령왕릉 지석 - 신라가 중국 남조 양나라와 직접 외교를 맺었음을 보여 줘요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "경주 호우총에서 나온 '호우명 그릇'이 고구려의 신라 영향력을 증명하고, 이 전쟁 여파로 전기 가야 맹주인 금관가야가 쇠퇴했단다!",
+        "explanation": "400년 광개토대왕이 신라 내물마립간의 요청으로 왜군을 격퇴한 사실은 경주에서 출토된 호우명 그릇으로 뒷받침되며, 이 원정으로 고구려의 신라 영향력이 커지고 금관가야가 쇠퇴해 가야의 중심이 대가야로 넘어갔어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q07",
+      "number": 7,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "장수왕의 평양 천도와 남진정책·나제 동맹",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 아들 장수왕의 시대를 단비에게 보여 주었어. 장수왕은 국내성 귀족 세력을 누르고 한반도 중심으로 나아가려고 평양으로 [[V066]]를 단행하며 적극적인 [[V067]]을 펼쳤단다.",
+        "easy_translation": "장수왕이 평양으로 도읍을 옮기고 남쪽으로 세력을 넓히면서 삼국의 외교 관계에 일어난 변화를 찾아보자.",
+        "target_vocab_ids": [
+          "V066",
+          "V067"
+        ],
+        "clue_highlight_phrases": [
+          "평양으로 천도를 단행하며 적극적인 남진정책을 펼쳤단다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "장수왕이 평양으로 수도를 옮기고 남쪽으로 세력을 넓히면서 일어난 역사적 결과로 옳은 것은 무엇인가요?",
+        "choices": [
+          "고구려가 수나라의 침입을 받아 살수에서 큰 전투를 치렀어요.",
+          "백제와 신라가 고구려에 항복하고 삼국 통일이 곧바로 이루어졌어요.",
+          "위기감을 느낀 백제 비유왕과 신라 눌지마립간이 손을 잡고 나제 동맹을 맺었어요.",
+          "신라 진흥왕이 평양성을 점령하고 고구려의 남하를 완전히 막아냈어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "장수왕의 거센 남하에 위협을 느낀 백제와 신라가 서로 손을 잡은 동맹을 떠올려 봐!",
+        "explanation": "427년 장수왕이 평양으로 천도하고 남진정책을 추진하자, 위협을 느낀 백제 비유왕과 신라 눌지마립간은 433년 나제 동맹을 체결해 공동으로 대응했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q08",
+      "number": 8,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "장수왕의 한성 함락과 충주 고구려비",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 5세기 후반 한강 유역의 치열한 전투 기록을 읽었어. 장수왕이 [[V067]]을 밀어붙여 백제의 수도 한성을 함락하자 백제 개로왕이 [[V069]]했고, 고구려는 남한강 유역까지 영토를 넓히며 비석을 세웠지.",
+        "easy_translation": "5세기 후반 장수왕이 한성을 함락하고 남한강 유역까지 영토를 넓힌 뒤 한반도 중부에 세운 비석을 알아보자.",
+        "target_vocab_ids": [
+          "V067",
+          "V069"
+        ],
+        "clue_highlight_phrases": [
+          "장수왕이 남진정책을 밀어붙여 백제의 수도 한성을 함락",
+          "백제 개로왕이 전사했고",
+          "남한강 유역까지 영토를 넓히며 비석을 세웠지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 시기 고구려가 남한강 유역까지 진출한 사실을 증명하며 한반도 중부에 세운 비석은 무엇인가요?",
+        "choices": [
+          "신라 진흥왕이 한강 유역 차지 뒤 세운 북한산 순수비예요.",
+          "장수왕이 아버지의 업적을 기려 만주 집안에 세운 광개토대왕릉비예요.",
+          "백제 의자왕 때 사택지적이 인생의 무상함을 새긴 사택지적비예요.",
+          "한반도에 남아 있는 유일한 고구려 비석인 충주 고구려비예요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "남한강이 흐르는 충청북도 충주에 세워져 한반도 중부 진출을 증명하는 비석이란다!",
+        "explanation": "장수왕은 475년 백제의 한성을 함락해 개로왕을 전사시키고 한강과 남한강 유역까지 진출했으며, 이 영역 확장을 보여 주는 유물이 한반도 유일의 고구려비인 충주 고구려비예요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q09",
+      "number": 9,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "백제 고이왕의 체제 정비(6좌평·16관등·율령)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 3세기 한강 유역에서 나라의 기틀을 다진 백제 왕의 궁궐을 둘러보았어. 이 왕은 [[V061]]을 반포하고 16등급의 [[V070]]와 공복을 마련했으며, 나랏일을 나누어 맡는 6명의 [[V071]] 제도를 세웠단다.",
+        "easy_translation": "3세기 한강 유역을 장악하고 법령과 16등급 관리 서열, 6좌평 제도를 정비한 백제 왕이 누구인지 찾아보자.",
+        "target_vocab_ids": [
+          "V061",
+          "V070",
+          "V071"
+        ],
+        "clue_highlight_phrases": [
+          "율령을 반포하고 16등급의 관등제와 공복을 마련",
+          "6명의 좌평 제도"
+        ]
+      },
+      "step2_quiz": {
+        "question": "한강 유역을 장악하고 6좌평과 16관등 제도를 정비해 백제 발전의 기틀을 마련한 왕은 누구인가요?",
+        "choices": [
+          "고이왕이에요.",
+          "무령왕이에요.",
+          "침류왕이에요.",
+          "의자왕이에요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "3세기에 율령 반포, 6좌평, 16관등과 공복 제정으로 백제의 뼈대를 세운 왕은 고이왕이야!",
+        "explanation": "3세기 백제 고이왕은 한강 유역을 장악하고 율령을 반포했으며, 6좌평 제도와 16관등제·관복 제도를 마련해 중앙 집권 국가의 기틀을 세웠어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q10",
+      "number": 10,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "백제 침류왕의 불교 수용",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 4세기 후반 백제 궁궐의 연못가를 걷다가 서역 승려 마라난타가 중국 동진에서 건너온 장면을 보았어. 근초고왕의 전성기 직후 백제 조정은 [[V063]]를 공식적으로 받아들이며 왕실의 권위를 높였지.",
+        "easy_translation": "근초고왕 이후 동진에서 승려가 건너와 새로운 종교가 공식적으로 받아들여진 백제 왕이 누구인지 알아보자.",
+        "target_vocab_ids": [
+          "V063"
+        ],
+        "clue_highlight_phrases": [
+          "서역 승려 마라난타가 중국 동진에서 건너온 장면",
+          "불교를 공식적으로 받아들이며"
+        ]
+      },
+      "step2_quiz": {
+        "question": "동진에서 온 마라난타를 맞이해 백제에 불교를 처음으로 받아들인 왕은 누구인가요?",
+        "choices": [
+          "고이왕이에요.",
+          "침류왕이에요.",
+          "근초고왕이에요.",
+          "성왕이에요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "백제는 근초고왕 전성기 직후인 384년 침류왕 때 동진의 마라난타를 통해 불교를 받아들였단다!",
+        "explanation": "백제는 근초고왕의 전성기 직후인 384년 침류왕 때 중국 동진에서 온 인도 출신 승려 마라난타를 통해 불교를 공식 수용했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q11",
+      "number": 11,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "백제 무령왕의 22담로와 벽돌무덤",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 공주 송산리 고분군에서 중국 남조 양나라 양식의 [[V074]]을 살펴보았어. 이 무덤의 주인은 지방의 22개 요충지에 [[V073]]를 두고 왕족을 파견해 흩어진 지방 세력을 단단히 다잡았단다.",
+        "easy_translation": "공주의 벽돌무덤에 잠들어 있으며 지방 22곳에 왕족을 파견해 통제를 강화한 백제 왕의 무덤 가치를 알아보자.",
+        "target_vocab_ids": [
+          "V074",
+          "V073"
+        ],
+        "clue_highlight_phrases": [
+          "중국 남조 양나라 양식의 벽돌무덤",
+          "지방의 22개 요충지에 담로를 두고 왕족을 파견"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 백제 왕의 무덤이 삼국 시대 고분 가운데 특별히 중요한 역사적 가치를 지니는 까닭은 무엇인가요?",
+        "choices": [
+          "무덤 내부 벽에 고구려의 사신도와 수렵도가 생생하게 그려져 있기 때문이에요.",
+          "돌을 산처럼 높게 쌓아 올린 신라 특유의 돌무지덧널무덤이기 때문이에요.",
+          "도굴되지 않은 채 발굴되었고, 무덤 주인과 축조 연대가 정확히 적힌 지석이 발견되었기 때문이에요.",
+          "무덤 안에서 신라 금관과 호우명 그릇이 함께 발견되었기 때문이에요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "공주 무령왕릉은 도굴당하지 않은 채 발견되었고, 무덤 입구의 지석 덕분에 주인과 연대를 정확히 알 수 있어!",
+        "explanation": "지방에 22담로를 둔 백제 무령왕의 무덤은 중국 남조 양나라의 영향을 받은 벽돌무덤으로, 도굴되지 않은 채 발굴되었으며 무덤 주인과 연대가 기록된 지석이 출토되어 사료 가치가 매우 높아요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q12",
+      "number": 12,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "신라 화백회의와 백제 정사암 회의",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 백제와 신라의 귀족 회의를 비교해 주었어. 백제에서는 재상인 [[V071]]을 뽑을 때 [[V072]]에 모여 의논했고, 신라에서는 진골 귀족들이 [[V075]]를 열어 나라의 큰일을 결정했단다.",
+        "easy_translation": "백제와 신라에서 귀족들이 모여 나라의 중대한 일을 의논하던 회의 방식의 특징을 알아보자.",
+        "target_vocab_ids": [
+          "V071",
+          "V072",
+          "V075"
+        ],
+        "clue_highlight_phrases": [
+          "백제에서는 재상인 좌평을 뽑을 때 정사암에 모여",
+          "신라에서는 진골 귀족들이 화백회의를 열어"
+        ]
+      },
+      "step2_quiz": {
+        "question": "신라의 화백회의가 운영되던 방식과 성격에 대한 설명으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "왕이 혼자서 모든 결정을 내리고 귀족들은 의견조차 내지 못했어요.",
+          "일반 농민과 노비까지 모두 참여해 다수결로 투표를 진행했어요.",
+          "고구려의 상가와 고추가 같은 5부 대가들이 모여 죄인을 심판했어요.",
+          "귀족 대표인 상대등이 회의를 이끌었으며, 참석자 전원이 찬성해야 통과되는 만장일치제로 운영되었어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "신라 귀족 회의는 상대등이 주재하고, 단 한 사람이라도 반대하면 결정되지 않는 만장일치제 전통을 지녔단다!",
+        "explanation": "신라의 화백회의는 진골 귀족들의 합의를 중시하여 귀족 대표인 상대등이 주재했고, 참석자 전원의 동의가 필요한 만장일치제로 운영되었어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q13",
+      "number": 13,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "백제의 수도 변천과 중흥 과정(문주왕·무령왕·성왕)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 백제의 세 도읍지인 한성·웅진·사비를 지도에 이었어. 한성이 무너진 뒤 웅진으로 [[V066]]한 백제는 22[[V073]]로 지방을 추스른 뒤, 6세기에는 다시 넓은 들판의 사비로 도읍을 옮겨 새 출발을 다짐했지.",
+        "easy_translation": "한성에서 웅진, 다시 사비로 도읍을 옮기며 나라를 다시 일으켜 세운 백제 중흥 과정을 왕의 업적과 연결해 보자.",
+        "target_vocab_ids": [
+          "V066",
+          "V073"
+        ],
+        "clue_highlight_phrases": [
+          "한성이 무너진 뒤 웅진으로 천도한 백제",
+          "22담로로 지방을 추스른 뒤",
+          "넓은 들판의 사비로 도읍을 옮겨"
+        ]
+      },
+      "step2_quiz": {
+        "question": "백제의 수도 변천과 중흥 과정을 왕의 업적과 바르게 연결한 것은 무엇인가요?",
+        "choices": [
+          "문주왕이 웅진으로 천도하고, 무령왕이 22담로를 두어 기반을 다진 뒤, 성왕이 사비로 천도하고 국호를 남부여로 바꾸었어요.",
+          "근초고왕이 웅진으로 천도하고, 고이왕이 22담로를 설치한 뒤, 침류왕이 사비로 옮겼어요.",
+          "성왕이 먼저 웅진으로 천도해 벽돌무덤을 만들고, 문주왕이 한성으로 수도를 되돌렸어요.",
+          "무령왕이 사비로 천도하고 국호를 남부여로 바꾼 뒤, 고이왕이 웅진에서 6좌평을 설치했어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "한성 함락 직후 문주왕(웅진 천도) → 무령왕(22담로·중흥 기반) → 성왕(사비 천도·국호 남부여) 순서를 확인해 봐!",
+        "explanation": "475년 한성이 함락되자 문주왕이 웅진으로 천도했고, 무령왕이 22담로에 왕족을 파견해 국력을 회복한 뒤, 538년 성왕이 사비로 천도하고 국호를 남부여로 고쳐 중흥을 이끌었어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q14",
+      "number": 14,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "4~5세기 고구려·백제 항쟁과 외교 지형 변화 순서",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비와 함께 4세기에서 5세기로 넘어가는 삼국의 힘겨루기를 되짚어 보았어. 한강 유역과 만주 [[V065]]를 둘러싼 대결 속에서 평양 [[V066]]와 [[V067]]이 삼국의 외교 지형을 단숨에 바꾸어 놓았거든.",
+        "easy_translation": "4세기 후반부터 5세기 후반까지 고구려와 백제, 신라 사이에서 일어난 주요 사건들을 시간 순서대로 배열해 보자.",
+        "target_vocab_ids": [
+          "V065",
+          "V066",
+          "V067"
+        ],
+        "clue_highlight_phrases": [
+          "한강 유역과 만주 영토를 둘러싼 대결",
+          "평양 천도와 남진정책"
+        ]
+      },
+      "step2_quiz": {
+        "question": "4~5세기 삼국 사이의 주요 사건을 일어난 시간 순서대로 가장 바르게 나열한 것은 무엇인가요?",
+        "choices": [
+          "장수왕의 평양 천도 → 근초고왕의 평양성 공격 → 광개토대왕의 신라 구원 → 나제 동맹 체결",
+          "근초고왕의 평양성 공격 → 광개토대왕의 신라 구원 → 장수왕의 평양 천도와 나제 동맹 → 고구려의 한성 함락과 백제 웅진 천도",
+          "고구려의 한성 함락 → 근초고왕의 평양성 공격 → 나제 동맹 체결 → 광개토대왕의 신라 구원",
+          "나제 동맹 체결 → 광개토대왕의 신라 구원 → 근초고왕의 평양성 공격 → 장수왕의 평양 천도"
+        ],
+        "answer_index": 1,
+        "danbi_hint": "4세기 백제 근초고왕(371) → 광개토대왕 신라 구원(400) → 장수왕 평양 천도(427)·나제 동맹(433) → 한성 함락·웅진 천도(475) 순서야!",
+        "explanation": "371년 근초고왕의 평양성 공격 이후 400년 광개토대왕의 신라 구원이 있었고, 427년 장수왕의 평양 천도와 433년 나제 동맹을 거쳐 475년 고구려의 한성 함락과 백제의 웅진 천도로 이어졌어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q15",
+      "number": 15,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "삼국의 중앙 집권 체제 정비와 귀족 회의 종합 판별",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 삼국 성립 탐험 일지의 마지막 장을 채웠어. 국립 교육 기관인 [[V062]], 체계적인 [[V070]], 그리고 귀족들이 합의하던 [[V075]]까지 각 나라가 고대 국가로 커 가는 과정에서 제도를 갖추어 나갔지.",
+        "easy_translation": "고구려·백제·신라가 중앙 집권 국가로 성장하며 갖춘 제도와 귀족 회의에 대한 설명 가운데 오류가 없는 문장을 찾아보자.",
+        "target_vocab_ids": [
+          "V062",
+          "V070",
+          "V075"
+        ],
+        "clue_highlight_phrases": [
+          "국립 교육 기관인 태학",
+          "체계적인 관등제",
+          "귀족들이 합의하던 화백회의"
+        ]
+      },
+      "step2_quiz": {
+        "question": "삼국의 통치 제도와 중앙 집권화 과정에 대한 설명으로 역사적 사실과 완전히 일치하는 것은 무엇인가요?",
+        "choices": [
+          "고구려는 고이왕 때 태학을 세웠고, 백제는 소수림왕 때 6좌평과 16관등 제도를 정비했어요.",
+          "백제는 화백회의에서 만장일치로 왕을 뽑았고, 신라는 정사암에서 6좌평을 선출했어요.",
+          "고구려는 소수림왕 때 율령·태학·불교로 기틀을 다졌고, 백제는 고이왕 때 6좌평과 16관등을 정비했으며, 신라는 화백회의의 전통을 지녔어요.",
+          "고구려·백제·신라는 모두 4세기 초에 동시에 불교를 공인하고, 지방 22곳에 담로를 설치했어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "고구려 소수림왕(율령·태학·불교), 백제 고이왕(6좌평·16관등), 신라(화백회의) 짝이 모두 맞는 문장을 찾아보렴!",
+        "explanation": "고구려는 소수림왕 때 불교 수용·태학 설립·율령 반포로 체제를 정비했고, 백제는 고이왕 때 6좌평과 16관등제를 마련했으며, 신라는 진골 귀족 합의 기구인 화백회의의 전통을 지녔어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q16",
+      "number": 16,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "신라 지증왕의 국호 확정·우산국 복속·우경·동시전",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 6세기 초 신라 궁궐의 기록을 펼쳤어. 이 왕은 나라의 [[V087]]를 '신라'로 확정하고 '왕' 칭호를 쓰기 시작했으며, 장군 이사부를 보내 동해의 우산국을 [[V080]]시켰단다.",
+        "easy_translation": "6세기 초 나라 이름을 확정하고 왕 칭호를 처음 쓰며 동해의 섬나라 우산국을 편입한 왕의 또 다른 업적을 알아보자.",
+        "target_vocab_ids": [
+          "V087",
+          "V080"
+        ],
+        "clue_highlight_phrases": [
+          "국호를 '신라'로 확정하고 '왕' 칭호를 쓰기 시작했으며",
+          "장군 이사부를 보내 동해의 우산국을 복속시켰단다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 신라 왕이 백성의 생활과 경제를 위해 추진한 정책으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "이차돈의 순교를 계기로 불교를 처음으로 공인했어요.",
+          "순장을 금지하고 소를 이용한 농사법(우경)을 보급했으며, 수도에 동시전을 설치했어요.",
+          "청소년 수련 단체인 화랑도를 국가 조직으로 개편했어요.",
+          "당나라와 손잡고 백제의 사비성을 공격해 함락했어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "국호 '신라'와 '왕' 칭호, 우산국 복속을 이룬 지증왕은 순장 금지·우경 실시·동시전 설치도 함께 펼쳤어!",
+        "explanation": "지증왕은 국호를 '신라', 군주 호칭을 '왕'으로 정하고 이사부를 보내 우산국을 복속시켰으며, 순장을 금지하고 우경 보급과 동시전 설치로 경제를 발전시켰어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q17",
+      "number": 17,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "신라 법흥왕의 체제 정비와 금관가야 병합",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 6세기 초 신라의 체제 정비를 들려주었어. 왕족과 귀족의 신분을 나눈 [[V076]]를 정비하고 귀족 대표인 [[V077]]을 두었으며, 이차돈의 순교를 계기로 불교를 공인했지.",
+        "easy_translation": "신분 제도와 귀족 대표 관직을 마련하고 이차돈의 순교를 거쳐 불교를 공인한 신라 왕의 또 다른 업적을 찾아보자.",
+        "target_vocab_ids": [
+          "V076",
+          "V077"
+        ],
+        "clue_highlight_phrases": [
+          "골품제를 정비하고 귀족 대표인 상대등을 두었으며",
+          "이차돈의 순교를 계기로 불교를 공인했지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 신라 왕의 재위 기간에 함께 이루어진 업적으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "한강 유역을 차지하고 북한산에 순수비를 세웠어요.",
+          "장군 이사부를 보내 동해의 우산국을 복속시켰어요.",
+          "하늘의 별자리를 살피는 첨성대와 황룡사 9층 목탑을 지었어요.",
+          "율령을 반포하고 '건원'이라는 독자 연호를 썼으며, 금관가야를 병합했어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "이차돈의 순교로 불교를 공인한 법흥왕은 율령 반포, 병부·상대등 설치, '건원' 연호, 금관가야 병합을 이루었단다!",
+        "explanation": "골품제 정비, 상대등 설치, 불교 공인을 이룬 왕은 신라 법흥왕이에요. 법흥왕은 율령을 반포하고 '건원' 연호를 사용했으며 532년 금관가야를 병합했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q18",
+      "number": 18,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "신라 돌무지덧널무덤과 천마총 금관",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 신라의 천년 [[V085]]이었던 경주의 큰 고분을 살펴보았어. 나무 덧널 위에 돌을 쌓고 흙을 덮은 무덤 안에서 나뭇가지와 사슴뿔 모양 장식이 솟은 화려한 [[V089]]이 발견되었단다.",
+        "easy_translation": "경주의 거대한 고분 안에서 화려한 금관이 온전히 발견된 무덤 양식의 특징을 알아보자.",
+        "target_vocab_ids": [
+          "V085",
+          "V089"
+        ],
+        "clue_highlight_phrases": [
+          "나무 덧널 위에 돌을 쌓고 흙을 덮은 무덤",
+          "나뭇가지와 사슴뿔 모양 장식이 솟은 화려한 금관"
+        ]
+      },
+      "step2_quiz": {
+        "question": "단비가 살펴본 이 무덤 양식과 출토 유물에 대한 설명으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "도굴이 어려운 돌무지덧널무덤으로, 천마총 금관과 천마도 같은 귀한 유물이 온전히 전해졌어요.",
+          "입구 통로가 넓게 열려 있어 벽에 사신도 벽화가 그려진 굴식 돌방무덤이에요.",
+          "중국 남조 양나라의 영향을 받아 연꽃무늬 벽돌로 쌓아 올린 벽돌무덤이에요.",
+          "강가 모래땅에 큰 항아리 두 개를 맞대어 묻은 철기 시대 독무덤이에요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "나무 덧널 위에 자갈돌과 흙을 높이 쌓은 돌무지덧널무덤은 도굴이 어려워 화려한 금관과 천마도가 잘 남았어!",
+        "explanation": "경주 천마총 같은 신라 초기의 돌무지덧널무덤은 입구가 없고 돌이 두껍게 덮여 도굴이 어려웠기 때문에 천마총 금관과 천마도 등 화려한 부장품이 온전히 전해졌어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q19",
+      "number": 19,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "신라 진흥왕의 화랑도 개편·대가야 병합·국사 편찬",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 6세기 신라의 [[V086]]를 이끈 왕의 이야기를 전했어. 이 왕은 청소년 수련 단체인 [[V078]]를 국가 조직으로 개편해 훌륭한 인재를 길러 냈고, 마침내 한강 유역 전체를 차지했지.",
+        "easy_translation": "6세기 신라의 가장 번성한 시기를 열며 청소년 수련 단체를 국가 조직으로 키우고 한강 유역을 차지한 왕의 업적을 알아보자.",
+        "target_vocab_ids": [
+          "V086",
+          "V078"
+        ],
+        "clue_highlight_phrases": [
+          "6세기 신라의 전성기를 이끈 왕",
+          "화랑도를 국가 조직으로 개편해",
+          "한강 유역 전체를 차지했지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 신라 왕이 펼친 또 다른 업적으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "금관가야를 병합하고 '건원'이라는 연호를 처음 사용했어요.",
+          "고구려의 도움을 받아 경주에 쳐들어온 왜군을 물리쳤어요.",
+          "거칠부에게 역사서 『국사』를 편찬하게 하고, 562년 대가야를 병합했어요.",
+          "귀족들의 경제 기반인 녹읍을 없애고 관리들에게 관료전을 나누어 주었어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "화랑도 개편과 한강 장악을 이룬 진흥왕은 거칠부의 『국사』 편찬과 대가야 병합으로도 유명해!",
+        "explanation": "6세기 신라 진흥왕은 화랑도를 국가 조직으로 개편하고 한강 유역을 장악했으며, 거칠부에게 역사서 『국사』를 편찬하게 하고 562년 대가야를 병합했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q20",
+      "number": 20,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "진흥왕의 4대 순수비와 단양 적성비",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 6세기 신라 [[V086]]의 영토 확장을 기록한 비석들을 지도에 표시했어. 왕이 새로 넓힌 땅을 직접 돌아보며 세운 네 개의 [[V079]]와 충북 지역에 남긴 단양 적성비가 그 증거였지.",
+        "easy_translation": "6세기 신라 왕이 새로 넓힌 영토를 돌아보며 세운 네 개의 비석과 단양 적성비가 뜻하는 역사적 사실을 알아보자.",
+        "target_vocab_ids": [
+          "V086",
+          "V079"
+        ],
+        "clue_highlight_phrases": [
+          "새로 넓힌 땅을 직접 돌아보며 세운 네 개의 순수비",
+          "충북 지역에 남긴 단양 적성비"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 비석들이 세워진 위치와 이를 통해 알 수 있는 사실로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "창녕·북한산·황초령·마운령에 세워져, 신라가 낙동강 서쪽과 한강 유역, 함경도 일대까지 진출했음을 보여 줘요.",
+          "만주 집안과 충주에 세워져, 고구려가 남한강 유역까지 세력을 넓혔음을 보여 줘요.",
+          "공주와 부여에 세워져, 백제가 사비로 도읍을 옮긴 뒤 국호를 바꾼 일을 기록했어요.",
+          "울릉도와 독도에 세워져, 지증왕 때 우산국을 복속시킨 사실을 기록했어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "창녕비(낙동강), 북한산비(한강), 황초령비·마운령비(함경도)는 진흥왕 때 넓어진 신라의 최대 영토를 보여 준단다!",
+        "explanation": "신라 진흥왕은 새로 개척한 영토를 순행하며 단양 적성비와 함께 창녕·북한산·황초령·마운령의 4대 순수비를 세웠으며, 이를 통해 한강 유역과 함경도 일대까지 확장된 영토를 확인할 수 있어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q21",
+      "number": 21,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "선덕여왕의 문화유산(분황사 모전석탑·첨성대·황룡사 9층 목탑)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 신라의 [[V085]] 경주에서 7세기 여왕 시대의 문화유산을 둘러보았어. 안산암 돌을 벽돌 모양으로 깎아 쌓아 올린 분황사 [[V088]] 앞에서 당시의 뛰어난 석조 기술에 감탄했단다.",
+        "easy_translation": "경주에서 돌을 벽돌처럼 다듬어 쌓은 분황사 탑을 세운 7세기 여왕 시대의 또 다른 문화유산을 찾아보자.",
+        "target_vocab_ids": [
+          "V085",
+          "V088"
+        ],
+        "clue_highlight_phrases": [
+          "7세기 여왕 시대의 문화유산",
+          "안산암 돌을 벽돌 모양으로 깎아 쌓아 올린 분황사 모전석탑"
+        ]
+      },
+      "step2_quiz": {
+        "question": "분황사 모전석탑이 지어진 이 여왕 시기에 함께 세워진 문화유산으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "경주 불국사와 석굴암 본존불이에요.",
+          "익산 미륵사지 석탑과 부여 정림사지 5층 석탑이에요.",
+          "부여 능산리 절터의 백제 금동대향로예요.",
+          "하늘의 별자리를 살피던 첨성대와 자장의 건의로 세운 황룡사 9층 목탑이에요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "분황사 모전석탑, 첨성대, 황룡사 9층 목탑은 모두 신라 선덕여왕 때 만들어진 3대 문화유산이야!",
+        "explanation": "신라 선덕여왕 시기에는 분황사 모전석탑과 함께 동양에서 가장 오래된 천문대인 첨성대, 그리고 주변 아홉 나라의 침략을 부처의 힘으로 막기 위한 황룡사 9층 목탑이 세워졌어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q22",
+      "number": 22,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "가야 연맹의 주도권 이동(금관가야에서 대가야로)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 낙동강 유역 가야 연맹의 흐름을 들려주었어. 철 생산과 해상 무역으로 [[V086]]를 누리던 초기 중심 세력이 400년 고구려의 남정 이후 큰 타격을 입자, 연맹이 신라에 완전히 [[V080]]되기 전까지 내륙의 새 세력이 중심을 이어받았단다.",
+        "easy_translation": "400년 고구려의 남정 이후 가야 연맹의 중심이 바닷가 세력에서 내륙의 새 세력으로 옮겨 간 변화를 알아보자.",
+        "target_vocab_ids": [
+          "V086",
+          "V080"
+        ],
+        "clue_highlight_phrases": [
+          "초기 중심 세력이 400년 고구려의 남정 이후 큰 타격을 입자",
+          "내륙의 새 세력이 중심을 이어받았단다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "가야 연맹의 전기와 후기를 각각 이끌었던 중심 나라와 대표 고분군을 바르게 연결한 것은 무엇인가요?",
+        "choices": [
+          "전기: 대가야(고령 지산동 고분군) → 후기: 금관가야(김해 대성동 고분군)",
+          "전기: 금관가야(김해 대성동 고분군) → 후기: 대가야(고령 지산동 고분군)",
+          "전기: 목지국(익산 미륵사지) → 후기: 사로국(경주 천마총)",
+          "전기: 부여(송화강 유역) → 후기: 옥저(함경도 해안)"
+        ],
+        "answer_index": 1,
+        "danbi_hint": "전기 가야 연맹은 김해의 금관가야, 후기 가야 연맹은 내륙 고령의 대가야가 이끌었단다!",
+        "explanation": "전기 가야 연맹은 김해 대성동 고분군을 남긴 금관가야가 주도했으나 400년 광개토대왕의 남정으로 타격을 입은 뒤, 5세기부터는 고령 지산동 고분군을 남긴 대가야가 후기 연맹을 이끌었어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q23",
+      "number": 23,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "가야 연맹의 중앙 집권 미완성 한계와 병합",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 가야 연맹의 마지막 장을 읽으며 안타까워했어. 뛰어난 철기 문화를 갖추고도 결국 6세기에 신라로 차례차례 [[V080]]되었고, 금관가야 왕족들은 신라의 [[V076]] 안의 진골 귀족으로 편입되었지.",
+        "easy_translation": "철기 문화가 크게 발달했던 가야 연맹이 고대 중앙 집권 왕국으로 완성되지 못한 까닭을 살펴보자.",
+        "target_vocab_ids": [
+          "V080",
+          "V076"
+        ],
+        "clue_highlight_phrases": [
+          "뛰어난 철기 문화를 갖추고도 결국 6세기에 신라로 차례차례 복속되었고"
+        ]
+      },
+      "step2_quiz": {
+        "question": "가야가 삼국처럼 강력한 중앙 집권 왕국으로 성장하지 못한 주된 까닭으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "철광석이 전혀 나지 않아 청동기 무기만 사용했기 때문이에요.",
+          "바다와 너무 멀리 떨어져 있어 이웃 나라와 교역할 수 없었기 때문이에요.",
+          "여러 작은 나라들이 독자적인 세력을 유지해 하나로 통합되지 못했고, 백제와 신라의 압박을 받았기 때문이에요.",
+          "당나라와 수나라의 대규모 침략을 혼자 막아 내느라 국력을 모두 소진했기 때문이에요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "각 소국의 독자성이 강해 연맹 단계를 넘어서지 못한 데다, 서쪽 백제와 동쪽 신라 사이에 끼어 압박을 받았어!",
+        "explanation": "가야는 철기 문화와 해상 교역이 발달했지만, 여러 소국이 독자적인 정치 기반을 유지해 중앙 집권 국가로 통합되지 못했고 백제와 신라의 압박 속에 6세기 신라에 차례로 병합되었어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q24",
+      "number": 24,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "백제 금동대향로의 예술성과 사상 융합",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 백제의 마지막 [[V085]]이었던 부여 능산리 절터에서 국보급 청동 유물을 보았어. 용이 받치고 있는 연꽃 위로 신선들이 사는 산봉우리가 펼쳐지고, 맨 꼭대기에 봉황이 날개를 편 아름다운 [[V090]]였단다.",
+        "easy_translation": "부여 능산리 절터에서 발견되어 용과 연꽃, 산봉우리, 봉황이 어우러진 백제 유물의 이름과 사상을 알아보자.",
+        "target_vocab_ids": [
+          "V085",
+          "V090"
+        ],
+        "clue_highlight_phrases": [
+          "부여 능산리 절터",
+          "연꽃 위로 신선들이 사는 산봉우리가 펼쳐지고, 맨 꼭대기에 봉황이 날개를 편 아름다운 향로"
+        ]
+      },
+      "step2_quiz": {
+        "question": "단비가 감탄한 이 백제 문화유산의 이름과 그 안에 담긴 사상으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "백제 금동대향로로, 연꽃의 불교 사상과 신선 세계를 그린 도교 사상이 조화롭게 담겨 있어요.",
+          "호우명 그릇으로, 고구려와 신라의 군사 교류 사실을 기록한 청동 그릇이에요.",
+          "청자 상감 운학문 매병으로, 고려 귀족의 우아한 도자기 기술을 보여 줘요.",
+          "칠지도로, 근초고왕 시기에 왜의 왕에게 선물로 보내 준 일곱 갈래 철검이에요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "부여 능산리 절터에서 나온 '백제 금동대향로'는 연꽃(불교)과 신선이 사는 박산(도교)이 어우러진 걸작이야!",
+        "explanation": "사비 시기 부여 능산리 절터에서 출토된 백제 금동대향로는 연꽃으로 표현된 불교 사상과 신선 세계를 묘사한 도교 사상이 조화롭게 결합된 백제 금속 공예의 정수예요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q25",
+      "number": 25,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "고구려 을지문덕의 살수대첩(612)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 7세기 초 고구려를 지킨 명장의 지혜를 들려주었어. 중국 수나라의 30만 별동대가 평양성 가까이 밀려오자, 거짓 항복 편지로 적을 살수까지 [[V083]]해 물길을 이용해 대군을 통쾌하게 [[V082]]했단다.",
+        "easy_translation": "7세기 초 수나라의 대규모 별동대를 살수까지 끌어들여 크게 물리친 전투의 지휘관과 역사적 의의를 알아보자.",
+        "target_vocab_ids": [
+          "V083",
+          "V082"
+        ],
+        "clue_highlight_phrases": [
+          "수나라의 30만 별동대",
+          "적을 살수까지 유인해 물길을 이용해 대군을 통쾌하게 격퇴했단다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "612년 이 전투를 승리로 이끈 고구려 장군과 그 역사적 의의로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "강감찬 장군으로, 거란의 3차 침입을 귀주에서 막아 내어 동아시아 평화를 지켰어요.",
+          "김유신 장군으로, 당나라 군대와 연합해 백제의 사비성을 함락했어요.",
+          "장보고 장군으로, 완도에 청해진을 설치해 남해의 해적을 모두 소탕했어요.",
+          "을지문덕 장군으로, 수나라의 침략을 크게 꺾어 이후 수나라가 국력을 소진해 멸망하는 계기가 되었어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "612년 살수(청천강)에서 수나라 30만 별동대를 격파한 명장은 을지문덕 장군이란다!",
+        "explanation": "612년 고구려 영양왕 때 을지문덕 장군은 수나라의 30만 별동대를 살수로 유인해 크게 격퇴(살수대첩)했고, 거듭된 원정 실패로 국력이 소진된 수나라는 곧 멸망했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q26",
+      "number": 26,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "고구려의 안시성 전투(645)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 645년 요동 땅의 작은 성에서 벌어진 기적 같은 승리를 보여 주었어. 당 태종이 직접 대군을 이끌고 흙산까지 쌓으며 공격했지만, 고구려 군민이 끝까지 [[V084]]을 펼쳐 마침내 당나라 군대를 [[V082]]했단다.",
+        "easy_translation": "645년 당 태종의 대규모 침략을 고구려 군사와 백성이 끝까지 버텨 물리친 전투의 이름을 찾아보자.",
+        "target_vocab_ids": [
+          "V084",
+          "V082"
+        ],
+        "clue_highlight_phrases": [
+          "645년 요동 땅의 작은 성",
+          "당 태종이 직접 대군을 이끌고 흙산까지 쌓으며 공격했지만",
+          "끝까지 항전을 펼쳐 마침내 당나라 군대를 격퇴했단다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "당 태종의 대군을 물리치며 고구려와 한반도의 방파제 역할을 해낸 이 전투는 무엇인가요?",
+        "choices": [
+          "황산벌 전투예요.",
+          "안시성 전투예요.",
+          "매소성 전투예요.",
+          "처인성 전투예요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "645년 당 태종의 토산 공격을 80여 일간 막아 내고 당군을 퇴각시킨 요동의 성은 '안시성'이야!",
+        "explanation": "645년 당 태종이 요동성과 백암성을 함락하고 안시성까지 밀어붙였으나, 안시성 성주와 군민이 끝까지 항전해 당군을 물리쳤어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q27",
+      "number": 27,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "나당 동맹군과 계백의 황산벌 항전·백제 멸망(660)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 660년 7월의 긴박한 전장 일지를 펼쳤어. 신라와 당나라가 손잡은 [[V081]]이 사비성으로 진격하자, 백제의 계백 장군은 5천 결사대를 이끌고 황산벌에서 목숨을 건 [[V084]]을 벌였단다.",
+        "easy_translation": "660년 신라와 당나라 연합군이 사비성으로 진격할 때 계백 장군이 결사 항전을 벌인 직후의 일을 알아보자.",
+        "target_vocab_ids": [
+          "V081",
+          "V084"
+        ],
+        "clue_highlight_phrases": [
+          "신라와 당나라가 손잡은 동맹군",
+          "백제의 계백 장군은 5천 결사대를 이끌고 황산벌에서 목숨을 건 항전"
+        ]
+      },
+      "step2_quiz": {
+        "question": "황산벌 전투 직후 백제에서 일어난 역사적 사실로 옳은 것은 무엇인가요?",
+        "choices": [
+          "사비성이 함락되며 백제가 멸망했고, 이후 복신·도침·흑치상지 등이 백제 부흥 운동을 일으켰어요.",
+          "성왕이 웅진에서 사비로 도읍을 옮기고 나라 이름을 남부여로 바꾸었어요.",
+          "백제가 고구려의 평양성을 공격해 고국원왕을 전사시켰어요.",
+          "신라와 백제가 손을 잡고 고구려의 남하를 막는 나제 동맹을 새로 맺었어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "660년 황산벌 전투 패배 뒤 사비성이 함락되며 백제가 멸망했고, 유민들이 주류성과 임존성에서 부흥 운동에 나섰어!",
+        "explanation": "660년 나당 동맹군의 공격에 맞선 계백의 황산벌 항전이 끝난 뒤 사비성이 함락되며 백제가 멸망했고, 이어 복신·도침·흑치상지 등이 백제 부흥 운동을 전개했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q28",
+      "number": 28,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "6세기 신라 발전 단계와 한강 유역 장악의 의의",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비와 함께 6세기 신라의 눈부신 성장 과정을 정리했어. [[V087]]를 '신라'로 확정하고 귀족 대표 [[V077]]을 두며 체제를 다진 뒤, 한강 유역을 차지하고 국경 곳곳에 [[V079]]를 세우기까지 세 왕의 노력이 차례로 이어졌지.",
+        "easy_translation": "6세기 신라를 일으켜 세운 세 왕의 순서와 한강 유역을 차지함으로써 얻게 된 가장 큰 이점을 연결해 보자.",
+        "target_vocab_ids": [
+          "V087",
+          "V077",
+          "V079"
+        ],
+        "clue_highlight_phrases": [
+          "국호를 '신라'로 확정하고",
+          "귀족 대표 상대등을 두며",
+          "국경 곳곳에 순수비를 세우기까지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "6세기 신라의 발전을 이끈 세 왕의 순서와 한강 유역 장악의 의의를 바르게 연결한 것은 무엇인가요?",
+        "choices": [
+          "진흥왕 → 법흥왕 → 지증왕 순이며, 한강을 내어 준 대신 우산국을 얻었어요.",
+          "법흥왕 → 지증왕 → 진흥왕 순이며, 한강을 차지한 뒤 고구려의 침략으로 곧 멸망했어요.",
+          "지증왕 → 법흥왕 → 진흥왕 순이며, 한강 유역의 당항성을 확보해 중국과 직접 교류하는 통로를 열었어요.",
+          "지증왕 → 진흥왕 → 법흥왕 순이며, 한강 유역을 차지해 백제와 영원한 평화 동맹을 맺었어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "지증왕(국호·왕) → 법흥왕(율령·불교·상대등) → 진흥왕(한강·순수비·당항성 대중국 직교역) 순서야!",
+        "explanation": "6세기 신라는 지증왕 → 법흥왕 → 진흥왕 순으로 체제를 정비하고 전성기를 맞았으며, 진흥왕이 한강 유역을 독차지하면서 황해의 당항성을 통해 중국과 직접 교류할 수 있게 되었어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q29",
+      "number": 29,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "7세기 대수·대당 항쟁과 백제·고구려 멸망 연대순 추론",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 7세기 동아시아의 거센 전쟁 흐름을 정리해 주었어. 수나라 군대를 [[V083]]해 물리친 대승부터 당나라와의 치열한 [[V084]], 그리고 신라와 당나라 [[V081]]의 공격으로 이어진 사건들을 시간 순서대로 짚어 보자.",
+        "easy_translation": "7세기 초 고구려의 대수 항쟁부터 대당 항쟁, 나당 동맹 결성과 백제·고구려 멸망까지의 순서를 정확히 배열해 보자.",
+        "target_vocab_ids": [
+          "V083",
+          "V084",
+          "V081"
+        ],
+        "clue_highlight_phrases": [
+          "수나라 군대를 유인해 물리친 대승",
+          "당나라와의 치열한 항전",
+          "신라와 당나라 동맹군의 공격"
+        ]
+      },
+      "step2_quiz": {
+        "question": "7세기 삼국과 중국 왕조 사이의 주요 사건을 일어난 시간 순서대로 바르게 나열한 것은 무엇인가요?",
+        "choices": [
+          "나당 동맹 체결 → 살수대첩 → 안시성 전투 → 고구려 멸망 → 백제 멸망",
+          "살수대첩(612) → 안시성 전투(645) → 나당 동맹 체결(648) → 백제 멸망(660) → 고구려 평양성 함락(668)",
+          "안시성 전투 → 살수대첩 → 백제 멸망 → 나당 동맹 체결 → 고구려 평양성 함락",
+          "백제 멸망 → 살수대첩 → 나당 동맹 체결 → 안시성 전투 → 고구려 평양성 함락"
+        ],
+        "answer_index": 1,
+        "danbi_hint": "수나라(살수대첩 612) → 당나라 침입 격퇴(안시성 645) → 나당 동맹(648) → 백제 멸망(660) → 고구려 멸망(668) 순서를 기억해 봐!",
+        "explanation": "612년 살수대첩으로 수나라를 물리친 뒤 645년 안시성 전투에서 당 태종을 막아 냈고, 648년 나당 동맹이 체결되어 660년 백제 멸망, 668년 고구려 평양성 함락으로 이어졌어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q30",
+      "number": 30,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "삼국과 가야의 대표 문화유산 종합 판별",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 삼국과 가야의 보물 수첩을 펼쳤어. 돌을 벽돌처럼 깎아 쌓은 [[V088]], 화려한 황금 [[V089]], 그리고 연꽃과 봉황이 어우러진 청동 [[V090]]까지 각 나라의 개성과 기술이 빛나는 유물들을 바르게 구분해 보자.",
+        "easy_translation": "고구려·백제·신라·가야의 대표 문화유산이 나라별로 오류 없이 짝지어진 보기를 찾아보자.",
+        "target_vocab_ids": [
+          "V088",
+          "V089",
+          "V090"
+        ],
+        "clue_highlight_phrases": [
+          "돌을 벽돌처럼 깎아 쌓은 모전석탑",
+          "화려한 황금 금관",
+          "연꽃과 봉황이 어우러진 청동 향로"
+        ]
+      },
+      "step2_quiz": {
+        "question": "삼국과 가야의 대표 문화유산을 나라에 맞게 모두 바르게 연결한 것은 무엇인가요?",
+        "choices": [
+          "고구려: 천마총 금관 / 백제: 분황사 모전석탑 / 신라: 금동대향로 / 가야: 무령왕릉",
+          "고구려: 미륵사지 석탑 / 백제: 금동 연가 7년명 여래 입상 / 신라: 철제 갑옷 / 가야: 첨성대",
+          "고구려: 백제 금동대향로 / 백제: 천마총 금관 / 신라: 장군총 / 가야: 분황사 모전석탑",
+          "고구려: 금동 연가 7년명 여래 입상 / 백제: 금동대향로·미륵사지 석탑 / 신라: 천마총 금관·분황사 모전석탑 / 가야: 철제 갑옷과 투구"
+        ],
+        "answer_index": 3,
+        "danbi_hint": "고구려(연가 7년명 여래 입상), 백제(금동대향로·미륵사지 석탑), 신라(천마총 금관·분황사 모전석탑), 가야(철제 갑옷과 투구)를 대조해 보렴!",
+        "explanation": "금동 연가 7년명 여래 입상은 고구려, 금동대향로와 익산 미륵사지 석탑은 백제, 천마총 금관과 분황사 모전석탑은 신라, 철제 갑옷과 투구·오리 모양 토기는 가야의 대표 문화유산이에요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q31",
+      "number": 31,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "고구려 태조왕의 계루부 왕위 세습과 옥저 복속",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 고구려 초기의 기틀을 세운 선대 왕을 소개했어. 이 왕은 동해안의 옥저를 [[V080]]시키고 요동 방면으로 [[V065]]를 넓히며 나라를 힘차게 키웠단다.",
+        "easy_translation": "동해안의 옥저를 정복하고 요동 방면으로 땅을 넓히며 고구려 초기 발전의 발판을 놓은 왕의 업적을 알아보자.",
+        "target_vocab_ids": [
+          "V080",
+          "V065"
+        ],
+        "clue_highlight_phrases": [
+          "동해안의 옥저를 복속시키고",
+          "요동 방면으로 영토를 넓히며"
+        ]
+      },
+      "step2_quiz": {
+        "question": "옥저를 복속시키고 요동 진출을 시도하며 고구려 초기 기틀을 다진 왕과 또 다른 업적으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "소수림왕으로, 태학을 세우고 율령을 반포했어요.",
+          "태조왕으로, 계루부 고씨가 왕위를 독점해 세습하는 기반을 마련했어요.",
+          "장수왕으로, 국내성에서 평양으로 수도를 옮겼어요.",
+          "미천왕으로, 대동강 유역의 낙랑군을 몰아냈어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "1~2세기 고구려에서 계루부 고씨의 왕위 세습을 다지고 동해안 옥저를 복속시킨 왕은 태조왕이야!",
+        "explanation": "고구려 태조왕은 계루부 고씨의 왕위 독점 세습 기반을 마련하고, 동해안의 옥저를 복속시켜 소금과 해산물 공물을 확보했으며 요동 진출을 꾀했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q32",
+      "number": 32,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "신라 내물마립간의 김씨 왕위 세습과 마립간 칭호",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 400년 원정 때 만났던 신라 군주의 이야기를 들려주었어. 경주를 [[V085]]으로 삼던 신라가 왜군의 침입을 받자 고구려 군사의 도움으로 적을 [[V082]]하며 위기를 넘겼단다.",
+        "easy_translation": "4세기 후반 고구려의 도움으로 왜군을 물리친 신라 군주가 국내에서 이룬 정치적 변화를 찾아보자.",
+        "target_vocab_ids": [
+          "V085",
+          "V082"
+        ],
+        "clue_highlight_phrases": [
+          "400년 원정 때 만났던 신라 군주",
+          "고구려 군사의 도움으로 적을 격퇴하며"
+        ]
+      },
+      "step2_quiz": {
+        "question": "4세기 후반 고구려의 도움을 받아 왜군을 물리친 신라 군주와 그의 업적으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "지증왕으로, 국호를 신라로 정하고 이사부를 보내 우산국을 복속시켰어요.",
+          "법흥왕으로, 이차돈의 순교를 계기로 불교를 공인하고 금관가야를 병합했어요.",
+          "진흥왕으로, 화랑도를 개편하고 한강 유역을 차지했어요.",
+          "내물마립간으로, 김씨가 왕위를 세습하는 기틀을 세우고 대군장을 뜻하는 '마립간' 칭호를 썼어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "박·석·김 세 성씨가 돌아가며 왕을 맡던 전통을 끝내고 김씨 왕위 세습을 연 신라 군주는 내물마립간이야!",
+        "explanation": "4세기 후반 신라의 내물마립간은 김씨의 왕위 독점 세습을 확립하고 대군장이라는 뜻의 '마립간' 칭호를 사용했으며, 400년 광개토대왕의 도움을 받아 왜군을 격퇴했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q33",
+      "number": 33,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "고구려 장군총과 고분 벽화(무용총 수렵도·강서대묘 사신도)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비를 만주 집안의 거대한 돌무덤과 평양 일대 벽화 무덤으로 안내했어. 고구려가 평양으로 [[V066]]해 새 [[V085]]을 꾸린 뒤에는 돌방 안 벽에 생생한 그림을 남기는 무덤이 크게 유행했단다.",
+        "easy_translation": "초기의 거대한 돌무덤과 평양 천도 이후 크게 유행한 벽화 무덤의 대표 유적을 찾아보자.",
+        "target_vocab_ids": [
+          "V066",
+          "V085"
+        ],
+        "clue_highlight_phrases": [
+          "만주 집안의 거대한 돌무덤",
+          "평양으로 천도해 새 도읍을 꾸린 뒤에는 돌방 안 벽에 생생한 그림을 남기는 무덤"
+        ]
+      },
+      "step2_quiz": {
+        "question": "고구려의 대표적인 돌무덤과 고분 벽화로 바르게 짝지어진 것은 무엇인가요?",
+        "choices": [
+          "계단식 돌무지무덤인 장군총과 굴식 돌방무덤의 무용총 수렵도·강서대묘 사신도예요.",
+          "연꽃무늬 벽돌로 쌓은 무령왕릉과 무덤 입구에서 나온 지석이에요.",
+          "자갈돌을 높이 덮은 천마총과 그 안에서 나온 천마도예요.",
+          "덮개돌을 받침돌 위에 얹은 강화 부근리 탁자식 고인돌이에요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "만주 집안의 계단식 돌무지무덤은 장군총, 고구려 벽화는 무용총의 수렵도와 강서대묘의 사신도가 대표적이야!",
+        "explanation": "고구려 초기에는 장군총 같은 계단식 돌무지무덤을 만들었고, 점차 굴식 돌방무덤이 유행하며 무용총의 수렵도와 도교 사상이 담긴 강서대묘의 사신도 벽화를 남겼어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q34",
+      "number": 34,
+      "difficulty": "easy",
+      "points": 1,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "가야 토기의 일본 전파와 우륵의 가야금",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 낙동강 유역 가야 땅의 공방과 악기 소리를 기록했어. 비록 6세기에 신라에 [[V080]]되었지만, 철기와 예술이 [[V086]]를 이루던 시절 가야가 남긴 문화는 바다 건너와 이웃 나라에 깊은 자취를 남겼지.",
+        "easy_translation": "가야가 남긴 뛰어난 토기와 음악 문화가 일본과 신라에 어떤 영향을 주었는지 알아보자.",
+        "target_vocab_ids": [
+          "V080",
+          "V086"
+        ],
+        "clue_highlight_phrases": [
+          "낙동강 유역 가야 땅의 공방과 악기 소리",
+          "가야가 남긴 문화는 바다 건너와 이웃 나라에 깊은 자취"
+        ]
+      },
+      "step2_quiz": {
+        "question": "가야의 뛰어난 문화가 일본과 신라에 전파된 대표 사례로 옳은 것은 무엇인가요?",
+        "choices": [
+          "가야의 상감청자가 당나라 장안성으로 수출되어 큰 인기를 얻었어요.",
+          "가야의 금속활자 기술이 고려 청주 흥덕사로 전해졌어요.",
+          "단단한 가야 토기가 일본 스에키 토기 제작에 영향을 주었고, 대가야의 악사 우륵이 신라에 가야금을 전했어요.",
+          "가야의 화랑도 제도가 백제 사비성으로 전해져 6좌평이 되었어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "가야 토기는 일본의 스에키 토기에 큰 영향을 주었고, 대가야의 악사 우륵은 신라 진흥왕 때 가야금을 전했단다!",
+        "explanation": "가야의 뛰어난 토기 제작 기술은 일본의 스에키 토기 발전에 큰 영향을 미쳤고, 대가야 출신 음악가 우륵은 신라에 귀화해 가야금 음악을 널리 전했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q35",
+      "number": 35,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "고구려 동천왕과 위나라 관구검의 침입",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 3세기 중엽 고구려가 겪은 큰 시련을 들려주었어. 요동의 서안평을 먼저 공격했다가 중국 위나라 장수 관구검의 거센 반격을 받아 [[V085]] 근처 환도성이 함락되는 위기 속에서도 백성들과 함께 [[V084]]을 이어 갔단다.",
+        "easy_translation": "3세기 중엽 위나라 관구검의 침입으로 환도성이 함락되는 시련을 겪었던 고구려 왕과 당시 상황을 알아보자.",
+        "target_vocab_ids": [
+          "V085",
+          "V084"
+        ],
+        "clue_highlight_phrases": [
+          "중국 위나라 장수 관구검의 거센 반격",
+          "도읍 근처 환도성이 함락되는 위기"
+        ]
+      },
+      "step2_quiz": {
+        "question": "3세기 중엽 위나라 관구검의 침입으로 환도성이 함락되는 위기를 겪었으나 끝내 나라를 지켜 낸 고구려 왕은 누구인가요?",
+        "choices": [
+          "고국천왕이에요.",
+          "영양왕이에요.",
+          "동천왕이에요.",
+          "보장왕이에요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "위나라 관구검의 침입을 피해 동쪽 옥저 방면으로 피란했다가 유유와 밀우 등의 활약으로 위기를 넘긴 왕은 동천왕이야!",
+        "explanation": "3세기 중엽 고구려 동천왕은 서안평을 공격했다가 위나라 장수 관구검의 침입을 받아 환도성이 함락되고 동쪽 옥저까지 피란하는 시련을 겪었으나 끝내 나라를 지켜 냈어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q36",
+      "number": 36,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "장수왕의 다면 외교(중국 남·북조 동시 교류)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 아들 장수왕의 노련한 외교술을 칭찬하며 단비에게 말했어. 평양으로 [[V066]]한 뒤 [[V067]]에 힘을 쏟기 위해서는 북쪽 국경이 안정되어야 했기에, 당시 남쪽과 북쪽으로 나뉘어 있던 중국 여러 왕조를 영리하게 다루었단다.",
+        "easy_translation": "5세기 장수왕이 평양 천도와 남진정책에 집중하기 위해 중국의 분열 상황을 어떻게 활용했는지 알아보자.",
+        "target_vocab_ids": [
+          "V066",
+          "V067"
+        ],
+        "clue_highlight_phrases": [
+          "평양으로 천도한 뒤 남진정책에 힘을 쏟기 위해서는",
+          "남쪽과 북쪽으로 나뉘어 있던 중국 여러 왕조를 영리하게 다루었단다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "5세기 장수왕이 북쪽 국경을 안정시키고 남쪽으로 진출하기 위해 펼친 외교 전략으로 옳은 것은 무엇인가요?",
+        "choices": [
+          "중국의 남조와 북조 모두와 동시에 교류하며 서로 견제하게 만드는 다면 외교를 펼쳤어요.",
+          "중국과의 모든 외교와 무역을 끊고 서쪽 국경에 천리장성을 쌓아 고립했어요.",
+          "남조의 군대를 빌려 북조를 멸망시키고 중국 전역을 직접 다스렸어요.",
+          "백제와 신라에 사신을 보내 먼저 한강 유역을 나누어 주며 화해했어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "장수왕은 분열된 중국의 남조와 북조에 모두 사신을 보내 세력 균형을 유지하는 다면 외교를 펼쳤어!",
+        "explanation": "5세기 장수왕은 중국의 남조(송 등)와 북조(북위) 양쪽 모두와 외교 관계를 맺어 서로 견제하게 만드는 다면 외교를 펼쳤고, 이를 통해 확보한 안정을 바탕으로 남진정책을 추진했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q37",
+      "number": 37,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "고구려 영양왕의 『신집』 5권 편찬과 온달의 아단성 전사",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 6세기 말에서 7세기 초 고구려를 이끈 왕의 기록을 보여 주었어. 수나라의 침입을 통쾌하게 [[V082]]한 이 왕의 시절에는 온달 장군이 빼앗긴 한강 유역을 되찾으려 싸우다 아단성에서 [[V069]]하는 안타까운 일도 있었지.",
+        "easy_translation": "온달 장군이 한강 유역을 되찾으려 싸우다 전사하고 살수대첩이 벌어진 고구려 왕 때 편찬된 역사서를 찾아보자.",
+        "target_vocab_ids": [
+          "V082",
+          "V069"
+        ],
+        "clue_highlight_phrases": [
+          "수나라의 침입을 통쾌하게 격퇴한 이 왕의 시절",
+          "온달 장군이 빼앗긴 한강 유역을 되찾으려 싸우다 아단성에서 전사하는"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 고구려 왕이 태학 박사 이문진에게 명하여 기존의 역사서 『유기』 100권을 간추려 편찬하게 한 책은 무엇인가요?",
+        "choices": [
+          "고흥이 편찬한 『서기』예요.",
+          "거칠부가 편찬한 『국사』예요.",
+          "김부식이 편찬한 『삼국사기』예요.",
+          "이문진이 편찬한 『신집』 5권이에요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "고구려 영양왕 때 학자 이문진이 옛 역사서 『유기』를 새롭게 정리해 펴낸 책은 『신집』 5권이란다!",
+        "explanation": "온달의 아단성 전사와 살수대첩이 일어난 영양왕 시기에는 태학 박사 이문진이 기존의 『유기』 100권을 요약해 역사서 『신집』 5권을 편찬했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q38",
+      "number": 38,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "고구려 영류왕의 천리장성 축조와 642년 연개소문 정변",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 7세기 중엽 당나라의 위협이 커지던 국경 지대를 보여 주었어. 고구려는 서쪽 [[V065]]를 지키기 위해 부여성에서 비사성까지 이어지는 긴 성벽을 쌓으며 [[V084]]을 준비했지. 그러나 당에 대한 대응 방식을 두고 조정 안에 큰 갈등이 일어났단다.",
+        "easy_translation": "당나라의 침략에 대비해 천리장성을 쌓던 시기에 대당 강경책을 주장하며 642년 정변을 일으킨 인물을 알아보자.",
+        "target_vocab_ids": [
+          "V065",
+          "V084"
+        ],
+        "clue_highlight_phrases": [
+          "부여성에서 비사성까지 이어지는 긴 성벽을 쌓으며 항전을 준비했지",
+          "당에 대한 대응 방식을 두고 조정 안에 큰 갈등"
+        ]
+      },
+      "step2_quiz": {
+        "question": "당나라에 강경하게 맞서야 한다고 주장하며 642년 정변을 일으켜 영류왕을 제거하고 대막리지에 오른 인물은 누구인가요?",
+        "choices": [
+          "을지문덕이에요.",
+          "연개소문이에요.",
+          "을파소예요.",
+          "검모잠이에요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "천리장성 축조를 감독하다가 642년 정변을 일으켜 보장왕을 세우고 대당 강경책을 이끈 인물은 연개소문이야!",
+        "explanation": "고구려는 영류왕 때 당의 침입에 대비해 부여성에서 비사성까지 천리장성을 쌓기 시작했고, 642년 대당 강경파인 연개소문이 정변을 일으켜 영류왕을 제거하고 보장왕을 세운 뒤 대막리지로 권력을 잡았어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q39",
+      "number": 39,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "백제 동성왕의 신라 혼인 동맹과 나제 동맹 강화",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 5세기 말 공주 웅진성의 기록을 펼쳤어. 고구려의 거센 [[V067]]에 밀려 웅진으로 [[V066]]한 직후 백제는 왕권이 크게 흔들렸지만, 이 왕은 이웃 신라 왕실과 깊은 인연을 맺으며 고구려의 압박에 맞섰단다.",
+        "easy_translation": "웅진 천도 이후 고구려의 남하에 맞서 신라와 혼인 관계를 맺고 동맹을 더욱 굳건히 한 백제 왕을 알아보자.",
+        "target_vocab_ids": [
+          "V067",
+          "V066"
+        ],
+        "clue_highlight_phrases": [
+          "고구려의 거센 남진정책에 밀려 웅진으로 천도한 직후",
+          "이웃 신라 왕실과 깊은 인연을 맺으며"
+        ]
+      },
+      "step2_quiz": {
+        "question": "웅진 시기 백제가 고구려의 남하에 맞서기 위해 신라 소지마립간과 혼인 동맹을 맺어 나제 동맹을 강화한 왕은 누구인가요?",
+        "choices": [
+          "동성왕이에요.",
+          "고이왕이에요.",
+          "침류왕이에요.",
+          "근초고왕이에요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "비유왕 때 맺어진 나제 동맹을 웅진 시기에 신라와의 혼인 동맹으로 한층 강화한 백제 왕은 동성왕이야!",
+        "explanation": "웅진 천도 이후 즉위한 백제 동성왕은 493년 신라 이벌찬 비지의 딸과 혼인하여 신라 소지마립간과 혼인 동맹을 맺음으로써 고구려에 맞선 나제 동맹을 더욱 강화했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q40",
+      "number": 40,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "백제 성왕의 한강 일시 수복과 관산성 전투 전사(554)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 6세기 중엽 옥천 관산성의 비극적인 전투 기록을 읽었어. 사비 천도 뒤 [[V087]]를 남부여로 바꾸고 신라와 손잡아 한강 하류를 되찾았던 백제 성왕이, 신라의 배신에 맞서 싸우다 끝내 [[V069]]하고 말았지.",
+        "easy_translation": "554년 백제 성왕이 관산성 전투에서 전사하면서 삼국 사이의 외교 관계에 어떤 결정적인 변화가 생겼는지 알아보자.",
+        "target_vocab_ids": [
+          "V087",
+          "V069"
+        ],
+        "clue_highlight_phrases": [
+          "국호를 남부여로 바꾸고 신라와 손잡아 한강 하류를 되찾았던 백제 성왕",
+          "신라의 배신에 맞서 싸우다 끝내 전사하고 말았지"
+        ]
+      },
+      "step2_quiz": {
+        "question": "554년 성왕이 관산성 전투에서 전사한 사건이 삼국 관계에 가져온 가장 큰 변화는 무엇인가요?",
+        "choices": [
+          "백제가 한강 유역 전체를 되찾고 신라 경주를 병합했어요.",
+          "고구려와 신라가 손을 잡고 백제를 함께 공격해 멸망시켰어요.",
+          "120년간 이어져 온 나제 동맹이 완전히 깨어지고, 백제와 신라가 치열한 적대 관계로 돌아섰어요.",
+          "당나라가 한강 유역에 군대를 보내 백제와 신라의 싸움을 중재했어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "한강을 빼앗기고 왕까지 잃은 백제는 120년 이어진 신라와의 동맹을 끊고 깊은 원한을 품게 되었어!",
+        "explanation": "551년 백제 성왕은 신라 진흥왕과 연합해 한강 하류를 일시 수복했으나 553년 신라가 이를 차지하자 554년 관산성 전투를 벌이다 전사했고, 이로써 나제 동맹이 완전히 결렬되었어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q41",
+      "number": 41,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "백제 무왕의 익산 천도 추진과 미륵사지 석탑",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 전북 익산의 거대한 절터에 서 있는 웅장한 돌탑을 올려다보았어. 7세기 초 서동 설화로도 유명한 백제 왕이 왕권을 키우기 위해 익산으로 [[V066]]를 추진하며 [[V063]]의 힘으로 나라의 안녕을 빌어 세운 사찰이었지.",
+        "easy_translation": "7세기 초 익산으로의 천도를 추진하며 큰 절과 석탑을 세운 백제 왕과 그 석탑의 특징을 알아보자.",
+        "target_vocab_ids": [
+          "V066",
+          "V063"
+        ],
+        "clue_highlight_phrases": [
+          "서동 설화로도 유명한 백제 왕",
+          "익산으로 천도를 추진하며 불교의 힘으로"
+        ]
+      },
+      "step2_quiz": {
+        "question": "익산 천도를 추진하며 이 절을 창건한 백제 왕과 현존 석탑의 특징으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "성왕이 창건한 정림사지 5층 석탑으로, 벽돌을 구워 쌓아 올린 전탑이에요.",
+          "무왕이 창건한 익산 미륵사지 석탑으로, 목탑의 양식을 본떠 만든 현존 가장 오래되고 큰 석탑이에요.",
+          "무령왕이 창건한 분황사 모전석탑으로, 9층 높이의 나무 기둥으로 지었어요.",
+          "의자왕이 창건한 황룡사 9층 목탑으로, 주변 아홉 나라의 항복을 기원했어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "백제 무왕이 익산(금마저)에 세운 미륵사지 석탑은 목탑의 모습을 돌로 구현한 현존 최고·최대 석탑이야!",
+        "explanation": "7세기 초 백제 무왕은 익산으로의 천도를 추진하며 미륵사를 창건했고, 이곳의 미륵사지 석탑은 목탑 양식을 충실히 본뜬 현존 우리나라 가장 오래되고 규모가 큰 석탑이에요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q42",
+      "number": 42,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "백제 의자왕의 대야성 함락(642)과 김춘추의 외교",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 642년 경남 합천의 요충지가 무너진 기록을 살펴보았어. 백제 의자왕이 대규모 공세를 펼쳐 신라 서쪽 [[V065]]의 관문인 대야성을 빼앗자, 큰 위기에 몰린 신라는 외부의 [[V081]]을 끌어들이기 위해 절박한 외교에 나섰지.",
+        "easy_translation": "642년 백제 의자왕의 대야성 함락이 신라 김춘추의 외교 행보에 어떤 결정적인 계기가 되었는지 알아보자.",
+        "target_vocab_ids": [
+          "V065",
+          "V081"
+        ],
+        "clue_highlight_phrases": [
+          "백제 의자왕이 대규모 공세를 펼쳐",
+          "대야성을 빼앗자",
+          "외부의 동맹군을 끌어들이기 위해"
+        ]
+      },
+      "step2_quiz": {
+        "question": "642년 대야성 함락 직후 신라 김춘추가 위기를 타개하기 위해 펼친 외교 활동과 그 결과로 옳은 것은 무엇인가요?",
+        "choices": [
+          "왜에 직접 건너가 왜군을 끌어들여 백제 사비성을 먼저 함락했어요.",
+          "백제 의자왕에게 화해를 요청해 다시 나제 동맹을 복원했어요.",
+          "고구려 연개소문과 동맹을 성사시켜 당나라의 침략을 함께 막아 냈어요.",
+          "고구려에 도움을 청했으나 거절당한 뒤 당나라로 건너가 648년 나당 동맹을 체결했어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "대야성에서 딸과 사위를 잃은 김춘추는 먼저 고구려에 갔다가 거절당한 뒤 당나라로 건너가 나당 동맹을 맺었어!",
+        "explanation": "642년 백제 의자왕이 대야성을 함락해 김춘추의 사위와 딸이 목숨을 잃자, 김춘추는 고구려에 군사 지원을 요청했다가 영토 반환 요구로 결렬되자 당나라로 건너가 648년 나당 동맹을 체결했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q43",
+      "number": 43,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "백제 문화의 일본 전파(아직기·왕인·노리사치계)",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 백제의 항구에서 왜로 떠나는 사절단 배를 보았어. [[V086]] 시절부터 바닷길 교류가 활발했던 백제는 한자와 유교 경전은 물론, 6세기에는 불상과 경전까지 전해 일본의 [[V063]] 문화가 꽃피는 데 크게 이바지했단다.",
+        "easy_translation": "백제가 바다 건너 일본에 한자·유교 경전과 불교를 전파한 대표 인물들을 바르게 찾아보자.",
+        "target_vocab_ids": [
+          "V086",
+          "V063"
+        ],
+        "clue_highlight_phrases": [
+          "왜로 떠나는 사절단 배",
+          "한자와 유교 경전은 물론, 6세기에는 불상과 경전까지 전해"
+        ]
+      },
+      "step2_quiz": {
+        "question": "백제의 선진 학문과 불교를 일본에 전해 아스카 문화 발전에 크게 기여한 인물들로 바르게 묶인 것은 무엇인가요?",
+        "choices": [
+          "한자와 『천자문』·『논어』를 전한 아직기·왕인 박사, 불상과 경전을 전한 노리사치계예요.",
+          "종이와 먹 제조법을 전한 담징과 쇼토쿠 태자의 스승이 된 혜자예요.",
+          "가야금 음악을 전한 우륵과 화랑도의 세속 5계를 지은 원광이에요.",
+          "수나라 대군을 물리친 을지문덕과 천리장성을 감독한 연개소문이에요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "백제에서 일본으로 한자·논어를 전한 아직기와 왕인 박사, 성왕 때 불교를 전한 노리사치계를 기억해 봐!",
+        "explanation": "백제의 아직기와 왕인 박사는 일본에 한자와 『천자문』·『논어』를 전했고, 성왕 때 노리사치계가 불상과 경전을 전해 일본 아스카 문화 발전에 큰 영향을 주었어요. 담징과 혜자는 고구려 승려예요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q44",
+      "number": 44,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "부여 정림사지 5층 석탑과 서산 용현리 마애 여래 삼존상",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 백제의 마지막 [[V085]]인 부여와 충남 서산의 숲속을 여행했어. 절제되고 단정한 5층 돌탑과 해가 비추는 각도에 따라 온화하게 웃는 바위 불상에서 백제 [[V063]] 예술의 부드러운 아름다움을 느꼈지.",
+        "easy_translation": "부여의 단정한 5층 석탑과 '백제의 미소'로 불리는 충남 서산의 바위 불상 이름을 찾아보자.",
+        "target_vocab_ids": [
+          "V085",
+          "V063"
+        ],
+        "clue_highlight_phrases": [
+          "절제되고 단정한 5층 돌탑",
+          "해가 비추는 각도에 따라 온화하게 웃는 바위 불상"
+        ]
+      },
+      "step2_quiz": {
+        "question": "단비가 부여와 충남 서산에서 만난 백제 대표 불교 문화유산 두 가지로 옳은 것은 무엇인가요?",
+        "choices": [
+          "불국사 3층 석탑과 경주 석굴암 본존불이에요.",
+          "분황사 모전석탑과 금동 연가 7년명 여래 입상이에요.",
+          "부여 정림사지 5층 석탑과 서산 용현리 마애 여래 삼존상이에요.",
+          "평창 월정사 팔각 9층 석탑과 논산 관촉사 석조 미륵보살 입상이에요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "부여의 단정한 돌탑은 정림사지 5층 석탑, '백제의 미소'라 불리는 바위 불상은 서산 용현리 마애 여래 삼존상이야!",
+        "explanation": "부여 정림사지 5층 석탑은 목탑에서 석탑으로 변화하는 세련된 비례미를 보여 주며, 서산 용현리 마애 여래 삼존상은 온화한 표정 덕분에 '백제의 미소'로 불리는 대표 유산이에요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q45",
+      "number": 45,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "신라 골품제의 일상·관직 제한과 6두품의 한계",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 경주 거리에서 학문이 아주 뛰어난 6두품 선비가 깊은 한숨을 쉬는 모습을 보았어. 엄격한 [[V076]]가 17등급의 [[V070]]와 맞물려 있어서 아무리 능력이 출중해도 오를 수 있는 벼슬의 한계가 딱 정해져 있었거든.",
+        "easy_translation": "신라의 폐쇄적인 신분 제도가 6두품의 관직 승진과 일상생활에 어떤 제한을 두었는지 알아보자.",
+        "target_vocab_ids": [
+          "V076",
+          "V070"
+        ],
+        "clue_highlight_phrases": [
+          "엄격한 골품제가 17등급의 관등제와 맞물려 있어서",
+          "오를 수 있는 벼슬의 한계가 딱 정해져 있었거든"
+        ]
+      },
+      "step2_quiz": {
+        "question": "이 신분 제도 아래에서 6두품이 겪은 제약과 일상생활의 특징으로 가장 알맞은 것은 무엇인가요?",
+        "choices": [
+          "능력만 있으면 누구나 진골 귀족을 제치고 최고 관직인 상대등에 오를 수 있었어요.",
+          "아찬(6관등) 이상으로는 승진할 수 없었고, 집의 크기·옷 색깔·수레 장식까지 신분에 따라 제한되었어요.",
+          "과거 시험에서 장원 급제하면 자동으로 성골 신분으로 올라갈 수 있었어요.",
+          "신분 제도는 관직에만 적용되었을 뿐 집 크기나 옷차림에는 아무런 규정이 없었어요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "신라 골품제는 6두품의 승진을 6관등(아찬)까지로 묶었을 뿐만 아니라 집 크기와 옷·수레 장식까지 세세하게 제한했단다!",
+        "explanation": "신라의 골품제는 17관등제와 연동되어 6두품은 아무리 뛰어나도 6관등인 아찬까지만 오를 수 있었고, 가옥 규모·복색·수레 장식 등 일상생활 전반까지 신분에 따라 엄격히 제한했어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q46",
+      "number": 46,
+      "difficulty": "medium",
+      "points": 2,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "원광 법사의 세속 5계와 화랑도 정신",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 명산대천을 돌며 심신을 단련하는 신라 청소년들을 만났어. [[V078]]의 젊은이들은 [[V063]] 승려가 일러 준 다섯 가지 생활 계율을 가슴에 새기며 나라와 벗을 위한 도리를 실천했단다.",
+        "easy_translation": "신라 화랑도의 행동 규범이 되어 준 다섯 가지 계율을 지은 승려와 그 내용을 알아보자.",
+        "target_vocab_ids": [
+          "V078",
+          "V063"
+        ],
+        "clue_highlight_phrases": [
+          "화랑도의 젊은이들",
+          "불교 승려가 일러 준 다섯 가지 생활 계율"
+        ]
+      },
+      "step2_quiz": {
+        "question": "신라 화랑도의 행동 규범이 된 이 계율의 이름과 이를 지어 준 승려로 옳은 것은 무엇인가요?",
+        "choices": [
+          "의상 스님이 지은 '화엄일승법계도'예요.",
+          "원효 스님이 지은 '대승기신론소'예요.",
+          "지눌 스님이 제창한 '정혜쌍수'예요.",
+          "원광 법사가 지은 '세속 5계'로, 임금에 대한 충성·효도·신의·전쟁에서 물러서지 않음·살생을 가림을 담았어요."
+        ],
+        "answer_index": 3,
+        "danbi_hint": "사군이충·사친이효·교우이신·임전무퇴·살생유택을 담은 '세속 5계'는 원광 법사가 지어 주었단다!",
+        "explanation": "진평왕 때 원광 법사가 젊은이들에게 지어 준 세속 5계(사군이충·사친이효·교우이신·임전무퇴·살생유택)는 화랑도의 행동 규범이 되어 삼국 통일 인재 육성의 정신적 토대가 되었어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q47",
+      "number": 47,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "한강 유역 쟁탈전과 4·5·6세기 삼국 전성기 인과관계",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비에게 한강 지도를 가리키며 말했어. \"한강 유역 [[V065]]를 품은 나라가 늘 삼국의 [[V086]]를 누렸단다. 백제에서 고구려로, 다시 [[V079]]를 세운 신라로 주인이 바뀐 흐름을 꿰뚫어 보거라.\"",
+        "easy_translation": "4세기 백제, 5세기 고구려, 6세기 신라로 이어진 한강 유역 쟁탈전과 각국이 한강을 차지하려 했던 까닭을 종합해 보자.",
+        "target_vocab_ids": [
+          "V065",
+          "V086",
+          "V079"
+        ],
+        "clue_highlight_phrases": [
+          "한강 유역 영토를 품은 나라가 늘 삼국의 전성기를 누렸단다",
+          "순수비를 세운 신라로 주인이 바뀐 흐름"
+        ]
+      },
+      "step2_quiz": {
+        "question": "한강 유역을 차지한 순서와 한강이 삼국 항쟁의 핵심 승부처였던 까닭을 가장 바르게 정리한 것은 무엇인가요?",
+        "choices": [
+          "4세기 신라 → 5세기 백제 → 6세기 고구려 순으로 차지했으며, 만주 초원으로 가는 유일한 육로였기 때문이에요.",
+          "4세기 백제(근초고왕) → 5세기 고구려(장수왕) → 6세기 신라(진흥왕) 순으로 차지했으며, 비옥한 농경지와 중국과 직접 교류하는 황해 해상 통로를 확보할 수 있었기 때문이에요.",
+          "4세기 고구려 → 5세기 신라 → 6세기 백제 순으로 차지했으며, 한강 일대에만 철광석이 매장되어 있었기 때문이에요.",
+          "삼국 시대 내내 백제가 한강 유역을 한 번도 빼앗기지 않고 계속 지배했기 때문이에요."
+        ],
+        "answer_index": 1,
+        "danbi_hint": "4세기 백제 → 5세기 고구려 → 6세기 신라 순서! 한강은 넓은 농경지와 인구, 중국으로 통하는 서해 바닷길(당항성 등)을 쥐는 핵심 거점이었어!",
+        "explanation": "한강 유역은 4세기 백제(근초고왕) → 5세기 고구려(장수왕) → 6세기 신라(진흥왕) 순으로 주인이 바뀌었으며, 비옥한 평야와 황해를 통한 대중국 직접 교역로를 확보할 수 있어 각국 전성기의 결정적 기반이 되었어요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q48",
+      "number": 48,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "삼국의 불교 수용·율령 반포·역사서 편찬 비교",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 고구려·백제·신라의 발전 표를 나란히 비교했어. 세 나라 모두 [[V061]]을 반포하고 [[V063]]를 받아들이며, [[V062]] 같은 교육과 함께 왕실의 정통성을 높이는 역사서를 편찬했단다.",
+        "easy_translation": "삼국이 중앙 집권 국가로 성장하면서 이룬 불교 수용, 율령 반포, 역사서 편찬을 나라별로 정확히 대조해 보자.",
+        "target_vocab_ids": [
+          "V061",
+          "V063",
+          "V062"
+        ],
+        "clue_highlight_phrases": [
+          "율령을 반포하고 불교를 받아들이며",
+          "왕실의 정통성을 높이는 역사서를 편찬했단다"
+        ]
+      },
+      "step2_quiz": {
+        "question": "삼국의 불교 수용·율령 반포·역사서 편찬 사실을 나라에 맞게 모두 바르게 연결한 것은 무엇인가요?",
+        "choices": [
+          "고구려: 침류왕 불교·『서기』 / 백제: 법흥왕 율령·『국사』 / 신라: 소수림왕 태학·『신집』",
+          "고구려: 법흥왕 불교·『국사』 / 백제: 소수림왕 율령·『신집』 / 신라: 고이왕 율령·『서기』",
+          "고구려: 광개토대왕 불교·『국사』 / 백제: 무령왕 율령·『신집』 / 신라: 지증왕 불교·『서기』",
+          "고구려: 소수림왕 불교·율령, 영양왕 이문진 『신집』 / 백제: 고이왕 율령, 침류왕 불교, 근초고왕 고흥 『서기』 / 신라: 법흥왕 불교·율령, 진흥왕 거칠부 『국사』"
+        ],
+        "answer_index": 3,
+        "danbi_hint": "역사서 짝꿍만 정확히 잡아도 풀려! 고구려(이문진 『신집』), 백제(고흥 『서기』), 신라(거칠부 『국사』) 연결을 확인해 봐!",
+        "explanation": "고구려는 소수림왕(불교·율령)·영양왕(이문진 『신집』), 백제는 고이왕(율령)·침류왕(불교)·근초고왕(고흥 『서기』), 신라는 법흥왕(불교·율령)·진흥왕(거칠부 『국사』)으로 정리돼요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q49",
+      "number": 49,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "삼국 고분 양식과 대외 문화 교류 종합 판별",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "단비가 삼국 유물 전시 수첩을 정리했어. 중국 남조 양식의 [[V074]], 도굴이 어려운 무덤에서 나온 [[V089]], 불교와 도교가 어우러진 청동 [[V090]]처럼 무덤 양식과 예술품 속에 삼국의 교류와 개성이 담겨 있었지.",
+        "easy_translation": "삼국의 대표 고분 양식과 그 안에서 알 수 있는 문화·대외 교류 사실 중 오류가 전혀 없는 설명을 찾아보자.",
+        "target_vocab_ids": [
+          "V074",
+          "V089",
+          "V090"
+        ],
+        "clue_highlight_phrases": [
+          "중국 남조 양식의 벽돌무덤",
+          "도굴이 어려운 무덤에서 나온 금관",
+          "불교와 도교가 어우러진 청동 향로"
+        ]
+      },
+      "step2_quiz": {
+        "question": "삼국의 고분 양식과 대외 문화 교류에 대한 설명 중 역사적 사실과 완전히 일치하는 것은 무엇인가요?",
+        "choices": [
+          "백제 한성 시기 서울 석촌동 돌무지무덤은 고구려 계통과의 연관성을 보여 주며, 웅진 시기 무령왕릉은 중국 남조 양나라의 영향을 받은 벽돌무덤이에요.",
+          "신라 경주 천마총은 입구가 열려 있어 도굴이 쉬웠고, 벽면에 고구려식 사신도 벽화가 그려져 있어요.",
+          "고구려 장군총은 중국 남조의 벽돌을 수입해 쌓았고, 백제 무령왕릉은 나무 덧널 위에 돌을 쌓은 돌무지덧널무덤이에요.",
+          "가야와 백제는 중국과의 교류만 이어 갔고, 바다 건너 일본에는 토기나 불교 문화를 전혀 전하지 않았어요."
+        ],
+        "answer_index": 0,
+        "danbi_hint": "백제 초기 석촌동 돌무지무덤(고구려 장군총과 유사 → 건국 세력 연관성)과 웅진 무령왕릉(남조 양나라 영향 벽돌무덤)의 연결이 정확해!",
+        "explanation": "백제 초기 서울 석촌동 고분은 고구려 계단식 돌무지무덤과 유사해 백제 건국 세력의 고구려 계통을 보여 주며, 웅진 시기 공주 무령왕릉은 중국 남조 양나라의 영향을 받은 벽돌무덤이에요."
+      }
+    },
+    {
+      "qid": "SH_U03_Q50",
+      "number": 50,
+      "difficulty": "hard",
+      "points": 3,
+      "era_code": "ERA_02_THREE_KINGDOMS",
+      "hero_tag": "HERO_GWANGGAETO",
+      "topic_keyword": "642년~668년 삼국 항쟁과 백제·고구려 부흥 운동 종합",
+      "asset_meta": {
+        "type": "none",
+        "path": null,
+        "license": null,
+        "credit": null
+      },
+      "step1_decode": {
+        "prompt_context": "광개토대왕이 단비와 함께 7세기 중후반의 격변기를 마무리하며 정리했어. 당나라 침략군을 [[V082]]하던 치열한 싸움 끝에 나당 [[V081]]의 공격으로 백제와 고구려가 차례로 무너졌지만, 두 나라 유민들의 나라 되찾기 [[V084]]은 그 뒤에도 이어졌단다.",
+        "easy_translation": "642년 대야성 함락과 연개소문 정변부터 668년 고구려 멸망, 그리고 백제·고구려 부흥 운동까지의 흐름을 바르게 파악해 보자.",
+        "target_vocab_ids": [
+          "V082",
+          "V081",
+          "V084"
+        ],
+        "clue_highlight_phrases": [
+          "당나라 침략군을 격퇴하던 치열한 싸움",
+          "나당 동맹군의 공격으로 백제와 고구려가 차례로 무너졌지만",
+          "두 나라 유민들의 나라 되찾기 항전"
+        ]
+      },
+      "step2_quiz": {
+        "question": "642년 이후 삼국 항쟁과 백제·고구려 부흥 운동에 대한 설명으로 가장 바르게 정리된 것은 무엇인가요?",
+        "choices": [
+          "642년 백제가 대야성을 함락한 직후 고구려가 먼저 멸망했고, 668년에 백제가 사비성에서 항복했어요.",
+          "백제 부흥 운동은 검모잠과 안승이 익산 보덕국에서 이끌었고, 고구려 부흥 운동은 복신과 도침이 백강 전투에서 싸웠어요.",
+          "642년 대야성 함락·연개소문 정변 이후 백제(660)와 고구려(668)가 차례로 무너졌고, 백제 부흥군과 왜 수군의 백강 전투, 고구려 검모잠·안승의 부흥 운동과 신라의 보덕국 지원이 이어졌어요.",
+          "당나라는 백제와 고구려를 멸망시킨 뒤 곧바로 한반도에서 철수해 신라에 모든 영토를 조건 없이 넘겨주었어요."
+        ],
+        "answer_index": 2,
+        "danbi_hint": "백제 부흥(복신·도침·흑치상지 + 왜 수군 백강 전투 663)과 고구려 부흥(검모잠·고연무·안승 + 신라 보덕국 지원)을 정확히 구분해 봐!",
+        "explanation": "642년 대야성 함락과 연개소문 정변 이후 660년 백제 멸망 뒤 복신·도침·흑치상지의 부흥 운동과 백강 전투(663)가 벌어졌고, 668년 고구려 멸망 뒤에는 검모잠·고연무·안승이 부흥 운동을 일으켜 신라가 안승을 보덕국 왕으로 봉해 당나라를 견제했어요."
+      }
+    }
+  ]
+}

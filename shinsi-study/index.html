@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#16120e">
+<title>단비의 역사 훈련장 — 신시(神市)</title>
+<link rel="icon" href="../shinsi-R41/favicon.ico">
+<link rel="stylesheet" href="css/study.css">
+</head>
+<body>
+<div id="app"><p class="boot">단비가 훈련장을 펼치는 중…</p></div>
+<noscript><p class="boot">자바스크립트를 켜야 훈련장을 열 수 있어요.</p></noscript>
+<script src="js/dom.js"></script>
+<script src="js/store.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/rewards.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/ui.js"></script>
+<script>
+(function (SS) {
+  var app = document.getElementById('app');
+  SS.data.load('data/study/').then(function () {
+    if (!SS.data.units.length) throw new Error('단원 데이터가 없어요');
+    SS.rewards.checkHeroes();
+    SS.ui.start(app);
+    SS.ready = true;
+  }).catch(function (e) {
+    console.error(e);
+    app.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'boot';
+    p.textContent = '훈련장 데이터를 불러오지 못했어요. (' + e.message + ')';
+    app.appendChild(p);
+  });
+})(window.ShinsiStudy);
+</script>
+</body>
+</html>
