@@ -1,4 +1,4 @@
-/* 신시 역사 훈련장 — 화면 (해시 라우팅 · 모바일 우선 · 한지 테마)
+/* 신시 주자감(구 역사 훈련장) — 화면 (해시 라우팅 · 모바일 우선 · 한지 테마)
  * #home · #unit/<id> · #round/<unitId>[/<시작번호>] · #round/review · #round/today · #result
  * #dex[/<id>] · #vault · #puzzle[/<id>] · #settings
  * 한 판 = 10문제 · 한 번에 고르기 · 맞히면 正 도장. 8문제 이상이면 수장고에 유물 한 점. */
@@ -70,7 +70,7 @@
     var learned = Object.keys(vocab).filter(function (k) { return vocab[k].state === 'decoded'; }).length;
     var wq = wrongCount();
 
-    s.appendChild(h('p.label', '신시 역사 훈련장'));
+    s.appendChild(h('p.label', '주자감 胄子監'));
     s.appendChild(h('h1.home-title', '오늘의 한 판'));
     s.appendChild(h('dl.kv',
       h('dt', '분량'), h('dd', '문제 ' + ROUND + '개'),
@@ -111,7 +111,7 @@
     var glyph = /^\d/.test(r.name) ? r.name.split(' ')[0] : r.name.charAt(0);
     var box = h('div.rbox' + (stt.owned ? '' : '.lock'),
       h('span.glyph', { style: /^\d/.test(r.name) ? { fontSize: '15px' } : null }, stt.owned ? glyph : '?'),
-      stt.owned ? h('span.src' + (stt.game ? '.game' : ''), stt.game ? '본편' : '훈련') : null);
+      stt.owned ? h('span.src' + (stt.game ? '.game' : ''), stt.game ? '본편' : '주자감') : null);
     return h('div.vcell' + (stt.owned ? '' : '.lock'), { 'data-relic': r.id }, box,
       h('span.tag', r.name),
       stt.owned ? null : h('span.how', r.src === 'game' ? '본편에서' : SS.vault.NEED + '문제 이상'));
@@ -400,7 +400,7 @@
     s.appendChild(topbar('수장고', 'home', sum.have + ' / ' + sum.total));
     s.appendChild(h('p.pz-desc', '한 판에 ' + SS.vault.NEED + '문제 이상 맞히면 그 단원의 유물이 들어와요. 본편에서 모은 성물도 함께 보관돼요.'));
     s.appendChild(h('div.vault-legend',
-      h('span', h('i', { style: { background: '#E8DFC9' } }), '훈련장'),
+      h('span', h('i', { style: { background: '#E8DFC9' } }), '주자감'),
       h('span', h('i', { style: { background: 'var(--seal-bg)' } }), '본편')));
     var m = SS.vault.mine(), g = SS.vault.gameOwned();
     SS.data.units.forEach(function (u) {
@@ -482,16 +482,17 @@
     var s = screen('settings');
     s.appendChild(topbar('설정', 'home'));
     s.appendChild(h('section.set-sec', h('h2', '안내'),
+      h('p', '주자감(胄子監)은 발해 문왕 때 세운 최고 교육 기관이에요. 그 이름을 빌려 왔어요.'),
       h('p', SS.data.disclaimer),
       h('p', '기록은 이 기기의 브라우저에만 저장돼요. 로그인도, 서버 전송도 없어요.')));
     s.appendChild(h('section.set-sec', h('h2', '기록 지우기'),
-      h('p', '푼 문제 · 오답 · 낱말 카드 · 훈련장 유물을 지워요. 본편에서 모은 성물은 그대로예요.'),
+      h('p', '푼 문제 · 오답 · 낱말 카드 · 주자감 유물을 지워요. 본편에서 모은 성물은 그대로예요.'),
       h('button.btn.danger', { onclick: function () {
-        if (!confirm('훈련장 기록을 모두 지울까요? 되돌릴 수 없어요.')) return;
+        if (!confirm('주자감 기록을 모두 지울까요? 되돌릴 수 없어요.')) return;
         SS.store.resetAll(false);
         try { window.localStorage.removeItem(SS.vault.KEY); } catch (e) {}
         R = null; toast('기록을 지웠어요'); go('home');
-      } }, '훈련장 기록 지우기')));
+      } }, '주자감 기록 지우기')));
     s.appendChild(h('section.set-sec', h('h2', '데이터'),
       h('p', SS.data.units.length + '개 단원 · ' + Object.keys(SS.data.qById).length + '문제 · ' + Object.keys(SS.data.vocabById).length + '낱말 · 유물 ' + SS.vault.RELICS.length + '점'),
       SS.data.warnings.length ? h('p.warn', '데이터 경고 ' + SS.data.warnings.length + '건 (개발자 콘솔 참고)') : h('p', '데이터 검사: 이상 없음')));

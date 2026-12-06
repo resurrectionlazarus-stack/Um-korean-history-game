@@ -1,4 +1,4 @@
-/* 신시 역사 훈련장 — 한지 · 먹 테마 (대비: 먹 14.3:1 · 옅은 먹 6.4:1 · 주홍 6.6:1 · 청록 5.6:1 — 모두 WCAG AA 이상) */
+/* 신시 주자감 — 한지 · 먹 테마 (대비: 먹 14.3:1 · 옅은 먹 6.4:1 · 주홍 6.6:1 · 청록 5.6:1 — 모두 WCAG AA 이상) */
 :root {
   --bg: #F7F3EA; --card: #FCFAF5; --line: #E6DECF; --line2: #CFC5B0;
   --ink: #24221E; --sub: #5F5849; --faint: #8C8473;
@@ -224,7 +224,7 @@ mark.clue { background: var(--clue); color: inherit; padding: 1px 0; }
 .toast.gold { background: var(--card); color: var(--ink); border: 1px solid var(--seal); }
 .toast.out { opacity: 0; transform: translateY(-8px); }
 
-/* 가로로 든 휴대폰 — 세로로 돌려 달라는 안내(훈련장은 세로 화면 기준) */
+/* 가로로 든 휴대폰 — 세로로 돌려 달라는 안내(주자감은 세로 화면 기준) */
 .rotate { display: none; position: fixed; inset: 0; z-index: 100; background: var(--bg); flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; }
 .rotate .phone { width: 34px; height: 56px; border: 2px solid var(--ink); border-radius: 7px; margin-bottom: 6px; animation: turn 2.4s ease-in-out infinite; }
 .rotate b { font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: 0; }
