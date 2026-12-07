@@ -48,6 +48,35 @@ workflows:
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PL" || true
           /usr/libexec/PlistBuddy -c "Add :UIStatusBarHidden bool true" "$PL" || /usr/libexec/PlistBuddy -c "Set :UIStatusBarHidden true" "$PL"
           /usr/libexec/PlistBuddy -c "Set :UIViewControllerBasedStatusBarAppearance false" "$PL" || /usr/libexec/PlistBuddy -c "Add :UIViewControllerBasedStatusBarAppearance bool false" "$PL"
+          # iOS 27 SDK 로 만든 앱은 UIScene 수명 주기가 없으면 켜자마자 죽는다(빌드 2 충돌:
+          # _UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption) — Capacitor 7 템플릿엔 없어서
+          # 씬 설정(Info.plist)과 SceneDelegate(AppDelegate.swift 끝에 덧붙임 · 새 파일은 프로젝트에 안 넣어도 됨)를 넣는다.
+          # 창은 Main.storyboard(CAPBridgeViewController)로 UIKit 이 만들어 window 에 꽂아 준다.
+          SC=":UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication:0"
+          /usr/libexec/PlistBuddy -c "Delete :UIApplicationSceneManifest" "$PL" || true
+          /usr/libexec/PlistBuddy \
+            -c "Add :UIApplicationSceneManifest dict" \
+            -c "Add :UIApplicationSceneManifest:UIApplicationSupportsMultipleScenes bool false" \
+            -c "Add :UIApplicationSceneManifest:UISceneConfigurations dict" \
+            -c "Add :UIApplicationSceneManifest:UISceneConfigurations:UIWindowSceneSessionRoleApplication array" \
+            -c "Add $SC dict" \
+            -c "Add $SC:UISceneConfigurationName string Default Configuration" \
+            -c "Add $SC:UISceneDelegateClassName string App.SceneDelegate" \
+            -c "Add $SC:UISceneStoryboardFile string Main" \
+            "$PL"
+          if ! grep -q "class SceneDelegate" App/AppDelegate.swift; then
+            cat >> App/AppDelegate.swift <<'SWIFT'
+
+          // [신시] iOS 27 — UIScene 수명 주기(창은 Info.plist 의 UISceneStoryboardFile=Main 으로 자동 생성)
+          class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+              var window: UIWindow?
+              func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+                  guard scene is UIWindowScene else { return }
+              }
+          }
+          SWIFT
+          fi
+          tail -n 12 App/AppDelegate.swift
           # 최신 Xcode(27.x)는 iOS 15.0 이상만 만든다 — Capacitor 7 기본값 14.0 을 앱 · Podfile · 모든 Pod 에서 15.0 으로(빌드 1 실패 원인)
           sed -i '' -E 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' "$PBX"
           if [ -f Podfile ]; then
@@ -75,4 +104,4 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        submit_to_testflight: false   # 내부 테스트 그룹(자동 배포)은 이게 없어도 받는다 · 켜 두면 외부 베타 심사 정보가 없어 빨간불
