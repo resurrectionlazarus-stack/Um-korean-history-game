@@ -419,6 +419,10 @@
     [data-r41v="story-t"]{font-size:15px}
     [data-r41v="story-s"]{display:none}
   }
+  /* [R41 v1.1] 세로로 든 폰(터치)에서만: 타이틀 고지 위에 가로 안내 한 줄(오너 문구 그대로 · 가로 · PC 에서는 안 보임 · 글자는 CSS 라 QA 의 고지 문구 검사와 무관) */
+  @media (orientation:portrait) and (pointer:coarse){
+    [data-r41q-note="1"]::before{content:"가로로 돌리면 더 크게 볼 수 있어요";display:block;margin-bottom:7px;font-size:12px;font-weight:900;letter-spacing:.02em;color:#fde68a}
+  }
   [data-r41q-note="1"]{order:5}
   [data-r41p="menu-row"],[data-r41q-keys="1"]{order:6}
   /* [R41 v1.0] 세로 타이틀 = 포스터 한 장: 키아트를 늘리고 아래 38% 를 먹빛으로 녹여 메뉴를 그 위에 겹친다(회색 절단선 · 검은 빈칸 없음) */
