@@ -48,7 +48,15 @@ workflows:
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PL" || true
           /usr/libexec/PlistBuddy -c "Add :UIStatusBarHidden bool true" "$PL" || /usr/libexec/PlistBuddy -c "Set :UIStatusBarHidden true" "$PL"
           /usr/libexec/PlistBuddy -c "Set :UIViewControllerBasedStatusBarAppearance false" "$PL" || /usr/libexec/PlistBuddy -c "Add :UIViewControllerBasedStatusBarAppearance bool false" "$PL"
-          grep -E "TARGETED_DEVICE_FAMILY|MARKETING_VERSION|CURRENT_PROJECT_VERSION" "$PBX" | sort | uniq -c
+          # 최신 Xcode(27.x)는 iOS 15.0 이상만 만든다 — Capacitor 7 기본값 14.0 을 앱 · Podfile · 모든 Pod 에서 15.0 으로(빌드 1 실패 원인)
+          sed -i '' -E 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' "$PBX"
+          if [ -f Podfile ]; then
+            sed -i '' -E "s/platform :ios, *'[0-9.]+'/platform :ios, '15.0'/" Podfile
+            perl -pi -e 's/^post_install do \|installer\|\s*$/post_install do |installer| installer.pods_project.targets.each { |t| t.build_configurations.each { |c| c.build_settings["IPHONEOS_DEPLOYMENT_TARGET"] = "15.0" } }; installer.pods_project.build_configurations.each { |c| c.build_settings["IPHONEOS_DEPLOYMENT_TARGET"] = "15.0" }\n/' Podfile
+            cat Podfile
+            pod install
+          fi
+          grep -E "TARGETED_DEVICE_FAMILY|MARKETING_VERSION|CURRENT_PROJECT_VERSION|IPHONEOS_DEPLOYMENT_TARGET" "$PBX" | sort | uniq -c
           /usr/libexec/PlistBuddy -c "Print" "$PL"
       - name: 서명 프로필 적용
         script: |
