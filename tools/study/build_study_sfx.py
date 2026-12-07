@@ -132,6 +132,46 @@ def main():
                        rms_db=round(rms, 1), target_db=tgt, peak_db=round(peak, 1), limit_db=round(gr_db, 1), stereo=False, kbps=96, bytes=size)
             log.append(rec)
             print("%-18s %-26s %6s %6s %6.2f %+6.1f %6.1f %5.1f %5.1f %5.1f" % (fn, src[:26], "", "", rec["after_s"], gain_db, rms, peak, rec["lead_ms"], size / 1000))
+        # ── 정답 '짝'(s28 · 오너 지시 「화투 칠 때 짝짝 붙는 쫀득한 소리」) — 같은 원본을 겹쳐 만든다(합성음 아님)
+        #   크랙 = 나무 '탁' 앞 30ms 1.5kHz 고역 통과(τ 6ms) · 종이 = 깃털 튕김 2.5kHz 고역 통과 ×0.45(1ms 뒤)
+        #   몸통 = 나무 250 ~ 1800Hz 띠(τ 22ms) ×0.8 · 바닥 = 나무 200Hz 저역 통과(τ 30ms) ×0.35 → 0.16초 · 꼬리 없이 딱 붙는다
+        SR = BS.SR_OUT
+        def hit(pre, tk, rel, L, sos=None):
+            sr, x0 = BS.read_wav(SRC[(pre, tk)])
+            x = BS.eq_chain(x0 / float(np.max(np.abs(x0))), sr, None)
+            _, s0 = onset(x, sr, rel, L)                       # 시작점은 거르기 전 소리로 잡고
+            if sos is not None: x = signal.sosfilt(sos(sr), x, axis=0)
+            i0 = int(s0 * sr)
+            y = BS.to_mono(BS.resample(x[i0: i0 + int(L * sr)], sr, SR))[:, 0]
+            return y / max(1e-9, float(np.max(np.abs(y))))
+        hp = lambda f: (lambda sr: signal.butter(2, f, btype="highpass", fs=sr, output="sos"))
+        lp = lambda f: (lambda sr: signal.butter(2, f, btype="lowpass", fs=sr, output="sos"))
+        bp = lambda a, b: (lambda sr: signal.butter(2, [a, b], btype="bandpass", fs=sr, output="sos"))
+        N = int(0.16 * SR)
+        tt = np.arange(N) / SR
+        def lay(y, gain, tau, off_ms=0):
+            o = np.zeros(N); k = int(off_ms * SR / 1000); m = min(len(y), N - k)
+            o[k: k + m] = y[:m] * gain
+            return o * np.exp(-tt / tau)
+        W, F = "One_solid_carved_woo", "One_tiny_quiet_flick"
+        snap = (lay(hit(W, 1, 18, 0.03, hp(1500)), 1.0, 0.006) + lay(hit(F, 1, 10, 0.04, hp(2500)), 0.45, 0.010, 1)
+                + lay(hit(W, 1, 18, 0.16, bp(250, 1800)), 0.8, 0.022) + lay(hit(W, 1, 18, 0.16, lp(200)), 0.35, 0.030))
+        snap = BS.fade((snap / float(np.max(np.abs(snap))))[:, None], SR, 0, 30)
+        y, gain_db, gr_db, rms, peak = BS.normalize(snap, SR, -14.0, 9, 0.03)
+        fn = "sfx_snap.mp3"
+        size = 0
+        if not dry:
+            BS.encode_mp3(y, SR, 128, os.path.join(OUT, fn))
+            size = os.path.getsize(os.path.join(OUT, fn))
+        e, t = BS.env_db(y, SR, win=0.003, hop=0.001)
+        i0 = int(np.argmax(e)); j = i0
+        while j < len(e) - 1 and e[j] > e.max() - 30: j += 1
+        rec = dict(file=fn, use="정답(화투 '짝') · 연속 정답마다 반음 위", src="One_solid_carved_woo #1 + One_tiny_quiet_flick #1",
+                   note="크랙 1.5kHz↑ τ6ms + 종이 2.5kHz↑ ×0.45 + 몸통 250~1800Hz τ22ms ×0.8 + 바닥 200Hz↓ τ30ms ×0.35 · 0.16초", after_s=round(len(y) / SR, 3),
+                   lead_ms=round(BS.lead_index(y, SR) / SR * 1000, 1), decay30_ms=round((t[j] - t[i0]) * 1000), rms_db=round(rms, 1), target_db=-14.0,
+                   peak_db=round(peak, 1), limit_db=round(gr_db, 1), stereo=False, kbps=128, bytes=size)
+        log.append(rec)
+        print("%-18s %-26s decay30 %dms %6.2f %+6.1f %6.1f %5.1f %5.1f %5.1f" % (fn, rec["src"][:26], rec["decay30_ms"], rec["after_s"], gain_db, rms, peak, rec["lead_ms"], size / 1000))
         bad = [r["file"] for r in log if r["lead_ms"] > 25 or r["peak_db"] > -0.95 or abs(r["rms_db"] - r["target_db"]) > 1.5]
         if bad:
             print("검토 필요(앞 무음 > 25ms · 피크 > −1dB · RMS 목표 ±1.5dB 밖):", bad)

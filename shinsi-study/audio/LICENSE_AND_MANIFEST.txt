@@ -31,3 +31,4 @@
 - S05 | sfx_relic_new.mp3 | 0.85s | 새 유물 획득 | Brief_smooth_silk_fa #2
 - S06 | sfx_press_in.mp3 | 0.07s | 누를 때 틱(훈련장 · 본편 타이틀 버튼) | Single_ultra-light_f #1
 - S07 | sfx_press_out.mp3 | 0.20s | 뗄 때 쿵 + 찰칵(훈련장 · 본편 타이틀 버튼) | One_solid_carved_woo #1 + Heavy_antique_brass #3
+- S08 | sfx_snap.mp3 | 0.16s | 정답(화투 짝 · 연속 정답마다 반음 위) | One_solid_carved_woo #1 + One_tiny_quiet_flick #1

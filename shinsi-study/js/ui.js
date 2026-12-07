@@ -407,7 +407,7 @@
     R.res.push(ok);
     R.combo = ok ? R.combo + 1 : 0;
     R.best = Math.max(R.best, R.combo);
-    if (SS.audio) SS.audio.sfx(ok ? 'stamp' : 'brush', ok ? { semi: Math.min(R.combo - 1, 12) } : null);   // 연속 정답마다 도장 소리 반음씩 위로(한 옥타브까지)
+    if (SS.audio) SS.audio.sfx(ok ? 'snap' : 'brush', ok ? { semi: Math.min(R.combo - 1, 12) } : null);   // 정답 = 화투 '짝'(s28) · 연속 정답마다 반음씩 위로(한 옥타브까지)
     if (ok && R.goal && R.res.filter(Boolean).length === R.goal) setTimeout(function () { snd('equip'); }, 260);   // 「유물까지」가 다 찬 순간 — 쇠 찰칵
     R.justAnswered = true;
     renderRound(true);

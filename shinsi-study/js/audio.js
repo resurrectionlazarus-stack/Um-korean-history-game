@@ -13,7 +13,7 @@
   var ERA = ['study_q_ancient', 'study_q_ancient', 'study_q_three', 'study_q_three', 'study_q_goryeo', 'study_q_goryeo',
     'study_q_joseon', 'study_q_joseon', 'study_q_modern', 'study_q_modern', 'study_q_modern'];
   var on = false, want = null, ctx = null, cur = null, ducked = false;
-  var SFX = { stamp: 0.55, brush: 0.5, tap: 0.4, equip: 0.85, relic_new: 0.6, press_in: 0.5, press_out: 0.62 };   // 결과 알림음(J01 ~ 03) 언저리 크기 · 톡은 가장 작게
+  var SFX = { snap: 0.62, stamp: 0.55, brush: 0.5, tap: 0.4, equip: 0.85, relic_new: 0.6, press_in: 0.5, press_out: 0.62 };   // 결과 알림음(J01 ~ 03) 언저리 크기 · 톡은 가장 작게
   var buf = {}, loading = false;
   var log = { bgm: [], jingle: [], sfx: [] };
   try { var sv = window.localStorage.getItem(KEY); on = sv == null ? true : sv === '1'; } catch (e) { on = true; }   // 처음엔 켜짐(첫 터치부터 소리) · 한 번 끄면 기억

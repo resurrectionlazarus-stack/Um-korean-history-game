@@ -195,8 +195,8 @@
  "sfx": {
   "tool": "tools/study/build_study_sfx.py",
   "source": "문제 이펙트.zip — 일레븐랩스 Sound Effects 48kHz 16bit stereo WAV 11개(오너 생성)",
-  "count": 7,
-  "bytes": 36466,
+  "count": 8,
+  "bytes": 39809,
   "files": [
    {
     "file": "sfx_stamp.mp3",
@@ -342,6 +342,22 @@
     "stereo": false,
     "kbps": 96,
     "bytes": 2821
+   },
+   {
+    "file": "sfx_snap.mp3",
+    "use": "정답(화투 '짝') · 연속 정답마다 반음 위",
+    "src": "One_solid_carved_woo #1 + One_tiny_quiet_flick #1",
+    "note": "크랙 1.5kHz↑ τ6ms + 종이 2.5kHz↑ ×0.45 + 몸통 250~1800Hz τ22ms ×0.8 + 바닥 200Hz↓ τ30ms ×0.35 · 0.16초",
+    "after_s": 0.16,
+    "lead_ms": 0.0,
+    "decay30_ms": 34,
+    "rms_db": -14.0,
+    "target_db": -14.0,
+    "peak_db": -1.3,
+    "limit_db": 0.0,
+    "stereo": false,
+    "kbps": 128,
+    "bytes": 3343
    }
   ]
  }

@@ -132,9 +132,21 @@ NEW_DEV = ('          r41p5u: () => ({ press: JSON.parse(JSON.stringify(Object.a
            'bgm: sfxRef.current && sfxRef.current.bgmStats ? sfxRef.current.bgmStats.track || null : null, load: !!document.querySelector(\'[data-testid="title-load"]\'), start: !!document.querySelector(\'[data-testid="start-btn"]\') }), // [R41 P5] P5-U 검증\n'
            + OLD_DEV)
 
+# 위쪽(그림 속) PRESS START 버튼은 아래 START · 진행 막대와 겹친다 — 가로 화면에서 메뉴 뒤에 묻혀 보임 → 뺀다(아래 START 하나만)
+OLD_HERO = """/* @__PURE__ */ React.createElement(
+          "button",
+          {
+            onClick: startGame,
+            style: r41TitleBtn(),
+            className: "rh-blink mt-5 px-8 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-sm tracking-[0.25em] shadow-lg active:scale-95"
+          },
+          titleLoad ? (titleLoad.pend ? "곧 시작 " : "불러오는 중 ") + titleLoad.p + "%" : "PRESS START"
+        ), /* @__PURE__ */ React.createElement("div", { className: "mt-3 text-[11px] font-black text-slate-200 tabular-nums" }, "HI-SCORE ","""
+NEW_HERO = """/* [R41 P5] P5-U 위쪽 PRESS START 뺌(아래 START 하나) */ React.createElement("div", { style: r41TitleBtn(), className: "mt-3 text-[11px] font-black text-slate-200 tabular-nums" }, "HI-SCORE ","""
+
 
 def apply_u(B):
     for o, n in ((OLD_PLAY, NEW_PLAY), (OLD_SEC, NEW_SEC), (OLD_SYN, NEW_SYN), (OLD_FAIL, NEW_FAIL), (OLD_SYNC, NEW_SYNC), (OLD_UNLOCK, NEW_UNLOCK), (OLD_UNLOCK2, NEW_UNLOCK2),
                  (OLD_ENG, NEW_ENG), (OLD_SFX, NEW_SFX), (OLD_HOOK, NEW_HOOK), (OLD_HOOK2, NEW_HOOK2), (OLD_MOD, NEW_MOD), (OLD_START, NEW_START), (OLD_MENU, NEW_MENU), (OLD_MENU2, NEW_MENU2),
-                 (OLD_DEV, NEW_DEV)):
+                 (OLD_DEV, NEW_DEV), (OLD_HERO, NEW_HERO)):
         B.rep(o, n)
