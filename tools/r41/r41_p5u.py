@@ -196,8 +196,71 @@ OLD_STORY = '                sfx("ui");\n                setR39ModeUi(r39SetMode
 NEW_STORY = '                setR39ModeUi(r39SetMode(M.key));\n                startGame(); /* [R41 P5] v1.1 스토리 모드 = 바로 시작 */\n'
 
 
+# v1.1: 게임이 끝난 화면에서 「타이틀로」가 안 보였다(앱 실기기 오너 피드백).
+#   GAME OVER = 카운트다운 10초 동안은 [부활 시험 도전] · [처음부터] 뿐(타이틀로는 카운트가 끝나야 나옴) → [처음부터 | 타이틀로] 한 줄.
+#   광복 결과(VICTORY) = [처음부터 다시] 뿐 → [처음부터 다시 | 타이틀로] 한 줄(가로 2열 배치의 줄 수는 그대로 · r41_css.css 에서 높이만 맞춤).
+OLD_GOV = r'''/* @__PURE__ */ React.createElement(
+        "button",
+        {
+          onClick: () => {
+            sfx("ui");
+            engineReset();
+          },
+          disabled: goLocked,
+          className: `w-full mt-2 py-2.5 bg-slate-900 border border-slate-700 text-slate-300 hover:text-white font-black text-xs rounded-xl active:scale-95 ${goLocked ? "opacity-40" : ""}`
+        },
+        "처음부터"
+      )) : '''
+NEW_GOV = r'''/* [R41 P5] v1.1 처음부터 | 타이틀로 */ React.createElement("div", { className: "w-full mt-2 grid grid-cols-2 gap-2", "data-r41v": "go-row" }, /* @__PURE__ */ React.createElement(
+        "button",
+        {
+          onClick: () => {
+            sfx("ui");
+            engineReset();
+          },
+          disabled: goLocked,
+          className: `w-full py-2.5 bg-slate-900 border border-slate-700 text-slate-300 hover:text-white font-black text-xs rounded-xl active:scale-95 ${goLocked ? "opacity-40" : ""}`
+        },
+        "처음부터"
+      ), React.createElement("button", { onClick: () => { sfx("ui"); goTitle(); }, disabled: goLocked, "data-r41v": "go-title", className: `w-full py-2.5 bg-slate-900 border border-slate-700 text-slate-300 hover:text-white font-black text-xs rounded-xl active:scale-95 ${goLocked ? "opacity-40" : ""}` }, "타이틀로"))) : '''
+OLD_VIC = r'''/* @__PURE__ */ React.createElement(
+        "button",
+        {
+          onClick: () => {
+            sfx("ui");
+            engineReset();
+          },
+          className: "w-full py-3.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-500 text-slate-950 font-black text-xs rounded-xl shadow-lg hover:brightness-110 flex items-center justify-center gap-2",
+          "data-r41k-again": "1"
+        },
+        /* @__PURE__ */ React.createElement(RotateCcw, { className: "w-4 h-4" }),
+        /* @__PURE__ */ React.createElement("span", null, "처음부터 다시")
+      ))))'''
+NEW_VIC = r'''/* [R41 P5] v1.1 처음부터 다시 | 타이틀로 */ React.createElement("div", { className: "w-full grid grid-cols-2 gap-2", "data-r41v": "vic-row" }, /* @__PURE__ */ React.createElement(
+        "button",
+        {
+          onClick: () => {
+            sfx("ui");
+            engineReset();
+          },
+          className: "w-full py-3.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-500 text-slate-950 font-black text-xs rounded-xl shadow-lg hover:brightness-110 flex items-center justify-center gap-2",
+          "data-r41k-again": "1"
+        },
+        /* @__PURE__ */ React.createElement(RotateCcw, { className: "w-4 h-4" }),
+        /* @__PURE__ */ React.createElement("span", null, "처음부터 다시")
+      ), React.createElement("button", { onClick: () => { sfx("ui"); goTitle(); }, "data-r41v": "vic-title", className: "w-full py-3.5 bg-slate-900 border border-amber-400/50 text-amber-200 font-black text-xs rounded-xl active:scale-95" }, "타이틀로")))))'''
+
+
+# 이 두 구간의 원본은 한글을 유니코드 이스케이프(역슬래시 + uXXXX)로 적어 두었다 → 위 문자열의 그 글자만 같은 꼴로 바꿔 맞춘다
+_U = lambda t: "".join(c if ord(c) < 128 else chr(92) + "u%04X" % ord(c) for c in t)
+OLD_GOV, NEW_GOV = [x.replace('"처음부터"\n', '"' + _U("처음부터") + '"\n') for x in (OLD_GOV, NEW_GOV)]
+OLD_VIC, NEW_VIC = [x.replace('"처음부터 다시")', '"' + _U("처음부터 다시") + '")') for x in (OLD_VIC, NEW_VIC)]
+
+
 def apply_u(B):
     B.rep(OLD_STORY, NEW_STORY)
+    B.rep(OLD_GOV, NEW_GOV)
+    B.rep(OLD_VIC, NEW_VIC)
     for o, n in ((OLD_PLAY, NEW_PLAY), (OLD_SEC, NEW_SEC), (OLD_SYN, NEW_SYN), (OLD_FAIL, NEW_FAIL), (OLD_SYNC, NEW_SYNC), (OLD_UNLOCK, NEW_UNLOCK), (OLD_UNLOCK2, NEW_UNLOCK2),
                  (OLD_ENG, NEW_ENG), (OLD_SFX, NEW_SFX), (OLD_HOOK, NEW_HOOK), (OLD_HOOK2, NEW_HOOK2), (OLD_MOD, NEW_MOD), (OLD_START, NEW_START), (OLD_MENU, NEW_MENU), (OLD_MENU2, NEW_MENU2),
                  (OLD_DEV, NEW_DEV), (OLD_HERO, NEW_HERO), (OLD_RES1, NEW_RES1), (OLD_SUS, NEW_SUS), (OLD_RSM, NEW_RSM), (OLD_GO, NEW_GO), (OLD_CLS, NEW_CLS), (OLD_GT, NEW_GT), (OLD_ROT, NEW_ROT), (OLD_HNG, NEW_HNG), (OLD_ICO, NEW_ICO), (OLD_TBGM, NEW_TBGM)):
