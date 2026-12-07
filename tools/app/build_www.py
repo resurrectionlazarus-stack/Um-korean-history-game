@@ -148,6 +148,8 @@ def app_shim():
     tag = '<meta charset="utf-8">'
     for d in ("shinsi-R41", "shinsi-study"):
         edit(os.path.join(OUT, d, "index.html"), [(tag, tag + chr(10) + '<script src="../vendor/app-fetch.js"></script>')])
+    # 앱스토어판에는 개발자 버튼(일시정지 창 DEV · 상단 DEV)을 두지 않는다 — 심사 2.2(테스트용 기능) 대비. 웹판은 그대로.
+    edit(os.path.join(OUT, "shinsi-R41", "index.html"), [('<script src="../vendor/app-fetch.js"></script>', '<script src="../vendor/app-fetch.js"></script>' + chr(10) + '<style>[data-testid="pause-dev"],[data-r41j-dev]{display:none!important}</style>')])
     return 2
 
 
