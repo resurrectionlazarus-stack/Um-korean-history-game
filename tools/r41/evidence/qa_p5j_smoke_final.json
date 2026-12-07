@@ -197,7 +197,7 @@
      },
      "sent": {
       "whooshBlade": 1,
-      "thudHeavy": 22,
+      "thudHeavy": 21,
       "thudHit1": 1
      }
     }
@@ -307,8 +307,8 @@
       "vol": 1.3
      },
      "stat": {
-      "cine": 31,
-      "play": 127
+      "cine": 38,
+      "play": 106
      }
     }
    },
@@ -696,7 +696,7 @@
     },
     "sent": {
      "whooshBlade": 1,
-     "thudHeavy": 22,
+     "thudHeavy": 21,
      "thudHit1": 1
     }
    },
@@ -752,8 +752,8 @@
      "vol": 1.3
     },
     "stat": {
-     "cine": 31,
-     "play": 127
+     "cine": 38,
+     "play": 106
     }
    },
    "ko": {
@@ -785,10 +785,52 @@
   }
  },
  "pageErrors": [],
- "console": [],
+ "console": [
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  }
+ ],
  "exceptions": [],
  "failedRequests": [],
- "http4xx": [],
- "responses": 1130,
- "sec": 169.5
+ "http4xx": [
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ]
+ ],
+ "responses": 1141,
+ "sec": 137.1
 }

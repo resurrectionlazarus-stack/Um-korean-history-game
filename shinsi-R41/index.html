@@ -635,6 +635,9 @@
   [data-layout="classic"] [data-testid="game-frame"]:has([data-testid="title-screen"]) + div{position:relative;z-index:35;margin-top:-48px;padding-top:0!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;background:linear-gradient(to bottom,rgba(7,6,9,0) 0,#070609 48px)!important}
   [data-layout="classic"] [data-testid="game-frame"]:has([data-testid="title-screen"]) + div > div{justify-content:flex-start!important}
   [data-layout="classic"] [data-testid="title-screen"] .mt-3.tabular-nums{margin-bottom:54px}
+  /* [R41 P5] P5-V 주인공이 화면 위 터치 패드 뒤로 들어가면 그 패드를 옅게(누르는 중에도 — 주인공이 보이게) */
+  #root [data-testid="pad-dir"],#root [data-testid="pad-action"],#root [data-testid="pad-items"]{transition:opacity .18s ease}
+  #root [data-r41under="1"]{opacity:.38!important}
 </style>
 <script id="ios-zoom-v2">
   ["gesturestart", "gesturechange", "gestureend"].forEach(function (ev) {
@@ -4920,6 +4923,7 @@
   //  원화를 껐거나(?assets=off) 실패 · 없음이면 막지 않고, 30초(예약 뒤 12초)를 넘기면 그대로 연다
   var TITLE_GATE = { pending: false, pendT: 0, shown: 0, closed: false, fade0: 0 };
   function titleGate() {
+    if (typeof R41V_WARM !== "undefined" && !R41V_WARM.title && state.manifest) { R41V_WARM.title = true; r41WarmStage(1); } // [R41 P5] P5-V 1스테이지 낱장 미리 받기
     const L = eraLoadInfo(1);
     const now = performance.now();
     const loading = L.status === "loading" || L.status === "idle" && now < 2500;
@@ -7087,6 +7091,14 @@
   //          (다) 그래도 덜 구워졌으면 시뮬레이션을 멈추고 수묵 가림막만 그린다(타이틀과 같은 가림막 · 최대 20초 · 원화를 껐거나 실패면 막지 않는다).
   var R41_GATE = { on: false, open: false, key: "", t0: 0, max: 20000, n: 0, dots: 0, log: [], off: (() => { try { return /(?:^|[?&])r41gate=0(?:&|$)/.test(location.search); } catch (e) { return false; } })() };
   var r41EraOf = (st) => (R39_STAGES[st] || {}).era || 0;
+  // [R41 P5] P5-V 스테이지 낱장 관문: 관문이 닫힐 때 그 스테이지 낱장을 요청하고(한 번), 받는 중인 낱장이 있으면 가림막을 유지한다
+  var R41V_WARM = { stage: 0, n: 0, wait: 0, title: false };
+  var r41vSinglesBusy = (stage) => {
+    if (!state.manifest) return false;
+    if (R41V_WARM.stage !== stage) { R41V_WARM.stage = stage; R41V_WARM.n++; r41WarmStage(stage); }
+    for (const k in R41_IMG) if (R41_IMG[k].st === "loading") { R41V_WARM.wait++; return true; }
+    return false;
+  };
   var r41EraKeep = (era) => {
     const L = [era, era + 1], nx = r41NextId(R39_CUR_STAGE), e2 = nx ? r41EraOf(nx) : 0;
     if (e2 && L.indexOf(e2) < 0) L.push(e2);
@@ -7097,6 +7109,7 @@
   var r41ArtBusy = (stage, era, dpr) => {
     if (state.disabled) return false;
     if (!eraAssetsAny(era, dpr) && eraLoadInfo(era).status === "loading") return true;
+    if (r41vSinglesBusy(stage)) return true; // [R41 P5] P5-V 낱장(오프닝 컷씬 원화 · 상자 · 유적 · 컷인 · 보스 배너)도 다 온 뒤에 연다
     if (stageArtAny(stage, dpr)) return false;
     for (const k in state.stages) if (state.stages[k].stage === stage && state.stages[k].status === "loading") return true;
     return false;
@@ -8220,6 +8233,59 @@
 
   // ── ① 터치 감지: pointer: coarse · (터치 점 + hover 없음) · ?touch=1 / 0(검증용)
   var R41J_TOUCH = { on: false, why: "" };
+  // [R41 P5] P5-V 밀어 바꾸는 방향 패드 — ▶ 를 누른 채 ◀ 로 밀어도 방향이 바뀐다(예전: 처음 누른 칸에 묶여 오른쪽 벽에 「갇힘」)
+  var R41V_PAD = { by: {}, stat: { down: 0, slide: 0, up: 0 } };
+  var r41vDirAt = (x, y) => {
+    const el = typeof document !== "undefined" && document.elementFromPoint ? document.elementFromPoint(x, y) : null;
+    const d = el && el.closest ? el.closest("[data-r41dir]") : null;
+    return d ? d.getAttribute("data-r41dir") : null;
+  };
+  var r41vPadSet = (gr, face, pid, dir) => {
+    const g = gr.current, K = g.keys, cur = R41V_PAD.by[pid] || null;
+    if (cur === dir) return;
+    if (cur) K[cur] = false;
+    if (!dir) { delete R41V_PAD.by[pid]; return; }
+    R41V_PAD.by[pid] = dir;
+    K[dir] = true;
+    if (dir === "left" || dir === "right") { K._dirT = g.tick; face(dir === "left" ? -1 : 1); }
+  };
+  var r41vPadDown = (e, dir) => { R41V_PAD.stat.down++; if (e.pointerId != null) R41V_PAD.by[e.pointerId] = dir; }; // 누름 자체는 원래 줄(캡처 · 키 · _dirT · 방향)이 한다
+  var r41vPad = (dir, gr, face) => { // 밀기(move) · 떼기(up · cancel · 캡처 잃음)
+    const off = (e) => { if (e.pointerId != null && R41V_PAD.by[e.pointerId]) { R41V_PAD.stat.up++; r41vPadSet(gr, face, e.pointerId, null); } gr.current.keys[dir] = false; };
+    return {
+      "data-r41dir": dir,
+      onPointerMove: (e) => {
+        const cur = R41V_PAD.by[e.pointerId];
+        if (!cur) return;
+        const d = r41vDirAt(e.clientX, e.clientY);
+        if (d && d !== cur) { R41V_PAD.stat.slide++; r41vPadSet(gr, face, e.pointerId, d); }
+      },
+      onPointerUp: off,
+      onPointerCancel: off,
+      onLostPointerCapture: off,
+      onTouchCancel: () => { for (const k in R41V_PAD.by) r41vPadSet(gr, face, k, null); R41V_PAD.by = {}; gr.current.keys[dir] = false; }
+    };
+  };
+  // [R41 P5] P5-V 주인공이 화면 위 터치 패드 뒤로 들어가면 그 패드를 옅게(가로 폰 · 아레나 오른쪽 끝 = 공격 · 돌진 · 막기 버튼 밑)
+  var R41V_FADE = { t: 0, n: 0, ids: ["pad-dir", "pad-action", "pad-items"] };
+  var r41vPadFade = (g, cv) => {
+    const F = R41V_FADE, p = g.player;
+    if (++F.t % 6 || !cv || !p || typeof document === "undefined") return;
+    const r = cv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const k = Math.max(r.width / VIEW_W, r.height / VIEW_H), ox = r.left + (r.width - VIEW_W * k) / 2, oy = r.top + (r.height - VIEW_H * k) / 2; // object-cover
+    const sx = ox + (p.x - g.cameraX) * k, fy = oy + (p.z - p.y) * k;
+    const pts = [fy - 10 * k, fy - 60 * k, fy - 110 * k];
+    for (let i = 0; i < F.ids.length; i++) {
+      const el = document.querySelector('[data-testid="' + F.ids[i] + '"]');
+      if (!el) continue;
+      const b = el.getBoundingClientRect();
+      const under = b.width > 0 && sx > b.left - 6 && sx < b.right + 6 && pts.some((y) => y > b.top - 6 && y < b.bottom + 6);
+      if (under !== (el.getAttribute("data-r41under") === "1")) {
+        if (under) { el.setAttribute("data-r41under", "1"); F.n++; } else el.removeAttribute("data-r41under");
+      }
+    }
+  };
   var R41J_MOBILE = { on: false };
   var r41jTouchDetect = () => {
     let on = false, why = "";
@@ -14748,7 +14814,7 @@
         kill(cur, xf);
         cur = null;
         begin(era, sec, 0, 1, had ? Math.max(0.35, xf * 0.9) : 0.15);
-        if (pin41 === era) pin41 = 0;
+        if (pin41 === era || pin41 === R41U_TITLE_BGM) pin41 = 0; // [R41 P5] P5-V 타이틀 곡 묶음은 판이 시작되면 푼다(디코딩 곡 동시 2개 상한)
         prune(era);
         load(next41(era)); // [R41 P4] 다음 스테이지의 곡을 미리
         return true;
@@ -22389,7 +22455,7 @@
       if (syncRef.current.gameState !== "TITLE") return false;
       R40_PENDING = pending;
       setR40Lib(null);
-      { const st6 = pending.kind === "deploy" ? pending.stage : pending.kind === "resume" && pending.run ? pending.run.stage : 0; if (st6) { loadStageArt(st6, r40Dpr()); loadEraAssets(r41EraOf(st6), r40Dpr()); } } // [R40 P6] 그 스테이지 원화를 미리 읽는다 · [R41 P5] P5-D 시대 묶음도
+      { const st6 = pending.kind === "deploy" ? pending.stage : pending.kind === "resume" && pending.run ? pending.run.stage : 0; if (st6) { loadStageArt(st6, r40Dpr()); loadEraAssets(r41EraOf(st6), r40Dpr()); r41WarmStage(st6); /* [R41 P5] P5-V 낱장도 */ } } // [R40 P6] 그 스테이지 원화를 미리 읽는다 · [R41 P5] P5-D 시대 묶음도
       startGame(); // 원화가 덜 구워졌으면 START 예약과 같은 길로 기다렸다 시작한다
       return true;
     };
@@ -23137,6 +23203,7 @@
     // ── 컷신 원화 연결: shots[i].art(이미지 경로)가 있고 읽기에 성공하면 그 그림을 쓴다. 없거나 실패하면 코드 그림(지금은 art 를 단 샷이 없어 요청 0회)
     const r40ArtRef = useRef({});
     const r40CineArt = (path) => {
+      { const w41 = R41_IMG[path]; if (w41 && w41.img) return w41.img; } // [R41 P5] P5-V 미리 받은 낱장(R41_IMG)을 그대로 — 새로 받는 동안의 검은 화면 0
       const C = r40ArtRef.current;
       let e = C[path];
       if (!e) {
@@ -32453,6 +32520,7 @@
           // [R41 P5] P5-J 검증(모바일 UI · 성물 매핑 · 합성음 감사 · 활 · 불 · 500 K.O. · 엔딩 +10초 · 밸런스 · 대조영)
           r41p5j: () => ({ touch: Object.assign({}, R41J_TOUCH), mob: R41J_MOBILE.on, stat: Object.assign({}, R41J_STAT), syn: Object.assign({}, R41J_SYN.n), synBy: Object.assign({}, R41J_SYN.by), sndOff: R41J_SND_OFF, fb: Object.assign({}, R41J_FB), jingle: JSON.parse(JSON.stringify(R41J_JSTAT)), r41snd: sfxRef.current && sfxRef.current.sampleStats ? sfxRef.current.sampleStats.r41 : null, bow: Object.assign({ st: R41J_BOW.st, bufs: Object.keys(R41J_BOW.buf) }, R41J_BOW.stat), fire: Object.assign({}, R41J_FIRE.stat), amb: sfxRef.current && sfxRef.current.ambStats ? { want: sfxRef.current.ambStats.want, vol: sfxRef.current.ambStats.wantVol } : null, ko: { n: R41J_KO.n, drawn: R41J_KO.drawn, log: R41J_KO.log.slice(), live: !!gameRef.current.r41jKo }, end: Object.assign({ secs: R41_FIN.secs, trib: R40_CINE.tribute.shots.map((s) => s.d) }, R41J_END.stat), bal: Object.assign({ lv: gameRef.current.stats.level, cap: r41jCap(gameRef.current), gat: (gameRef.current.enemies || []).filter((e) => e.unit === "GATLING" && e.state !== "DYING").length, mobileMax: R41_GATX.mobileMax, mobileAt: R41_GATX.mobileAt.slice() }, R41J_BAL.stat), arrow: R41J_ARROW.n, run: { pdx: Object.assign({}, ACTOR_SPEC.st04_hero.poseDX), sync: R41_SYNC.st04_hero ? Object.assign({}, R41_SYNC.st04_hero) : null } }),
           r41jTouch: (on) => { R41J_TOUCH.on = !!on; R41J_TOUCH.why = "dev"; return R41J_TOUCH.on; },
+          r41v: () => ({ warm: Object.assign({}, R41V_WARM), img: r41ImgState(), pad: { by: Object.assign({}, R41V_PAD.by), stat: Object.assign({}, R41V_PAD.stat) }, fade: { n: R41V_FADE.n, on: R41V_FADE.ids.filter((id) => { const e = document.querySelector('[data-testid="' + id + '"]'); return !!(e && e.getAttribute("data-r41under") === "1"); }) } }), // [R41 P5] P5-V 검증
           r41jSynTrace: (on) => { R41J_SYN.trace = !!on; R41J_SYN.n = {}; R41J_SYN.by = {}; return true; },
           r41jKoAt: (n) => { const g = gameRef.current; g.stats.ko = n - 1; r41Ko(g, null); return !!g.r41jKo; },
           r41jRelicMap: () => [1, 2, 3, 4, 5, 6, 7, 11, 12, 8, 9, 10].map((st) => { const S = R39_STAGES[st], R = r41jRoom({ era: S.era, st }), L = r41jLegend(st), W = R41_WEAPON_REWARD[st] || null; return { st, no: r41No(st), era: S.era, room: R ? R.relic : null, obj: R ? R.obj : null, objImg: R41_PROP.relic[r41jObjEra({ era: S.era, st })] || null, legend: L ? L.name : null, legendImg: L ? relicIconUrl(L.art) : null, weapon: W ? W.map((id) => RELIC_ARTS[id] ? RELIC_ARTS[id].name : "?" + id) : null, weaponImg: W ? W.map((id) => relicIconUrl(id)) : null }; }),
@@ -34231,6 +34299,7 @@
           const L = ZONE_CAM[g.zoneIdx];
           p.x = clamp(p.x, L + 46, L + r38ZoneSpan(g.zoneIdx) - 46);
         }
+        r41vPadFade(g, canvasRef.current); // [R41 P5] P5-V 패드 뒤 주인공 → 그 패드를 옅게
         r38LockWatch(g, p); // [R38-2A] 입력 잠김 감시(rush · plunge · special · attackTimer · pendingHit · guard · grab · buffer)
         if (p.pendingHit) {
           p.pendingHit.t--;
@@ -37038,10 +37107,8 @@
         ), /* @__PURE__ */ React.createElement(
           "button",
           {
-            onPointerDown: (e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); gameRef.current.keys.up = true; },
-            onPointerUp: () => gameRef.current.keys.up = false,
-            onPointerCancel: () => gameRef.current.keys.up = false,
-            onTouchCancel: () => gameRef.current.keys.up = false,
+            onPointerDown: (e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); gameRef.current.keys.up = true; r41vPadDown(e, "up"); },
+            ...r41vPad("up", gameRef, setPlayerFacing), // [R41 P5] P5-V 밀어 바꾸는 방향 패드
             className: "bg-slate-800 active:bg-amber-500 active:text-slate-950 text-slate-200 font-black py-2.5 rounded-xl text-xs border border-slate-700"
           },
           "\u25B2"
@@ -37055,30 +37122,24 @@
         ), /* @__PURE__ */ React.createElement(
           "button",
           {
-            onPointerDown: (e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); gameRef.current.keys._dirT = gameRef.current.tick; gameRef.current.keys.left = true; setPlayerFacing(-1); },
-            onPointerUp: () => gameRef.current.keys.left = false,
-            onPointerCancel: () => gameRef.current.keys.left = false,
-            onTouchCancel: () => gameRef.current.keys.left = false,
+            onPointerDown: (e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); gameRef.current.keys._dirT = gameRef.current.tick; gameRef.current.keys.left = true; setPlayerFacing(-1); r41vPadDown(e, "left"); },
+            ...r41vPad("left", gameRef, setPlayerFacing), // [R41 P5] P5-V 밀어 바꾸는 방향 패드
             className: `font-black py-2.5 rounded-xl text-xs border transition ${hud.facing === -1 ? "bg-sky-600 text-white border-sky-300" : "bg-slate-800 text-slate-200 border-slate-700"}`
           },
           "\u25C0"
         ), /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-center text-[10px] font-black text-amber-400 bg-slate-950 rounded-xl border border-slate-800" }, hud.facing === -1 ? "\u25C0" : "\u25B6"), /* @__PURE__ */ React.createElement(
           "button",
           {
-            onPointerDown: (e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); gameRef.current.keys._dirT = gameRef.current.tick; gameRef.current.keys.right = true; setPlayerFacing(1); },
-            onPointerUp: () => gameRef.current.keys.right = false,
-            onPointerCancel: () => gameRef.current.keys.right = false,
-            onTouchCancel: () => gameRef.current.keys.right = false,
+            onPointerDown: (e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); gameRef.current.keys._dirT = gameRef.current.tick; gameRef.current.keys.right = true; setPlayerFacing(1); r41vPadDown(e, "right"); },
+            ...r41vPad("right", gameRef, setPlayerFacing), // [R41 P5] P5-V 밀어 바꾸는 방향 패드
             className: `font-black py-2.5 rounded-xl text-xs border transition ${hud.facing === 1 ? "bg-sky-600 text-white border-sky-300" : "bg-slate-800 text-slate-200 border-slate-700"}`
           },
           "\u25B6"
         ), /* @__PURE__ */ React.createElement("div", null), /* @__PURE__ */ React.createElement(
           "button",
           {
-            onPointerDown: (e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); gameRef.current.keys.down = true; },
-            onPointerUp: () => gameRef.current.keys.down = false,
-            onPointerCancel: () => gameRef.current.keys.down = false,
-            onTouchCancel: () => gameRef.current.keys.down = false,
+            onPointerDown: (e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); gameRef.current.keys.down = true; r41vPadDown(e, "down"); },
+            ...r41vPad("down", gameRef, setPlayerFacing), // [R41 P5] P5-V 밀어 바꾸는 방향 패드
             className: "bg-slate-800 active:bg-amber-500 active:text-slate-950 text-slate-200 font-black py-2.5 rounded-xl text-xs border border-slate-700"
           },
           "\u25BC"

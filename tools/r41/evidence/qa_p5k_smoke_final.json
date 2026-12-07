@@ -171,7 +171,7 @@
       "cut": 1,
       "axe": 0,
       "metal": 0,
-      "hurt": 1,
+      "hurt": 0,
       "skip": 0
      }
     }
@@ -185,14 +185,14 @@
       "cut": 1,
       "axe": 0,
       "metal": 0,
-      "hurt": 1,
+      "hurt": 0,
       "skip": 0
      },
      "after": {
       "cut": 1,
       "axe": 1,
       "metal": 0,
-      "hurt": 1,
+      "hurt": 0,
       "skip": 0
      }
     }
@@ -246,7 +246,7 @@
       "u_hit"
      ],
      "stat": {
-      "u_idle": 154,
+      "u_idle": 94,
       "u_fire": 5,
       "u_hit": 0
      }
@@ -275,7 +275,7 @@
       "rally": 24,
       "defend": 0,
       "line": 1,
-      "drawn": 57
+      "drawn": 60
      }
     }
    }
@@ -330,7 +330,7 @@
       "cut": 1,
       "axe": 0,
       "metal": 0,
-      "hurt": 1,
+      "hurt": 0,
       "skip": 0
      }
     },
@@ -340,14 +340,14 @@
       "cut": 1,
       "axe": 0,
       "metal": 0,
-      "hurt": 1,
+      "hurt": 0,
       "skip": 0
      },
      "after": {
       "cut": 1,
       "axe": 1,
       "metal": 0,
-      "hurt": 1,
+      "hurt": 0,
       "skip": 0
      }
     }
@@ -377,7 +377,7 @@
      "u_hit"
     ],
     "stat": {
-     "u_idle": 154,
+     "u_idle": 94,
      "u_fire": 5,
      "u_hit": 0
     }
@@ -402,16 +402,58 @@
      "rally": 24,
      "defend": 0,
      "line": 1,
-     "drawn": 57
+     "drawn": 60
     }
    }
   }
  },
  "pageErrors": [],
- "console": [],
+ "console": [
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  }
+ ],
  "exceptions": [],
  "failedRequests": [],
- "http4xx": [],
- "responses": 718,
- "sec": 67.3
+ "http4xx": [
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ]
+ ],
+ "responses": 723,
+ "sec": 58.3
 }

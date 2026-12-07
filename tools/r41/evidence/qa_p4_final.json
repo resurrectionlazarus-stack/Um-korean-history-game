@@ -10,7 +10,7 @@
   "fails": [],
   "checks": [
    {
-    "name": "곡 표: 시대 6 + 합성 2(15 「개국의 북소리」 · 18 「파랑새」) + 풀트랙 10 = 18곡 · 엔딩곡 40",
+    "name": "곡 표: 시대 6 + 합성 2(15 「개국의 북소리」 · 18 「파랑새」) + 풀트랙 10 + 타이틀 곡 41(v1.0 title_main) = 19곡 · 엔딩곡 40",
     "ok": true,
     "detail": [
      "1:era1_stone_fire",
@@ -30,7 +30,8 @@
      "28:st08_horan",
      "30:st10_independence",
      "31:st11_final1945",
-     "40:shinsi_ending"
+     "40:shinsi_ending",
+     "41:title_main"
     ]
    },
    {
@@ -52,7 +53,7 @@
     }
    },
    {
-    "name": "풀트랙 곡별 게인 10개 · 0.55 ~ 0.70(-16 LUFS 맞춤)",
+    "name": "풀트랙 곡별 게인 11개(타이틀 곡 41 포함) · 0.55 ~ 0.70(-16 LUFS 맞춤)",
     "ok": true,
     "detail": {
      "21": 0.689,
@@ -64,7 +65,8 @@
      "28": 0.671,
      "30": 0.633,
      "31": 0.652,
-     "40": 0.568
+     "40": 0.568,
+     "41": 0.615
     }
    },
    {
@@ -86,15 +88,15 @@
      "lvl": 0.689,
      "dur": 160.26,
      "period": 159.66,
-     "pos": 3.99,
-     "starts": 1,
+     "pos": 3.12,
+     "starts": 2,
      "loops": 0,
      "keep41": 0,
      "bufs": 1,
      "cached": [
       "21:ready"
      ],
-     "freed": 0,
+     "freed": 1,
      "pin": 0,
      "failed": 0,
      "live": 1
@@ -112,8 +114,8 @@
     "name": "ST.1 곡이 실제로 흐른다(재생 위치 전진)",
     "ok": true,
     "detail": {
-     "p0": 3.99,
-     "p1": 4.72,
+     "p0": 3.12,
+     "p1": 3.83,
      "ok": true
     }
    },
@@ -129,8 +131,8 @@
     "ok": true,
     "detail": {
      "before": {
-      "starts": 1,
-      "pos": 4.72
+      "starts": 2,
+      "pos": 3.83
      },
      "now": {
       "key": 21,
@@ -143,15 +145,15 @@
       "lvl": 0.758,
       "dur": 160.26,
       "period": 159.66,
-      "pos": 5.89,
-      "starts": 1,
+      "pos": 4.97,
+      "starts": 2,
       "loops": 0,
       "keep41": 1,
       "bufs": 1,
       "cached": [
        "21:ready"
       ],
-      "freed": 0,
+      "freed": 1,
       "pin": 0,
       "failed": 0,
       "live": 1
@@ -173,15 +175,15 @@
      "lvl": 0.689,
      "dur": 160.26,
      "period": 159.66,
-     "pos": 6.03,
-     "starts": 1,
+     "pos": 5.11,
+     "starts": 2,
      "loops": 0,
      "keep41": 2,
      "bufs": 1,
      "cached": [
       "21:ready"
      ],
-     "freed": 0,
+     "freed": 1,
      "pin": 0,
      "failed": 0,
      "live": 1
@@ -195,7 +197,7 @@
       0,
       1
      ],
-     "pos": 1.35,
+     "pos": 1.42,
      "liveAtOverlap": 2,
      "live": 1
     }
@@ -214,15 +216,15 @@
      "lvl": 0.62,
      "dur": 174.89,
      "period": 174.29,
-     "pos": 174.25,
-     "starts": 3,
+     "pos": 174.26,
+     "starts": 4,
      "loops": 1,
      "keep41": 2,
      "bufs": 1,
      "cached": [
       "22:ready"
      ],
-     "freed": 1,
+     "freed": 2,
      "pin": 0,
      "failed": 0,
      "live": 1
@@ -321,8 +323,8 @@
       "ok": true,
       "key": 28,
       "starts": [
-       8,
-       8
+       9,
+       9
       ]
      }
     }
@@ -334,8 +336,8 @@
      "ok": true,
      "key": 28,
      "starts": [
-      8,
-      8
+      9,
+      9
      ]
     }
    },
@@ -353,15 +355,15 @@
      "lvl": 1,
      "dur": 66.89,
      "period": 41.74,
-     "pos": 0.01,
-     "starts": 11,
+     "pos": 41.71,
+     "starts": 12,
      "loops": 1,
      "keep41": 2,
      "bufs": 1,
      "cached": [
       "15:ready"
      ],
-     "freed": 10,
+     "freed": 11,
      "pin": 0,
      "failed": 0,
      "live": 1
@@ -381,15 +383,15 @@
      "lvl": 1,
      "dur": 66.89,
      "period": 20.87,
-     "pos": 0.14,
-     "starts": 12,
+     "pos": 0.1,
+     "starts": 13,
      "loops": 1,
      "keep41": 2,
      "bufs": 1,
      "cached": [
       "15:ready"
      ],
-     "freed": 10,
+     "freed": 11,
      "pin": 0,
      "failed": 0,
      "live": 1
@@ -409,15 +411,15 @@
      "lvl": 1,
      "dur": 64.26,
      "period": 40,
-     "pos": 0.04,
-     "starts": 13,
+     "pos": 39.97,
+     "starts": 14,
      "loops": 1,
      "keep41": 2,
      "bufs": 1,
      "cached": [
       "18:ready"
      ],
-     "freed": 11,
+     "freed": 12,
      "pin": 0,
      "failed": 0,
      "live": 1
@@ -430,7 +432,7 @@
      "state": "CINEMA",
      "pos": [
       1.1,
-      1.86
+      1.87
      ]
     }
    },
@@ -455,8 +457,8 @@
      "lvl": 0.717,
      "dur": 179.38,
      "period": 178.78,
-     "pos": 2.47,
-     "starts": 15,
+     "pos": 2.41,
+     "starts": 16,
      "loops": 1,
      "keep41": 3,
      "bufs": 2,
@@ -464,7 +466,7 @@
       "31:ready",
       "40:ready"
      ],
-     "freed": 13,
+     "freed": 14,
      "pin": 40,
      "failed": 0,
      "live": 1
@@ -486,28 +488,28 @@
       "lvl": 0.568,
       "dur": 164.88,
       "period": 164.28,
-      "pos": 0.18,
-      "starts": 17,
+      "pos": 0.16,
+      "starts": 18,
       "loops": 1,
       "keep41": 4,
       "bufs": 1,
       "cached": [
        "40:ready"
       ],
-      "freed": 14,
+      "freed": 15,
       "pin": 0,
       "failed": 0,
       "live": 1
      },
-     "startsBefore": 15
+     "startsBefore": 16
     }
    },
    {
     "name": "엔딩곡이 실제로 흐른다(예전: PLAYING 이 아니면 무음)",
     "ok": true,
     "detail": {
-     "p0": 0.18,
-     "p1": 0.92,
+     "p0": 0.16,
+     "p1": 0.88,
      "ok": true
     }
    },
@@ -530,6 +532,7 @@
     "ok": true,
     "detail": [
      "st01_prehistoric.mp3:200",
+     "title_main.mp3:200",
      "st02_haemosu.mp3:200",
      "st03_silla.mp3:200",
      "st04_balhae.mp3:200",
@@ -549,10 +552,52 @@
   ]
  },
  "pageErrors": [],
- "console": [],
+ "console": [
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  }
+ ],
  "exceptions": [],
  "failedRequests": [],
- "http4xx": [],
- "responses": 1522,
- "sec": 159.1
+ "http4xx": [
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ]
+ ],
+ "responses": 1526,
+ "sec": 140.9
 }

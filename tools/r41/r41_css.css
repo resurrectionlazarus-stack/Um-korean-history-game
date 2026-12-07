@@ -434,3 +434,6 @@
   [data-layout="classic"] [data-testid="game-frame"]:has([data-testid="title-screen"]) + div{position:relative;z-index:35;margin-top:-48px;padding-top:0!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;background:linear-gradient(to bottom,rgba(7,6,9,0) 0,#070609 48px)!important}
   [data-layout="classic"] [data-testid="game-frame"]:has([data-testid="title-screen"]) + div > div{justify-content:flex-start!important}
   [data-layout="classic"] [data-testid="title-screen"] .mt-3.tabular-nums{margin-bottom:54px}
+  /* [R41 P5] P5-V 주인공이 화면 위 터치 패드 뒤로 들어가면 그 패드를 옅게(누르는 중에도 — 주인공이 보이게) */
+  #root [data-testid="pad-dir"],#root [data-testid="pad-action"],#root [data-testid="pad-items"]{transition:opacity .18s ease}
+  #root [data-r41under="1"]{opacity:.38!important}

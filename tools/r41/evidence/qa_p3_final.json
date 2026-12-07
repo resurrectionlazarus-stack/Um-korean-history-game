@@ -79,7 +79,7 @@
     "ok": true,
     "detail": {
      "used": true,
-     "hits": 44
+     "hits": 43
     }
    },
    {
@@ -192,7 +192,7 @@
       "gochang",
       "gwibu"
      ],
-     "escortHits": 3
+     "escortHits": 4
     }
    },
    {
@@ -210,22 +210,22 @@
     "name": "ST.5 일리천: 견훤이 호위병을 실제로 친다",
     "ok": true,
     "detail": {
-     "strikes": 5,
-     "claws": 7
+     "strikes": 6,
+     "claws": 8
     }
    },
    {
     "name": "ST.5 최종 보스 HUD 이름 = 후백제 왕 신검",
     "ok": true,
-    "detail": "ERA BOSS 후백제 왕 신검 HP 1,443,919"
+    "detail": "ERA BOSS 후백제 왕 신검 HP 1,456,931"
    },
    {
     "name": "ST.5 일리천: 견훤이 최종 보스 신검을 타격(r40Near 에 보스 포함)",
     "ok": true,
     "detail": {
      "bossHits": 3,
-     "bossDmg": 15177,
-     "hp": 99
+     "bossDmg": 15327,
+     "hp": 98
     }
    },
    {
@@ -240,7 +240,7 @@
     "name": "ST.5 실제 플레이 중 화면 글(토스트 · 보스 HUD) 잔재 0건",
     "ok": true,
     "detail": {
-     "captured": 18,
+     "captured": 16,
      "sample": [],
      "all": [
       "1막 · 927 공산 전투 | 후삼국 통일 | 팔공산 — 견훤의 대군이 왕건을 에워싼다",
@@ -251,10 +251,10 @@
       "최종막 · 936 일리천 전투 | 후삼국 통일 | 일리천(구미) — 신검의 후백제군과 마지막 결전",
       "최종막 · 936 후삼국 통일 | 후삼국 통일 | 신검의 본진을 무너뜨려라",
       "차원의 그림자 군단 · 시대 보스 강림 | 후백제 왕 신검 | 936년 일리천에서 고려군과 마지막 결전을 벌인 후백제의 왕 — 936년 후삼국 통일",
-      "ERA BOSS 후백제 왕 신검 HP 1,445,290",
-      "ERA BOSS 후백제 왕 신검 HP 1,443,919",
-      "ERA BOSS 후백제 왕 신검 HP 1,438,860",
-      "ERA BOSS 후백제 왕 신검 HP 1,437,509"
+      "ERA BOSS 후백제 왕 신검 HP 1,459,786",
+      "ERA BOSS 후백제 왕 신검 HP 1,456,931",
+      "ERA BOSS 후백제 왕 신검 HP 1,449,103",
+      "ERA BOSS 후백제 왕 신검 HP 1,443,994"
      ]
     }
    },
@@ -294,9 +294,9 @@
      "okAt": 1,
      "wrong": 0,
      "cards": [
-      "땅을 드릴 테니 그만 돌아가 주세요.",
+      "신라 땅만 있어도 충분합니다.",
       "우리는 고구려를 이은 나라다!",
-      "신라 땅만 있어도 충분합니다."
+      "땅을 드릴 테니 그만 돌아가 주세요."
      ],
      "frames": 10,
      "key": "mini_seohui"
@@ -311,7 +311,7 @@
      "log": [
       {
        "kind": "seohui",
-       "tick": 2365,
+       "tick": 2295,
        "win": false,
        "wrong": 1
       }
@@ -340,13 +340,13 @@
      "log": [
       {
        "kind": "seohui",
-       "tick": 2365,
+       "tick": 2295,
        "win": false,
        "wrong": 1
       },
       {
        "kind": "seohui",
-       "tick": 2415,
+       "tick": 2345,
        "win": true,
        "wrong": 0
       }
@@ -388,7 +388,7 @@
     "detail": {
      "cd": 598,
      "n": 1,
-     "hits": 27
+     "hits": 25
     }
    },
    {
@@ -447,7 +447,7 @@
       },
       {
        "ev": "shatter",
-       "blast": 59522,
+       "blast": 60295,
        "hp": 10
       }
      ],
@@ -467,15 +467,15 @@
     "name": "ST.6 최종막: 최무선의 진포 화포 지원",
     "ok": true,
     "detail": {
-     "cd": 56,
+     "cd": 72,
      "n": 1,
-     "hits": 5
+     "hits": 7
     }
    },
    {
     "name": "ST.6 최종 보스 HUD = 홍건적 대장 파두반",
     "ok": true,
-    "detail": "ERA BOSS 홍건적 대장 파두반 HP 1,456,349"
+    "detail": "ERA BOSS 홍건적 대장 파두반 HP 1,517,868"
    },
    {
     "name": "ST.6 최종 보스에게는 결계가 없다(가호는 3막 전용)",
@@ -539,8 +539,8 @@
     "ok": true,
     "detail": {
      "maxAlive": 28,
-     "avgAlive": 19.54,
-     "maxAttackers": 7,
+     "avgAlive": 19.51,
+     "maxAttackers": 9,
      "waves": [
       11,
       12
@@ -551,40 +551,40 @@
     "name": "ST.7 아군 실제 피격: 맞고(피격 수) · 밀리고(넉백) · 쓰러진다(fall)",
     "ok": true,
     "detail": {
-     "hits": 25,
+     "hits": 33,
      "by": {
-      "melee": 48,
-      "shot": 12
+      "melee": 54,
+      "shot": 10
      },
-     "falls": 8,
+     "falls": 11,
      "byKind": {
       "uib": 14,
-      "women": 2,
-      "ming": 4
+      "women": 1,
+      "ming": 1
      },
-     "kbTicks": 198,
-     "hurtTicks": 204,
-     "enemyTargetTicks": 5133
+     "kbTicks": 255,
+     "hurtTicks": 264,
+     "enemyTargetTicks": 3843
     }
    },
    {
     "name": "ST.7 쓰러진 군민 = fall 자세 · 다시 일어나지 않음",
     "ok": true,
     "detail": {
-     "downTicks": 2359,
+     "downTicks": 1718,
      "notFallTicks": 0,
-     "maxDownAtOnce": 7,
-     "falls": 8
+     "maxDownAtOnce": 8,
+     "falls": 11
     }
    },
    {
     "name": "ST.7 수성전 HUD(남은 시간) 표시 · K.O. 증가",
     "ok": true,
     "detail": {
-     "hud": 1405,
+     "hud": 1422,
      "ko": [
-      347,
-      596
+      345,
+      591
      ]
     }
    },
@@ -597,12 +597,12 @@
      "n": 3,
      "siege": [
       {
-       "tick": 5007,
+       "tick": 4920,
        "t": 3600,
-       "falls": 8,
-       "hits": 25,
-       "ko": 596,
-       "alive": 22,
+       "falls": 11,
+       "hits": 33,
+       "ko": 591,
+       "alive": 24,
        "maxAlive": 28
       }
      ]
@@ -677,14 +677,14 @@
     "detail": {
      "cd": 500,
      "n": 1,
-     "hits": 27
+     "hits": 21
     }
    },
    {
     "name": "ST.7 최종 보스 = 우키타 히데이에(HUD 이름 · 6자세 원화)",
     "ok": true,
     "detail": {
-     "hud": "ERA BOSS 왜군 총대장 우키타 히데이에 HP 2,113,903",
+     "hud": "ERA BOSS 왜군 총대장 우키타 히데이에 HP 2,042,477",
      "art": "st07_boss_ukita_b",
      "frame": "idle",
      "pat": [
@@ -733,7 +733,7 @@
     "name": "ST.8 1부 보스 HUD = 용골대 · 연표 봉인은 2부 보스 앞에서",
     "ok": true,
     "detail": {
-     "hud": "ERA BOSS 청 팔기군 대장 용골대 HP 1,425,070",
+     "hud": "ERA BOSS 청 팔기군 대장 용골대 HP 1,425,737",
      "seal": true
     }
    },
@@ -769,13 +769,13 @@
      "leg": 2,
      "era": 6,
      "clears": [
-      14,
-      14
+      16,
+      16
      ],
      "legLog": [
       {
        "to": 12,
-       "tick": 6328
+       "tick": 6240
       }
      ],
      "run": 12
@@ -811,21 +811,21 @@
     "name": "ST.8 2부 양헌수: 근접 0 · 검기 0 · 조준 사격 명중",
     "ok": true,
     "detail": {
-     "shots": 23,
-     "hits": 44,
-     "aimed": 23,
-     "straight": 0,
-     "aimedHits": 29,
+     "shots": 40,
+     "hits": 54,
+     "aimed": 33,
+     "straight": 7,
+     "aimedHits": 35,
      "nades": 0,
      "blasts": 0,
      "melee": 0,
      "slash": 0,
      "slides": 0,
      "air": 0,
-     "snipes": 2,
+     "snipes": 4,
      "timeBombs": 0,
      "live": 0,
-     "beams": 2
+     "beams": 4
     }
    },
    {
@@ -841,10 +841,10 @@
     "ok": true,
     "detail": {
      "shots": 32,
-     "hits": 56,
+     "hits": 59,
      "aimed": 31,
      "straight": 1,
-     "aimedHits": 39,
+     "aimedHits": 48,
      "nades": 0,
      "blasts": 0,
      "melee": 0,
@@ -861,7 +861,7 @@
     "name": "ST.8 2부 보스 = 미군 상륙 부대 지휘관(6자세 원화) · 광성보의 수자기",
     "ok": true,
     "detail": {
-     "hud": "ERA BOSS 미군 상륙 부대 지휘관 HP 2,223,206",
+     "hud": "ERA BOSS 미군 상륙 부대 지휘관 HP 2,341,467",
      "art": "st08_boss_us",
      "ents": [
       "sujagi"
@@ -874,15 +874,15 @@
     "detail": {
      "id": 8,
      "clears": [
-      14,
-      15
+      16,
+      17
      ],
      "next": true,
      "last": {
       "stage": 11,
       "mode": "jeongsa",
       "grade": "A",
-      "t": 1796476245505
+      "t": 1796661507028
      }
     }
    },
@@ -943,30 +943,30 @@
       "nong": 17
      },
      "by": {
-      "shot": 19,
-      "melee": 23
+      "shot": 20,
+      "melee": 25
      },
      "down": 6,
      "log": [
       {
        "kind": "nong",
+       "how": "shot",
+       "tick": 8342
+      },
+      {
+       "kind": "nong",
        "how": "melee",
-       "tick": 8421
+       "tick": 8351
       },
       {
        "kind": "nong",
-       "how": "shot",
-       "tick": 8438
+       "how": "melee",
+       "tick": 8351
       },
       {
        "kind": "nong",
-       "how": "shot",
-       "tick": 8442
-      },
-      {
-       "kind": "nong",
-       "how": "shot",
-       "tick": 8480
+       "how": "melee",
+       "tick": 8396
       }
      ]
     }
@@ -975,12 +975,12 @@
     "name": "ST.9 농민군 자세: 앞으로 기운 몸 · 제자리 뒤집힘(12틱 안 급반전) 0회",
     "ok": true,
     "detail": {
-     "movedTicks": 1378,
-     "leanTicks": 1378,
+     "movedTicks": 1377,
+     "leanTicks": 1377,
      "rapidFlips": 0,
-     "faceTurns": 1,
+     "faceTurns": 3,
      "sent": 17,
-     "run2Ticks": 556
+     "run2Ticks": 534
     }
    },
    {
@@ -993,7 +993,7 @@
    {
     "name": "ST.9 최종 보스 HUD = 우금치의 일본군 지휘관",
     "ok": true,
-    "detail": "ERA BOSS 우금치의 일본군 지휘관 HP 1,908,658"
+    "detail": "ERA BOSS 우금치의 일본군 지휘관 HP 1,948,128"
    },
    {
     "name": "ST.9 싸움이 끝나면 농민군 돌격 종료(무한 대기 좀비 없음)",
@@ -1014,16 +1014,16 @@
        "idle"
       ],
       "hp": [
+       1,
        2,
-       3,
-       2,
+       1,
        3,
        2
       ],
       "faces": [
        -1,
        -1,
-       -1,
+       1,
        -1,
        -1
       ]
@@ -1090,9 +1090,9 @@
      "volleys": 1,
      "volleyHits": 7,
      "poses": {
-      "idle": 129,
+      "idle": 120,
       "atk1": 0,
-      "point": 63,
+      "point": 60,
       "n": 720
      }
     }
@@ -1104,8 +1104,8 @@
      "fightTicks": 560,
      "idleTicks": 0,
      "idlePct": 0,
-     "aimPct": 97.1,
-     "poseIdlePct": 17.9
+     "aimPct": 99.5,
+     "poseIdlePct": 16.7
     }
    },
    {
@@ -1116,8 +1116,8 @@
      "volleys": 2,
      "bossVolley": 2,
      "bossHits": 15,
-     "inRangePct": 83.7,
-     "hud": "ERA BOSS 일본군 간도 토벌대장 HP 1,361,489"
+     "inRangePct": 86.3,
+     "hud": "ERA BOSS 일본군 간도 토벌대장 HP 1,365,164"
     }
    },
    {
@@ -1181,10 +1181,52 @@
   ]
  },
  "pageErrors": [],
- "console": [],
+ "console": [
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  }
+ ],
  "exceptions": [],
  "failedRequests": [],
- "http4xx": [],
- "responses": 1082,
- "sec": 365.9
+ "http4xx": [
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ]
+ ],
+ "responses": 1094,
+ "sec": 288.7
 }

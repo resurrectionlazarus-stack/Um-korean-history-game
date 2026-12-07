@@ -654,3 +654,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_u(B)
+    # P5-V(밀어 바꾸는 방향 패드 · 패드 뒤 주인공이면 그 패드를 옅게 — iOS 빌드 7 소정방전 「오른쪽 끝 갇힘」) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5v.py
+    spec = importlib.util.spec_from_file_location("r41_p5v", os.path.join(HERE, "r41_p5v.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_v(B)

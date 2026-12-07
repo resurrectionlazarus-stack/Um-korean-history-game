@@ -18,37 +18,37 @@
      "per10": [
       {
        "sec": 10,
-       "alive": 18,
-       "allies": 3,
-       "ko": 165,
-       "falls": 8
+       "alive": 24,
+       "allies": 4,
+       "ko": 159,
+       "falls": 4
       },
       {
        "sec": 20,
-       "alive": 25,
-       "allies": 1,
-       "ko": 349,
-       "falls": 16
+       "alive": 15,
+       "allies": 0,
+       "ko": 347,
+       "falls": 14
       },
       {
        "sec": 30,
-       "alive": 26,
-       "allies": 0,
-       "ko": 543,
-       "falls": 20
+       "alive": 21,
+       "allies": 3,
+       "ko": 559,
+       "falls": 17
       },
       {
        "sec": 40,
-       "alive": 11,
+       "alive": 25,
        "allies": 0,
-       "ko": 758,
+       "ko": 765,
        "falls": 20
       },
       {
        "sec": 50,
-       "alive": 18,
+       "alive": 12,
        "allies": 0,
-       "ko": 960,
+       "ko": 966,
        "falls": 20
       }
      ]
@@ -59,23 +59,23 @@
     "ok": true,
     "detail": {
      "maxAlive": 28,
-     "avgAlive": 18.46,
-     "emptyPct": 0.6,
+     "avgAlive": 18.9,
+     "emptyPct": 0.7,
      "maxAttackers": 11,
-     "avgAttackers": 1.84
+     "avgAttackers": 1.91
     }
    },
    {
     "name": "60초 동안 K.O. 가 계속 오른다(무쌍)",
     "ok": true,
     "detail": {
-     "ko": 1163,
+     "ko": 1162,
      "per10": [
-      165,
-      349,
-      543,
-      758,
-      960
+      159,
+      347,
+      559,
+      765,
+      966
      ]
     }
    },
@@ -85,14 +85,14 @@
     "detail": {
      "hits": 60,
      "by": {
-      "melee": 48,
-      "shot": 12
+      "melee": 45,
+      "shot": 15
      },
      "falls": 20,
      "needFalls": 1,
-     "kbTicks": 456,
+     "kbTicks": 453,
      "maxAlliesAtOnce": 8,
-     "maxDownAtOnce": 8,
+     "maxDownAtOnce": 6,
      "spawned": 20
     }
    },
@@ -105,12 +105,12 @@
      "n": 3,
      "siegeLog": [
       {
-       "tick": 3654,
+       "tick": 3656,
        "t": 3600,
        "falls": 20,
        "hits": 60,
-       "ko": 1185,
-       "alive": 27,
+       "ko": 1181,
+       "alive": 20,
        "maxAlive": 28
       }
      ]
@@ -135,20 +135,62 @@
    "ticks": 3528,
    "samples": 3528,
    "maxAlive": 28,
-   "avgAlive": 18.46,
+   "avgAlive": 18.9,
    "maxAttackers": 11,
-   "avgAttackers": 1.84,
-   "emptyPct": 0.6,
+   "avgAttackers": 1.91,
+   "emptyPct": 0.7,
    "battleTicks": 3528,
-   "battleAvgAlive": 18.46,
-   "battleAvgAttackers": 1.84
+   "battleAvgAlive": 18.9,
+   "battleAvgAttackers": 1.91
   }
  },
  "pageErrors": [],
- "console": [],
+ "console": [
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  }
+ ],
  "exceptions": [],
  "failedRequests": [],
- "http4xx": [],
- "responses": 325,
- "sec": 180.6
+ "http4xx": [
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ]
+ ],
+ "responses": 330,
+ "sec": 164.3
 }

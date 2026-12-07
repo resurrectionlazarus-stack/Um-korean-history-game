@@ -285,10 +285,10 @@
     "name": "[P5-H] 원화 샷: Ken Burns 로 매 프레임 다시 그림 · 샷 사이 크로스페이드(검은 화면 없이)",
     "ok": true,
     "detail": {
-     "kbGrow": 51,
-     "xf": 60,
-     "xfFirst": 31,
-     "type": 39,
+     "kbGrow": 49,
+     "xf": 57,
+     "xfFirst": 29,
+     "type": 38,
      "capShown": false,
      "fin41": "1",
      "wipeMid": 216,
@@ -302,20 +302,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 29,
-     "night": 36,
+     "xin": 28,
+     "night": 35,
      "kimgu": 37,
-     "taeguk": 52,
-     "ember": 52,
-     "mark": 1487,
-     "kb41h": 1487,
+     "taeguk": 51,
+     "ember": 51,
+     "mark": 1482,
+     "kb41h": 1482,
      "seen": {
-      "l0": 57,
-      "l3": 300,
-      "t0": 29,
-      "t1": 36,
+      "l0": 55,
+      "l3": 304,
+      "t0": 28,
+      "t1": 35,
       "t2": 37,
-      "t3": 52
+      "t3": 51
      },
      "state": "PLAYING"
     }
@@ -324,10 +324,10 @@
     "name": "[P5-H] 자막 상자 숨김(data-fin41 = 1) · 글은 캔버스 하단 명조 타이포만",
     "ok": true,
     "detail": {
-     "kbGrow": 51,
-     "xf": 60,
-     "xfFirst": 31,
-     "type": 39,
+     "kbGrow": 49,
+     "xf": 57,
+     "xfFirst": 29,
+     "type": 38,
      "capShown": false,
      "fin41": "1",
      "wipeMid": 216,
@@ -341,20 +341,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 29,
-     "night": 36,
+     "xin": 28,
+     "night": 35,
      "kimgu": 37,
-     "taeguk": 52,
-     "ember": 52,
-     "mark": 1487,
-     "kb41h": 1487,
+     "taeguk": 51,
+     "ember": 51,
+     "mark": 1482,
+     "kb41h": 1482,
      "seen": {
-      "l0": 57,
-      "l3": 300,
-      "t0": 29,
-      "t1": 36,
+      "l0": 55,
+      "l3": 304,
+      "t0": 28,
+      "t1": 35,
       "t2": 37,
-      "t3": 52
+      "t3": 51
      },
      "state": "PLAYING"
     }
@@ -363,10 +363,10 @@
     "name": "[P5-H] 시공 반전 와이프: 붓질 반전이 실제로 그려지고 연도 1945 → 1953 → 1970 → 1988 → 2002 → 2026 · 4.8초 뒤엔 2026 한강 풀프레임(와이프 끝)",
     "ok": true,
     "detail": {
-     "kbGrow": 51,
-     "xf": 60,
-     "xfFirst": 31,
-     "type": 39,
+     "kbGrow": 49,
+     "xf": 57,
+     "xfFirst": 29,
+     "type": 38,
      "capShown": false,
      "fin41": "1",
      "wipeMid": 216,
@@ -380,20 +380,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 29,
-     "night": 36,
+     "xin": 28,
+     "night": 35,
      "kimgu": 37,
-     "taeguk": 52,
-     "ember": 52,
-     "mark": 1487,
-     "kb41h": 1487,
+     "taeguk": 51,
+     "ember": 51,
+     "mark": 1482,
+     "kb41h": 1482,
      "seen": {
-      "l0": 57,
-      "l3": 300,
-      "t0": 29,
-      "t1": 36,
+      "l0": 55,
+      "l3": 304,
+      "t0": 28,
+      "t1": 35,
       "t2": 37,
-      "t3": 52
+      "t3": 51
      },
      "state": "PLAYING"
     }
@@ -402,10 +402,10 @@
     "name": "[P5-H] 엔딩 → 감사: 검은 화면 없이 크로스페이드(xin)",
     "ok": true,
     "detail": {
-     "kbGrow": 51,
-     "xf": 60,
-     "xfFirst": 31,
-     "type": 39,
+     "kbGrow": 49,
+     "xf": 57,
+     "xfFirst": 29,
+     "type": 38,
      "capShown": false,
      "fin41": "1",
      "wipeMid": 216,
@@ -419,20 +419,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 29,
-     "night": 36,
+     "xin": 28,
+     "night": 35,
      "kimgu": 37,
-     "taeguk": 52,
-     "ember": 52,
-     "mark": 1487,
-     "kb41h": 1487,
+     "taeguk": 51,
+     "ember": 51,
+     "mark": 1482,
+     "kb41h": 1482,
      "seen": {
-      "l0": 57,
-      "l3": 300,
-      "t0": 29,
-      "t1": 36,
+      "l0": 55,
+      "l3": 304,
+      "t0": 28,
+      "t1": 35,
       "t2": 37,
-      "t3": 52
+      "t3": 51
      },
      "state": "PLAYING"
     }
@@ -441,10 +441,10 @@
     "name": "[P5-H] 남산 뒷모습 야경(6) → 수묵 백범 단독 풀프레임(7)이 원화로 그려진다(합성 오버레이 없음)",
     "ok": true,
     "detail": {
-     "kbGrow": 51,
-     "xf": 60,
-     "xfFirst": 31,
-     "type": 39,
+     "kbGrow": 49,
+     "xf": 57,
+     "xfFirst": 29,
+     "type": 38,
      "capShown": false,
      "fin41": "1",
      "wipeMid": 216,
@@ -458,20 +458,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 29,
-     "night": 36,
+     "xin": 28,
+     "night": 35,
      "kimgu": 37,
-     "taeguk": 52,
-     "ember": 52,
-     "mark": 1487,
-     "kb41h": 1487,
+     "taeguk": 51,
+     "ember": 51,
+     "mark": 1482,
+     "kb41h": 1482,
      "seen": {
-      "l0": 57,
-      "l3": 300,
-      "t0": 29,
-      "t1": 36,
+      "l0": 55,
+      "l3": 304,
+      "t0": 28,
+      "t1": 35,
       "t2": 37,
-      "t3": 52
+      "t3": 51
      },
      "state": "PLAYING"
     }
@@ -480,10 +480,10 @@
     "name": "[P5-H] 태극기(8): 먹빛에서 밝아지는 원화 · 금빛 불티",
     "ok": true,
     "detail": {
-     "kbGrow": 51,
-     "xf": 60,
-     "xfFirst": 31,
-     "type": 39,
+     "kbGrow": 49,
+     "xf": 57,
+     "xfFirst": 29,
+     "type": 38,
      "capShown": false,
      "fin41": "1",
      "wipeMid": 216,
@@ -497,20 +497,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 29,
-     "night": 36,
+     "xin": 28,
+     "night": 35,
      "kimgu": 37,
-     "taeguk": 52,
-     "ember": 52,
-     "mark": 1487,
-     "kb41h": 1487,
+     "taeguk": 51,
+     "ember": 51,
+     "mark": 1482,
+     "kb41h": 1482,
      "seen": {
-      "l0": 57,
-      "l3": 300,
-      "t0": 29,
-      "t1": 36,
+      "l0": 55,
+      "l3": 304,
+      "t0": 28,
+      "t1": 35,
       "t2": 37,
-      "t3": 52
+      "t3": 51
      },
      "state": "PLAYING"
     }
@@ -519,10 +519,10 @@
     "name": "[P5-H] ✦ 가림: 원화를 그릴 때마다 오버스캔 Ken Burns(r41hKB) 와 함께 모서리 먹빛(r41hMark)이 따라간다",
     "ok": true,
     "detail": {
-     "kbGrow": 51,
-     "xf": 60,
-     "xfFirst": 31,
-     "type": 39,
+     "kbGrow": 49,
+     "xf": 57,
+     "xfFirst": 29,
+     "type": 38,
      "capShown": false,
      "fin41": "1",
      "wipeMid": 216,
@@ -536,20 +536,20 @@
      ],
      "yearEnd": "2026",
      "wipeMidAfter": 0,
-     "xin": 29,
-     "night": 36,
+     "xin": 28,
+     "night": 35,
      "kimgu": 37,
-     "taeguk": 52,
-     "ember": 52,
-     "mark": 1487,
-     "kb41h": 1487,
+     "taeguk": 51,
+     "ember": 51,
+     "mark": 1482,
+     "kb41h": 1482,
      "seen": {
-      "l0": 57,
-      "l3": 300,
-      "t0": 29,
-      "t1": 36,
+      "l0": 55,
+      "l3": 304,
+      "t0": 28,
+      "t1": 35,
       "t2": 37,
-      "t3": 52
+      "t3": 51
      },
      "state": "PLAYING"
     }
@@ -636,10 +636,10 @@
     "r41_end_kpop_2026.webp:ready"
    ],
    "play": {
-    "kbGrow": 51,
-    "xf": 60,
-    "xfFirst": 31,
-    "type": 39,
+    "kbGrow": 49,
+    "xf": 57,
+    "xfFirst": 29,
+    "type": 38,
     "capShown": false,
     "fin41": "1",
     "wipeMid": 216,
@@ -653,30 +653,72 @@
     ],
     "yearEnd": "2026",
     "wipeMidAfter": 0,
-    "xin": 29,
-    "night": 36,
+    "xin": 28,
+    "night": 35,
     "kimgu": 37,
-    "taeguk": 52,
-    "ember": 52,
-    "mark": 1487,
-    "kb41h": 1487,
+    "taeguk": 51,
+    "ember": 51,
+    "mark": 1482,
+    "kb41h": 1482,
     "seen": {
-     "l0": 57,
-     "l3": 300,
-     "t0": 29,
-     "t1": 36,
+     "l0": 55,
+     "l3": 304,
+     "t0": 28,
+     "t1": 35,
      "t2": 37,
-     "t3": 52
+     "t3": 51
     },
     "state": "PLAYING"
    }
   }
  },
  "pageErrors": [],
- "console": [],
+ "console": [
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  }
+ ],
  "exceptions": [],
  "failedRequests": [],
- "http4xx": [],
- "responses": 411,
- "sec": 48.3
+ "http4xx": [
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ]
+ ],
+ "responses": 413,
+ "sec": 46.3
 }

@@ -190,17 +190,17 @@
       {
        "l": 509,
        "t": 3,
-       "r": 537,
+       "r": 562,
        "b": 31,
-       "w": 28,
+       "w": 53,
        "h": 28
       },
       {
-       "l": 542,
+       "l": 567,
        "t": 3,
-       "r": 570,
+       "r": 591,
        "b": 31,
-       "w": 28,
+       "w": 24,
        "h": 28
       }
      ],
@@ -398,7 +398,7 @@
     "detail": {
      "man": null,
      "auto": 1,
-     "ms": 1450
+     "ms": 1533
     }
    },
    {
@@ -406,7 +406,7 @@
     "ok": true,
     "detail": {
      "wave": 2,
-     "hit": 3,
+     "hit": 6,
      "l": {
       "hits": 10,
       "waves": 0,
@@ -456,7 +456,7 @@
     "detail": {
      "nSlots": 4,
      "flash": {
-      "weapon": 3,
+      "weapon": 4,
       "culture": 2,
       "fire": 3,
       "seal": 3
@@ -505,7 +505,7 @@
      "w1": 104.47999572753906,
      "w2": 104.47999572753906,
      "stat": {
-      "dom": 1897,
+      "dom": 1917,
       "attr": 0,
       "cv": 73
      }
@@ -519,7 +519,7 @@
       "z": 372,
       "x": 870
      },
-     "body": 198
+     "body": 238
     }
    },
    {
@@ -527,21 +527,6 @@
     "ok": true,
     "detail": {
      "adds": [
-      {
-       "role": "WOLF",
-       "unit": null,
-       "art": 1
-      },
-      {
-       "role": "HYENA",
-       "unit": null,
-       "art": 1
-      },
-      {
-       "role": "WOLF",
-       "unit": null,
-       "art": 1
-      },
       {
        "role": "WOLF",
        "unit": null,
@@ -560,11 +545,11 @@
      "mg": [
       {
        "af": "idle",
-       "x": 810
+       "x": 807
       },
       {
        "af": "atk",
-       "x": 808
+       "x": 811
       }
      ],
      "gat": 3
@@ -722,26 +707,26 @@
     "ctl": {
      "l": 509,
      "t": 3,
-     "r": 570,
+     "r": 591,
      "b": 31,
-     "w": 61,
+     "w": 82,
      "h": 28
     },
     "btns": [
      {
       "l": 509,
       "t": 3,
-      "r": 537,
+      "r": 562,
       "b": 31,
-      "w": 28,
+      "w": 53,
       "h": 28
      },
      {
-      "l": 542,
+      "l": 567,
       "t": 3,
-      "r": 570,
+      "r": 591,
       "b": 31,
-      "w": 28,
+      "w": 24,
       "h": 28
      }
     ],
@@ -857,28 +842,13 @@
     "w1": 104.47999572753906,
     "w2": 104.47999572753906,
     "stat": {
-     "dom": 1897,
+     "dom": 1917,
      "attr": 0,
      "cv": 73
     }
    },
    "tiger": {
     "adds": [
-     {
-      "role": "WOLF",
-      "unit": null,
-      "art": 1
-     },
-     {
-      "role": "HYENA",
-      "unit": null,
-      "art": 1
-     },
-     {
-      "role": "WOLF",
-      "unit": null,
-      "art": 1
-     },
      {
       "role": "WOLF",
       "unit": null,
@@ -893,11 +863,11 @@
     "mg": [
      {
       "af": "idle",
-      "x": 810
+      "x": 807
      },
      {
       "af": "atk",
-      "x": 808
+      "x": 811
      }
     ],
     "gat": 3
@@ -905,10 +875,52 @@
   }
  },
  "pageErrors": [],
- "console": [],
+ "console": [
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite&touch=1"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite&touch=1"
+  }
+ ],
  "exceptions": [],
  "failedRequests": [],
- "http4xx": [],
- "responses": 806,
- "sec": 110.4
+ "http4xx": [
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ]
+ ],
+ "responses": 812,
+ "sec": 91.7
 }

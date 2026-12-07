@@ -86,7 +86,7 @@
        "how": "lv",
        "lv": 9,
        "kills": 63,
-       "tick": 94
+       "tick": 65
       }
      ],
      "dom": "4단 연격 해금\nJ\n×4\n공격(J) 네 번 — 넷째 타는 앞뒤를 쓸어 버리는 강타"
@@ -104,7 +104,7 @@
      "first": [
       {
        "step": 4,
-       "tick": 155,
+       "tick": 126,
        "slow": 12
       }
      ],
@@ -133,14 +133,14 @@
        "how": "lv",
        "lv": 9,
        "kills": 63,
-       "tick": 94
+       "tick": 65
       },
       {
        "step": 5,
        "how": "lv",
        "lv": 11,
        "kills": 101,
-       "tick": 283
+       "tick": 254
       }
      ],
      "dom": "5단 피니시 해금\nJ\n×5\n4단 뒤 공격(J) 한 번 더 — 연참 끝에 시대의 시그니처가 터진다",
@@ -191,11 +191,11 @@
     "name": "캔버스 팝업 동시 상한: 글자 팝업 ≤ 3(넘치면 오래된 것부터) · 숫자 ≤ 10",
     "ok": true,
     "detail": {
-     "n": 5,
-     "num": 2,
+     "n": 4,
+     "num": 1,
      "text": 3,
      "skip": 0,
-     "drop": 48,
+     "drop": 45,
      "cfg": {
       "num": 10,
       "numCrowd": 8,
@@ -232,33 +232,32 @@
       "asked": {
        "coin": 1,
        "levelup": 16,
-       "orb": 50,
+       "orb": 54,
        "relicAwaken": 2,
        "break": 1,
        "breath": 2,
-       "pickup": 1,
+       "heal": 1,
        "dash": 1,
        "jump": 1,
-       "swing": 1,
        "ui": 4,
        "go": 1
       },
       "sent": {
-       "whooshBlade": 5,
+       "whooshBlade": 3,
        "thudHeavy": 18,
        "thudCrush": 1,
        "combo5Burst2": 1,
        "combo5Burst1": 1,
        "missionGong": 1
       },
-      "mute": 54,
+      "mute": 59,
       "horn": 0,
       "t": {
-       "whooshBlade": 34067.66000002498,
-       "thudHeavy": 34834.34200002504,
-       "thudCrush": 29300.898000024616,
-       "combo5Burst1": 31017.599000024748,
-       "missionGong": 34917.67700002505
+       "whooshBlade": 17424.549999993942,
+       "thudHeavy": 18241.232999994005,
+       "thudCrush": 12707.788999993982,
+       "combo5Burst1": 14424.489999993926,
+       "missionGong": 18324.56799999401
       }
      }
     }
@@ -268,16 +267,16 @@
     "ok": true,
     "detail": {
      "put": {
-      "arc": 1,
       "hit": 11,
+      "arc": 1,
       "cleave": 1
      },
      "seen": {
+      "r40_hit_spark": 16,
       "r41_fx_combo3_arc": 3,
-      "r40_hit_spark": 13,
       "r41_fx_combo4_spin": 3,
-      "r41_fx_cheok_combo3": 1,
       "r41_fx_cheok_spark": 11,
+      "r41_fx_cheok_combo3": 1,
       "r41_fx_cheok_cleave": 1,
       "r41_fx_combo5_crater": 1
      },
@@ -289,11 +288,9 @@
      },
      "sparkCut": 3,
      "texts": [
-      "💎 시공 정수 흡수! (ATK+30)",
       "LV.7 도달!",
+      "💎 시공 정수 흡수! (ATK+30)",
       "정면 −75%",
-      "5단 피니시!",
-      "첫 적중",
       "도깨비불 파동!",
       "귀신 무장의 일격!"
      ],
@@ -330,11 +327,9 @@
     "name": "척준경 표기: 5단 시그니처 = 귀신 무장 톤(청룡 낱말 없음)",
     "ok": true,
     "detail": [
-     "💎 시공 정수 흡수! (ATK+30)",
      "LV.7 도달!",
+     "💎 시공 정수 흡수! (ATK+30)",
      "정면 −75%",
-     "5단 피니시!",
-     "첫 적중",
      "도깨비불 파동!",
      "귀신 무장의 일격!"
     ]
@@ -366,7 +361,7 @@
      ],
      "put": {
       "ult": 1,
-      "hit": 4,
+      "hit": 5,
       "spark": 4
      },
      "texts": [
@@ -401,17 +396,17 @@
     "ok": true,
     "detail": {
      "st": 5,
-     "t0": 962,
-     "next": 1802,
+     "t0": 916,
+     "next": 1756,
      "rings": 1,
      "spawned": 3,
      "blocks": 0,
      "lines": [],
      "log": [
       {
-       "tick": 1322,
+       "tick": 1276,
        "ring": 1,
-       "alive": 8
+       "alive": 7
       }
      ]
     }
@@ -421,11 +416,11 @@
     "ok": true,
     "detail": {
      "say0": "폐하, 갑옷을 바꿔 입으소서 — 등 뒤는 이 신숭겸이 막겠습니다!",
-     "maxDx": 269,
+     "maxDx": 267,
      "ssg": {
-      "hp": 4,
-      "x": 906,
-      "dx": -94,
+      "hp": 5,
+      "x": 966,
+      "dx": -34,
       "face": -1,
       "pose": "hit",
       "say": "폐하, 갑옷을 바꿔 입으소서 — 등 뒤는 이 신숭겸이 막겠습니다!",
@@ -433,17 +428,17 @@
      },
      "gs": {
       "st": 5,
-      "t0": 962,
-      "next": 1802,
+      "t0": 916,
+      "next": 1756,
       "rings": 1,
       "spawned": 13,
       "blocks": 7,
       "lines": [],
       "log": [
        {
-        "tick": 1322,
+        "tick": 1276,
         "ring": 1,
-        "alive": 8
+        "alive": 7
        }
       ]
      }
@@ -456,28 +451,27 @@
      "asked": {
       "coin": 1,
       "levelup": 21,
-      "orb": 55,
-      "relicAwaken": 5,
+      "orb": 57,
+      "relicAwaken": 4,
       "break": 2,
       "breath": 3,
-      "pickup": 1,
+      "heal": 2,
       "dash": 3,
       "jump": 1,
-      "swing": 59,
       "ui": 4,
       "go": 1,
-      "guardShield": 3,
-      "heal": 1,
+      "guardShield": 2,
+      "swing": 58,
       "ult": 1,
       "explosion": 5,
       "alarm": 3,
       "bossRoar": 1,
       "generalBand": 1,
-      "hurt": 2
+      "hurt": 1
      },
      "sent": {
-      "whooshBlade": 65,
-      "thudHeavy": 26,
+      "whooshBlade": 63,
+      "thudHeavy": 25,
       "thudCrush": 2,
       "combo5Burst2": 2,
       "combo5Burst1": 1,
@@ -487,23 +481,23 @@
       "bombBlast": 5,
       "warCry": 1,
       "generalBand": 1,
-      "thudHit2": 2
+      "thudHit2": 1
      },
-     "mute": 63,
+     "mute": 65,
      "horn": 2,
      "t": {
-      "whooshBlade": 68268.3440000276,
-      "thudHeavy": 58951.491000026894,
-      "thudCrush": 46951.25100002597,
-      "combo5Burst1": 41684.47900002557,
-      "missionGong": 34917.67700002505,
-      "thudHit1": 41167.80200002553,
-      "thunder1": 48301.278000026075,
-      "bombBlast": 49384.63300002616,
-      "horn": 67034.98600002751,
-      "warCry": 63218.24300002722,
-      "generalBand": 63234.91000002722,
-      "thudHit2": 68185.0090000276
+      "whooshBlade": 49408.5229999964,
+      "thudHeavy": 39991.667999995676,
+      "thudCrush": 29724.795999994887,
+      "combo5Burst1": 24458.023999994482,
+      "missionGong": 18324.56799999401,
+      "thudHit1": 23941.346999994443,
+      "thunder1": 31074.82299999499,
+      "bombBlast": 32158.177999995074,
+      "horn": 48108.4969999963,
+      "warCry": 44258.419999996004,
+      "generalBand": 44275.086999996005,
+      "thudHit2": 49225.185999996385
      }
     }
    },
@@ -553,7 +547,7 @@
        "era": true,
        "eraStatus": "ready",
        "stage": true,
-       "busy": false,
+       "busy": true,
        "keep": [
         5,
         6
@@ -563,22 +557,22 @@
         "6@1"
        ]
       },
-      "tick": 1981
+      "tick": 1893
      },
      "dots": 0,
      "gate": {
       "key": "8:5",
       "open": true,
-      "n": 7,
+      "n": 8,
       "log": [
        {
-        "key": "11:5",
-        "ms": 2833,
+        "key": "12:6",
+        "ms": 3217,
         "timeout": false
        },
        {
-        "key": "12:6",
-        "ms": 3767,
+        "key": "8:5",
+        "ms": 183,
         "timeout": false
        }
       ]
@@ -593,7 +587,7 @@
       "hp": 3200,
       "maxHp": 3200
      },
-     "tick": 2071
+     "tick": 1985
     }
    },
    {
@@ -601,24 +595,24 @@
     "ok": true,
     "detail": {
      "busy0": true,
-     "held": 77,
+     "held": 51,
      "heldTicks": 1,
      "dots": 0,
      "max": 20000,
      "log": [
       {
-       "key": "11:5",
-       "ms": 2833,
+       "key": "12:6",
+       "ms": 3217,
        "timeout": false
       },
       {
-       "key": "12:6",
-       "ms": 3767,
+       "key": "8:5",
+       "ms": 183,
        "timeout": false
       },
       {
        "key": "2:2",
-       "ms": 3967,
+       "ms": 2933,
        "timeout": false
       }
      ],
@@ -635,7 +629,7 @@
        "2@1"
       ]
      },
-     "tick": 2103
+     "tick": 2016
     }
    },
    {
@@ -649,10 +643,52 @@
   ]
  },
  "pageErrors": [],
- "console": [],
+ "console": [
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  }
+ ],
  "exceptions": [],
  "failedRequests": [],
- "http4xx": [],
- "responses": 1080,
- "sec": 157.2
+ "http4xx": [
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ]
+ ],
+ "responses": 1082,
+ "sec": 108.3
 }

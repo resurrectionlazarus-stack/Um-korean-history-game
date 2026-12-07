@@ -250,33 +250,33 @@
       "culturePulse": 1,
       "fireShard": 1,
       "generalBand": 1,
-      "gatlingBurst1": 1,
       "gatlingBurst2": 1,
+      "gatlingBurst1": 1,
       "civilianPanic1": 1,
       "portalOpen1": 1,
       "portalOpen2": 1
      },
      "ready": [
       "armorHit2",
+      "armorHit1",
+      "guardDeflect1",
+      "combo5Burst1",
+      "guardDeflect2",
       "combo5Burst2",
       "swordWave1",
-      "guardDeflect1",
-      "guardDeflect2",
-      "armorHit1",
       "swordWave2",
       "relicManifest",
       "fireShard",
-      "culturePulse",
-      "combo5Burst1",
       "sealShield1",
+      "culturePulse",
       "sealShield2",
       "gatlingBurst1",
-      "gatlingBurst2",
       "generalBand",
       "civilianPanic1",
-      "civilianPanic2",
+      "gatlingBurst2",
+      "portalOpen1",
       "portalOpen2",
-      "portalOpen1"
+      "civilianPanic2"
      ],
      "loaded": 63,
      "failed": 0,
@@ -285,8 +285,8 @@
       "combo5Burst1": 1,
       "swordWave2": 1,
       "swordWave1": 1,
-      "gatlingBurst1": 1,
       "gatlingBurst2": 1,
+      "gatlingBurst1": 1,
       "civilianPanic1": 1
      },
      "soft": 1,
@@ -309,33 +309,33 @@
       "culturePulse": 1,
       "fireShard": 1,
       "generalBand": 1,
-      "gatlingBurst1": 1,
       "gatlingBurst2": 1,
+      "gatlingBurst1": 1,
       "civilianPanic1": 1,
       "portalOpen1": 1,
       "portalOpen2": 1
      },
      "ready": [
       "armorHit2",
+      "armorHit1",
+      "guardDeflect1",
+      "combo5Burst1",
+      "guardDeflect2",
       "combo5Burst2",
       "swordWave1",
-      "guardDeflect1",
-      "guardDeflect2",
-      "armorHit1",
       "swordWave2",
       "relicManifest",
       "fireShard",
-      "culturePulse",
-      "combo5Burst1",
       "sealShield1",
+      "culturePulse",
       "sealShield2",
       "gatlingBurst1",
-      "gatlingBurst2",
       "generalBand",
       "civilianPanic1",
-      "civilianPanic2",
+      "gatlingBurst2",
+      "portalOpen1",
       "portalOpen2",
-      "portalOpen1"
+      "civilianPanic2"
      ],
      "loaded": 63,
      "failed": 0,
@@ -344,8 +344,8 @@
       "combo5Burst1": 1,
       "swordWave2": 1,
       "swordWave1": 1,
-      "gatlingBurst1": 1,
       "gatlingBurst2": 1,
+      "gatlingBurst1": 1,
       "civilianPanic1": 1
      },
      "soft": 1,
@@ -370,10 +370,10 @@
       "fire": 0
      },
      "s1": {
-      "aim": 51,
+      "aim": 44,
       "draw1": 18,
       "draw2": 21,
-      "draw3": 170,
+      "draw3": 163,
       "fire": 83
      },
      "b0": {
@@ -398,9 +398,9 @@
       "miss": 0
      },
      "buf": [
-      "draw",
+      "fly",
       "shoot",
-      "fly"
+      "draw"
      ],
      "arrow": {
       "sprite": 83,
@@ -432,10 +432,10 @@
       "fire": 0
      },
      "s1": {
-      "aim": 51,
+      "aim": 44,
       "draw1": 18,
       "draw2": 21,
-      "draw3": 170,
+      "draw3": 163,
       "fire": 83
      },
      "b0": {
@@ -460,9 +460,9 @@
       "miss": 0
      },
      "buf": [
-      "draw",
+      "fly",
       "shoot",
-      "fly"
+      "draw"
      ],
      "arrow": {
       "sprite": 83,
@@ -494,10 +494,10 @@
       "fire": 0
      },
      "s1": {
-      "aim": 51,
+      "aim": 44,
       "draw1": 18,
       "draw2": 21,
-      "draw3": 170,
+      "draw3": 163,
       "fire": 83
      },
      "b0": {
@@ -522,9 +522,9 @@
       "miss": 0
      },
      "buf": [
-      "draw",
+      "fly",
       "shoot",
-      "fly"
+      "draw"
      ],
      "arrow": {
       "sprite": 83,
@@ -547,9 +547,6 @@
      "res": [
       "st08_mg_nest_idle.webp",
       "st08_mg_nest_walk.webp",
-      "st08_mg_nest_atk.webp",
-      "st08_mg_nest_idle.webp",
-      "st08_mg_nest_walk.webp",
       "st08_mg_nest_atk.webp"
      ],
      "art": 1,
@@ -563,17 +560,17 @@
      ],
      "stat": {
       "burst": 8,
-      "hold": 117
+      "hold": 113
      },
      "m0": {
       "burst": 0,
       "hold": 0
      },
      "sent": {
-      "whooshBlade": 44,
+      "whooshBlade": 41,
       "thudHit1": 2,
       "thudHit2": 7,
-      "thudHeavy": 9,
+      "thudHeavy": 8,
       "combo5Burst2": 1,
       "combo5Burst1": 1,
       "relicManifest": 1,
@@ -582,8 +579,8 @@
       "culturePulse": 1,
       "fireShard": 1,
       "generalBand": 1,
-      "gatlingBurst1": 5,
       "gatlingBurst2": 5,
+      "gatlingBurst1": 5,
       "civilianPanic1": 1,
       "portalOpen1": 1,
       "portalOpen2": 1,
@@ -600,9 +597,6 @@
      "res": [
       "st08_mg_nest_idle.webp",
       "st08_mg_nest_walk.webp",
-      "st08_mg_nest_atk.webp",
-      "st08_mg_nest_idle.webp",
-      "st08_mg_nest_walk.webp",
       "st08_mg_nest_atk.webp"
      ],
      "art": 1,
@@ -616,17 +610,17 @@
      ],
      "stat": {
       "burst": 8,
-      "hold": 117
+      "hold": 113
      },
      "m0": {
       "burst": 0,
       "hold": 0
      },
      "sent": {
-      "whooshBlade": 44,
+      "whooshBlade": 41,
       "thudHit1": 2,
       "thudHit2": 7,
-      "thudHeavy": 9,
+      "thudHeavy": 8,
       "combo5Burst2": 1,
       "combo5Burst1": 1,
       "relicManifest": 1,
@@ -635,8 +629,8 @@
       "culturePulse": 1,
       "fireShard": 1,
       "generalBand": 1,
-      "gatlingBurst1": 5,
       "gatlingBurst2": 5,
+      "gatlingBurst1": 5,
       "civilianPanic1": 1,
       "portalOpen1": 1,
       "portalOpen2": 1,
@@ -667,10 +661,10 @@
       "bg": 0
      },
      "sent": {
-      "whooshBlade": 299,
+      "whooshBlade": 306,
       "thudHit1": 4,
-      "thudHit2": 18,
-      "thudHeavy": 11,
+      "thudHit2": 21,
+      "thudHeavy": 10,
       "combo5Burst2": 1,
       "combo5Burst1": 1,
       "relicManifest": 1,
@@ -679,8 +673,8 @@
       "culturePulse": 1,
       "fireShard": 1,
       "generalBand": 1,
-      "gatlingBurst1": 5,
       "gatlingBurst2": 5,
+      "gatlingBurst1": 5,
       "civilianPanic1": 2,
       "portalOpen1": 1,
       "portalOpen2": 1,
@@ -716,11 +710,11 @@
       "band": 244
      },
      "u1": {
-      "seal": 22,
+      "seal": 25,
       "band": 270
      },
      "u2": {
-      "seal": 22,
+      "seal": 27,
       "band": 275
      },
      "img": [
@@ -750,11 +744,11 @@
       "band": 244
      },
      "u1": {
-      "seal": 22,
+      "seal": 25,
       "band": 270
      },
      "u2": {
-      "seal": 22,
+      "seal": 27,
       "band": 275
      },
      "img": [
@@ -818,18 +812,18 @@
       "kpop": 0
      },
      "e1": {
-      "semicon": 39,
+      "semicon": 42,
       "kpop": 0
      },
      "e2": {
-      "semicon": 39,
-      "kpop": 35
+      "semicon": 42,
+      "kpop": 38
      },
-     "mark": 90,
-     "type": 74,
+     "mark": 96,
+     "type": 80,
      "seen": {
-      "l4": 39,
-      "l5": 35
+      "l4": 42,
+      "l5": 38
      }
     }
    }
@@ -1003,33 +997,33 @@
      "culturePulse": 1,
      "fireShard": 1,
      "generalBand": 1,
-     "gatlingBurst1": 1,
      "gatlingBurst2": 1,
+     "gatlingBurst1": 1,
      "civilianPanic1": 1,
      "portalOpen1": 1,
      "portalOpen2": 1
     },
     "ready": [
      "armorHit2",
+     "armorHit1",
+     "guardDeflect1",
+     "combo5Burst1",
+     "guardDeflect2",
      "combo5Burst2",
      "swordWave1",
-     "guardDeflect1",
-     "guardDeflect2",
-     "armorHit1",
      "swordWave2",
      "relicManifest",
      "fireShard",
-     "culturePulse",
-     "combo5Burst1",
      "sealShield1",
+     "culturePulse",
      "sealShield2",
      "gatlingBurst1",
-     "gatlingBurst2",
      "generalBand",
      "civilianPanic1",
-     "civilianPanic2",
+     "gatlingBurst2",
+     "portalOpen1",
      "portalOpen2",
-     "portalOpen1"
+     "civilianPanic2"
     ],
     "loaded": 63,
     "failed": 0,
@@ -1038,8 +1032,8 @@
      "combo5Burst1": 1,
      "swordWave2": 1,
      "swordWave1": 1,
-     "gatlingBurst1": 1,
      "gatlingBurst2": 1,
+     "gatlingBurst1": 1,
      "civilianPanic1": 1
     },
     "soft": 1,
@@ -1060,10 +1054,10 @@
      "fire": 0
     },
     "s1": {
-     "aim": 51,
+     "aim": 44,
      "draw1": 18,
      "draw2": 21,
-     "draw3": 170,
+     "draw3": 163,
      "fire": 83
     },
     "b0": {
@@ -1088,9 +1082,9 @@
      "miss": 0
     },
     "buf": [
-     "draw",
+     "fly",
      "shoot",
-     "fly"
+     "draw"
     ],
     "arrow": {
      "sprite": 83,
@@ -1109,9 +1103,6 @@
     "res": [
      "st08_mg_nest_idle.webp",
      "st08_mg_nest_walk.webp",
-     "st08_mg_nest_atk.webp",
-     "st08_mg_nest_idle.webp",
-     "st08_mg_nest_walk.webp",
      "st08_mg_nest_atk.webp"
     ],
     "art": 1,
@@ -1125,17 +1116,17 @@
     ],
     "stat": {
      "burst": 8,
-     "hold": 117
+     "hold": 113
     },
     "m0": {
      "burst": 0,
      "hold": 0
     },
     "sent": {
-     "whooshBlade": 44,
+     "whooshBlade": 41,
      "thudHit1": 2,
      "thudHit2": 7,
-     "thudHeavy": 9,
+     "thudHeavy": 8,
      "combo5Burst2": 1,
      "combo5Burst1": 1,
      "relicManifest": 1,
@@ -1144,8 +1135,8 @@
      "culturePulse": 1,
      "fireShard": 1,
      "generalBand": 1,
-     "gatlingBurst1": 5,
      "gatlingBurst2": 5,
+     "gatlingBurst1": 5,
      "civilianPanic1": 1,
      "portalOpen1": 1,
      "portalOpen2": 1,
@@ -1172,10 +1163,10 @@
      "bg": 0
     },
     "sent": {
-     "whooshBlade": 299,
+     "whooshBlade": 306,
      "thudHit1": 4,
-     "thudHit2": 18,
-     "thudHeavy": 11,
+     "thudHit2": 21,
+     "thudHeavy": 10,
      "combo5Burst2": 1,
      "combo5Burst1": 1,
      "relicManifest": 1,
@@ -1184,8 +1175,8 @@
      "culturePulse": 1,
      "fireShard": 1,
      "generalBand": 1,
-     "gatlingBurst1": 5,
      "gatlingBurst2": 5,
+     "gatlingBurst1": 5,
      "civilianPanic1": 2,
      "portalOpen1": 1,
      "portalOpen2": 1,
@@ -1213,11 +1204,11 @@
      "band": 244
     },
     "u1": {
-     "seal": 22,
+     "seal": 25,
      "band": 270
     },
     "u2": {
-     "seal": 22,
+     "seal": 27,
      "band": 275
     },
     "img": [
@@ -1258,27 +1249,69 @@
      "kpop": 0
     },
     "e1": {
-     "semicon": 39,
+     "semicon": 42,
      "kpop": 0
     },
     "e2": {
-     "semicon": 39,
-     "kpop": 35
+     "semicon": 42,
+     "kpop": 38
     },
-    "mark": 90,
-    "type": 74,
+    "mark": 96,
+    "type": 80,
     "seen": {
-     "l4": 39,
-     "l5": 35
+     "l4": 42,
+     "l5": 38
     }
    }
   }
  },
  "pageErrors": [],
- "console": [],
+ "console": [
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  }
+ ],
  "exceptions": [],
  "failedRequests": [],
- "http4xx": [],
- "responses": 994,
- "sec": 127.4
+ "http4xx": [
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ]
+ ],
+ "responses": 996,
+ "sec": 120.5
 }

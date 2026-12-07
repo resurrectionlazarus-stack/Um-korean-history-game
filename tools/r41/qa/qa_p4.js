@@ -18,10 +18,10 @@ T.tap("j"); await T.frames(10); // first input: the game creates its AudioContex
 await Q.stage(1); Q.deployHero();
 let s = bgm();
 const FULL = [21, 22, 23, 24, 26, 27, 28, 30, 31, 40];
-ck("곡 표: 시대 6 + 합성 2(15 「개국의 북소리」 · 18 「파랑새」) + 풀트랙 10 = 18곡 · 엔딩곡 40", s.table.length === 18 && FULL.every((k) => s.table.some((t) => t.indexOf(k + ":") === 0)) && s.table.includes("15:st05_wanggeon") && s.table.includes("18:st09_bluebird") && s.endKey === 40, s.table);
+ck("곡 표: 시대 6 + 합성 2(15 「개국의 북소리」 · 18 「파랑새」) + 풀트랙 10 + 타이틀 곡 41(v1.0 title_main) = 19곡 · 엔딩곡 40", s.table.length === 19 && FULL.every((k) => s.table.some((t) => t.indexOf(k + ":") === 0)) && s.table.includes("15:st05_wanggeon") && s.table.includes("18:st09_bluebird") && s.table.includes("41:title_main") && s.endKey === 40, s.table);
 const WANT = { 1: 21, 2: 22, 3: 23, 4: 24, 5: 15, 6: 26, 7: 27, 8: 18, 9: 30, 10: 31, 11: 28, 12: 28 };
 ck("내부 스테이지 12개(화면 11스테이지 · 8번은 2부 구성) 전부 전용 곡", Object.keys(WANT).every((k) => s.map[k] === WANT[k]), s.map);
-ck("풀트랙 곡별 게인 10개 · 0.55 ~ 0.70(-16 LUFS 맞춤)", Object.keys(s.gains).length === 10 && Object.values(s.gains).every((g) => g >= 0.55 && g <= 0.7), s.gains);
+ck("풀트랙 곡별 게인 11개(타이틀 곡 41 포함) · 0.55 ~ 0.70(-16 LUFS 맞춤)", Object.keys(s.gains).length === 11 && Object.values(s.gains).every((g) => g >= 0.55 && g <= 0.7), s.gains);
 ck("오디오 컨텍스트 running(헤드리스 · 자동 재생 허용)", s.audio === "running", s.audio);
 // ── STAGE 1: 풀트랙
 const ok1 = await until(() => playing(21, "a"));

@@ -13,7 +13,7 @@
     "name": "이어하기: 타이틀에 [이어하기] 버튼 · 화면 번호 STAGE 8(내부 12 = 2부)",
     "ok": true,
     "detail": {
-     "text": "▶ 이어하기 (STAGE 8 · 정사 · 260,300점)",
+     "text": "▶ 이어하기 (STAGE 8 · 정사 · 256,450점)",
      "run": {
       "stage": 12,
       "ko": 57,
@@ -22,11 +22,11 @@
     }
    },
    {
-    "name": "타이틀 메뉴 스킨: [이어하기] 버튼이 각진 금장 판(clip-path)",
+    "name": "타이틀 메뉴 스킨(P5-U 메뉴 칸 통일): [이어하기] = 둥근 12px 칸 · 에메랄드 테두리",
     "ok": true,
     "detail": {
-     "clip": "polygon(8px 0px, calc(100% - 8px) 0px, 1",
-     "radius": "0px"
+     "radius": "12px",
+     "border": "rgba(52, 211, 153, 0.7)"
     }
    },
    {
@@ -52,10 +52,52 @@
   ]
  },
  "pageErrors": [],
- "console": [],
+ "console": [
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  }
+ ],
  "exceptions": [],
  "failedRequests": [],
- "http4xx": [],
- "responses": 330,
- "sec": 41.1
+ "http4xx": [
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ]
+ ],
+ "responses": 337,
+ "sec": 30.3
 }

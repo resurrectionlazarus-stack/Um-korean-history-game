@@ -103,7 +103,7 @@
      "floorPct": 22,
      "dmgK": 0.15000000000000002,
      "barrier": 1,
-     "hitDrop": 548
+     "hitDrop": 564
     }
    },
    {
@@ -116,7 +116,7 @@
      "floorPct": 22,
      "dmgK": 0.15000000000000002,
      "barrier": 1,
-     "hitDrop": 548
+     "hitDrop": 564
     }
    },
    {
@@ -124,9 +124,9 @@
     "ok": true,
     "detail": {
      "why": "hold",
-     "tick": 762,
+     "tick": 727,
      "bt": 360,
-     "hp": 26.88
+     "hp": 26.87
     }
    },
    {
@@ -144,14 +144,14 @@
     "ok": true,
     "detail": {
      "strikes": [
-      "hunter:25.69",
+      "hunter:25.68",
       "haemosu:24.5",
-      "yusin:23.32",
-      "joyeong:22.13",
+      "yusin:23.31",
+      "joyeong:22.12",
       "wanggeon:20.94",
       "cheok:19.75",
       "gwonyul:18.56",
-      "yangeo:17.38",
+      "yangeo:17.37",
       "jeon:16.19",
       "hong:15"
      ],
@@ -170,14 +170,14 @@
      "end": 508,
      "minPct": 15,
      "pcts": [
-      25.69,
+      25.68,
       24.5,
-      23.32,
-      22.13,
+      23.31,
+      22.12,
       20.94,
       19.75,
       18.56,
-      17.38,
+      17.37,
       16.19,
       15
      ],
@@ -258,14 +258,14 @@
     "ok": true,
     "detail": {
      "pcts": [
-      25.69,
+      25.68,
       24.5,
-      23.32,
-      22.13,
+      23.31,
+      22.12,
       20.94,
       19.75,
       18.56,
-      17.38,
+      17.37,
       16.19,
       15
      ],
@@ -289,7 +289,7 @@
     "ok": true,
     "detail": {
      "sh": {
-      "tick": 1246,
+      "tick": 1211,
       "hp": 15,
       "alive": true,
       "ult": 100,
@@ -311,7 +311,7 @@
     "ok": true,
     "detail": {
      "sh": {
-      "tick": 1246,
+      "tick": 1211,
       "hp": 15,
       "alive": true,
       "ult": 100,
@@ -370,7 +370,7 @@
     "name": "대그로기 중 주인공 공격이 들어간다(받는 피해 ×1.5)",
     "ok": true,
     "detail": {
-     "drop": 10444,
+     "drop": 16373,
      "dmgK": 1.5,
      "killed": true,
      "cache": {
@@ -384,7 +384,7 @@
     "name": "마지막 일격은 주인공이 — 주인공 공격으로 격파(시험 / 격파 연출로)",
     "ok": true,
     "detail": {
-     "drop": 10444,
+     "drop": 16373,
      "dmgK": 1.5,
      "killed": true,
      "cache": {
@@ -472,7 +472,7 @@
      "st": "summon",
      "trig": {
       "why": "hp",
-      "tick": 1509,
+      "tick": 1472,
       "bt": 69,
       "hp": 22
      }
@@ -548,24 +548,24 @@
     "floorPct": 22,
     "dmgK": 0.15000000000000002,
     "barrier": 1,
-    "hitDrop": 548
+    "hitDrop": 564
    },
    "trig": {
     "why": "hold",
-    "tick": 762,
+    "tick": 727,
     "bt": 360,
-    "hp": 26.88
+    "hp": 26.87
    },
    "sum": {
     "strikes": [
-     "hunter:25.69",
+     "hunter:25.68",
      "haemosu:24.5",
-     "yusin:23.32",
-     "joyeong:22.13",
+     "yusin:23.31",
+     "joyeong:22.12",
      "wanggeon:20.94",
      "cheok:19.75",
      "gwonyul:18.56",
-     "yangeo:17.38",
+     "yangeo:17.37",
      "jeon:16.19",
      "hong:15"
     ],
@@ -584,14 +584,14 @@
     "end": 508,
     "minPct": 15,
     "pcts": [
-     25.69,
+     25.68,
      24.5,
-     23.32,
-     22.13,
+     23.31,
+     22.12,
      20.94,
      19.75,
      18.56,
-     17.38,
+     17.37,
      16.19,
      15
     ],
@@ -639,7 +639,7 @@
    },
    "shatter": {
     "sh": {
-     "tick": 1246,
+     "tick": 1211,
      "hp": 15,
      "alive": true,
      "ult": 100,
@@ -656,7 +656,7 @@
     "shards": 1
    },
    "last": {
-    "drop": 10444,
+    "drop": 16373,
     "dmgK": 1.5,
     "killed": true,
     "cache": {
@@ -727,7 +727,7 @@
     "st": "summon",
     "trig": {
      "why": "hp",
-     "tick": 1509,
+     "tick": 1472,
      "bt": 69,
      "hp": 22
     }
@@ -735,10 +735,52 @@
   }
  },
  "pageErrors": [],
- "console": [],
+ "console": [
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  },
+  {
+   "type": "log-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  },
+  {
+   "type": "log-error",
+   "text": "Manifest fetch from http://127.0.0.1:8051/manifest.webmanifest?v=v1 failed, code 404 http://127.0.0.1:8051/?fx=lite"
+  }
+ ],
  "exceptions": [],
  "failedRequests": [],
- "http4xx": [],
- "responses": 470,
- "sec": 72.6
+ "http4xx": [
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_in.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/shinsi-study/audio/sfx_press_out.mp3"
+  ],
+  [
+   404,
+   "http://127.0.0.1:8051/manifest.webmanifest?v=v1"
+  ]
+ ],
+ "responses": 475,
+ "sec": 58.6
 }
