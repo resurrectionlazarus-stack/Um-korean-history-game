@@ -54,6 +54,10 @@ workflows:
           PL=App/Info.plist
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 신시" "$PL" || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string 신시" "$PL"
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PL" || true
+          # 한국어 전용 앱 — 기본값(en)이면 App Store 「언어」가 영어로 나온다(네온 검수 D2)
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDevelopmentRegion ko" "$PL" || /usr/libexec/PlistBuddy -c "Add :CFBundleDevelopmentRegion string ko" "$PL"
+          /usr/libexec/PlistBuddy -c "Delete :CFBundleLocalizations" "$PL" || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations array" -c "Add :CFBundleLocalizations:0 string ko" "$PL"
           /usr/libexec/PlistBuddy -c "Add :UIStatusBarHidden bool true" "$PL" || /usr/libexec/PlistBuddy -c "Set :UIStatusBarHidden true" "$PL"
           /usr/libexec/PlistBuddy -c "Set :UIViewControllerBasedStatusBarAppearance false" "$PL" || /usr/libexec/PlistBuddy -c "Add :UIViewControllerBasedStatusBarAppearance bool false" "$PL"
           # iOS 27 SDK 로 만든 앱은 UIScene 수명 주기가 없으면 켜자마자 죽는다(빌드 2 충돌:

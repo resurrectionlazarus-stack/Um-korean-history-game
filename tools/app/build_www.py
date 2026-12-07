@@ -148,8 +148,15 @@ def app_shim():
     tag = '<meta charset="utf-8">'
     for d in ("shinsi-R41", "shinsi-study"):
         edit(os.path.join(OUT, d, "index.html"), [(tag, tag + chr(10) + '<script src="../vendor/app-fetch.js"></script>')])
-    # 앱스토어판에는 개발자 버튼(일시정지 창 DEV · 상단 DEV)을 두지 않는다 — 심사 2.2(테스트용 기능) 대비. 웹판은 그대로.
-    edit(os.path.join(OUT, "shinsi-R41", "index.html"), [('<script src="../vendor/app-fetch.js"></script>', '<script src="../vendor/app-fetch.js"></script>' + chr(10) + '<style>[data-testid="pause-dev"],[data-r41j-dev]{display:none!important}</style>')])
+    # 앱스토어판에는 개발자 기능을 두지 않는다 — 심사 2.2(테스트용 기능) 대비. 웹판은 그대로.
+    #  · 개발자 버튼(일시정지 창 DEV · 상단 DEV)을 숨긴다
+    #  · 외장 키보드의 ` 키(개발자 모드 켜기)를 맨 앞(window 캡처)에서 막는다
+    #  · 일시정지 조작표: 아이폰(터치)에서는 키 이름이 터치 용어로 바뀌어 「공격 / 점프 = 공격 / 점프」처럼 같은 말이 된다
+    #    → 쓸모 있는 5 · 6행(갈래 기술 · 기술 해금)만 남긴다(네온 검수 C3)
+    app_css = ('[data-testid="pause-dev"],[data-r41j-dev]{display:none!important}'
+               '[data-r41j-pause] table tbody tr:not(:nth-child(5)):not(:nth-child(6)){display:none!important}')
+    app_js = 'window.addEventListener("keydown",function(e){if(e.key==="`"){e.stopImmediatePropagation();e.preventDefault();}},true);'
+    edit(os.path.join(OUT, "shinsi-R41", "index.html"), [('<script src="../vendor/app-fetch.js"></script>', '<script src="../vendor/app-fetch.js"></script>' + chr(10) + '<style>' + app_css + '</style>' + chr(10) + '<script>' + app_js + '</script>')])
     return 2
 
 
