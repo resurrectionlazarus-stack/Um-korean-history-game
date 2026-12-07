@@ -167,7 +167,7 @@
   }
 
   /* ── 단원 ── */
-  function relicCell(r, m, g, eq) {
+  function relicCell(r, m, g, eq, after) {
     var stt = SS.vault.status(r, m, g);
     var glyph = /^\d/.test(r.name) ? r.name.split(' ')[0] : r.name.charAt(0);
     var on = !!(eq && stt.game && eq.indexOf(r.game) >= 0);
@@ -180,7 +180,7 @@
       art || gl,
       stt.owned ? h('span.src' + (stt.game ? '.game' : ''), on ? '장착' : stt.game ? '전장' : '훈련장') : null);
     return h((stt.owned && eq ? 'button.vcell.tap' : 'div.vcell') + (stt.owned ? '' : '.lock'),
-      { 'data-relic': r.id, onclick: stt.owned && eq ? function () { relicSheet(r, stt); } : null }, box,
+      { 'data-relic': r.id, onclick: stt.owned && eq ? function () { relicSheet(r, stt, after); } : null }, box,
       h('span.tag', r.name),
       stt.owned ? null : h('span.how', r.src === 'game' ? '전장에서' : SS.vault.NEED + '문제 이상'));
   }
@@ -217,7 +217,8 @@
       var m = SS.vault.mine(), g = SS.vault.gameOwned();
       var have = rel.filter(function (r) { return SS.vault.status(r, m, g).owned; }).length;
       var vg = h('div.vgrid');
-      rel.forEach(function (r) { vg.appendChild(relicCell(r, m, g)); });
+      var ueq = SS.vault.equipped();
+      rel.forEach(function (r) { vg.appendChild(relicCell(r, m, g, ueq, function () { viewUnit(id); })); });
       s.appendChild(h('section.vroom',
         h('div.vroom-head', { style: { gridTemplateColumns: 'minmax(0, 1fr) auto' } }, h('span.nm', '이 단원의 유물'), h('span.cnt', have + ' / ' + rel.length)), vg));
     }
@@ -230,7 +231,7 @@
   function pickUnit(u, start) {
     var qs = u.questions, out = [];
     if (start != null) {
-      for (var k = 0; k < ROUND && start + k < qs.length; k++) out.push(qs[start + k]);
+      for (var k = 0; k < ROUND && k < qs.length; k++) out.push(qs[(start + k) % qs.length]);   // 끝 번호에서 시작해도 10문제(앞으로 돌아와 채움)
       return out;
     }
     var rec = (SS.store.progress().units[u.id] || { q: {} }).q;
@@ -473,7 +474,7 @@
 
     if (!R.rolled) { R.rolled = 1; rollup(scoreEl, seals, card); }
 
-    var again = R.key === 'retry' ? (R.unitId ? 'round/' + R.unitId : 'round/review') : 'round/' + R.key;
+    var again = R.key === 'review' ? 'round/review' : R.unitId ? 'round/' + R.unitId : 'round/' + R.key;   // 번호를 골라 시작한 판도 「한 판 더」는 안 푼 다음 문제로
     s.appendChild(h('button.btn', { 'data-testid': 'again', onclick: function () { R.finished = null; go(again); } }, '한 판 더'));
     s.appendChild(h('div.btn-row', { style: { marginTop: '8px' } },
       R.retry.length ? h('button.btn.line', { onclick: function () { go('round/retry'); } }, '틀린 것만 다시')
@@ -494,6 +495,7 @@
     var kids = [].slice.call(seals.children), n = 0, k = 0, num = scoreEl.firstChild;
     function reveal() {
       if (!card) return;
+      if (!card.isConnected) return;   // 그사이 화면을 떠났으면 소리도 없이
       card.classList.remove('pre'); card.classList.add('reveal');
       snd('relic_new');
     }
@@ -549,10 +551,10 @@
     return h('section.eq-bar', { 'data-testid': 'equip-bar' },
       h('div.eq-head', h('b', '전장에 끼운 성물'), h('span', eq.length + ' / ' + n + '칸')),
       row,
-      h('p.eq-hint', haveGame ? '전장 성물을 누르면 효과를 보고 끼우거나 뺄 수 있어요. 끼운 성물은 전장 타이틀 「캠페인」으로 출격할 때만 효과를 내요(스토리 모드는 성물 없이). 성물 4개 → 2칸 · 8개 → 3칸'
+      h('p.eq-hint', haveGame ? '전장 성물을 누르면 효과를 보고 끼우거나 뺄 수 있어요. 끼운 성물은 전장 타이틀 「캠페인」으로 출격할 때만 효과를 내요(스토리 모드는 성물 없이). 칸 수: 성물 4개 또는 균열 봉인 3곳 → 2칸 · 성물 8개 또는 봉인 8곳 → 3칸'
         : '전장(스토리 모드)에서 스테이지를 깨면 성물이 들어와요. 여기서 끼우고 「캠페인」으로 출격하면 효과를 내요.'));
   }
-  function relicSheet(r, stt) {
+  function relicSheet(r, stt, after) {
     var gid = stt.game ? r.game : null;
     var eq = SS.vault.equipped(), on = gid && eq.indexOf(gid) >= 0, full = gid && !on && eq.length >= SS.vault.slots();
     var bg = h('div.sheet-bg', { onclick: function (e) { if (e.target === bg) close(); } });
@@ -571,7 +573,7 @@
         if (!res.ok) { toast(res.why === 'full' ? '칸이 가득 찼어요. 하나를 먼저 빼 주세요' : '바꾸지 못했어요'); return; }
         close();
         toast(res.on ? r.name + ' — 전장에 끼웠어요' : r.name + ' — 뺐어요', res.on ? 'gold' : null);
-        viewVault(true);
+        (after || function () { viewVault(true); })();
       } }, on ? '빼기' : full ? '칸이 가득 찼어요' : '끼우기') : null,
       h('button.sheet-close', { onclick: close }, '닫기'));
     bg.appendChild(body);

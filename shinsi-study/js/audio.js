@@ -13,7 +13,7 @@
   var ERA = ['study_q_ancient', 'study_q_ancient', 'study_q_three', 'study_q_three', 'study_q_goryeo', 'study_q_goryeo',
     'study_q_joseon', 'study_q_joseon', 'study_q_modern', 'study_q_modern', 'study_q_modern'];
   var on = false, want = null, ctx = null, cur = null, ducked = false;
-  var SFX = { snap: 0.62, stamp: 0.55, brush: 0.5, tap: 0.4, equip: 0.85, relic_new: 0.6, press_in: 0.5, press_out: 0.62 };   // 결과 알림음(J01 ~ 03) 언저리 크기 · 톡은 가장 작게
+  var SFX = { snap: 0.62, brush: 0.5, equip: 0.85, relic_new: 0.6, press_in: 0.5, press_out: 0.62 };   // 결과 알림음(J01 ~ 03) 언저리 크기 · 톡은 가장 작게
   var buf = {}, loading = false;
   var log = { bgm: [], jingle: [], sfx: [] };
   try { var sv = window.localStorage.getItem(KEY); on = sv == null ? true : sv === '1'; } catch (e) { on = true; }   // 처음엔 켜짐(첫 터치부터 소리) · 한 번 끄면 기억
@@ -58,6 +58,14 @@
       }, 50);
     }
   }
+  /* 아이폰은 'suspended' 말고 'interrupted'(전화 · 앱 전환 · 잠금)로도 멈춘다 → running 이 아니면 깨운다 */
+  function wake() { if (ctx && ctx.state !== 'running' && ctx.state !== 'closed') ctx.resume().catch(function () {}); }
+  /* 결과 알림음 끊기(s29) */
+  var jT = 0, jA = null;
+  function hush() {
+    if (jT) { clearTimeout(jT); jT = 0; jingle.held = 0; }
+    if (jA) { var t = jA; jA = null; stop(t, 0.15); }
+  }
   function stop(t, sec) {
     if (!t) return;
     ramp(t, 0, sec);
@@ -69,7 +77,7 @@
     var old = cur;
     cur = track(want, true);
     log.bgm.push(want);
-    if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {});
+    wake();
     cur.a.play().then(function () { ramp(cur, ducked ? DUCK : VOL, FADE); }, function () {});
     stop(old, FADE);
   }
@@ -77,6 +85,7 @@
   /* 화면이 바뀔 때 ui.route 가 부른다: 'home' · 'vault' · 'puzzle' · 'q:<단원 번호>' · 'result' */
   function scene(s) {
     if (s === 'result') { ducked = true; if (cur) ramp(cur, DUCK, 0.4); return; }
+    hush();   // 결과 화면을 떠나면 알림음(지연 중 · 울리는 중)을 끊는다
     ducked = false;
     var n = /^q:(\d+)$/.exec(s || '');
     want = n ? ERA[Math.max(0, Math.min(ERA.length - 1, +n[1] - 1))] : s === 'vault' ? 'study_vault' : s === 'puzzle' ? 'study_puzzle' : 'study_home';
@@ -98,7 +107,7 @@
     var rate = o && o.semi ? Math.pow(2, o.semi / 12) : 1;
     log.sfx.push(rate === 1 ? k : k + '@' + o.semi);
     if (ctx && buf[k]) {
-      if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+      wake();
       var s = ctx.createBufferSource(), g = ctx.createGain();
       s.buffer = buf[k];
       s.playbackRate.value = rate;
@@ -117,10 +126,11 @@
   /* 결과 알림음: 'relic' · 'good' · 'retry' — 끝나면 음악을 다시 올린다(새 유물은 비단 소리 뒤에) */
   function jingle(kind) {
     if (!on) return;
-    if (kind === 'relic' && !jingle.held) { jingle.held = 1; setTimeout(function () { jingle(kind); jingle.held = 0; }, 650); return; }
+    if (kind === 'relic' && !jingle.held) { jingle.held = 1; jT = setTimeout(function () { jT = 0; jingle(kind); jingle.held = 0; }, 650); return; }
     var t = track('study_result_' + kind, false);
     log.jingle.push(kind);
-    if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {});
+    wake();
+    jA = t;
     t.a.addEventListener('ended', function () {
       if (cur && ducked) { ducked = false; ramp(cur, VOL, 1.2); }
       try { t.a.removeAttribute('src'); t.a.load(); } catch (e) {}
@@ -137,6 +147,7 @@
   }
   /* 본편 오버레이를 닫을 때: 켜짐 설정은 그대로 두고 소리만 멈춘다 */
   function halt() {
+    hush();
     want = null;
     stop(cur, 0.25); cur = null;
     if (ctx && ctx.state === 'running') setTimeout(function () { if (!cur) ctx.suspend().catch(function () {}); }, 320);
@@ -158,7 +169,7 @@
   var UNLOCK = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
   function unlock() {
     if (!on) return;
-    mkCtx(); if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {});
+    mkCtx(); wake();
     loadSfx(); play();
     if (!ctx || ctx.state === 'running') UNLOCK.forEach(function (n) { document.removeEventListener(n, unlock, true); });
   }
@@ -186,7 +197,6 @@
     if (!pr) return;
     var t = pr.el, ticked = pr.ticked;
     unpress();
-    if (!ticked) sfx('press_in');   // 40ms 안에 뗀 짧은 탭도 틱은 난다
     if (!t.closest('.choice, [data-testid=equip-toggle], [data-snd]')) sfx('press_out');
   }, true);
   document.addEventListener('pointercancel', unpress, true);
@@ -197,7 +207,7 @@
   /* 다른 앱 · 탭으로 가면 멈춘다 */
   document.addEventListener('visibilitychange', function () {
     if (!cur) return;
-    if (document.hidden) cur.a.pause(); else if (on) cur.a.play().catch(function () {});
+    if (document.hidden) cur.a.pause(); else if (on) { wake(); cur.a.play().catch(function () {}); }
   });
 
   SS.audio = {

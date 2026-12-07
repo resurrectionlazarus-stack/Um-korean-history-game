@@ -1,0 +1,36 @@
+{
+ "script": "qa40_run.js",
+ "base": "http://127.0.0.1:8061/shinsi-R41/",
+ "fx": "lite",
+ "virtualClock": false,
+ "browser": "Chrome/158.0.8127.108",
+ "result": {
+  "summary": {
+   "e": {
+    "items": 7,
+    "fails": [],
+    "ms": 37582
+   }
+  },
+  "detail": {
+   "e": {
+    "rushStart": true,
+    "pair": true,
+    "passGroggy": true,
+    "failEnrage": true,
+    "result": true,
+    "clearText": true,
+    "backToLibrary": true,
+    "fails": [],
+    "ms": 37582
+   }
+  }
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 300,
+ "sec": 48.1
+}

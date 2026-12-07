@@ -40,12 +40,13 @@ NEW_UNLOCK2 = OLD_UNLOCK2 + '        ["pointerup", "touchend", "click"].forEach(
 OLD_ENG = '      // [R41 P5] P5-T 훈련장 오버레이가 열리면 본편 소리를 통째로 멈춘다\n      suspendAudio() {'
 NEW_ENG = ('      // [R41 P5] P5-U 2단계 누름 소리(in = 틱 · out = 쿵 + 찰칵) — 훈련장 audio 의 같은 파일 · 처음 부를 때 받는다\n'
            '      uiPress(kind) {\n'
-           '        if (!ensure()) return false;\n'
            '        const P = R41U_PRESS, B = P.buf;\n'
+           '        if (!P.raw) { P.raw = {}; ["in", "out"].forEach((k) => { P.raw[k] = fetch(P.dir + "sfx_press_" + k + ".mp3").then((r) => r.ok ? r.arrayBuffer() : Promise.reject(r.status)); }); } // s29 파일은 타이틀에서 미리(오디오 문맥 없이)\n'
+           '        if (kind === "pre") return false;\n'
+           '        if (!ensure()) return false;\n'
            '        if (!P.load) {\n'
            '          P.load = 1;\n'
-           '          ["in", "out"].forEach((k) => fetch(P.dir + "sfx_press_" + k + ".mp3").then((r) => r.ok ? r.arrayBuffer() : Promise.reject(r.status))\n'
-           '            .then((a) => new Promise((ok, no) => ac.decodeAudioData(a, ok, no))).then((b) => { B[k] = b; }, () => { P.fail++; }));\n'
+           '          ["in", "out"].forEach((k) => P.raw[k].then((a) => new Promise((ok, no) => ac.decodeAudioData(a, ok, no))).then((b) => { B[k] = b; }, () => { P.fail++; }));\n'
            '        }\n'
            '        if (muted || !B[kind] || ac.state !== "running") return false;\n'
            '        const src = ac.createBufferSource(), gn = ac.createGain();\n'
@@ -71,6 +72,7 @@ OLD_MOD = '  // [R41 P5] P5-T 훈련장 · 수장고 = 본편 위 전체 화면 
 NEW_MOD = '''  // ═══════════ [R41 P5] P5-U 타이틀 곡 · 2단계 누름(누를 때 0.96 + 틱 → 뗄 때 탄성 복귀 + 쿵 · 찰칵) ═══════════
   var R41U_TITLE_BGM = 6; // 시대 곡 6번 「광복 행진곡」(스테이지 전용 곡이 생긴 뒤 비어 있던 곡)
   var R41U_PRESS = { dir: "../shinsi-study/audio/", buf: {}, load: 0, fail: 0, n: {}, vol: { in: 0.55, out: 0.7 }, last: 0, ev: { down: 0, up: 0, cancel: 0 } };
+  try { if (window.fetch) { R41U_PRESS.raw = {}; ["in", "out"].forEach((k) => { R41U_PRESS.raw[k] = fetch(R41U_PRESS.dir + "sfx_press_" + k + ".mp3").then((r) => r.ok ? r.arrayBuffer() : Promise.reject(r.status)); R41U_PRESS.raw[k].catch(() => {}); }); } } catch (e) {} // s29 첫 탭부터 소리 나게 — 파일(4KB)은 페이지를 열 때 받아 둔다(해석은 첫 터치 때)
   var R41U_HOOK = { sfx: null, state: null };
   (function () {
     let pr = null;
@@ -96,7 +98,7 @@ NEW_MOD = '''  // ═══════════ [R41 P5] P5-U 타이틀 곡 
       else p.tick = setTimeout(() => { if (pr === p) { p.fired = true; play("in"); } }, 40); // 터치는 40ms 기다린다(스크롤하려고 댄 손가락엔 소리 없음)
     }, true);
     addEventListener("pointermove", (e) => { if (pr && Math.abs(e.clientX - pr.x) + Math.abs(e.clientY - pr.y) > 10) { R41U_PRESS.ev.cancel++; unpress(); } }, true);
-    addEventListener("pointerup", () => { if (!pr) return; const p = pr; R41U_PRESS.ev.up++; unpress(); setTimeout(() => { if (!p.fired) play("in"); play("out"); }, 0); }, true); // 뗀 손으로 오디오가 깨어난 뒤(unlock) 튼다
+    addEventListener("pointerup", () => { if (!pr) return; const p = pr; R41U_PRESS.ev.up++; unpress(); setTimeout(() => play("out"), 0); }, true); // 뗀 손으로 오디오가 깨어난 뒤(unlock) 튼다 · 40ms 안에 뗀 짧은 탭은 틱 없이 쿵만(겹침 방지 · s29)
     addEventListener("pointercancel", () => { if (pr) { R41U_PRESS.ev.cancel++; unpress(); } }, true);
   })();
 ''' + OLD_MOD
@@ -144,9 +146,31 @@ OLD_HERO = """/* @__PURE__ */ React.createElement(
         ), /* @__PURE__ */ React.createElement("div", { className: "mt-3 text-[11px] font-black text-slate-200 tabular-nums" }, "HI-SCORE ","""
 NEW_HERO = """/* [R41 P5] P5-U 위쪽 PRESS START 뺌(아래 START 하나) */ React.createElement("div", { style: r41TitleBtn(), className: "mt-3 text-[11px] font-black text-slate-200 tabular-nums" }, "HI-SCORE ","""
 
+# s29 · 네온 QA 반영 ─────────────────────────────────────────────
+# A2-1 아이폰 'interrupted' 상태도 깨운다 · A3-1 오버레이가 열린 동안은 어떤 경로로도 깨우지 않는다
+RUN_OK = 'ac.state !== "running" && ac.state !== "closed" && !R41T_HOLD'
+OLD_RES3 = 'if (ac.state === "suspended") ac.resume();'
+NEW_RES3 = 'if (' + RUN_OK + ') ac.resume(); /* [R41 P5] s29 */'
+OLD_RES1 = 'if (ensure() && ac.state === "suspended") ac.resume();'
+NEW_RES1 = 'if (ensure() && ' + RUN_OK + ') ac.resume(); /* [R41 P5] s29 */'
+OLD_SUS = '        if (ac && ac.state === "running") ac.suspend();'
+NEW_SUS = '        if (ac && ac.state !== "closed") ac.suspend(); // [R41 P5] s29 깨우는 중(resume 대기)이어도 멈춘다 — 첫 터치로 바로 열 때 타이틀 곡 겹침 방지'
+OLD_RSM = '        if (ac && ac.state === "suspended") {\n          resumeHits++;'
+NEW_RSM = '        if (ac && ac.state !== "running" && ac.state !== "closed") { // [R41 P5] s29 interrupted 포함\n          resumeHits++;'
+# A3-2 닫는 중(0.26초)에 다시 누르면 무시되던 것 · 닫은 뒤 첫 터치로 소리 다시 깨우기(postMessage 는 사용자 동작이 아니다)
+OLD_GO = '  var r41sGo = (url) => {\n    if (document.getElementById("r41s-study-modal")) return;'
+NEW_GO = ('  var r41sGo = (url) => {\n    const old41 = document.getElementById("r41s-study-modal");\n'
+          '    if (old41 && !old41.getAttribute("data-closing")) return;\n    if (old41) old41.remove(); // [R41 P5] s29 닫히는 중이면 바로 치우고 새로 연다')
+OLD_CLS = '    try { if (R41T_HOOK.sfx) R41T_HOOK.sfx.resumeAudio(); } catch (e) {}\n    try { if (R41T_HOOK.bump) R41T_HOOK.bump(); } catch (e) {} // 부적 수 · 성물 줄 다시 그리기'
+NEW_CLS = ('    try { if (R41T_HOOK.sfx) R41T_HOOK.sfx.resumeAudio(); } catch (e) {}\n'
+           '    { const w41 = () => { ["pointerup", "touchend"].forEach((n) => removeEventListener(n, w41, true)); try { if (R41T_HOOK.sfx) R41T_HOOK.sfx.resumeAudio(); } catch (e) {} }; // [R41 P5] s29 아이폰: 닫은 뒤 첫 터치에서 확실히 깨운다\n'
+           '      ["pointerup", "touchend"].forEach((n) => addEventListener(n, w41, true)); }\n'
+           '    try { if (R41T_HOOK.bump) R41T_HOOK.bump(); } catch (e) {} // 부적 수 · 성물 줄 다시 그리기')
+
 
 def apply_u(B):
     for o, n in ((OLD_PLAY, NEW_PLAY), (OLD_SEC, NEW_SEC), (OLD_SYN, NEW_SYN), (OLD_FAIL, NEW_FAIL), (OLD_SYNC, NEW_SYNC), (OLD_UNLOCK, NEW_UNLOCK), (OLD_UNLOCK2, NEW_UNLOCK2),
                  (OLD_ENG, NEW_ENG), (OLD_SFX, NEW_SFX), (OLD_HOOK, NEW_HOOK), (OLD_HOOK2, NEW_HOOK2), (OLD_MOD, NEW_MOD), (OLD_START, NEW_START), (OLD_MENU, NEW_MENU), (OLD_MENU2, NEW_MENU2),
-                 (OLD_DEV, NEW_DEV), (OLD_HERO, NEW_HERO)):
+                 (OLD_DEV, NEW_DEV), (OLD_HERO, NEW_HERO), (OLD_RES1, NEW_RES1), (OLD_SUS, NEW_SUS), (OLD_RSM, NEW_RSM), (OLD_GO, NEW_GO), (OLD_CLS, NEW_CLS)):
         B.rep(o, n)
+    B.rep(OLD_RES3, NEW_RES3, 3)

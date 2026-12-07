@@ -74,9 +74,11 @@
       var MAX_MISS = 3;
       var prog = (SS.store.progress().units || {});
       var seen = ctx.pool.questions.filter(function (x) { return ((prog[x.unitId] || { q: {} }).q[x.q.qid]); });
-      var src = SS.engine.shuffle(seen.length >= 3 ? seen : ctx.pool.questions, ctx.rng)[0];
-      var r = SS.data.renderPrompt(src.q.step1_decode.prompt_context);
-      var clues = SS.data.clueSpans(r.text, src.q.step1_decode.clue_highlight_phrases);
+      var cand = SS.engine.shuffle(seen.length >= 3 ? seen : ctx.pool.questions, ctx.rng), src, r, clues = [];
+      for (var ci = 0; ci < cand.length && !clues.length; ci++) {   // 단서 구절이 하나도 안 잡히는 문항은 건너뛴다(깰 수 없는 판 방지)
+        src = cand[ci]; r = SS.data.renderPrompt(src.q.step1_decode.prompt_context);
+        clues = SS.data.clueSpans(r.text, src.q.step1_decode.clue_highlight_phrases || []);
+      }
       var got = {}, misses = 0, ended = false;
       var box = h('p.pz-clue-text');
       var tokens = [];

@@ -94,7 +94,7 @@
   /* ── 퍼즐 무실수 보상(하루 상한) ── */
   function puzzlePerfect(id) {
     var p = SS.store.progress();
-    var day = new Date().toISOString().slice(0, 10);
+    var d = new Date(), day = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);   // 한국 자정 기준(UTC 아님)
     var pz = p.stats.puzzle = p.stats.puzzle || {};
     if (pz.day !== day) { pz.day = day; pz.perfectToday = 0; }
     pz.total = (pz.total || 0) + 1;

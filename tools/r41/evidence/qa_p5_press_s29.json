@@ -1,0 +1,194 @@
+{
+ "script": "qa_p5_press.js",
+ "base": "http://127.0.0.1:8061/shinsi-R41/",
+ "fx": "lite",
+ "virtualClock": true,
+ "browser": "Chrome/158.0.8127.108",
+ "result": {
+  "pass": 6,
+  "total": 6,
+  "fails": [],
+  "checks": [
+   {
+    "name": "통제 실측 구성: 죽지 않는 적 10명이 끝까지 남고, 압박 on 일 때만 재공격 배율이 붙는다",
+    "ok": true,
+    "detail": {
+     "alive": [
+      10,
+      10,
+      10,
+      10
+     ],
+     "cdK": [
+      1,
+      0.74,
+      1,
+      0.72
+     ]
+    }
+   },
+   {
+    "name": "ST.7 임진왜란: 적 공격 시작(분당)이 압박 off 대비 1.1배 이상",
+    "ok": true,
+    "detail": {
+     "off": 314,
+     "on": 392,
+     "x": 1.25
+    }
+   },
+   {
+    "name": "ST.7: 동시 공격 상한 7 → 8 · 공격 토큰 평균이 늘고, 순간 최대는 상한 + 1(같은 틱에 둘이 집는 경우) 안",
+    "ok": true,
+    "detail": {
+     "cap": [
+      7,
+      8
+     ],
+     "max": [
+      7,
+      8
+     ],
+     "avg": [
+      3.51,
+      3.88
+     ]
+    }
+   },
+   {
+    "name": "ST.6 척준경: 적 공격 시작(분당)이 압박 off 대비 1.1배 이상",
+    "ok": true,
+    "detail": {
+     "off": 288,
+     "on": 462,
+     "x": 1.6
+    }
+   },
+   {
+    "name": "ST.6: 동시 공격 상한 6 → 8 · 공격 토큰 평균이 늘고, 순간 최대는 상한 + 1 안",
+    "ok": true,
+    "detail": {
+     "cap": [
+      6,
+      8
+     ],
+     "max": [
+      6,
+      8
+     ],
+     "avg": [
+      2.9,
+      4.57
+     ]
+    }
+   },
+   {
+    "name": "실전 웨이브(전투 봇 · 참고 수치): 전투 밀도 유지 — ST.7 동시 20명 이상 · 공격자 상한 8(ST.7 1막 = P5-F 동래성 수성 압박 7 + 4 = 11)",
+    "ok": true,
+    "detail": {
+     "st7": {
+      "off": 249,
+      "on": 294
+     },
+     "st6": {
+      "off": 114,
+      "on": 123
+     },
+     "maxAttackers": {
+      "st7_off": 7,
+      "st7_on": 9,
+      "st6_on": 8
+     }
+    }
+   }
+  ],
+  "ab": {
+   "controlled": {
+    "st7_off": {
+     "on": false,
+     "startsPerMin": 314,
+     "avgTokens": 3.51,
+     "maxTokens": 7,
+     "cap": 7,
+     "alive": 10,
+     "cdK": 1,
+     "ticks": 1800
+    },
+    "st7_on": {
+     "on": true,
+     "startsPerMin": 392,
+     "avgTokens": 3.88,
+     "maxTokens": 8,
+     "cap": 8,
+     "alive": 10,
+     "cdK": 0.74,
+     "ticks": 1800
+    },
+    "st6_off": {
+     "on": false,
+     "startsPerMin": 288,
+     "avgTokens": 2.9,
+     "maxTokens": 6,
+     "cap": 6,
+     "alive": 10,
+     "cdK": 1,
+     "ticks": 1800
+    },
+    "st6_on": {
+     "on": true,
+     "startsPerMin": 462,
+     "avgTokens": 4.57,
+     "maxTokens": 8,
+     "cap": 8,
+     "alive": 10,
+     "cdK": 0.72,
+     "ticks": 1800
+    }
+   },
+   "battle": {
+    "st7_off": {
+     "on": false,
+     "startsPerMin": 249,
+     "hitsPerMin": 6,
+     "avgAttackers": 1.52,
+     "maxAttackers": 7,
+     "avgAlive": 17.6,
+     "maxAlive": 28
+    },
+    "st7_on": {
+     "on": true,
+     "startsPerMin": 294,
+     "hitsPerMin": 12,
+     "avgAttackers": 1.69,
+     "maxAttackers": 9,
+     "avgAlive": 19.93,
+     "maxAlive": 28
+    },
+    "st6_off": {
+     "on": false,
+     "startsPerMin": 114,
+     "hitsPerMin": 6,
+     "avgAttackers": 1.66,
+     "maxAttackers": 6,
+     "avgAlive": 6.95,
+     "maxAlive": 18
+    },
+    "st6_on": {
+     "on": true,
+     "startsPerMin": 123,
+     "hitsPerMin": 3,
+     "avgAttackers": 1.62,
+     "maxAttackers": 8,
+     "avgAlive": 6.82,
+     "maxAlive": 18
+    }
+   }
+  }
+ },
+ "pageErrors": [],
+ "console": [],
+ "exceptions": [],
+ "failedRequests": [],
+ "http4xx": [],
+ "responses": 604,
+ "sec": 252.0
+}

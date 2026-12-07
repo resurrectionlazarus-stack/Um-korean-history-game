@@ -581,6 +581,17 @@
   .r41u-load{position:relative;width:100%;max-width:20rem;height:34px;border-radius:999px;background:rgba(15,23,42,.82);border:1px solid rgba(251,191,36,.45);overflow:hidden}
   .r41u-load i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#b45309,#f59e0b 60%,#fcd34d);transition:width .35s ease}
   .r41u-load span{position:relative;display:block;text-align:center;font:900 11px/32px system-ui,-apple-system,sans-serif;letter-spacing:.14em;color:#fffbeb;text-shadow:0 1px 2px rgba(0,0,0,.85)}
+  /* [R41 P5] s29 아이폰 가로(높이 500px 아래): 메뉴 묶음이 로고를 덮지 않게 줄인다 — 칸 38px · 이어하기 34px · 간격 6px · 부제 한 줄 */
+  @media (orientation:landscape) and (max-height:500px){
+    div:has(> [data-r41s="menu-top"]){gap:6px!important}
+    [data-r41u="menu"]{gap:6px!important}
+    [data-r41u="menu"] > button{min-height:38px;padding:3px 6px!important;font-size:12px!important}
+    [data-r41u="menu"] > button > span,[data-r41u="menu"] > button > div + div{margin-top:1px!important;font-size:9px!important}
+    [data-testid="resume-btn"]{min-height:34px;padding:4px 6px!important}
+    [data-testid="start-btn"]{padding-top:8px!important;padding-bottom:8px!important}
+    .r41u-load{height:28px}.r41u-load span{line-height:26px}
+  }
+  @media (prefers-reduced-motion:reduce){.r41u-b,.r41u-press{transition:none!important;transform:none!important}.r41u-load i{transition:none}}
   @media (prefers-reduced-motion:reduce){.r41s-card,#r41s-banner,.r41s-pop{animation:none}}
   /* [R41 P5] P5-S 캠페인 — 단비 옆 끼운 성물 아이콘 · 캠페인 창(탭 · 기록 칸 숨김) */
   .r41s-deck{display:flex;gap:3px;margin-top:3px;pointer-events:none}
@@ -3245,6 +3256,7 @@
   // ═══════════ [R41 P5] P5-U 타이틀 곡 · 2단계 누름(누를 때 0.96 + 틱 → 뗄 때 탄성 복귀 + 쿵 · 찰칵) ═══════════
   var R41U_TITLE_BGM = 6; // 시대 곡 6번 「광복 행진곡」(스테이지 전용 곡이 생긴 뒤 비어 있던 곡)
   var R41U_PRESS = { dir: "../shinsi-study/audio/", buf: {}, load: 0, fail: 0, n: {}, vol: { in: 0.55, out: 0.7 }, last: 0, ev: { down: 0, up: 0, cancel: 0 } };
+  try { if (window.fetch) { R41U_PRESS.raw = {}; ["in", "out"].forEach((k) => { R41U_PRESS.raw[k] = fetch(R41U_PRESS.dir + "sfx_press_" + k + ".mp3").then((r) => r.ok ? r.arrayBuffer() : Promise.reject(r.status)); R41U_PRESS.raw[k].catch(() => {}); }); } } catch (e) {} // s29 첫 탭부터 소리 나게 — 파일(4KB)은 페이지를 열 때 받아 둔다(해석은 첫 터치 때)
   var R41U_HOOK = { sfx: null, state: null };
   (function () {
     let pr = null;
@@ -3270,7 +3282,7 @@
       else p.tick = setTimeout(() => { if (pr === p) { p.fired = true; play("in"); } }, 40); // 터치는 40ms 기다린다(스크롤하려고 댄 손가락엔 소리 없음)
     }, true);
     addEventListener("pointermove", (e) => { if (pr && Math.abs(e.clientX - pr.x) + Math.abs(e.clientY - pr.y) > 10) { R41U_PRESS.ev.cancel++; unpress(); } }, true);
-    addEventListener("pointerup", () => { if (!pr) return; const p = pr; R41U_PRESS.ev.up++; unpress(); setTimeout(() => { if (!p.fired) play("in"); play("out"); }, 0); }, true); // 뗀 손으로 오디오가 깨어난 뒤(unlock) 튼다
+    addEventListener("pointerup", () => { if (!pr) return; const p = pr; R41U_PRESS.ev.up++; unpress(); setTimeout(() => play("out"), 0); }, true); // 뗀 손으로 오디오가 깨어난 뒤(unlock) 튼다 · 40ms 안에 뗀 짧은 탭은 틱 없이 쿵만(겹침 방지 · s29)
     addEventListener("pointercancel", () => { if (pr) { R41U_PRESS.ev.cancel++; unpress(); } }, true);
   })();
   // [R41 P5] P5-T 훈련장 · 수장고 = 본편 위 전체 화면 오버레이(iframe) — 페이지를 떠나지 않는다(iOS 인앱 브라우저 이탈 · 덮개 먹통 방지)
@@ -3295,6 +3307,8 @@
     document.documentElement.classList.remove("r41t-hide"); // 본편 화면 다시 보이기(페이드 아래에서) · 래퍼는 다시 fixed
     m.style.top = "";
     try { if (R41T_HOOK.sfx) R41T_HOOK.sfx.resumeAudio(); } catch (e) {}
+    { const w41 = () => { ["pointerup", "touchend"].forEach((n) => removeEventListener(n, w41, true)); try { if (R41T_HOOK.sfx) R41T_HOOK.sfx.resumeAudio(); } catch (e) {} }; // [R41 P5] s29 아이폰: 닫은 뒤 첫 터치에서 확실히 깨운다
+      ["pointerup", "touchend"].forEach((n) => addEventListener(n, w41, true)); }
     try { if (R41T_HOOK.bump) R41T_HOOK.bump(); } catch (e) {} // 부적 수 · 성물 줄 다시 그리기
     m.classList.remove("on");
     setTimeout(() => { m.remove(); document.documentElement.classList.remove("r41t-lock"); }, 260);
@@ -3305,7 +3319,9 @@
     r41tClose();
   });
   var r41sGo = (url) => {
-    if (document.getElementById("r41s-study-modal")) return;
+    const old41 = document.getElementById("r41s-study-modal");
+    if (old41 && !old41.getAttribute("data-closing")) return;
+    if (old41) old41.remove(); // [R41 P5] s29 닫히는 중이면 바로 치우고 새로 연다
     try {
       const m = r41sEl("div");
       m.id = "r41s-study-modal";
@@ -15502,7 +15518,7 @@
     };
     return {
       unlock() {
-        if (ensure() && ac.state === "suspended") ac.resume();
+        if (ensure() && ac.state !== "running" && ac.state !== "closed" && !R41T_HOLD) ac.resume(); /* [R41 P5] s29 */
       },
       // [R34] 환경음 요청 — amb("rain", 1) · amb(null) = 천천히 끔. 같은 요청은 아무 일도 하지 않으므로 매 프레임 불러도 된다
       amb(name, vol) {
@@ -15518,7 +15534,7 @@
       },
       play(name, o) {
         if (muted || !ensure()) return;
-        if (ac.state === "suspended") ac.resume();
+        if (ac.state !== "running" && ac.state !== "closed" && !R41T_HOLD) ac.resume(); /* [R41 P5] s29 */
         if (voices > 26) return;
         const Q41 = R41_SND[name]; // [R41 P5] P5-D 비프 대체 표
         if (Q41 !== void 0) {
@@ -15560,7 +15576,7 @@
       bgm(cmd, arg) {
         if (!ensure()) return;
         if (!bgmSeq) bgmSeq = createBgm(ac, master, { volume: 0.22 });
-        if (ac.state === "suspended") ac.resume();
+        if (ac.state !== "running" && ac.state !== "closed" && !R41T_HOLD) ac.resume(); /* [R41 P5] s29 */
         try {
           // [R35] 시대 배경음악(mp3)이 준비돼 있으면 그것을, 아니면(받는 중 · 실패 · file:// · ?bgm=synth) 예전 합성 BGM을 튼다
           bgmFileInit();
@@ -15638,7 +15654,7 @@
       bow41(kind, o) {
         if (!ensure()) return false;
         if (kind !== "load" && muted) return true;
-        if (ac.state === "suspended") ac.resume();
+        if (ac.state !== "running" && ac.state !== "closed" && !R41T_HOLD) ac.resume(); /* [R41 P5] s29 */
         return r41jBowPlay(ac, master, kind, o);
       },
       // [R37] 새 효과음 엔진(첫 입력 전에는 null) · 시대별 미리 받기
@@ -15658,12 +15674,13 @@
       // [R11] 탭 복귀 · 일시정지 해제 때 브라우저가 멈춘 AudioContext를 명시적으로 다시 깨운다
       // [R41 P5] P5-U 2단계 누름 소리(in = 틱 · out = 쿵 + 찰칵) — 훈련장 audio 의 같은 파일 · 처음 부를 때 받는다
       uiPress(kind) {
-        if (!ensure()) return false;
         const P = R41U_PRESS, B = P.buf;
+        if (!P.raw) { P.raw = {}; ["in", "out"].forEach((k) => { P.raw[k] = fetch(P.dir + "sfx_press_" + k + ".mp3").then((r) => r.ok ? r.arrayBuffer() : Promise.reject(r.status)); }); } // s29 파일은 타이틀에서 미리(오디오 문맥 없이)
+        if (kind === "pre") return false;
+        if (!ensure()) return false;
         if (!P.load) {
           P.load = 1;
-          ["in", "out"].forEach((k) => fetch(P.dir + "sfx_press_" + k + ".mp3").then((r) => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
-            .then((a) => new Promise((ok, no) => ac.decodeAudioData(a, ok, no))).then((b) => { B[k] = b; }, () => { P.fail++; }));
+          ["in", "out"].forEach((k) => P.raw[k].then((a) => new Promise((ok, no) => ac.decodeAudioData(a, ok, no))).then((b) => { B[k] = b; }, () => { P.fail++; }));
         }
         if (muted || !B[kind] || ac.state !== "running") return false;
         const src = ac.createBufferSource(), gn = ac.createGain();
@@ -15677,12 +15694,12 @@
       },
       // [R41 P5] P5-T 훈련장 오버레이가 열리면 본편 소리를 통째로 멈춘다
       suspendAudio() {
-        if (ac && ac.state === "running") ac.suspend();
+        if (ac && ac.state !== "closed") ac.suspend(); // [R41 P5] s29 깨우는 중(resume 대기)이어도 멈춘다 — 첫 터치로 바로 열 때 타이틀 곡 겹침 방지
       },
       resumeAudio() {
         resumeCalls++;
         if (R41T_HOLD) return; // [R41 P5] P5-T 오버레이가 열린 동안은 깨우지 않는다
-        if (ac && ac.state === "suspended") {
+        if (ac && ac.state !== "running" && ac.state !== "closed") { // [R41 P5] s29 interrupted 포함
           resumeHits++;
           ac.resume();
         }

@@ -380,6 +380,17 @@
   .r41u-load{position:relative;width:100%;max-width:20rem;height:34px;border-radius:999px;background:rgba(15,23,42,.82);border:1px solid rgba(251,191,36,.45);overflow:hidden}
   .r41u-load i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#b45309,#f59e0b 60%,#fcd34d);transition:width .35s ease}
   .r41u-load span{position:relative;display:block;text-align:center;font:900 11px/32px system-ui,-apple-system,sans-serif;letter-spacing:.14em;color:#fffbeb;text-shadow:0 1px 2px rgba(0,0,0,.85)}
+  /* [R41 P5] s29 아이폰 가로(높이 500px 아래): 메뉴 묶음이 로고를 덮지 않게 줄인다 — 칸 38px · 이어하기 34px · 간격 6px · 부제 한 줄 */
+  @media (orientation:landscape) and (max-height:500px){
+    div:has(> [data-r41s="menu-top"]){gap:6px!important}
+    [data-r41u="menu"]{gap:6px!important}
+    [data-r41u="menu"] > button{min-height:38px;padding:3px 6px!important;font-size:12px!important}
+    [data-r41u="menu"] > button > span,[data-r41u="menu"] > button > div + div{margin-top:1px!important;font-size:9px!important}
+    [data-testid="resume-btn"]{min-height:34px;padding:4px 6px!important}
+    [data-testid="start-btn"]{padding-top:8px!important;padding-bottom:8px!important}
+    .r41u-load{height:28px}.r41u-load span{line-height:26px}
+  }
+  @media (prefers-reduced-motion:reduce){.r41u-b,.r41u-press{transition:none!important;transform:none!important}.r41u-load i{transition:none}}
   @media (prefers-reduced-motion:reduce){.r41s-card,#r41s-banner,.r41s-pop{animation:none}}
   /* [R41 P5] P5-S 캠페인 — 단비 옆 끼운 성물 아이콘 · 캠페인 창(탭 · 기록 칸 숨김) */
   .r41s-deck{display:flex;gap:3px;margin-top:3px;pointer-events:none}
