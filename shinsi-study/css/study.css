@@ -126,10 +126,13 @@ mark.clue { background: var(--clue); color: inherit; padding: 1px 0; }
 .panel p { margin: 0; }
 
 /* 질문 · 보기 */
-.ask { font-size: 16px; font-weight: 600; line-height: 1.55; margin: 20px 0 8px; }
+/* 묻는 말 = 화면의 주인공: 크게 · 진하게 · 問 도장으로 사료와 보기 사이를 끊는다 */
+.ask { position: relative; font-size: 18px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); margin: 24px 0 12px; padding-left: 32px; word-break: keep-all; }
+.ask::before { content: '問'; position: absolute; left: 0; top: 2px; width: 23px; height: 23px; border: 1.5px solid var(--seal); border-radius: 4px; color: var(--seal); font-family: var(--serif); font-size: 13px; font-weight: 600; line-height: 20px; text-align: center; }
+.source, .choice, .explain { word-break: keep-all; }   /* 한글이 낱말 가운데서 끊기지 않게 */
 .choices { list-style: none; margin: 0; padding: 0; }
 .choices { display: grid; gap: 8px; }
-.choice { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 8px; width: 100%; padding: 12px 44px 12px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); text-align: left; font-size: 15px; line-height: 1.6; }
+.choice { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 8px; width: 100%; padding: 14px 44px 14px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); text-align: left; font-size: 16px; line-height: 1.55; }
 .choice .no { font-family: var(--serif); color: var(--sub); }
 .choice:not(:disabled):active { background: #F3EEE3; }
 .choice.right { color: var(--ok); font-weight: 600; border-color: var(--ok); background: var(--ok-bg); }
@@ -307,7 +310,6 @@ body.land-ok .rotate, body.land-free .rotate { display: none; }
 .snd.on { filter: none; opacity: 1; border-color: var(--gold); }
 
 .home-head { position: relative; }
-.home-head > .snd { position: absolute; top: -2px; right: 108px; }
 
 /* ── s18 앱 셸: 본편 오버레이 안 · 아래 탭바 · 홈 머리 버튼 · 카드 입체감 ── */
 /* 본편 오버레이(iframe) 안: 위 안전 영역은 부모 래퍼가 이미 비워 둔다 → 이중 여백 없이 12px */
@@ -326,12 +328,12 @@ body.land-ok .rotate, body.land-free .rotate { display: none; }
 
 .app-tabbar .tb[data-tab="@game"] i { color: var(--gold); }
 /* 홈 오른쪽 위: 소리 · 설정(톱니) */
-.home-head > .head-acts { position: absolute; top: -2px; right: 108px; display: flex; gap: 6px; }
+.face-wrap { position: relative; width: 96px; height: 100px; }
+.face-wrap > .gear { position: absolute; right: -6px; bottom: -8px; width: 34px; height: 34px; line-height: 32px; font-size: 16px; box-shadow: 0 1px 3px rgba(60, 45, 20, .18); }
 .set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .set-row p { margin: 0; }
 .gear { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line2); background: var(--card); font-size: 16px; line-height: 30px; text-align: center; color: var(--sub); }
 .gear:active { background: var(--line); }
-@media (max-width: 340px) { .gear { width: 28px; height: 28px; line-height: 26px; font-size: 13px; } }
 /* 해설 위 보조 태그(주제어 — 풀이가 끝난 뒤에만) */
 .explain .ktag { display: inline-block; margin: 0 0 6px; padding: 1px 8px; border: 1px solid currentColor; border-radius: 99px; font-size: 11.5px; font-weight: 500; color: var(--sub); background: rgba(255, 253, 248, .7); }
 /* 사료 · 선택지 카드: 평면 설문지 대신 한지 한 장 */

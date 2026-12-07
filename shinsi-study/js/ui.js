@@ -106,8 +106,7 @@
           h('dt', '분량'), h('dd', '문제 ' + ROUND + '개'),
           h('dt', '단원'), h('dd', unitNo(tu) + ' ' + tu.meta.title),
           h('dt', '기록'), h('dd', st ? '연속 ' + st + '일째' : '오늘 첫 판'))),
-      face,
-      h('div.head-acts',
+      h('div.face-wrap', face,   // 설정 = 단비 얼굴 오른쪽 아래 배지(떠 있는 단추 없이)
         h('button.gear', { type: 'button', 'data-testid': 'settings', 'aria-label': '설정', onclick: function () { go('settings'); } }, '⚙︎'))));
     s.appendChild(h('button.btn', { 'data-testid': 'start-today', onclick: function () { go('round/' + tu.id); } }, '시작하기'));
 
