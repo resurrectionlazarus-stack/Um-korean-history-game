@@ -190,7 +190,14 @@ OLD_TBGM = '  var R41_BGM_END = 40; // 광복 엔딩 · 크레딧 전용'
 NEW_TBGM = OLD_TBGM + '\n  R35_BGM[41] = { f: "title_main", t: "타이틀", full: true, g: 0.615, len: 180.07 }; // [R41 P5] v1.0 타이틀 오프닝 곡'
 
 
+# v1.1(2026-12-07 · 앱 실기기 오너 피드백): 「스토리 모드」를 눌러도 시작이 안 됐다 — P5-R 뒤로 모드는 늘 정사라 이 버튼은 고르기만 하는 빈 버튼이었다.
+#   누르면 바로 시작(START 와 같은 startGame · 원화를 받는 중이면 예약 → 「곧 시작」). 소리는 startGame 의 coin 하나만.
+OLD_STORY = '                sfx("ui");\n                setR39ModeUi(r39SetMode(M.key));\n'
+NEW_STORY = '                setR39ModeUi(r39SetMode(M.key));\n                startGame(); /* [R41 P5] v1.1 스토리 모드 = 바로 시작 */\n'
+
+
 def apply_u(B):
+    B.rep(OLD_STORY, NEW_STORY)
     for o, n in ((OLD_PLAY, NEW_PLAY), (OLD_SEC, NEW_SEC), (OLD_SYN, NEW_SYN), (OLD_FAIL, NEW_FAIL), (OLD_SYNC, NEW_SYNC), (OLD_UNLOCK, NEW_UNLOCK), (OLD_UNLOCK2, NEW_UNLOCK2),
                  (OLD_ENG, NEW_ENG), (OLD_SFX, NEW_SFX), (OLD_HOOK, NEW_HOOK), (OLD_HOOK2, NEW_HOOK2), (OLD_MOD, NEW_MOD), (OLD_START, NEW_START), (OLD_MENU, NEW_MENU), (OLD_MENU2, NEW_MENU2),
                  (OLD_DEV, NEW_DEV), (OLD_HERO, NEW_HERO), (OLD_RES1, NEW_RES1), (OLD_SUS, NEW_SUS), (OLD_RSM, NEW_RSM), (OLD_GO, NEW_GO), (OLD_CLS, NEW_CLS), (OLD_GT, NEW_GT), (OLD_ROT, NEW_ROT), (OLD_HNG, NEW_HNG), (OLD_ICO, NEW_ICO), (OLD_TBGM, NEW_TBGM)):
