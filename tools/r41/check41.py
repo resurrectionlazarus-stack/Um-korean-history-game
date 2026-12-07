@@ -674,7 +674,8 @@ def _p5_assets_ok():
         if any(pack[k]["was"].get("sha256") == pack[k]["sha256"] for k in rep) or any(man[k].get("r41") != (P5O if pack[k]["_p5o"] else pack[k]["patch"]) for k in pt):
             return False
         pack = json.load(open(os.path.join(here, "pack41.json"), encoding="utf-8"))["files"]
-        if sum(1 for k in man if man[k].get("r41") == "R41-Ultimate-289") != 190 or len(man) != R.get("totalFiles") or len(man) != 1125:  # [P5-O] 마스터 자리 75장이 R41-P5O-HeroGM 으로 → 190  # [P5-M] 1074 → 1110(원화 새 14 · 녹음 22)  # [P5-K] 마스터 자리 10장(대조영 run 8 · 김원봉 컷인 · 전설 6 인장)이 R41-Grand-Finale-26 으로
+        if sum(1 for k in man if man[k].get("r41") == "R41-Ultimate-289") != 190 or len(man) != R.get("totalFiles") or len(man) != 1126:  # [v1.0] + 타이틀 곡 title_main.mp3
+        #  # [P5-O] 마스터 자리 75장이 R41-P5O-HeroGM 으로 → 190  # [P5-M] 1074 → 1110(원화 새 14 · 녹음 22)  # [P5-K] 마스터 자리 10장(대조영 run 8 · 김원봉 컷인 · 전설 6 인장)이 R41-Grand-Finale-26 으로
             return False
         for f, e in pack.items():
             b = open(os.path.join(root, f.replace("/", os.sep)), "rb").read()

@@ -168,7 +168,11 @@
    "assets/sfx/sfx_manifest.json"
   ],
   "pack": "tools/r41/pack41.json",
-  "why": "PHASE 5 STEP 1: 289장 + BGM 12곡 병합. retouched = 대조영 달리기 8장 · 보스 하단선 제거 3장(신검 · 우키타 · 용골대) · 개틀링 진지 3장 · 어재연 idle(빈손 포수) — 정식 개선본으로 덮어씀 / P5-C: 패치 331장(교체 253 · 추가 78)은 pack41.json 의 patch · was 로 추적"
+  "why": "PHASE 5 STEP 1: 289장 + BGM 12곡 병합. retouched = 대조영 달리기 8장 · 보스 하단선 제거 3장(신검 · 우키타 · 용골대) · 개틀링 진지 3장 · 어재연 idle(빈손 포수) — 정식 개선본으로 덮어씀 / P5-C: 패치 331장(교체 253 · 추가 78)은 pack41.json 의 patch · was 로 추적",
+  "added": [
+   "assets/bgm/title_main.mp3"
+  ],
+  "addedWhy": "R41 v1.0(2026-12-07 오너): 타이틀 오프닝 곡 title_main.mp3 — 아트팩(pack41) 밖에서 승인된 새 파일"
  },
  "sfx": {
   "changed": [

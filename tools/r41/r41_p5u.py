@@ -70,7 +70,7 @@ NEW_HOOK2 = OLD_HOOK2 + '      R41U_HOOK.sfx = sfxRef.current; // [R41 P5] P5-U\
 # 모듈 범위: P5-T 블록 앞에
 OLD_MOD = '  // [R41 P5] P5-T 훈련장 · 수장고 = 본편 위 전체 화면 오버레이(iframe)'
 NEW_MOD = '''  // ═══════════ [R41 P5] P5-U 타이틀 곡 · 2단계 누름(누를 때 0.96 + 틱 → 뗄 때 탄성 복귀 + 쿵 · 찰칵) ═══════════
-  var R41U_TITLE_BGM = 6; // 시대 곡 6번 「광복 행진곡」(스테이지 전용 곡이 생긴 뒤 비어 있던 곡)
+  var R41U_TITLE_BGM = 41; // v1.0 타이틀 오프닝 곡(title_main · 오너 2026-12-07) — 전에는 시대 곡 6번 「광복 행진곡」
   var R41U_PRESS = { dir: "../shinsi-study/audio/", buf: {}, load: 0, fail: 0, n: {}, vol: { in: 0.55, out: 0.7 }, last: 0, ev: { down: 0, up: 0, cancel: 0 } };
   try { if (window.fetch) { R41U_PRESS.raw = {}; ["in", "out"].forEach((k) => { R41U_PRESS.raw[k] = fetch(R41U_PRESS.dir + "sfx_press_" + k + ".mp3").then((r) => r.ok ? r.arrayBuffer() : Promise.reject(r.status)); R41U_PRESS.raw[k].catch(() => {}); }); } } catch (e) {} // s29 첫 탭부터 소리 나게 — 파일(4KB)은 페이지를 열 때 받아 둔다(해석은 첫 터치 때)
   var R41U_HOOK = { sfx: null, state: null };
@@ -184,9 +184,15 @@ OLD_ICO = '<link rel="icon" href="favicon.ico" sizes="any">\n<link rel="manifest
 NEW_ICO = '<link rel="icon" href="favicon.ico" sizes="any">\n<link rel="manifest" href="../manifest.webmanifest?v=v1">\n<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=v1">\n'
 
 
+# v1.0 타이틀 오프닝 곡: 오너가 준 영상(gemini_generated_video_15D190DE.mp4)의 소리 → title_main.mp3(192kbps · 44.1kHz 로 디코드 · 180.07초)
+#   g = 브라우저 디코더로 잰 -11.78 LUFS 를 -16 LUFS 에 맞춘 배율(다른 풀트랙과 같은 방식 · 같은 자리에서 st01 = -12.76 → 0.689 재확인)
+OLD_TBGM = '  var R41_BGM_END = 40; // 광복 엔딩 · 크레딧 전용'
+NEW_TBGM = OLD_TBGM + '\n  R35_BGM[41] = { f: "title_main", t: "타이틀", full: true, g: 0.615, len: 180.07 }; // [R41 P5] v1.0 타이틀 오프닝 곡'
+
+
 def apply_u(B):
     for o, n in ((OLD_PLAY, NEW_PLAY), (OLD_SEC, NEW_SEC), (OLD_SYN, NEW_SYN), (OLD_FAIL, NEW_FAIL), (OLD_SYNC, NEW_SYNC), (OLD_UNLOCK, NEW_UNLOCK), (OLD_UNLOCK2, NEW_UNLOCK2),
                  (OLD_ENG, NEW_ENG), (OLD_SFX, NEW_SFX), (OLD_HOOK, NEW_HOOK), (OLD_HOOK2, NEW_HOOK2), (OLD_MOD, NEW_MOD), (OLD_START, NEW_START), (OLD_MENU, NEW_MENU), (OLD_MENU2, NEW_MENU2),
-                 (OLD_DEV, NEW_DEV), (OLD_HERO, NEW_HERO), (OLD_RES1, NEW_RES1), (OLD_SUS, NEW_SUS), (OLD_RSM, NEW_RSM), (OLD_GO, NEW_GO), (OLD_CLS, NEW_CLS), (OLD_GT, NEW_GT), (OLD_ROT, NEW_ROT), (OLD_HNG, NEW_HNG), (OLD_ICO, NEW_ICO)):
+                 (OLD_DEV, NEW_DEV), (OLD_HERO, NEW_HERO), (OLD_RES1, NEW_RES1), (OLD_SUS, NEW_SUS), (OLD_RSM, NEW_RSM), (OLD_GO, NEW_GO), (OLD_CLS, NEW_CLS), (OLD_GT, NEW_GT), (OLD_ROT, NEW_ROT), (OLD_HNG, NEW_HNG), (OLD_ICO, NEW_ICO), (OLD_TBGM, NEW_TBGM)):
         B.rep(o, n)
     B.rep(OLD_RES3, NEW_RES3, 3)

@@ -13522,6 +13522,17 @@
    "purpose": "캠페인 출격 배너 두루마리 바탕",
    "src": "R41-P5S-Relic-FX-15",
    "r41": "R41-P5S-Relic-FX-15"
+  },
+  "assets/bgm/title_main.mp3": {
+   "format": "mp3_48000hz_stereo_192kbps",
+   "bytes": 4321728,
+   "kind": "bgm",
+   "loop": "full track (fullLoop — index.html R35_BGM full: true)",
+   "v10": "v1.0 타이틀 오프닝 곡 · 오너 영상 gemini_generated_video_15D190DE.mp4 의 소리(Windows Media Foundation 으로 WAV → lameenc 192kbps)",
+   "durationSec": 180.07,
+   "title": "타이틀",
+   "stage": [],
+   "bgmKey": 41
   }
  },
  "r24HeroFileCount": 14,
@@ -13712,7 +13723,7 @@
   "pack": "R41-Ultimate-289",
   "bgm": 12,
   "art": 521,
-  "totalFiles": 1125,
+  "totalFiles": 1126,
   "artNew": 359,
   "retouched": 162,
   "poseDX": {

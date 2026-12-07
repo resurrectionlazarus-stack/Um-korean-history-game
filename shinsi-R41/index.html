@@ -606,6 +606,22 @@
   .r41s-campitem img{width:22px;height:22px;object-fit:contain}
   .r41s-campnone{font:700 11px/1 system-ui,sans-serif;color:#94a3b8}
   .r41s-campgo{margin-left:auto;padding:4px 8px;border:1px solid #fbbf24;color:#fde68a;font:900 10.5px/1 system-ui,sans-serif;background:#1c1208}
+  /* [R41 v1.0] 타이틀 메뉴 2×2 순서(가로 · 세로 공통): 이어하기 → [스토리 | 훈련장] → [캠페인 | 수장고] → START(불러오는 막대) → 고지 */
+  [data-testid="resume-btn"]{order:1}
+  [data-testid="mode-select"]{order:2}
+  [data-r41s="menu-top"]{order:3}
+  [data-testid="start-btn"],[data-testid="title-load"],.r41u-load{order:4}
+  [data-r41q-note="1"]{order:5}
+  [data-r41p="menu-row"],[data-r41q-keys="1"]{order:6}
+  /* [R41 v1.0] 세로 타이틀 = 포스터 한 장: 키아트를 늘리고 아래 38% 를 먹빛으로 녹여 메뉴를 그 위에 겹친다(회색 절단선 · 검은 빈칸 없음) */
+  [data-layout="classic"] [data-testid="game-frame"]:has([data-testid="title-screen"]){height:clamp(390px,56dvh,510px)!important;border-bottom:0!important}
+  [data-layout="classic"] [data-testid="title-screen"]{padding-top:26px!important;background-position:50% 28%!important;justify-content:flex-start}
+  [data-layout="classic"] [data-testid="title-screen"] h2{font-size:clamp(2.3rem,10.5vw,3.4rem)!important;line-height:1.08!important}
+  [data-layout="classic"] [data-testid="title-screen"] > *{position:relative;z-index:2}
+  [data-layout="classic"] [data-testid="title-screen"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;z-index:1;background:linear-gradient(to bottom,rgba(7,6,9,0) 0%,rgba(7,6,9,.72) 55%,#070609 100%)}
+  [data-layout="classic"] [data-testid="game-frame"]:has([data-testid="title-screen"]) + div{position:relative;z-index:35;margin-top:-48px;padding-top:0!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;background:linear-gradient(to bottom,rgba(7,6,9,0) 0,#070609 48px)!important}
+  [data-layout="classic"] [data-testid="game-frame"]:has([data-testid="title-screen"]) + div > div{justify-content:flex-start!important}
+  [data-layout="classic"] [data-testid="title-screen"] .mt-3.tabular-nums{margin-bottom:54px}
 </style>
 <script id="ios-zoom-v2">
   ["gesturestart", "gesturechange", "gestureend"].forEach(function (ev) {
@@ -3254,7 +3270,7 @@
         React.createElement("button", { className: "r41s-campgo", "data-testid": "camp-vault", onClick: () => r41sGo(R41P_STUDY_URL + "?from=vault&t=" + Date.now() + "#vault") }, "수장고에서 바꾸기")));
   };
   // ═══════════ [R41 P5] P5-U 타이틀 곡 · 2단계 누름(누를 때 0.96 + 틱 → 뗄 때 탄성 복귀 + 쿵 · 찰칵) ═══════════
-  var R41U_TITLE_BGM = 6; // 시대 곡 6번 「광복 행진곡」(스테이지 전용 곡이 생긴 뒤 비어 있던 곡)
+  var R41U_TITLE_BGM = 41; // v1.0 타이틀 오프닝 곡(title_main · 오너 2026-12-07) — 전에는 시대 곡 6번 「광복 행진곡」
   var R41U_PRESS = { dir: "../shinsi-study/audio/", buf: {}, load: 0, fail: 0, n: {}, vol: { in: 0.55, out: 0.7 }, last: 0, ev: { down: 0, up: 0, cancel: 0 } };
   try { if (window.fetch) { R41U_PRESS.raw = {}; ["in", "out"].forEach((k) => { R41U_PRESS.raw[k] = fetch(R41U_PRESS.dir + "sfx_press_" + k + ".mp3").then((r) => r.ok ? r.arrayBuffer() : Promise.reject(r.status)); R41U_PRESS.raw[k].catch(() => {}); }); } } catch (e) {} // s29 첫 탭부터 소리 나게 — 파일(4KB)은 페이지를 열 때 받아 둔다(해석은 첫 터치 때)
   var R41U_HOOK = { sfx: null, state: null };
@@ -14538,6 +14554,7 @@
   R35_BGM[40] = { f: "shinsi_ending", t: "엔딩", full: true, g: 0.568, len: 164.88 };
   Object.assign(R41_BGM_STAGE, { 1: 21, 2: 22, 3: 23, 4: 24, 6: 26, 7: 27, 9: 30, 10: 31, 11: 28, 12: 28 }); // 내부 스테이지 id → 곡 번호(11스테이지 전부 전용 곡 · 화면 8번의 1 · 2부는 한 곡)
   var R41_BGM_END = 40; // 광복 엔딩 · 크레딧 전용
+  R35_BGM[41] = { f: "title_main", t: "타이틀", full: true, g: 0.615, len: 180.07 }; // [R41 P5] v1.0 타이틀 오프닝 곡
   // fade = 한 바퀴 끝의 자연 페이드(초 · 다음 바퀴가 그만큼 겹쳐 시작) · bossK = 보스 아레나 강조(+10%) · rageK = 광폭화 · endXf = 엔딩곡 크로스페이드(초)
   var R41_FULL = { fade: 0.6, bossK: 1.1, rageK: 1.16, endXf: 1.4, keep: 2 };
   // 마지막 스테이지(광복)는 마무리 퀴즈 동안에도 곡을 끊지 않는다 — 엔딩곡으로 크로스페이드하려면 앞 곡이 흐르고 있어야 한다

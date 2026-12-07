@@ -405,3 +405,19 @@
   .r41s-campitem img{width:22px;height:22px;object-fit:contain}
   .r41s-campnone{font:700 11px/1 system-ui,sans-serif;color:#94a3b8}
   .r41s-campgo{margin-left:auto;padding:4px 8px;border:1px solid #fbbf24;color:#fde68a;font:900 10.5px/1 system-ui,sans-serif;background:#1c1208}
+  /* [R41 v1.0] 타이틀 메뉴 2×2 순서(가로 · 세로 공통): 이어하기 → [스토리 | 훈련장] → [캠페인 | 수장고] → START(불러오는 막대) → 고지 */
+  [data-testid="resume-btn"]{order:1}
+  [data-testid="mode-select"]{order:2}
+  [data-r41s="menu-top"]{order:3}
+  [data-testid="start-btn"],[data-testid="title-load"],.r41u-load{order:4}
+  [data-r41q-note="1"]{order:5}
+  [data-r41p="menu-row"],[data-r41q-keys="1"]{order:6}
+  /* [R41 v1.0] 세로 타이틀 = 포스터 한 장: 키아트를 늘리고 아래 38% 를 먹빛으로 녹여 메뉴를 그 위에 겹친다(회색 절단선 · 검은 빈칸 없음) */
+  [data-layout="classic"] [data-testid="game-frame"]:has([data-testid="title-screen"]){height:clamp(390px,56dvh,510px)!important;border-bottom:0!important}
+  [data-layout="classic"] [data-testid="title-screen"]{padding-top:26px!important;background-position:50% 28%!important;justify-content:flex-start}
+  [data-layout="classic"] [data-testid="title-screen"] h2{font-size:clamp(2.3rem,10.5vw,3.4rem)!important;line-height:1.08!important}
+  [data-layout="classic"] [data-testid="title-screen"] > *{position:relative;z-index:2}
+  [data-layout="classic"] [data-testid="title-screen"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;z-index:1;background:linear-gradient(to bottom,rgba(7,6,9,0) 0%,rgba(7,6,9,.72) 55%,#070609 100%)}
+  [data-layout="classic"] [data-testid="game-frame"]:has([data-testid="title-screen"]) + div{position:relative;z-index:35;margin-top:-48px;padding-top:0!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;background:linear-gradient(to bottom,rgba(7,6,9,0) 0,#070609 48px)!important}
+  [data-layout="classic"] [data-testid="game-frame"]:has([data-testid="title-screen"]) + div > div{justify-content:flex-start!important}
+  [data-layout="classic"] [data-testid="title-screen"] .mt-3.tabular-nums{margin-bottom:54px}

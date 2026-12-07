@@ -144,7 +144,7 @@ for label, sub, pat in [("권율 스프라이트 assets/hero/era5_hero_*", "asse
             ret_ok = all(k in fa and k in fb and k in pack and os.path.isfile(os.path.join(B, *k.split("/"))) and fsha(os.path.join(B, *k.split("/"))) == pack[k].get("sha256") and fb[k].get("bytes") == pack[k].get("bytes") for k in ret)
             newk = sorted(k for k in fb if k not in fa)
             tops = all(mb.get(k) == v for k, v in ma.items() if k != "files")
-            if same and gone and ret_ok and newk == sorted(k for k in pack if k not in ret) and tops:
+            if same and gone and ret_ok and newk == sorted([k for k in pack if k not in ret] + M.get("added", [])) and tops:  # [R41 v1.0] added = pack 밖에서 승인된 새 파일(타이틀 곡)
                 print(f"PASS  {label}: 승인된 변경 — 옛 항목 {len(kept)}개 값까지 동일 · 삭제 {len(M['removed'])}개{'(옛 권율 달리기 PNG)' if M['removed'] else ''} · 추가 {len(newk)}개 = 최종 아트팩 목록" + (f" · 리터치 {len(ret)}개 = 승인 목록 sha256" if ret else "") + f" · files {len(fb)} — {M.get('why', '')}")
                 continue
         if label.startswith("효과음") and ALLOW.get("sfx"):
