@@ -135,6 +135,10 @@
     return { ok: true, on: i < 0, eq: eq };
   }
   function gameArt(gid) { return '../shinsi-R41/assets/relic/r41_holy_' + gid + '.webp'; }
+  /* 유물 그림: 전장 성물이 있는 칸(game · both)은 전장 원화 · 훈련장 전용은 art/relic/{id}.webp 가 들어온 것만(ART 에 id 를 적는다 — 없는 파일을 부르지 않게)
+     그림이 없으면 null → 화면은 글자 한 자(glyph)로 대신한다. 의뢰서: STUDY_RELIC_ART_ORDER.md */
+  var ART = {};
+  function art(r) { return r.game ? gameArt(r.game) : ART[r.id] ? 'art/relic/' + r.id + '.webp' : null; }
 
-  SS.vault = { GAME_EFF: GAME_EFF, slots: slots, equipped: equipped, toggleEquip: toggleEquip, gameArt: gameArt, RELICS: RELICS, byId: byId, NEED: NEED, mine: mine, gameOwned: gameOwned, status: status, unitRelics: unitRelics, summary: summary, award: award, KEY: KEY };
+  SS.vault = { GAME_EFF: GAME_EFF, slots: slots, equipped: equipped, toggleEquip: toggleEquip, gameArt: gameArt, art: art, ART: ART, RELICS: RELICS, byId: byId, NEED: NEED, mine: mine, gameOwned: gameOwned, status: status, unitRelics: unitRelics, summary: summary, award: award, KEY: KEY };
 })(window.ShinsiStudy = window.ShinsiStudy || {});

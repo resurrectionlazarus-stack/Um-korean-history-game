@@ -172,7 +172,8 @@
     var glyph = /^\d/.test(r.name) ? r.name.split(' ')[0] : r.name.charAt(0);
     var on = !!(eq && stt.game && eq.indexOf(r.game) >= 0);
     var art = null;
-    if (stt.game) { art = h('img', { src: SS.vault.gameArt(r.game), alt: '' }); }
+    var src = stt.owned ? SS.vault.art(r) : null;   // 가진 유물은 그림(있으면) · 없으면 글자 한 자
+    if (src) { art = h('img', { src: src, alt: '' }); }
     var gl = h('span.glyph', { style: /^\d/.test(r.name) ? { fontSize: '15px' } : null }, stt.owned ? glyph : '?');
     if (art) art.onerror = function () { art.replaceWith(gl); };
     var box = h('div.rbox' + (stt.owned ? '' : '.lock') + (on ? '.eq' : ''), stt.owned ? { 'data-tier': tierOf(r.unit).k } : null,
@@ -450,7 +451,7 @@
       var u = SS.data.unitById[R.unitId], r = R.relic;
       s.appendChild(card = h('section.relic-new', { 'data-testid': 'relic-new' },
         h('p.label', '수장고에 들어온 유물'),
-        h('div.card-stage', tiltCard(h('div.rbox.card', { 'data-tier': tierOf(r.unit).k }, h('span.glyph', /^\d/.test(r.name) ? r.name.split(' ')[0] : r.name.charAt(0))))),
+        h('div.card-stage', tiltCard(h('div.rbox.card', { 'data-tier': tierOf(r.unit).k }, relicPic(r)))),
         h('p.nm', r.name),
         h('p.where', '단원 ' + unitNo(u) + ' · ' + u.meta.title)));
     } else if (R.unitId && R.key !== 'retry' && f.total >= ROUND) {
@@ -480,6 +481,14 @@
       h('button.btn.line', { onclick: function () { go('home'); } }, '홈')));
   }
 
+  /* 유물 그림 한 장(없거나 못 받으면 글자 한 자) */
+  function relicPic(r) {
+    var gl = h('span.glyph', /^\d/.test(r.name) ? r.name.split(' ')[0] : r.name.charAt(0)), src = SS.vault.art(r);
+    if (!src) return gl;
+    var im = h('img', { src: src, alt: '' });
+    im.onerror = function () { im.replaceWith(gl); };
+    return im;
+  }
   /* 결과 세기: 도장이 한 칸씩 찍히며 점수가 0 에서 올라가고(틱 소리도 반음씩 위로) · 유물이 있으면 마지막에 카드가 뒤집혀 들어온다 */
   function rollup(scoreEl, seals, card) {
     var kids = [].slice.call(seals.children), n = 0, k = 0, num = scoreEl.firstChild;
@@ -549,7 +558,7 @@
     var bg = h('div.sheet-bg', { onclick: function (e) { if (e.target === bg) close(); } });
     function close() { bg.classList.add('out'); setTimeout(function () { bg.remove(); }, 180); }
     var tr = tierOf(r.unit);
-    var art = gid ? h('img', { src: SS.vault.gameArt(gid), alt: '' }) : h('span.glyph', /^\d/.test(r.name) ? r.name.split(' ')[0] : r.name.charAt(0));
+    var art = relicPic(r);
     var body = h('div.sheet', { role: 'dialog', 'aria-label': r.name },
       h('div.card-stage.big', tiltCard(h('div.rbox.card.reveal', { 'data-tier': tr.k }, art))),
       h('h2.sheet-name', r.name),
