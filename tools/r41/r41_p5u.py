@@ -179,9 +179,14 @@ OLD_HNG = '"한능검 핵심 사건 쌍 " + R40_PAIRS.length'
 NEW_HNG = '"핵심 사건 쌍 " + R40_PAIRS.length'
 
 
+# 새 아이콘(2026-12-07 · icon-master.png) — 아이폰 홈 화면이 옛 그림을 붙들지 않게 주소에 ?v=v1(파비콘은 check40 P8 이 원래 주소를 본다 · 파일만 바뀜)
+OLD_ICO = '<link rel="icon" href="favicon.ico" sizes="any">\n<link rel="manifest" href="../manifest.webmanifest">\n<link rel="apple-touch-icon" href="../apple-touch-icon.png">\n'
+NEW_ICO = '<link rel="icon" href="favicon.ico" sizes="any">\n<link rel="manifest" href="../manifest.webmanifest?v=v1">\n<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=v1">\n'
+
+
 def apply_u(B):
     for o, n in ((OLD_PLAY, NEW_PLAY), (OLD_SEC, NEW_SEC), (OLD_SYN, NEW_SYN), (OLD_FAIL, NEW_FAIL), (OLD_SYNC, NEW_SYNC), (OLD_UNLOCK, NEW_UNLOCK), (OLD_UNLOCK2, NEW_UNLOCK2),
                  (OLD_ENG, NEW_ENG), (OLD_SFX, NEW_SFX), (OLD_HOOK, NEW_HOOK), (OLD_HOOK2, NEW_HOOK2), (OLD_MOD, NEW_MOD), (OLD_START, NEW_START), (OLD_MENU, NEW_MENU), (OLD_MENU2, NEW_MENU2),
-                 (OLD_DEV, NEW_DEV), (OLD_HERO, NEW_HERO), (OLD_RES1, NEW_RES1), (OLD_SUS, NEW_SUS), (OLD_RSM, NEW_RSM), (OLD_GO, NEW_GO), (OLD_CLS, NEW_CLS), (OLD_GT, NEW_GT), (OLD_ROT, NEW_ROT), (OLD_HNG, NEW_HNG)):
+                 (OLD_DEV, NEW_DEV), (OLD_HERO, NEW_HERO), (OLD_RES1, NEW_RES1), (OLD_SUS, NEW_SUS), (OLD_RSM, NEW_RSM), (OLD_GO, NEW_GO), (OLD_CLS, NEW_CLS), (OLD_GT, NEW_GT), (OLD_ROT, NEW_ROT), (OLD_HNG, NEW_HNG), (OLD_ICO, NEW_ICO)):
         B.rep(o, n)
     B.rep(OLD_RES3, NEW_RES3, 3)
