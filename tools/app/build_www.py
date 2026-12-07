@@ -127,6 +127,18 @@ def vendor_fonts():
     return nfiles
 
 
+def app_links():
+    """앱(capacitor://localhost)은 폴더 주소(…/shinsi-R41/)를 index.html 로 풀지 않고 루트 index.html 을 다시 내준다
+    → 루트의 「신시 플레이 ▶」 새로고침이 끝없이 반복된다(빌드 3 실기기). 앱 묶음 안에서만 index.html 을 붙인다(웹판은 그대로)."""
+    edit(os.path.join(OUT, "index.html"), [
+        ('content="0; url=shinsi-R41/"', 'content="0; url=shinsi-R41/index.html"'),
+        ('<a href="shinsi-R41/">', '<a href="shinsi-R41/index.html">'),
+    ])
+    edit(os.path.join(OUT, "shinsi-R41", "index.html"), [('var R41P_STUDY_URL = "../shinsi-study/";', 'var R41P_STUDY_URL = "../shinsi-study/index.html";')])
+    edit(os.path.join(OUT, "shinsi-study", "js", "ui.js"), [("var GAME_URL = '../shinsi-R41/';", "var GAME_URL = '../shinsi-R41/index.html';")])
+    return 4
+
+
 def leftovers():
     """www 안의 인터넷 주소. 런타임 참조(src= · href= · fetch( · url( 바로 뒤)만 문제로 본다(주석 · svg 네임스페이스는 괜찮다)."""
     bad = []
@@ -162,6 +174,7 @@ if __name__ == "__main__":
         print("--offline: 내려받기를 건너뛰었다(이 묶음은 앱에 넣지 말 것)")
     else:
         print("React %d개 · 글꼴 파일 %d개 → www/vendor/" % (vendor_react(), vendor_fonts()))
+    print("앱 안 폴더 주소 → index.html %d곳" % app_links())
     bad = leftovers()
     print("www 크기 %.1fMB · 남은 인터넷 참조 %d건" % (size_mb(), len(bad)))
     for b in bad[:20]:
