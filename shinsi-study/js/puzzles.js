@@ -40,7 +40,7 @@
     available: function (pool) { return pool.vocab.length >= 4; },
     mount: function (el, ctx) {
       var picks = pickVocab(ctx.pool, 4, ctx.rng);
-      var misses = 0, found = 0, sel = null;
+      var misses = 0, found = 0, sel = null, bad = {};   // bad: 한 번이라도 잘못 짝지은 낱말 → 익힘으로 안 올린다
       var words = SS.engine.shuffle(picks, ctx.rng), means = SS.engine.shuffle(picks, ctx.rng);
       var colL = h('div.pz-col'), colR = h('div.pz-col');
       function pick(btn, side, v) {
@@ -51,11 +51,11 @@
         }
         if (sel.v.vid === v.vid) {
           [sel.btn, btn].forEach(function (b) { b.classList.remove('sel'); b.classList.add('done'); b.disabled = true; });
-          SS.engine.markVocab(v.vid, true, false);
+          SS.engine.markVocab(v.vid, true, !bad[v.vid]);
           found++;
-          if (found === picks.length) setTimeout(function () { ctx.done({ score: found, max: picks.length, misses: misses, perfect: misses === 0 }); }, 450);
+          if (found === picks.length) setTimeout(function () { if (!el.isConnected) return; ctx.done({ score: found, max: picks.length, misses: misses, perfect: misses === 0 }); }, 450);
         } else {
-          misses++; shake(btn); shake(sel.btn); sel.btn.classList.remove('sel');
+          misses++; bad[v.vid] = bad[sel.v.vid] = 1; shake(btn); shake(sel.btn); sel.btn.classList.remove('sel');
         }
         sel = null;
       }
@@ -101,7 +101,7 @@
         if (ended) return; ended = true;
         tokens.forEach(function (t) { if (t.hits.length && !t.el.classList.contains('found')) t.el.classList.add('missed'); });
         var n = Object.keys(got).length;
-        setTimeout(function () { ctx.done({ score: n, max: clues.length, misses: misses, perfect: misses === 0 && n === clues.length }); }, 900);
+        setTimeout(function () { if (!el.isConnected) return; ctx.done({ score: n, max: clues.length, misses: misses, perfect: misses === 0 && n === clues.length }); }, 900);
       }
       function tap(t) {
         if (ended || t.el.classList.contains('found')) return;
@@ -152,7 +152,7 @@
                 SS.engine.markVocab(v.vid, true, roundMiss === 0);
                 stage.appendChild(h('p.pz-hj-done', v.hanja + ' — ' + need.map(function (x) { return x.hun_eum; }).join(' · ')));
                 round++;
-                setTimeout(next, 1100);
+                setTimeout(function () { if (el.isConnected) next(); }, 1100);   // 떠난 화면에서 다음 판 · 결과가 뒤늦게 뜨지 않게
               }
             } else { misses++; roundMiss++; shake(b); }
           };

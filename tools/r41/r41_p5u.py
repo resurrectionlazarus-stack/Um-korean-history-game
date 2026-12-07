@@ -168,9 +168,20 @@ NEW_CLS = ('    try { if (R41T_HOOK.sfx) R41T_HOOK.sfx.resumeAudio(); } catch (e
            '    try { if (R41T_HOOK.bump) R41T_HOOK.bump(); } catch (e) {} // 부적 수 · 성물 줄 다시 그리기')
 
 
+# s30(네온 2차): 타이틀로 나갈 때 출격 배너 · 발동 카드 정리 / 가로→세로 회전 때 오버레이 위치 다시 맞춤 / 보스러시 안내 「한능검」 글자 뺌
+OLD_GT = '    const goTitle = () => {\n      commitHiScore(gameRef.current.stats.score);'
+NEW_GT = ('    const goTitle = () => {\n      ["r41s-banner", "r41s-fx"].forEach((id) => { const e = document.getElementById(id); if (e) e.remove(); }); /* [R41 P5] s30 출격 배너 · 발동 카드가 타이틀에 남지 않게 */\n'
+          '      commitHiScore(gameRef.current.stats.score);')
+OLD_ROT = '  window.addEventListener("message", (e) => {\n    const f = document.getElementById("r41s-study-frame");'
+NEW_ROT = ('  window.addEventListener("resize", () => { const m = document.getElementById("r41s-study-modal"); if (m && document.documentElement.classList.contains("r41t-hide")) m.style.top = (window.scrollY || 0) + "px"; }); // [R41 P5] s30 회전해도 오버레이가 화면 위에 붙게\n'
+           + OLD_ROT)
+OLD_HNG = '"한능검 핵심 사건 쌍 " + R40_PAIRS.length'
+NEW_HNG = '"핵심 사건 쌍 " + R40_PAIRS.length'
+
+
 def apply_u(B):
     for o, n in ((OLD_PLAY, NEW_PLAY), (OLD_SEC, NEW_SEC), (OLD_SYN, NEW_SYN), (OLD_FAIL, NEW_FAIL), (OLD_SYNC, NEW_SYNC), (OLD_UNLOCK, NEW_UNLOCK), (OLD_UNLOCK2, NEW_UNLOCK2),
                  (OLD_ENG, NEW_ENG), (OLD_SFX, NEW_SFX), (OLD_HOOK, NEW_HOOK), (OLD_HOOK2, NEW_HOOK2), (OLD_MOD, NEW_MOD), (OLD_START, NEW_START), (OLD_MENU, NEW_MENU), (OLD_MENU2, NEW_MENU2),
-                 (OLD_DEV, NEW_DEV), (OLD_HERO, NEW_HERO), (OLD_RES1, NEW_RES1), (OLD_SUS, NEW_SUS), (OLD_RSM, NEW_RSM), (OLD_GO, NEW_GO), (OLD_CLS, NEW_CLS)):
+                 (OLD_DEV, NEW_DEV), (OLD_HERO, NEW_HERO), (OLD_RES1, NEW_RES1), (OLD_SUS, NEW_SUS), (OLD_RSM, NEW_RSM), (OLD_GO, NEW_GO), (OLD_CLS, NEW_CLS), (OLD_GT, NEW_GT), (OLD_ROT, NEW_ROT), (OLD_HNG, NEW_HNG)):
         B.rep(o, n)
     B.rep(OLD_RES3, NEW_RES3, 3)

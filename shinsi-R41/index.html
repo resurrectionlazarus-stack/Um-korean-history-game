@@ -3313,6 +3313,7 @@
     m.classList.remove("on");
     setTimeout(() => { m.remove(); document.documentElement.classList.remove("r41t-lock"); }, 260);
   };
+  window.addEventListener("resize", () => { const m = document.getElementById("r41s-study-modal"); if (m && document.documentElement.classList.contains("r41t-hide")) m.style.top = (window.scrollY || 0) + "px"; }); // [R41 P5] s30 회전해도 오버레이가 화면 위에 붙게
   window.addEventListener("message", (e) => {
     const f = document.getElementById("r41s-study-frame");
     if (!f || e.source !== f.contentWindow || !e.data || e.data.type !== "SHINSI_STUDY_CLOSE") return;
@@ -22678,7 +22679,7 @@
     };
     const r40RushView = (sv) => H40("div", null,
       H40("div", { className: "text-[11px] font-black text-rose-300 mb-1" }, "⏱ 3분 선후 판별 보스러시"),
-      H40("div", { className: "text-[10px] text-slate-300 leading-relaxed mb-2" }, "한능검 핵심 사건 쌍 " + R40_PAIRS.length + "세트 — 보스 앞에서 3.5초 안에 먼저 일어난 사건을 터치! 맞히면 보스가 그로기로 시작(방어막 파괴 · 3초 그로기 · 공격 +25%), 틀리면 광폭화. 3분 안에 보스 3연승이면 클리어. 해금된 최근 스테이지의 보스 3명이 차례로 나와요."),
+      H40("div", { className: "text-[10px] text-slate-300 leading-relaxed mb-2" }, "핵심 사건 쌍 " + R40_PAIRS.length + "세트 — 보스 앞에서 3.5초 안에 먼저 일어난 사건을 터치! 맞히면 보스가 그로기로 시작(방어막 파괴 · 3초 그로기 · 공격 +25%), 틀리면 광폭화. 3분 안에 보스 3연승이면 클리어. 해금된 최근 스테이지의 보스 3명이 차례로 나와요."),
       H40("div", { className: "text-[10px] text-amber-200 font-bold mb-2", "data-testid": "rush-best" }, sv.rushBest ? "최고 기록: " + sv.rushBest.wins + "연승 · " + r40Mmss(sv.rushBest.ms) + (sv.rushBest.clear ? " · 클리어!" : "") : "최고 기록 없음"),
       H40("button", { onClick: r40RushStart, "data-testid": "rush-start", className: "w-full py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 text-white font-black text-sm active:scale-95" }, "보스러시 시작 ▶"));
     const r40LibView = () => {
@@ -27537,6 +27538,7 @@
       engineReset();
     };
     const goTitle = () => {
+      ["r41s-banner", "r41s-fx"].forEach((id) => { const e = document.getElementById(id); if (e) e.remove(); }); /* [R41 P5] s30 출격 배너 · 발동 카드가 타이틀에 남지 않게 */
       commitHiScore(gameRef.current.stats.score);
       engineReset();
       setStateNow("TITLE");

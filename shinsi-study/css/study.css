@@ -401,4 +401,5 @@ body.land-ok .rotate, body.land-free .rotate { display: none; }
 .tier-wood { color: #7A6A50; } .tier-bronze { color: #8A5428; } .tier-silver { color: #5E6973; } .tier-gold { color: #8A6512; }
 @media (prefers-reduced-motion: reduce) {
   .goal i.pop, .goal.flash, .combo.pop, .choices.jolt, .score.bump, .seals .in, .rbox.card.reveal, .relic-new.reveal .rbox.card, .rbox.card.reveal::before, .relic-new.reveal .rbox.card::before, .choice .mark.stamp-in { animation: none; }
+  button, a, .pz-tok { transition: none !important; } .is-press { transform: none !important; }   /* s30 누름 탄성도 끈다(본편과 같게) */
 }
