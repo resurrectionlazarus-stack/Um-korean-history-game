@@ -1,0 +1,129 @@
+{
+  "package": "SHINSI_STUDY_RELIC_WAVE1_11.zip",
+  "wave": "1차 11장 (단원 01~11 첫 유물)",
+  "target_dir": "shinsi-study/art/relic/",
+  "count": 11,
+  "items": [
+    {
+      "no": 1,
+      "file": "r_bandal.webp",
+      "relic": "반달 돌칼",
+      "unit": "01",
+      "size": "512x512",
+      "format": "WEBP RGBA",
+      "fill_pct": 79.7,
+      "corners_alpha_zero": true,
+      "size_kb": 48.9
+    },
+    {
+      "no": 2,
+      "file": "r_sehyeong.webp",
+      "relic": "세형 동검",
+      "unit": "02",
+      "size": "512x512",
+      "format": "WEBP RGBA",
+      "fill_pct": 79.7,
+      "corners_alpha_zero": true,
+      "size_kb": 24.3
+    },
+    {
+      "no": 5,
+      "file": "r_gold_crown.webp",
+      "relic": "금관",
+      "unit": "03",
+      "size": "512x512",
+      "format": "WEBP RGBA",
+      "fill_pct": 79.7,
+      "corners_alpha_zero": true,
+      "size_kb": 75.3
+    },
+    {
+      "no": 7,
+      "file": "r_bell_seongdeok.webp",
+      "relic": "성덕 대왕 신종",
+      "unit": "04",
+      "size": "512x512",
+      "format": "WEBP RGBA",
+      "fill_pct": 79.7,
+      "corners_alpha_zero": true,
+      "size_kb": 44.9
+    },
+    {
+      "no": 10,
+      "file": "r_hunyo.webp",
+      "relic": "훈요 10조",
+      "unit": "05",
+      "size": "512x512",
+      "format": "WEBP RGBA",
+      "fill_pct": 79.7,
+      "corners_alpha_zero": true,
+      "size_kb": 49.3
+    },
+    {
+      "no": 14,
+      "file": "r_celadon.webp",
+      "relic": "상감 청자",
+      "unit": "06",
+      "size": "512x512",
+      "format": "WEBP RGBA",
+      "fill_pct": 79.7,
+      "corners_alpha_zero": true,
+      "size_kb": 43.5
+    },
+    {
+      "no": 16,
+      "file": "r_hunmin.webp",
+      "relic": "훈민정음 해례본",
+      "unit": "07",
+      "size": "512x512",
+      "format": "WEBP RGBA",
+      "fill_pct": 79.7,
+      "corners_alpha_zero": true,
+      "size_kb": 67.5
+    },
+    {
+      "no": 19,
+      "file": "r_crane.webp",
+      "relic": "거중기",
+      "unit": "08",
+      "size": "512x512",
+      "format": "WEBP RGBA",
+      "fill_pct": 79.7,
+      "corners_alpha_zero": true,
+      "size_kb": 79.2
+    },
+    {
+      "no": 23,
+      "file": "r_cheokhwa.webp",
+      "relic": "척화비",
+      "unit": "09",
+      "size": "512x512",
+      "format": "WEBP RGBA",
+      "fill_pct": 79.7,
+      "corners_alpha_zero": true,
+      "size_kb": 40.6
+    },
+    {
+      "no": 26,
+      "file": "r_declaration.webp",
+      "relic": "기미 독립 선언서",
+      "unit": "10",
+      "size": "512x512",
+      "format": "WEBP RGBA",
+      "fill_pct": 79.7,
+      "corners_alpha_zero": true,
+      "size_kb": 68.5
+    },
+    {
+      "no": 28,
+      "file": "r_constitution.webp",
+      "relic": "제헌 헌법",
+      "unit": "11",
+      "size": "512x512",
+      "format": "WEBP RGBA",
+      "fill_pct": 79.7,
+      "corners_alpha_zero": true,
+      "size_kb": 52.8
+    }
+  ]
+}
