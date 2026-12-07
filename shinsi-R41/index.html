@@ -606,11 +606,20 @@
   .r41s-campitem img{width:22px;height:22px;object-fit:contain}
   .r41s-campnone{font:700 11px/1 system-ui,sans-serif;color:#94a3b8}
   .r41s-campgo{margin-left:auto;padding:4px 8px;border:1px solid #fbbf24;color:#fde68a;font:900 10.5px/1 system-ui,sans-serif;background:#1c1208}
-  /* [R41 v1.0] 타이틀 메뉴 2×2 순서(가로 · 세로 공통): 이어하기 → [스토리 | 훈련장] → [캠페인 | 수장고] → START(불러오는 막대) → 고지 */
+  /* [R41 v1.1] 타이틀 메뉴(가로 · 세로 공통 · 시안 B): 이어하기 → 스토리 모드(큰 금색 버튼 = 예전 START · 받는 중엔 진행 막대) → [캠페인 | 수장고] → [단비의 역사 훈련장] → 고지 */
   [data-testid="resume-btn"]{order:1}
-  [data-testid="mode-select"]{order:2}
+  [data-testid="start-btn"],[data-testid="title-load"],.r41u-load{order:2}
   [data-r41s="menu-top"]{order:3}
-  [data-testid="start-btn"],[data-testid="title-load"],.r41u-load{order:4}
+  [data-testid="mode-select"]{order:4}
+  [data-testid="mode-select"] > [data-testid="study-btn"]{grid-column:1 / -1}
+  [data-testid="start-btn"]{padding-top:11px!important;padding-bottom:11px!important;line-height:1.2!important}
+  [data-r41v="story-t"]{font-size:17px;letter-spacing:.14em}
+  [data-r41v="story-s"]{font-size:10px;letter-spacing:.08em;font-weight:700;opacity:.75;margin-top:3px}
+  @media (orientation:landscape) and (max-height:500px){
+    [data-testid="start-btn"]{padding-top:8px!important;padding-bottom:8px!important}
+    [data-r41v="story-t"]{font-size:15px}
+    [data-r41v="story-s"]{display:none}
+  }
   [data-r41q-note="1"]{order:5}
   [data-r41p="menu-row"],[data-r41q-keys="1"]{order:6}
   /* [R41 v1.0] 세로 타이틀 = 포스터 한 장: 키아트를 늘리고 아래 38% 를 먹빛으로 녹여 메뉴를 그 위에 겹친다(회색 절단선 · 검은 빈칸 없음) */
@@ -36979,13 +36988,13 @@
         /* @__PURE__ */ React.createElement(
           "div",
           { className: "w-full max-w-xs grid grid-cols-2 gap-2", "data-testid": "mode-select", "data-r41u": "menu" },
-          Object.values(R39_MODES).map((M) => M.key === "musou" ? React.createElement("button", { key: "study", onClick: () => { sfx("ui"); r41sGo(R41P_STUDY_URL + "?from=game&t=" + Date.now()); /* [R41 P5] P5-S */ }, "data-testid": "study-btn", className: "py-2 rounded-xl border font-black text-[11px] leading-tight active:scale-95 bg-slate-900/70 text-slate-300 border-slate-600" }, React.createElement("div", null, "단비의 역사 훈련장"), React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, "역사 문제 풀고 유물 모으기")) : /* @__PURE__ */ React.createElement(
+          Object.values(R39_MODES).filter((M) => M.key === "musou") /* [R41 P5] v1.1 스토리 모드 칸 뺌(큰 버튼으로) */ .map((M) => M.key === "musou" ? React.createElement("button", { key: "study", onClick: () => { sfx("ui"); r41sGo(R41P_STUDY_URL + "?from=game&t=" + Date.now()); /* [R41 P5] P5-S */ }, "data-testid": "study-btn", className: "py-2 rounded-xl border font-black text-[11px] leading-tight active:scale-95 bg-slate-900/70 text-slate-300 border-slate-600" }, React.createElement("div", null, "단비의 역사 훈련장"), React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, "역사 문제 풀고 유물 모으기")) : /* @__PURE__ */ React.createElement(
             "button",
             {
               key: M.key,
               onClick: () => {
+                sfx("ui");
                 setR39ModeUi(r39SetMode(M.key));
-                startGame(); /* [R41 P5] v1.1 스토리 모드 = 바로 시작 */
               },
               "data-mode": M.key,
               "aria-pressed": r39ModeUi === M.key,
@@ -37004,7 +37013,7 @@
             "data-testid": "start-btn",
             className: "w-full max-w-xs py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-black text-base tracking-[0.3em] shadow-lg active:scale-95"
           },
-          "START"
+          /* [R41 P5] v1.1 START → 스토리 모드 */ React.createElement("div", { "data-r41v": "story-t" }, "스토리 모드"), React.createElement("div", { "data-r41v": "story-s" }, "아케이드 액션")
         ),
         /* [R41 P5] P5-Q 고지 */ React.createElement("div", { className: "text-[10px] font-bold text-slate-400 leading-relaxed", "data-r41q-note": "1" }, "게임은 게임일 뿐 — 일부 장면과 인물 설정은 역사적 사실과 다를 수 있습니다.", React.createElement("br", null), "정확한 역사는 「단비의 역사 훈련장」에서 확인해 보세요."), /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-bold text-slate-400 leading-relaxed", "data-r41q-keys": "1" }, "WASD \uC774\uB3D9 \xB7 J \uACF5\uACA9 \xB7 C \uC810\uD504 \xB7 E \uB9C9\uAE30 \xB7 P \uC77C\uC2DC\uC815\uC9C0", /* @__PURE__ */ React.createElement("br", null), "\uB9C9\uAE30\uB294 \uB9DE\uAE30 \uC9C1\uC804\uC5D0 \uB204\uB974\uBA74 \uC800\uC2A4\uD2B8 \uD328\uB9C1", /* @__PURE__ */ React.createElement("br", null), "\uC5F0\uD0C0 \uC911 \u25B2 + \uACF5\uACA9 = \uC62C\uB824\uCE58\uAE30 \u00B7 \u25BC + \uACF5\uACA9 = \uB0B4\uB824\uCC0D\uAE30 \u00B7 \uB744\uC6B4 \uB4A4 \uACF5\uACA9 = \uACF5\uC911 \uCD94\uACA9")
       ) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: wide ? "fixed inset-0 pointer-events-none" : "grid grid-cols-12 gap-2.5 items-stretch flex-1 max-h-[320px] min-h-[216px]" }, /* @__PURE__ */ React.createElement(

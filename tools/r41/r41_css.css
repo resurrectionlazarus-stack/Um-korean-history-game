@@ -405,11 +405,20 @@
   .r41s-campitem img{width:22px;height:22px;object-fit:contain}
   .r41s-campnone{font:700 11px/1 system-ui,sans-serif;color:#94a3b8}
   .r41s-campgo{margin-left:auto;padding:4px 8px;border:1px solid #fbbf24;color:#fde68a;font:900 10.5px/1 system-ui,sans-serif;background:#1c1208}
-  /* [R41 v1.0] 타이틀 메뉴 2×2 순서(가로 · 세로 공통): 이어하기 → [스토리 | 훈련장] → [캠페인 | 수장고] → START(불러오는 막대) → 고지 */
+  /* [R41 v1.1] 타이틀 메뉴(가로 · 세로 공통 · 시안 B): 이어하기 → 스토리 모드(큰 금색 버튼 = 예전 START · 받는 중엔 진행 막대) → [캠페인 | 수장고] → [단비의 역사 훈련장] → 고지 */
   [data-testid="resume-btn"]{order:1}
-  [data-testid="mode-select"]{order:2}
+  [data-testid="start-btn"],[data-testid="title-load"],.r41u-load{order:2}
   [data-r41s="menu-top"]{order:3}
-  [data-testid="start-btn"],[data-testid="title-load"],.r41u-load{order:4}
+  [data-testid="mode-select"]{order:4}
+  [data-testid="mode-select"] > [data-testid="study-btn"]{grid-column:1 / -1}
+  [data-testid="start-btn"]{padding-top:11px!important;padding-bottom:11px!important;line-height:1.2!important}
+  [data-r41v="story-t"]{font-size:17px;letter-spacing:.14em}
+  [data-r41v="story-s"]{font-size:10px;letter-spacing:.08em;font-weight:700;opacity:.75;margin-top:3px}
+  @media (orientation:landscape) and (max-height:500px){
+    [data-testid="start-btn"]{padding-top:8px!important;padding-bottom:8px!important}
+    [data-r41v="story-t"]{font-size:15px}
+    [data-r41v="story-s"]{display:none}
+  }
   [data-r41q-note="1"]{order:5}
   [data-r41p="menu-row"],[data-r41q-keys="1"]{order:6}
   /* [R41 v1.0] 세로 타이틀 = 포스터 한 장: 키아트를 늘리고 아래 38% 를 먹빛으로 녹여 메뉴를 그 위에 겹친다(회색 절단선 · 검은 빈칸 없음) */

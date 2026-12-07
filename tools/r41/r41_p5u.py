@@ -190,10 +190,13 @@ OLD_TBGM = '  var R41_BGM_END = 40; // 광복 엔딩 · 크레딧 전용'
 NEW_TBGM = OLD_TBGM + '\n  R35_BGM[41] = { f: "title_main", t: "타이틀", full: true, g: 0.615, len: 180.07 }; // [R41 P5] v1.0 타이틀 오프닝 곡'
 
 
-# v1.1(2026-12-07 · 앱 실기기 오너 피드백): 「스토리 모드」를 눌러도 시작이 안 됐다 — P5-R 뒤로 모드는 늘 정사라 이 버튼은 고르기만 하는 빈 버튼이었다.
-#   누르면 바로 시작(START 와 같은 startGame · 원화를 받는 중이면 예약 → 「곧 시작」). 소리는 startGame 의 coin 하나만.
-OLD_STORY = '                sfx("ui");\n                setR39ModeUi(r39SetMode(M.key));\n'
-NEW_STORY = '                setR39ModeUi(r39SetMode(M.key));\n                startGame(); /* [R41 P5] v1.1 스토리 모드 = 바로 시작 */\n'
+# v1.1(2026-12-07 · 앱 실기기 오너 피드백 · 시안 B): 「스토리 모드」를 눌러도 시작이 안 됐다 — P5-R 뒤로 모드는 늘 정사라 그 칸은 고르기만 하는 빈 버튼이었다.
+#   → 그 칸을 빼고, 맨 아래 START 를 「스토리 모드 / 아케이드 액션」 큰 금색 버튼으로(data-testid start-btn · startGame 그대로 · 받는 중엔 진행 막대).
+#   순서 · 훈련장 칸 넓히기는 r41_css.css v1.1: 이어하기 → 스토리 모드 → [캠페인 | 수장고] → [단비의 역사 훈련장] → 고지.
+OLD_STORY = 'Object.values(R39_MODES).map((M) => M.key === "musou" ? React.createElement("button", { key: "study",'
+NEW_STORY = 'Object.values(R39_MODES).filter((M) => M.key === "musou") /* [R41 P5] v1.1 스토리 모드 칸 뺌(큰 버튼으로) */ .map((M) => M.key === "musou" ? React.createElement("button", { key: "study",'
+OLD_STXT = '            "data-testid": "start-btn",' + chr(10) + '            className: "w-full max-w-xs py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-black text-base tracking-[0.3em] shadow-lg active:scale-95"' + chr(10) + '          },' + chr(10) + '          "START"' + chr(10)
+NEW_STXT = OLD_STXT.replace('          "START"' + chr(10), '          /* [R41 P5] v1.1 START → 스토리 모드 */ React.createElement("div", { "data-r41v": "story-t" }, "스토리 모드"), React.createElement("div", { "data-r41v": "story-s" }, "아케이드 액션")' + chr(10))
 
 
 # v1.1: 게임이 끝난 화면에서 「타이틀로」가 안 보였다(앱 실기기 오너 피드백).
@@ -258,7 +261,6 @@ OLD_VIC, NEW_VIC = [x.replace('"처음부터 다시")', '"' + _U("처음부터 �
 
 
 def apply_u(B):
-    B.rep(OLD_STORY, NEW_STORY)
     B.rep(OLD_GOV, NEW_GOV)
     B.rep(OLD_VIC, NEW_VIC)
     for o, n in ((OLD_PLAY, NEW_PLAY), (OLD_SEC, NEW_SEC), (OLD_SYN, NEW_SYN), (OLD_FAIL, NEW_FAIL), (OLD_SYNC, NEW_SYNC), (OLD_UNLOCK, NEW_UNLOCK), (OLD_UNLOCK2, NEW_UNLOCK2),
@@ -266,3 +268,5 @@ def apply_u(B):
                  (OLD_DEV, NEW_DEV), (OLD_HERO, NEW_HERO), (OLD_RES1, NEW_RES1), (OLD_SUS, NEW_SUS), (OLD_RSM, NEW_RSM), (OLD_GO, NEW_GO), (OLD_CLS, NEW_CLS), (OLD_GT, NEW_GT), (OLD_ROT, NEW_ROT), (OLD_HNG, NEW_HNG), (OLD_ICO, NEW_ICO), (OLD_TBGM, NEW_TBGM)):
         B.rep(o, n)
     B.rep(OLD_RES3, NEW_RES3, 3)
+    B.rep(OLD_STORY, NEW_STORY)  # v1.1 시안 B
+    B.rep(OLD_STXT, NEW_STXT)
