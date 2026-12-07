@@ -37,7 +37,11 @@ SPECS = [
     ("sfx_relic_new", "Brief_smooth_silk_fa", 2, "onset", dict(rel=30, L=0.85), 2, 128, -18.0, 0.4, -2, (2, 320),
      "새 유물 — 비단 '사락' + 맑은 풍경(3.2kHz 줄). 비단 #3 은 3초 내내 사락거리기만 하고 종이 없어 뺌"),
 ]
-USE = {"sfx_stamp": "정답(正 도장)", "sfx_brush": "오답", "sfx_tap": "버튼 · 낱말 칩 · 카드 누르기", "sfx_equip": "수장고 성물 끼우기", "sfx_relic_new": "새 유물 획득"}
+# 2단계 누름(s23 · 오너 지시 「누를 때 틱 · 뗄 때 쫀득한 착수 팝」) — 같은 원본에서 만든다(합성음 아님)
+#   press_in  = 아주 가벼운 깃털 '틱'(Single_ultra-light_f #1) 0.07초 · 4kHz 위 −4dB
+#   press_out = 둔탁한 나무 '쿵'(One_solid_carved_woo #1 · 2.4kHz 저역 통과 = 바디) + 놋쇠 '찰칵' 첫 25ms(Heavy_antique_brass #3 · 1.6kHz 고역 통과 = 스냅)을 8ms 늦춰 겹침 · 0.2초
+PRESS = {"in": ("Single_ultra-light_f", 1), "body": ("One_solid_carved_woo", 1), "snap": ("Heavy_antique_brass_", 3)}
+USE = {"sfx_press_in": "누를 때(pointerdown) 틱", "sfx_press_out": "뗄 때(pointerup) 착수 팝", "sfx_stamp": "정답(正 도장)", "sfx_brush": "오답", "sfx_tap": "버튼 · 낱말 칩 · 카드 누르기", "sfx_equip": "수장고 성물 끼우기", "sfx_relic_new": "새 유물 획득"}
 
 
 def gather(src):
@@ -97,6 +101,37 @@ def main():
                        stereo=ch == 2, kbps=kbps, bytes=size, fade_ms=[fi, fo], shelf6k_db=shelf)
             log.append(rec)
             print("%-16s %-26s %6.2f %6.2f %6.2f %+6.1f %6.1f %5.1f %5.1f %5.1f" % (fn, rec["src"][:26], rec["before_s"], s0, rec["after_s"], gain_db, rms, peak, lead, size / 1000))
+        # ── 2단계 누름 ──
+        def take(key, rel, L, lp=None, hp=None):
+            sr, x0 = BS.read_wav(SRC[PRESS[key]])
+            x = BS.eq_chain(x0 / float(np.max(np.abs(x0))), sr, None)
+            if lp: x = signal.sosfilt(signal.butter(2, lp, btype="lowpass", fs=sr, output="sos"), x, axis=0)
+            if hp: x = signal.sosfilt(signal.butter(2, hp, btype="highpass", fs=sr, output="sos"), x, axis=0)
+            y, s0 = onset(x, sr, rel, L)
+            return BS.to_mono(BS.resample(y, sr, BS.SR_OUT)), s0
+        pin, s_in = take("in", 12, 0.07, hp=500)
+        pin = signal.sosfilt(BS.rbj_highshelf(4000, BS.SR_OUT, -4.0), pin, axis=0)
+        pin = BS.fade(pin, BS.SR_OUT, 1, 40)
+        body, s_b = take("body", 18, 0.20, lp=2400)
+        snap, s_s = take("snap", 14, 0.025, hp=1600)
+        snap = BS.fade(snap / max(1e-9, float(np.max(np.abs(snap)))), BS.SR_OUT, 0, 12)
+        body = body / max(1e-9, float(np.max(np.abs(body))))
+        off = int(0.008 * BS.SR_OUT)
+        mix = body.copy()
+        mix[off: off + len(snap)] += 0.55 * snap[: max(0, len(mix) - off)]
+        mix = BS.fade(BS.soften(mix / float(np.max(np.abs(mix))), 1.4), BS.SR_OUT, 1, 110)
+        for key, y, tgt, src, note in (("sfx_press_in", pin, -24.0, "Single_ultra-light_f #1", "0.07초 깃털 틱(500Hz 고역 통과 · 4kHz 위 −4dB)"),
+                                       ("sfx_press_out", mix, -17.0, "One_solid_carved_woo #1 + Heavy_antique_brass #3", "나무 쿵(2.4kHz 저역 통과) + 놋쇠 찰칵 첫 25ms(1.6kHz 고역 통과 · 8ms 뒤 · 0.55) · 0.2초")):
+            y, gain_db, gr_db, rms, peak = BS.normalize(y, BS.SR_OUT, tgt, 9, 0.05)
+            fn = key + ".mp3"
+            size = 0
+            if not dry:
+                BS.encode_mp3(y, BS.SR_OUT, 96, os.path.join(OUT, fn))
+                size = os.path.getsize(os.path.join(OUT, fn))
+            rec = dict(file=fn, use=USE[key], src=src, note=note, after_s=round(len(y) / BS.SR_OUT, 3), lead_ms=round(BS.lead_index(y, BS.SR_OUT) / BS.SR_OUT * 1000, 1),
+                       rms_db=round(rms, 1), target_db=tgt, peak_db=round(peak, 1), limit_db=round(gr_db, 1), stereo=False, kbps=96, bytes=size)
+            log.append(rec)
+            print("%-18s %-26s %6s %6s %6.2f %+6.1f %6.1f %5.1f %5.1f %5.1f" % (fn, src[:26], "", "", rec["after_s"], gain_db, rms, peak, rec["lead_ms"], size / 1000))
         bad = [r["file"] for r in log if r["lead_ms"] > 25 or r["peak_db"] > -0.95 or abs(r["rms_db"] - r["target_db"]) > 1.5]
         if bad:
             print("검토 필요(앞 무음 > 25ms · 피크 > −1dB · RMS 목표 ±1.5dB 밖):", bad)

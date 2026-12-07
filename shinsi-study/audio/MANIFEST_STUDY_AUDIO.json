@@ -195,8 +195,8 @@
  "sfx": {
   "tool": "tools/study/build_study_sfx.py",
   "source": "문제 이펙트.zip — 일레븐랩스 Sound Effects 48kHz 16bit stereo WAV 11개(오너 생성)",
-  "count": 5,
-  "bytes": 32391,
+  "count": 7,
+  "bytes": 36466,
   "files": [
    {
     "file": "sfx_stamp.mp3",
@@ -312,6 +312,36 @@
      320
     ],
     "shelf6k_db": -2
+   },
+   {
+    "file": "sfx_press_in.mp3",
+    "use": "누를 때(pointerdown) 틱",
+    "src": "Single_ultra-light_f #1",
+    "note": "0.07초 깃털 틱(500Hz 고역 통과 · 4kHz 위 −4dB)",
+    "after_s": 0.07,
+    "lead_ms": 0.0,
+    "rms_db": -24.0,
+    "target_db": -24.0,
+    "peak_db": -3.1,
+    "limit_db": 0.0,
+    "stereo": false,
+    "kbps": 96,
+    "bytes": 1254
+   },
+   {
+    "file": "sfx_press_out.mp3",
+    "use": "뗄 때(pointerup) 착수 팝",
+    "src": "One_solid_carved_woo #1 + Heavy_antique_brass #3",
+    "note": "나무 쿵(2.4kHz 저역 통과) + 놋쇠 찰칵 첫 25ms(1.6kHz 고역 통과 · 8ms 뒤 · 0.55) · 0.2초",
+    "after_s": 0.2,
+    "lead_ms": 0.0,
+    "rms_db": -17.0,
+    "target_db": -17.0,
+    "peak_db": -7.0,
+    "limit_db": 0.0,
+    "stereo": false,
+    "kbps": 96,
+    "bytes": 2821
    }
   ]
  }

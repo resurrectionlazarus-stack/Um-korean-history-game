@@ -28,8 +28,9 @@ p, h1, h2, h3 { text-wrap: pretty; }
 /* 화면 전환 · 누름 반응 · 떠날 때 덮개 — 웹페이지가 아니라 앱처럼 */
 .screen.enter { animation: scrIn .22s ease-out both; }
 @keyframes scrIn { from { opacity: .4; transform: translateY(8px); } to { opacity: 1; transform: none; } }   /* 0 에서 시작하면 느린 폰에서 빈 화면처럼 보인다 */
-.btn, .tool, .urow, .choice, .chipbtn, .vcell.tap, .eq-slot.on, .tab { transition: transform .12s ease, background-color .15s; }
-.btn:not(:disabled):active, .tool:active, .urow:active, .choice:not(:disabled):active, .vcell.tap:active, .eq-slot.on:active { transform: scale(.97); }
+/* 2단계 누름(s23): 누르는 동안 .is-press(0.96 · 70ms) → 떼면 탄성 곡선(오버슈트)으로 복귀 — 클래스는 audio.js 가 붙인다 */
+button, a, .pz-tok { transition: transform .38s cubic-bezier(.34, 1.56, .64, 1), background-color .15s, box-shadow .15s; }
+.is-press { transform: scale(.96) !important; transition: transform 70ms cubic-bezier(.2, .8, .3, 1), background-color .1s, box-shadow .1s !important; }
 .leave-cover { position: fixed; inset: 0; z-index: 100; background: #0b090d; opacity: 0; transition: opacity .22s ease-in; }
 .leave-cover.on { opacity: 1; }
 
@@ -304,7 +305,7 @@ body.land-ok .rotate, body.land-free .rotate { display: none; }
 /* 소리 버튼(처음엔 꺼짐) — 맨 윗줄 오른쪽 · 홈은 머리 글줄 오른쪽 */
 .snd { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line2); background: var(--card); font-size: 14px; line-height: 30px; text-align: center; filter: grayscale(1); opacity: .75; }
 .snd.on { filter: none; opacity: 1; border-color: var(--gold); }
-.snd:active { transform: scale(.94); }
+
 .home-head { position: relative; }
 .home-head > .snd { position: absolute; top: -2px; right: 108px; }
 
@@ -322,14 +323,15 @@ body.land-ok .rotate, body.land-free .rotate { display: none; }
 .app-tabbar .tb.on { color: var(--ink); font-weight: 700; }
 .app-tabbar .tb.on i { color: var(--seal); }
 .app-tabbar .tb.on::before { content: ''; position: absolute; top: -7px; left: 30%; right: 30%; height: 3px; border-radius: 0 0 3px 3px; background: var(--seal); }
-.app-tabbar .tb:active { transform: scale(.94); }
+
 .app-tabbar .tb[data-tab="@game"] i { color: var(--gold); }
 /* 홈 오른쪽 위: 소리 · 설정(톱니) */
 .home-head > .head-acts { position: absolute; top: -2px; right: 108px; display: flex; gap: 6px; }
-.home-head > .head-acts .snd { position: static; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.set-row p { margin: 0; }
 .gear { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line2); background: var(--card); font-size: 16px; line-height: 30px; text-align: center; color: var(--sub); }
-.gear:active { transform: scale(.94); background: var(--line); }
-@media (max-width: 340px) { .home-head > .head-acts .snd, .gear { width: 28px; height: 28px; line-height: 26px; font-size: 13px; } }
+.gear:active { background: var(--line); }
+@media (max-width: 340px) { .gear { width: 28px; height: 28px; line-height: 26px; font-size: 13px; } }
 /* 해설 위 보조 태그(주제어 — 풀이가 끝난 뒤에만) */
 .explain .ktag { display: inline-block; margin: 0 0 6px; padding: 1px 8px; border: 1px solid currentColor; border-radius: 99px; font-size: 11.5px; font-weight: 500; color: var(--sub); background: rgba(255, 253, 248, .7); }
 /* 사료 · 선택지 카드: 평면 설문지 대신 한지 한 장 */

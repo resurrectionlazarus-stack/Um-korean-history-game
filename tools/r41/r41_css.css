@@ -367,6 +367,19 @@
   html.r41t-lock,html.r41t-lock body{overflow:hidden}
   html.r41t-hide #root{visibility:hidden}
   html.r41t-hide #r41s-study-modal{position:absolute;left:0;right:0;bottom:auto;height:100vh;height:100dvh}
+  /* [R41 P5] P5-U 2단계 누름: 누르는 동안 0.96(70ms) → 떼면 탄성 곡선(오버슈트)으로 복귀 · 클래스는 모듈 P5-U 가 붙인다 */
+  .r41u-b{transition:transform .38s cubic-bezier(.34,1.56,.64,1)!important}
+  .r41u-press{transform:scale(.96)!important;transition:transform 70ms cubic-bezier(.2,.8,.3,1)!important}
+  /* [R41 P5] P5-U 타이틀 메뉴 칸 통일: 이어하기 · [캠페인 | 수장고] · [스토리 모드 | 단비의 역사 훈련장] = 같은 높이 · 여백 · 테두리 · 두 줄 글자 */
+  [data-r41u="menu"]{gap:8px!important}
+  [data-r41u="menu"] > button,[data-testid="resume-btn"]{min-height:54px;padding:8px 6px!important;border-radius:12px!important;border:1px solid rgba(251,191,36,.5)!important;background:rgba(15,23,42,.74)!important;color:#fde68a!important;font-weight:900!important;font-size:12.5px!important;line-height:1.25!important;letter-spacing:.02em;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 6px rgba(0,0,0,.35)}
+  [data-r41u="menu"] > button > span,[data-r41u="menu"] > button > div + div{display:block;margin-top:3px!important;font-size:9.5px!important;font-weight:700!important;color:#e2e8f0!important;opacity:.72!important;letter-spacing:0}
+  [data-r41u="menu"] > button > div:first-child{font-size:12.5px;font-weight:900}
+  [data-testid="resume-btn"]{border-color:rgba(52,211,153,.7)!important;color:#d1fae5!important;background:rgba(6,78,59,.42)!important}
+  /* [R41 P5] P5-U 받는 동안 = 진행 막대(버튼 아님) */
+  .r41u-load{position:relative;width:100%;max-width:20rem;height:34px;border-radius:999px;background:rgba(15,23,42,.82);border:1px solid rgba(251,191,36,.45);overflow:hidden}
+  .r41u-load i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#b45309,#f59e0b 60%,#fcd34d);transition:width .35s ease}
+  .r41u-load span{position:relative;display:block;text-align:center;font:900 11px/32px system-ui,-apple-system,sans-serif;letter-spacing:.14em;color:#fffbeb;text-shadow:0 1px 2px rgba(0,0,0,.85)}
   @media (prefers-reduced-motion:reduce){.r41s-card,#r41s-banner,.r41s-pop{animation:none}}
   /* [R41 P5] P5-S 캠페인 — 단비 옆 끼운 성물 아이콘 · 캠페인 창(탭 · 기록 칸 숨김) */
   .r41s-deck{display:flex;gap:3px;margin-top:3px;pointer-events:none}

@@ -649,3 +649,8 @@ def apply(B):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.apply_t(B)
+    # P5-U(타이틀 곡 · 첫 터치 오디오 깨우기 · 타이틀 메뉴 칸 통일 · 로딩 막대 · 2단계 누름) — 같은 PHASE 5 빌드에 이어 얹는다: tools/r41/r41_p5u.py
+    spec = importlib.util.spec_from_file_location("r41_p5u", os.path.join(HERE, "r41_p5u.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.apply_u(B)

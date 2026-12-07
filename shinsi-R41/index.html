@@ -568,6 +568,19 @@
   html.r41t-lock,html.r41t-lock body{overflow:hidden}
   html.r41t-hide #root{visibility:hidden}
   html.r41t-hide #r41s-study-modal{position:absolute;left:0;right:0;bottom:auto;height:100vh;height:100dvh}
+  /* [R41 P5] P5-U 2단계 누름: 누르는 동안 0.96(70ms) → 떼면 탄성 곡선(오버슈트)으로 복귀 · 클래스는 모듈 P5-U 가 붙인다 */
+  .r41u-b{transition:transform .38s cubic-bezier(.34,1.56,.64,1)!important}
+  .r41u-press{transform:scale(.96)!important;transition:transform 70ms cubic-bezier(.2,.8,.3,1)!important}
+  /* [R41 P5] P5-U 타이틀 메뉴 칸 통일: 이어하기 · [캠페인 | 수장고] · [스토리 모드 | 단비의 역사 훈련장] = 같은 높이 · 여백 · 테두리 · 두 줄 글자 */
+  [data-r41u="menu"]{gap:8px!important}
+  [data-r41u="menu"] > button,[data-testid="resume-btn"]{min-height:54px;padding:8px 6px!important;border-radius:12px!important;border:1px solid rgba(251,191,36,.5)!important;background:rgba(15,23,42,.74)!important;color:#fde68a!important;font-weight:900!important;font-size:12.5px!important;line-height:1.25!important;letter-spacing:.02em;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 6px rgba(0,0,0,.35)}
+  [data-r41u="menu"] > button > span,[data-r41u="menu"] > button > div + div{display:block;margin-top:3px!important;font-size:9.5px!important;font-weight:700!important;color:#e2e8f0!important;opacity:.72!important;letter-spacing:0}
+  [data-r41u="menu"] > button > div:first-child{font-size:12.5px;font-weight:900}
+  [data-testid="resume-btn"]{border-color:rgba(52,211,153,.7)!important;color:#d1fae5!important;background:rgba(6,78,59,.42)!important}
+  /* [R41 P5] P5-U 받는 동안 = 진행 막대(버튼 아님) */
+  .r41u-load{position:relative;width:100%;max-width:20rem;height:34px;border-radius:999px;background:rgba(15,23,42,.82);border:1px solid rgba(251,191,36,.45);overflow:hidden}
+  .r41u-load i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#b45309,#f59e0b 60%,#fcd34d);transition:width .35s ease}
+  .r41u-load span{position:relative;display:block;text-align:center;font:900 11px/32px system-ui,-apple-system,sans-serif;letter-spacing:.14em;color:#fffbeb;text-shadow:0 1px 2px rgba(0,0,0,.85)}
   @media (prefers-reduced-motion:reduce){.r41s-card,#r41s-banner,.r41s-pop{animation:none}}
   /* [R41 P5] P5-S 캠페인 — 단비 옆 끼운 성물 아이콘 · 캠페인 창(탭 · 기록 칸 숨김) */
   .r41s-deck{display:flex;gap:3px;margin-top:3px;pointer-events:none}
@@ -3229,6 +3242,37 @@
           : React.createElement("span", { className: "r41s-campnone" }, "없음"),
         React.createElement("button", { className: "r41s-campgo", "data-testid": "camp-vault", onClick: () => r41sGo(R41P_STUDY_URL + "?from=vault&t=" + Date.now() + "#vault") }, "수장고에서 바꾸기")));
   };
+  // ═══════════ [R41 P5] P5-U 타이틀 곡 · 2단계 누름(누를 때 0.96 + 틱 → 뗄 때 탄성 복귀 + 쿵 · 찰칵) ═══════════
+  var R41U_TITLE_BGM = 6; // 시대 곡 6번 「광복 행진곡」(스테이지 전용 곡이 생긴 뒤 비어 있던 곡)
+  var R41U_PRESS = { dir: "../shinsi-study/audio/", buf: {}, load: 0, fail: 0, n: {}, vol: { in: 0.55, out: 0.7 }, last: 0, ev: { down: 0, up: 0, cancel: 0 } };
+  var R41U_HOOK = { sfx: null, state: null };
+  (function () {
+    let pr = null;
+    const live = (t) => {
+      if (!t || t.disabled) return false;
+      const st = R41U_HOOK.state ? R41U_HOOK.state() : "TITLE";
+      if (st === "PLAYING" || st === "SNIPE") return false; // 전투 중 패드 · 단축 버튼은 손대지 않는다
+      return !t.closest('[data-testid^="pad"],[data-r41u-off]');
+    };
+    const play = (k) => { const S = R41U_HOOK.sfx; if (S && S.uiPress && S.uiPress(k)) R41U_PRESS.last = performance.now(); };
+    const unpress = () => { if (!pr) return; clearTimeout(pr.tick); pr.el.classList.remove("r41u-press"); pr = null; };
+    addEventListener("pointerdown", (e) => {
+      if (e.button > 0) return;
+      const t = e.target && e.target.closest ? e.target.closest("button") : null;
+      unpress();
+      if (!live(t)) return;
+      R41U_PRESS.ev.down++;
+      t.classList.add("r41u-b", "r41u-press");
+      const S = R41U_HOOK.sfx;
+      if (S && S.uiPress && !R41U_PRESS.load) S.uiPress("in"); // 처음 한 번: 받기 시작
+      const p = (pr = { el: t, x: e.clientX, y: e.clientY });
+      if (e.pointerType === "mouse") { p.fired = true; play("in"); }
+      else p.tick = setTimeout(() => { if (pr === p) { p.fired = true; play("in"); } }, 40); // 터치는 40ms 기다린다(스크롤하려고 댄 손가락엔 소리 없음)
+    }, true);
+    addEventListener("pointermove", (e) => { if (pr && Math.abs(e.clientX - pr.x) + Math.abs(e.clientY - pr.y) > 10) { R41U_PRESS.ev.cancel++; unpress(); } }, true);
+    addEventListener("pointerup", () => { if (!pr) return; const p = pr; R41U_PRESS.ev.up++; unpress(); setTimeout(() => { if (!p.fired) play("in"); play("out"); }, 0); }, true); // 뗀 손으로 오디오가 깨어난 뒤(unlock) 튼다
+    addEventListener("pointercancel", () => { if (pr) { R41U_PRESS.ev.cancel++; unpress(); } }, true);
+  })();
   // [R41 P5] P5-T 훈련장 · 수장고 = 본편 위 전체 화면 오버레이(iframe) — 페이지를 떠나지 않는다(iOS 인앱 브라우저 이탈 · 덮개 먹통 방지)
   var R41T_HOOK = { bump: null, sfx: null }; // App 이 그릴 때마다 채운다
   var R41T_HOLD = false; // 오버레이가 열린 동안 본편 오디오 재개 금지
@@ -15253,7 +15297,7 @@
         onFail: (era) => {
           if (!bgmWant || era !== bgmEra || bgmFileOn) return;
           bgmPend41 = 0;
-          if (bgmWant !== "ending" && bgmSeq) { r41jSyn(String(bgmWant), "bgm-synth"); bgmSeq.play(bgmWant); }
+          if (bgmWant !== "ending" && bgmWant !== "title" && bgmSeq) { r41jSyn(String(bgmWant), "bgm-synth"); bgmSeq.play(bgmWant); }
         }
       });
     };
@@ -15524,11 +15568,13 @@
             const m = /^field(\d)$/.exec(arg);
             if (m) bgmEra = r41BgmKey(+m[1]); // [R41 P4] 스테이지 전용 곡(없으면 시대 곡)
             const end41 = arg === "ending"; // [R41 P5] 광복 엔딩 · 크레딧 곡
+            const ttl41 = arg === "title"; // [R41 P5] P5-U 타이틀 곡
             if (end41) bgmEra = R41_BGM_END;
+            else if (ttl41) bgmEra = R41U_TITLE_BGM;
             else if (arg === "boss" && R41_BGM_STAGE[R39_CUR_STAGE] && R35_BGM[R41_BGM_STAGE[R39_CUR_STAGE]]) bgmEra = R41_BGM_STAGE[R39_CUR_STAGE];
             bgmWant = arg;
             bgmHold = false;
-            const sec = arg === "boss" ? "b" : m || end41 ? "a" : null;
+            const sec = arg === "boss" ? "b" : m || end41 || ttl41 ? "a" : null;
             if (bgmFile && sec && bgmEra && bgmFile.play(bgmEra, sec, end41 ? R41_FULL.endXf : 0)) {
               if (!bgmFileOn && !end41) bgmSeq.stop(0.3);
               bgmFileOn = true;
@@ -15550,7 +15596,7 @@
               bgmFile.stop(0.3);
               bgmFileOn = false;
             }
-            if (!end41) { r41jSyn(String(arg), "bgm-synth"); bgmSeq.play(arg); }
+            if (!end41 && !ttl41) { r41jSyn(String(arg), "bgm-synth"); bgmSeq.play(arg); } // [R41 P5] P5-U 타이틀 곡은 합성으로 때우지 않는다
             return;
           }
           if (cmd === "stop" || cmd === "jingle") {
@@ -15610,6 +15656,25 @@
         return ac ? ac.state : "none";
       },
       // [R11] 탭 복귀 · 일시정지 해제 때 브라우저가 멈춘 AudioContext를 명시적으로 다시 깨운다
+      // [R41 P5] P5-U 2단계 누름 소리(in = 틱 · out = 쿵 + 찰칵) — 훈련장 audio 의 같은 파일 · 처음 부를 때 받는다
+      uiPress(kind) {
+        if (!ensure()) return false;
+        const P = R41U_PRESS, B = P.buf;
+        if (!P.load) {
+          P.load = 1;
+          ["in", "out"].forEach((k) => fetch(P.dir + "sfx_press_" + k + ".mp3").then((r) => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
+            .then((a) => new Promise((ok, no) => ac.decodeAudioData(a, ok, no))).then((b) => { B[k] = b; }, () => { P.fail++; }));
+        }
+        if (muted || !B[kind] || ac.state !== "running") return false;
+        const src = ac.createBufferSource(), gn = ac.createGain();
+        src.buffer = B[kind];
+        gn.gain.value = P.vol[kind] || 0.5;
+        src.connect(gn);
+        gn.connect(master || ac.destination);
+        src.start();
+        P.n[kind] = (P.n[kind] || 0) + 1;
+        return true;
+      },
       // [R41 P5] P5-T 훈련장 오버레이가 열리면 본편 소리를 통째로 멈춘다
       suspendAudio() {
         if (ac && ac.state === "running") ac.suspend();
@@ -18103,7 +18168,7 @@
       comboDecayTimer: 0,
       quality: { tier: 0, forced: false, ema: 16.7, slow: 0, fast: 0, dpr: 0 }
     });
-    const sfx = (name, o) => r41kMuted(name) ? void 0 : sfxRef.current && sfxRef.current.play(name, o); // [R41 P5] P5-K 어퍼 · 돌진 안의 둔탁한 합성 이름(폭발 · 숨결)은 r41kQ 동안 끈다
+    const sfx = (name, o) => r41kMuted(name) || (name === "ui" && performance.now() - R41U_PRESS.last < 500) ? void 0 : sfxRef.current && sfxRef.current.play(name, o); /* [R41 P5] P5-U 누름 소리 뒤의 클릭음 겹침 끔 */ // [R41 P5] P5-K 어퍼 · 돌진 안의 둔탁한 합성 이름(폭발 · 숨결)은 r41kQ 동안 끈다
     // [R35] 무기 종류별 타격음 — 칼(2~6시대): 베는 소리 · 둔기(1시대 주먹도끼 · 간돌도끼): 바위 깨는 소리 · 창(1시대 슴베찌르개): 찌르는 소리
     //  lv = "light"(1~3타) · "heavy"(4타 · 강타) · "crush"(내려찍기) · "sever"(양단 막타) · "armor"(갑옷 · 방패) · "flurry"(연참) · "gun"(탄환)
     const r35HitSnd = (lv, o) => {
@@ -22215,6 +22280,7 @@
     const r40PairTimerRef = useRef(null);
     const r40Bump = () => setR40Rev((v) => v + 1);
     R41T_HOOK.bump = r40Bump; // [R41 P5] P5-T 훈련장 오버레이를 닫으면 다시 그린다
+    R41U_HOOK.state = () => syncRef.current.gameState; // [R41 P5] P5-U 플레이 중에는 2단계 누름 끔
     const r40Fmt = (n) => (Number(n) || 0).toLocaleString();
     const r40Mmss = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
     const r40RunUi = gameState === "TITLE" ? r40LoadRun() : null;
@@ -32218,6 +32284,7 @@
       atlasRef.current = buildProceduralTextureAtlas();
       sfxRef.current = createSfxEngine();
       R41T_HOOK.sfx = sfxRef.current; // [R41 P5] P5-T
+      R41U_HOOK.sfx = sfxRef.current; // [R41 P5] P5-U
       loadExternalSprites();
       const g0 = gameRef.current;
       try {
@@ -32361,6 +32428,7 @@
           r41p5o: () => { const g = gameRef.current, H = r41HA(g); return { stat: Object.assign({}, R41O_STAT), shift: R41O_RUN_SHIFT, hunter: { run3: R27_HUNTER_FRAMES.run3.slice() }, gunDraw: Object.assign({}, R41_GUNDRAW, { last: R41_GUNDRAW.last }), kwb: Object.assign({}, R41_KWB_STAT), muz41: JSON.parse(JSON.stringify(R41_MUZ41.st11_kimwonbong || {})), hero: H ? { name: H.name, anchorX: H.anchorX, weapon: !!H.weapon, pdx: Object.assign({}, H.poseDX) } : null }; }, // [R41 P5] P5-O 검증
           r41p5p: () => ({ url: R41P_STUDY_URL, talisman: r41pTalisman(), btn: !!document.querySelector('[data-testid="study-btn"]') }), // [R41 P5] P5-P 검증
           r41p5q: () => ({ stat: Object.assign({}, R41Q_STAT), top: !!document.querySelector('[data-r41q-top]'), note: !!document.querySelector('[data-r41q-note]') }), // [R41 P5] P5-Q 검증
+          r41p5u: () => ({ press: JSON.parse(JSON.stringify(Object.assign({}, R41U_PRESS, { buf: Object.keys(R41U_PRESS.buf) }))), audio: sfxRef.current ? sfxRef.current.audioState : "none", bgm: sfxRef.current && sfxRef.current.bgmStats ? sfxRef.current.bgmStats.track || null : null, load: !!document.querySelector('[data-testid="title-load"]'), start: !!document.querySelector('[data-testid="start-btn"]') }), // [R41 P5] P5-U 검증
           r41p5t: () => ({ stat: Object.assign({}, R41T_STAT), hold: R41T_HOLD, modal: !!document.getElementById("r41s-study-modal"), cover: !!document.getElementById("r41s-cover"), audio: sfxRef.current ? sfxRef.current.audioState : "none", eq: R40_SV.equippedRelics.slice(), talisman: r41pTalisman() }), // [R41 P5] P5-T 검증
           r41p5s: (o) => { o = o || {}; const g = gameRef.current; if (o.fx) { R41S_LAST[o.fx] = null; r41sRelicFx(g, o.fx); } if (o.banner) r41sBanner(); return { camp: R41S_CAMP, has: r40Has(R40_SV.equippedRelics[0] || ""), mini: document.querySelectorAll("[data-r41s-mini]").length, log: JSON.parse(JSON.stringify(R41S_LOG)), slots: r40Slots(R40_SV), eq: R40_SV.equippedRelics.slice(), have: R40_SV.unlockedRelics.length, cards: document.querySelectorAll(".r41s-card").length, anim: (g.r41sAn || []).map((a) => a.id + ":" + a.t), sheets: Object.keys(R41S_FX).filter((id) => !!r41sSheet(id)).length, banner: !!document.getElementById("r41s-banner") }; }, // [R41 P5] P5-S 검증
           r41p5r: () => { var b = document.querySelector('[data-testid="study-btn"]'); var v = document.querySelector('[data-testid="vault-btn"]'); return { btn: !!b, text: b ? b.textContent : "", vault: !!v, url: R41P_STUDY_URL }; }, // [R41 P5] P5-R 검증
@@ -32706,6 +32774,7 @@
       }
       const unlockAudio = () => sfxRef.current && sfxRef.current.unlock();
       window.addEventListener("pointerdown", unlockAudio);
+      ["pointerup", "touchend", "click"].forEach((ev) => window.addEventListener(ev, unlockAudio, true)); // [R41 P5] P5-U 터치의 pointerdown 은 사용자 활성화가 아니다 — 아이폰은 떼는 순간에야 소리를 깨울 수 있다
       let canvasCssW = canvas.clientWidth || 0;
       const measureCanvas = () => {
         canvasCssW = canvas.clientWidth || 0;
@@ -32911,6 +32980,10 @@
             S.bgmPreload(R41_BGM_END);
           }
         } else if (state2 === "VICTORY" && R35_BGM[R41_BGM_END] && !g.r40rush) want = "ending"; // [R41 P5] 광복 엔딩 · 크레딧 = 엔딩곡(예전: PLAYING 이 아니면 무음)
+        if (state2 === "TITLE") { // [R41 P5] P5-U 타이틀 곡 — 로드 직후 미리 받고, 오디오가 깨어 있으면(첫 터치 뒤) 튼다
+          if (!g._ttl41 && S.bgmPreload) { g._ttl41 = true; S.bgmPreload(R41U_TITLE_BGM); }
+          if (S.audioState === "running") want = "title";
+        }
         if (g.bgmCur === "__jingle" && want === null) return;
         const actual = S.bgmStats ? S.bgmStats.track : null;
         if (want !== g.bgmCur || want && actual !== want) {
@@ -36599,6 +36672,7 @@
       return () => {
         cancelAnimationFrame(animId);
         window.removeEventListener("pointerdown", unlockAudio);
+        ["pointerup", "touchend", "click"].forEach((ev) => window.removeEventListener(ev, unlockAudio, true));
         window.removeEventListener("resize", measureCanvas);
         if (canvasRO) canvasRO.disconnect();
       };
@@ -36870,13 +36944,13 @@
         },
         /* [R40 P1] 이어하기(중단 저장이 있을 때) · 시공 서고 */
         r40RunUi ? /* @__PURE__ */ React.createElement("button", { onClick: () => { sfx("coin"); r40Resume(); }, "data-testid": "resume-btn", className: "w-full max-w-xs py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/70 text-emerald-100 font-black text-xs active:scale-95" }, "▶ 이어하기 (STAGE " + r41No(r40RunUi.stage) + " · " + (R39_MODES[r40RunUi.mode] || R39_MODES.musou).tag + " · " + r40Fmt(r40RunUi.stats.score) + "점)") : null,
-        /* [R41 P5] P5-S 맨 윗줄 [캠페인 | 수장고] */ React.createElement("div", { className: "w-full max-w-xs grid grid-cols-2 gap-2", "data-r41s": "menu-top" }, React.createElement("button", { onClick: () => { sfx("ui"); setR40Lib({ tab: "campaign", camp41: true }); }, "data-testid": "campaign-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, "캠페인", React.createElement("span", { className: "text-[9px] font-bold opacity-70", style: { display: "block", marginTop: "3px" } }, "깬 스테이지 · 성물 효과 ON")), /* [R41 P5] P5-R 수장고 */ React.createElement("button", { onClick: () => { sfx("ui"); r41sGo(R41P_STUDY_URL + "?from=vault&t=" + Date.now() + "#vault"); /* [R41 P5] P5-S */ }, "data-testid": "vault-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, "수장고", React.createElement("span", { className: "text-[9px] font-bold opacity-70", style: { display: "block", marginTop: "3px" } }, "성물 끼우기 · 유물 보기"))),
+        /* [R41 P5] P5-S 맨 윗줄 [캠페인 | 수장고] */ React.createElement("div", { className: "w-full max-w-xs grid grid-cols-2 gap-2", "data-r41s": "menu-top", "data-r41u": "menu" }, React.createElement("button", { onClick: () => { sfx("ui"); setR40Lib({ tab: "campaign", camp41: true }); }, "data-testid": "campaign-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, "캠페인", React.createElement("span", { className: "text-[9px] font-bold opacity-70", style: { display: "block", marginTop: "3px" } }, "깬 스테이지 · 성물 효과 ON")), /* [R41 P5] P5-R 수장고 */ React.createElement("button", { onClick: () => { sfx("ui"); r41sGo(R41P_STUDY_URL + "?from=vault&t=" + Date.now() + "#vault"); /* [R41 P5] P5-S */ }, "data-testid": "vault-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, "수장고", React.createElement("span", { className: "text-[9px] font-bold opacity-70", style: { display: "block", marginTop: "3px" } }, "성물 끼우기 · 유물 보기"))),
         /* [R41 P5] P5-P 타이틀 메뉴 2×2 — 서고 | 무쌍 / 정사 | 단비의 역사 훈련장(../shinsi-study/) */
         /* @__PURE__ */ React.createElement("div", { className: "w-full max-w-xs grid grid-cols-2 gap-2", "data-r41p": "menu-row", style: { display: "none" }, "aria-hidden": "true" }, React.createElement("button", { onClick: () => { sfx("ui"); setR40Lib({ tab: "campaign" }); }, "data-testid": "library-btn", className: "w-full max-w-xs py-2 rounded-xl bg-slate-900/70 border border-amber-400/50 text-amber-200 font-black text-xs active:scale-95" }, "시공 서고"), React.createElement("button", { onClick: () => { sfx("ui"); setR39ModeUi(r39SetMode("musou")); }, "data-mode": "musou", "data-r41p-mode": "1", "aria-pressed": r39ModeUi === "musou", className: `py-2 rounded-xl border font-black text-[11px] leading-tight active:scale-95 ${r39ModeUi === "musou" ? "bg-slate-100 text-slate-950 border-white" : "bg-slate-900/70 text-slate-300 border-slate-600"}` }, "무쌍 모드 · 쉬움")),
         /* [R39 P2] 난이도 2트랙 — 무쌍(스토리 · 초등) / 정사(D&D2 · 한능검). 선택은 localStorage에 남는다 */
         /* @__PURE__ */ React.createElement(
           "div",
-          { className: "w-full max-w-xs grid grid-cols-2 gap-2", "data-testid": "mode-select" },
+          { className: "w-full max-w-xs grid grid-cols-2 gap-2", "data-testid": "mode-select", "data-r41u": "menu" },
           Object.values(R39_MODES).map((M) => M.key === "musou" ? React.createElement("button", { key: "study", onClick: () => { sfx("ui"); r41sGo(R41P_STUDY_URL + "?from=game&t=" + Date.now()); /* [R41 P5] P5-S */ }, "data-testid": "study-btn", className: "py-2 rounded-xl border font-black text-[11px] leading-tight active:scale-95 bg-slate-900/70 text-slate-300 border-slate-600" }, React.createElement("div", null, "단비의 역사 훈련장"), React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, "역사 문제 풀고 유물 모으기")) : /* @__PURE__ */ React.createElement(
             "button",
             {
@@ -36893,13 +36967,16 @@
             React.createElement("div", { className: "text-[9px] font-bold opacity-70", style: { marginTop: "3px" } }, M.key === "jeongsa" ? "아케이드 액션" : M.sub)
           ))
         ),
-        /* @__PURE__ */ React.createElement(
+        /* [R41 P5] P5-U 받는 동안 = 진행 막대(버튼 아님) · 다 받으면 START */ titleLoad ? React.createElement("div", { className: "r41u-load", role: "progressbar", "aria-label": "불러오는 중", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": titleLoad.p, "data-testid": "title-load", "data-pend": titleLoad.pend ? "1" : "0" },
+          React.createElement("i", { style: { width: Math.max(4, Math.min(100, titleLoad.p)) + "%" } }),
+          React.createElement("span", null, (titleLoad.pend ? "곧 시작 · " : "불러오는 중 · ") + titleLoad.p + "%")) : /* @__PURE__ */ React.createElement(
           "button",
           {
             onClick: startGame,
+            "data-testid": "start-btn",
             className: "w-full max-w-xs py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-black text-base tracking-[0.3em] shadow-lg active:scale-95"
           },
-          titleLoad ? (titleLoad.pend ? "곧 시작 · " : "불러오는 중 · ") + titleLoad.p + "%" : "START"
+          "START"
         ),
         /* [R41 P5] P5-Q 고지 */ React.createElement("div", { className: "text-[10px] font-bold text-slate-400 leading-relaxed", "data-r41q-note": "1" }, "게임은 게임일 뿐 — 일부 장면과 인물 설정은 역사적 사실과 다를 수 있습니다.", React.createElement("br", null), "정확한 역사는 「단비의 역사 훈련장」에서 확인해 보세요."), /* @__PURE__ */ React.createElement("div", { className: "text-[10px] font-bold text-slate-400 leading-relaxed", "data-r41q-keys": "1" }, "WASD \uC774\uB3D9 \xB7 J \uACF5\uACA9 \xB7 C \uC810\uD504 \xB7 E \uB9C9\uAE30 \xB7 P \uC77C\uC2DC\uC815\uC9C0", /* @__PURE__ */ React.createElement("br", null), "\uB9C9\uAE30\uB294 \uB9DE\uAE30 \uC9C1\uC804\uC5D0 \uB204\uB974\uBA74 \uC800\uC2A4\uD2B8 \uD328\uB9C1", /* @__PURE__ */ React.createElement("br", null), "\uC5F0\uD0C0 \uC911 \u25B2 + \uACF5\uACA9 = \uC62C\uB824\uCE58\uAE30 \u00B7 \u25BC + \uACF5\uACA9 = \uB0B4\uB824\uCC0D\uAE30 \u00B7 \uB744\uC6B4 \uB4A4 \uACF5\uACA9 = \uACF5\uC911 \uCD94\uACA9")
       ) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: wide ? "fixed inset-0 pointer-events-none" : "grid grid-cols-12 gap-2.5 items-stretch flex-1 max-h-[320px] min-h-[216px]" }, /* @__PURE__ */ React.createElement(

@@ -55,7 +55,7 @@
   function topbar(title, back, aside) {
     return h('header.topbar',
       back ? h('button.back', { onclick: function () { if (back === '@game') leave(GAME_URL); else go(back); }, 'aria-label': back === '@game' ? '전장으로' : '뒤로' }, '‹') : h('span'),
-      h('h1', title), aside != null ? h('span.aside', aside) : h('span'), SS.audio ? SS.audio.button() : h('span'));
+      h('h1', title), aside != null ? h('span.aside', aside) : h('span'), h('span'));   // 스피커 버튼 뺌(s23) — 소리 켜고 끄기는 설정에서
   }
   function music(sc) { if (SS.audio) SS.audio.scene(sc); }
   function unitNo(u) { return two(u.meta.unit_number); }
@@ -107,7 +107,7 @@
           h('dt', '단원'), h('dd', unitNo(tu) + ' ' + tu.meta.title),
           h('dt', '기록'), h('dd', st ? '연속 ' + st + '일째' : '오늘 첫 판'))),
       face,
-      h('div.head-acts', SS.audio ? SS.audio.button() : null,
+      h('div.head-acts',
         h('button.gear', { type: 'button', 'data-testid': 'settings', 'aria-label': '설정', onclick: function () { go('settings'); } }, '⚙︎'))));
     s.appendChild(h('button.btn', { 'data-testid': 'start-today', onclick: function () { go('round/' + tu.id); } }, '시작하기'));
 
@@ -371,6 +371,7 @@
     R.res.push(ok);
     R.combo = ok ? R.combo + 1 : 0;
     R.best = Math.max(R.best, R.combo);
+    if (SS.audio) SS.audio.sfx(ok ? 'stamp' : 'brush', ok ? { semi: Math.min(R.combo - 1, 12) } : null);   // 연속 정답마다 도장 소리 반음씩 위로(한 옥타브까지)
     R.justAnswered = true;
     renderRound(true);
   }
@@ -571,6 +572,8 @@
       h('p', '사료를 읽고 문제를 풀며 우리 역사를 익히는 곳이에요. 한 판에 10문제, 8문제 이상 맞히면 수장고에 유물이 들어와요.'),
       h('p', SS.data.disclaimer),
       h('p', '기록은 이 기기의 브라우저에만 저장돼요. 로그인도, 서버 전송도 없어요.')));
+    if (SS.audio) s.appendChild(h('section.set-sec', h('h2', '소리'),
+      h('div.set-row', h('p', '배경 음악 · 효과음'), SS.audio.button())));
     s.appendChild(h('section.set-sec', h('h2', '기록 지우기'),
       h('p', '푼 문제 · 오답 · 낱말 카드 · 훈련장 유물을 지워요. 전장에서 얻은 성물은 그대로예요.'),
       h('button.btn.danger', { onclick: function () {

@@ -2,7 +2,7 @@
  * 처음에는 켜져 있다(브라우저 정책상 첫 터치부터 난다). 🔇/🔊 버튼으로 끄면 이 기기에 기억한다(shinsi_study_sound_v1).
  * 화면마다 곡: 홈 · 단원 · 낱말 카드 · 설정 = study_home / 문제 = 단원 시대별 5곡 / 수장고 = study_vault / 퍼즐 = study_puzzle
  * 결과 화면 = 음악을 낮추고 알림음 한 번(8개 이상 + 유물 · 5~7개 · 4개 이하). 곡 바꿈 = 1초 크로스페이드 · 음량 35%.
- * 효과음 S01 ~ S05(오너 생성 · 일레븐랩스): 정답 = 도장 · 오답 = 붓 · 누르기 = 톡 · 성물 끼우기 = 찰칵 · 새 유물 = 비단 + 풍경.
+ * 효과음(오너 생성 · 일레븐랩스): 정답 = 도장(연속 정답마다 반음 위) · 오답 = 붓 · 누를 때 틱 / 뗄 때 쿵 + 찰칵 · 성물 끼우기 = 찰칵 · 새 유물 = 비단 + 풍경.
  *   Web Audio 버퍼로 미리 풀어 둔다(누르는 순간 나게). 소리를 켰을 때만.
  * 음량은 Web Audio 의 GainNode 로 조절한다(아이폰은 audio.volume 을 무시한다). Web Audio 가 없으면 audio.volume 으로. */
 (function (SS) {
@@ -13,7 +13,7 @@
   var ERA = ['study_q_ancient', 'study_q_ancient', 'study_q_three', 'study_q_three', 'study_q_goryeo', 'study_q_goryeo',
     'study_q_joseon', 'study_q_joseon', 'study_q_modern', 'study_q_modern', 'study_q_modern'];
   var on = false, want = null, ctx = null, cur = null, ducked = false;
-  var SFX = { stamp: 0.55, brush: 0.5, tap: 0.4, equip: 0.85, relic_new: 0.6 };   // 결과 알림음(J01 ~ 03) 언저리 크기 · 톡은 가장 작게
+  var SFX = { stamp: 0.55, brush: 0.5, tap: 0.4, equip: 0.85, relic_new: 0.6, press_in: 0.5, press_out: 0.62 };   // 결과 알림음(J01 ~ 03) 언저리 크기 · 톡은 가장 작게
   var buf = {}, loading = false;
   var log = { bgm: [], jingle: [], sfx: [] };
   try { var sv = window.localStorage.getItem(KEY); on = sv == null ? true : sv === '1'; } catch (e) { on = true; }   // 처음엔 켜짐(첫 터치부터 소리) · 한 번 끄면 기억
@@ -92,13 +92,16 @@
       }).then(function (b) { buf[k] = b; }, function () {});
     });
   }
-  function sfx(k) {
+  /* o.semi = 반음(연속 정답 도장) */
+  function sfx(k, o) {
     if (!on || !(k in SFX)) return;
-    log.sfx.push(k);
+    var rate = o && o.semi ? Math.pow(2, o.semi / 12) : 1;
+    log.sfx.push(rate === 1 ? k : k + '@' + o.semi);
     if (ctx && buf[k]) {
       if (ctx.state === 'suspended') ctx.resume().catch(function () {});
       var s = ctx.createBufferSource(), g = ctx.createGain();
       s.buffer = buf[k];
+      s.playbackRate.value = rate;
       g.gain.value = SFX[k];
       s.connect(g); g.connect(ctx.destination);
       s.start(0);
@@ -107,6 +110,7 @@
     loadSfx();
     var a = new Audio(DIR + 'sfx_' + k + '.mp3');
     a.volume = SFX[k];
+    if (rate !== 1) { a.preservesPitch = false; a.webkitPreservesPitch = false; a.playbackRate = rate; }
     a.play().catch(function () {});
   }
 
@@ -150,23 +154,45 @@
     return b;
   }
   /* 자동 재생 막힘: 켜 둔 기기라도 첫 터치 전에는 소리가 안 난다 → 첫 터치에서 다시 */
+  /* 아이폰: 손가락을 댄 순간(pointerdown)은 '사용자 동작'이 아니다 → 뗄 때 · click 에도 걸고, 실제로 깨어날 때까지 남겨 둔다 */
+  var UNLOCK = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
   function unlock() {
-    document.removeEventListener('pointerdown', unlock, true);
-    document.removeEventListener('keydown', unlock, true);
-    if (on) { mkCtx(); if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {}); loadSfx(); play(); }
+    if (!on) return;
+    mkCtx(); if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {});
+    loadSfx(); play();
+    if (!ctx || ctx.state === 'running') UNLOCK.forEach(function (n) { document.removeEventListener(n, unlock, true); });
   }
-  document.addEventListener('pointerdown', unlock, true);
-  document.addEventListener('keydown', unlock, true);
-  /* 누르기 = 톡(정답 · 오답 · 성물 끼우기 · 소리 버튼은 따로) */
-  document.addEventListener('click', function (e) {
-    var t = e.target && e.target.closest ? e.target.closest('button, a, .pz-tok') : null;
-    if (!t || t.disabled || t.closest('.choice, [data-testid=equip-toggle], [data-snd]')) return;
-    sfx('tap');
+  UNLOCK.forEach(function (n) { document.addEventListener(n, unlock, true); });
+  /* 2단계 누름(s23): 누를 때 0.96 으로 줄며 '틱' → 뗄 때 탄성 곡선으로 튀어 돌아오며 '쿵 + 찰칵'
+     · 터치는 40ms 기다렸다 틱(스크롤하려고 댄 손가락에는 소리 없음) · 10px 넘게 움직이거나 취소되면 없던 일
+     · 선택지(정답 도장 · 오답 붓) · 성물 끼우기(찰칵)는 뗄 때 소리를 그쪽에 맡긴다 */
+  var PRESS = 'button, a, .pz-tok', pr = null;
+  function unpress() { if (!pr) return; clearTimeout(pr.tick); pr.el.classList.remove('is-press'); pr = null; }
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button > 0) return;
+    var t = e.target && e.target.closest ? e.target.closest(PRESS) : null;
+    unpress();
+    if (!t || t.disabled) return;
+    t.classList.add('is-press');
+    pr = { el: t, x: e.clientX, y: e.clientY, ticked: false };
+    var p0 = pr;
+    if (e.pointerType === 'mouse') { p0.ticked = true; sfx('press_in'); }
+    else pr.tick = setTimeout(function () { p0.ticked = true; sfx('press_in'); }, 40);
   }, true);
+  document.addEventListener('pointermove', function (e) {
+    if (pr && Math.abs(e.clientX - pr.x) + Math.abs(e.clientY - pr.y) > 10) unpress();
+  }, true);
+  document.addEventListener('pointerup', function () {
+    if (!pr) return;
+    var t = pr.el, ticked = pr.ticked;
+    unpress();
+    if (!ticked) sfx('press_in');   // 40ms 안에 뗀 짧은 탭도 틱은 난다
+    if (!t.closest('.choice, [data-testid=equip-toggle], [data-snd]')) sfx('press_out');
+  }, true);
+  document.addEventListener('pointercancel', unpress, true);
   if (SS.on) {
-    SS.on('question:resolved', function (e) { sfx(e.ok ? 'stamp' : 'brush'); });
     SS.on('relic:new', function () { sfx('relic_new'); });
-    SS.on('relic:equip', function (e) { sfx(e.on ? 'equip' : 'tap'); });
+    SS.on('relic:equip', function (e) { if (e.on) sfx('equip'); });
   }
   /* 다른 앱 · 탭으로 가면 멈춘다 */
   document.addEventListener('visibilitychange', function () {
