@@ -5,6 +5,7 @@
   · 루트(index.html · manifest · 아이콘) + shinsi-R41/ + shinsi-study/ 를 복사(설명서 · 점검 페이지 · 썸네일은 뺀다)
   · 본편의 React(CDN) 두 파일을 받아 www/vendor/ 에 넣고 주소를 바꾼다
   · 훈련장의 글꼴(Pretendard · Noto Serif KR — CDN CSS)을 CSS 와 woff2 까지 받아 www/vendor/fonts/ 에 넣고 주소를 바꾼다
+  · 앱 안에서만 필요한 보정(폴더 주소 → index.html · 미디어 fetch 상태 0)을 복사본에 넣는다
   · 저장소 원본은 건드리지 않는다(복사본만 고친다) · GitHub Pages 판은 지금 그대로
 
 사용(Codemagic 맥 · 이 PC 둘 다):  python3 tools/app/build_www.py            → app-ios/www/
@@ -139,6 +140,17 @@ def app_links():
     return 4
 
 
+def app_shim():
+    """앱 전용 fetch 보정(tools/app/app_fetch.js)을 www/vendor/ 에 넣고 본편 · 훈련장 맨 앞 스크립트로 건다.
+    Capacitor iOS 가 mp3 · wav 를 상태 0 으로 내줘 r.ok 가 false → 음악 · 효과음이 전부 실패하던 것(빌드 4 실기기)."""
+    with open(os.path.join(REPO, "tools", "app", "app_fetch.js"), "rb") as f:
+        put(os.path.join(OUT, "vendor", "app-fetch.js"), f.read())
+    tag = '<meta charset="utf-8">'
+    for d in ("shinsi-R41", "shinsi-study"):
+        edit(os.path.join(OUT, d, "index.html"), [(tag, tag + chr(10) + '<script src="../vendor/app-fetch.js"></script>')])
+    return 2
+
+
 def leftovers():
     """www 안의 인터넷 주소. 런타임 참조(src= · href= · fetch( · url( 바로 뒤)만 문제로 본다(주석 · svg 네임스페이스는 괜찮다)."""
     bad = []
@@ -175,6 +187,7 @@ if __name__ == "__main__":
     else:
         print("React %d개 · 글꼴 파일 %d개 → www/vendor/" % (vendor_react(), vendor_fonts()))
     print("앱 안 폴더 주소 → index.html %d곳" % app_links())
+    print("앱 전용 fetch 보정 %d쪽" % app_shim())
     bad = leftovers()
     print("www 크기 %.1fMB · 남은 인터넷 참조 %d건" % (size_mb(), len(bad)))
     for b in bad[:20]:

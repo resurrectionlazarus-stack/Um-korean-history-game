@@ -30,6 +30,14 @@ workflows:
         script: |
           cd "$APP_DIR"
           npm install --no-audit --no-fund
+          # Capacitor iOS 는 mp3 · wav 같은 미디어 파일만 HTTP 가 아닌 응답으로 내준다 → fetch 의 r.ok 가 false(상태 0)
+          # → 게임의 음악 · 효과음 받기가 전부 실패했다(빌드 4: 타이틀 곡 · 효과음 무음, 스테이지는 예비 합성 음악만).
+          # 미디어도 HTTP 200 으로 내주게 한 줄을 바꾼다. 안 맞아도(버전이 달라져도) 그냥 지나간다 — 웹쪽 보정(vendor/app-fetch.js)이 받친다.
+          H=$(find node_modules/@capacitor/ios -name WebViewAssetHandler.swift | head -1)
+          if [ -n "$H" ] && grep -q 'let httpResponse = HTTPURLResponse' "$H"; then
+            sed -i '' 's/urlSchemeTask\.didReceive(urlResponse)/urlSchemeTask.didReceive(httpResponse!)/' "$H"
+          fi
+          grep -n 'didReceive(urlResponse)\|didReceive(httpResponse' "$H" || true
       - name: iOS 프로젝트 만들기 · 아이콘 · 시작 화면
         script: |
           cd "$APP_DIR"
