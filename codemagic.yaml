@@ -1,0 +1,70 @@
+# 신시: 시공의 수호자들 — iOS 앱 빌드(맥 없이 · Codemagic 클라우드 맥)
+# 흐름: 웹 묶음(tools/app/build_www.py → app-ios/www, 인터넷 없이 도는 게임 전체)
+#     → Capacitor iOS 프로젝트를 새로 만들고(app-ios/ios — 저장소에 넣지 않음) 아이콘 · 시작 화면을 굽는다
+#     → 서명 → .ipa → App Store Connect(테스트플라이트)에 올린다
+# 시작은 손으로만(Codemagic 화면의 Start new build). push 할 때마다 돌지 않는다.
+# 처음 한 번 오너가 할 일은 APP_STORE_GUIDE.md 를 본다(애플 개발자 등록 · API 키 · Codemagic 연결).
+
+workflows:
+  ios-testflight:
+    name: 신시 iOS → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: shinsi-asc          # Codemagic 팀 설정 > Integrations 에 넣은 App Store Connect API 키 이름
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: io.github.resurrectionlazarus.shinsi   # app-ios/capacitor.config.json 의 appId 와 같아야 한다
+      vars:
+        APP_DIR: app-ios
+        MARKETING_VERSION: "1.0"
+      node: 20
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: 웹 묶음(게임 전체를 앱 안으로 · React · 글꼴까지)
+        script: |
+          python3 tools/app/build_www.py
+      - name: Capacitor 설치
+        script: |
+          cd "$APP_DIR"
+          npm install --no-audit --no-fund
+      - name: iOS 프로젝트 만들기 · 아이콘 · 시작 화면
+        script: |
+          cd "$APP_DIR"
+          npx cap add ios
+          npm run assets
+          npx cap sync ios
+      - name: 앱 설정(아이폰 전용 · 버전 · 상태 표시줄 · 암호화 신고)
+        script: |
+          cd "$APP_DIR/ios/App"
+          PBX=App.xcodeproj/project.pbxproj
+          sed -i '' -E 's/TARGETED_DEVICE_FAMILY = "?1,2"?;/TARGETED_DEVICE_FAMILY = 1;/g' "$PBX"
+          sed -i '' -E "s/MARKETING_VERSION = [0-9.]+;/MARKETING_VERSION = $MARKETING_VERSION;/g" "$PBX"
+          sed -i '' -E "s/CURRENT_PROJECT_VERSION = [0-9]+;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/g" "$PBX"
+          PL=App/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 신시" "$PL" || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string 신시" "$PL"
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PL" || true
+          /usr/libexec/PlistBuddy -c "Add :UIStatusBarHidden bool true" "$PL" || /usr/libexec/PlistBuddy -c "Set :UIStatusBarHidden true" "$PL"
+          /usr/libexec/PlistBuddy -c "Set :UIViewControllerBasedStatusBarAppearance false" "$PL" || /usr/libexec/PlistBuddy -c "Add :UIViewControllerBasedStatusBarAppearance bool false" "$PL"
+          grep -E "TARGETED_DEVICE_FAMILY|MARKETING_VERSION|CURRENT_PROJECT_VERSION" "$PBX" | sort | uniq -c
+          /usr/libexec/PlistBuddy -c "Print" "$PL"
+      - name: 서명 프로필 적용
+        script: |
+          xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
+      - name: .ipa 만들기
+        script: |
+          cd "$APP_DIR/ios/App"
+          if [ -d App.xcworkspace ]; then
+            xcode-project build-ipa --workspace App.xcworkspace --scheme App
+          else
+            xcode-project build-ipa --project App.xcodeproj --scheme App
+          fi
+    artifacts:
+      - app-ios/ios/App/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

@@ -1,0 +1,19 @@
+{
+  "name": "shinsi-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "신시: 시공의 수호자들 — iOS 앱 껍데기(Capacitor). 웹 묶음은 ../tools/app/build_www.py 가 www/ 에 만든다. 빌드는 Codemagic(../codemagic.yaml).",
+  "scripts": {
+    "www": "python3 ../tools/app/build_www.py",
+    "assets": "capacitor-assets generate --ios --iconBackgroundColor '#111016' --splashBackgroundColor '#111016' --splashBackgroundColorDark '#111016'",
+    "sync": "cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/assets": "^3.0.5"
+  }
+}

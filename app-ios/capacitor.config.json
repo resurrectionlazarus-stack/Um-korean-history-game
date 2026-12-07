@@ -1,0 +1,12 @@
+{
+  "appId": "io.github.resurrectionlazarus.shinsi",
+  "appName": "신시",
+  "webDir": "www",
+  "backgroundColor": "#111016",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#111016",
+    "allowsLinkPreview": false,
+    "preferredContentMode": "mobile"
+  }
+}
