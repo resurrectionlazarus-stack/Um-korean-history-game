@@ -191,7 +191,7 @@
   }, true);
   document.addEventListener('pointercancel', unpress, true);
   if (SS.on) {
-    SS.on('relic:new', function () { sfx('relic_new'); });
+    SS.on('relic:new', function (e) { if (!e || !e.quiet) sfx('relic_new'); });
     SS.on('relic:equip', function (e) { if (e.on) sfx('equip'); });
   }
   /* 다른 앱 · 탭으로 가면 멈춘다 */

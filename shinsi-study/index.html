@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>html,body{background:#F7F3EA;margin:0}@media (min-width:720px){html,body{background:#E7DFCE}}</style>
 <script>/* 예전 index.html 이 캐시에 남아 있으면(Pages max-age=600) 새 주소로 한 번 다시 연다 — 판 번호는 version.txt 와 아래 B, 자산 ?v= 를 함께 올린다 */
-(function () { var B = 's24'; if (/[?&]t=/.test(location.search) || !window.fetch) return;
+(function () { var B = 's25'; if (/[?&]t=/.test(location.search) || !window.fetch) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; })
     .then(function (v) { v = (v || '').trim(); if (v && v !== B) location.replace(location.pathname + '?t=' + Date.now() + location.hash); }).catch(function () {});
 })();</script>
@@ -21,21 +21,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/study.css?v=s24">
+<link rel="stylesheet" href="css/study.css?v=s25">
 </head>
 <body>
 <div class="rotate" role="dialog" aria-label="세로 화면 안내"><div class="phone" aria-hidden="true"></div><b>휴대폰을 세로로 돌려 주세요</b><p>훈련장은 세로 화면에 맞춰져 있어요.</p><button type="button" onclick="document.body.classList.add('land-ok')">가로로 그냥 볼게요</button></div>
 <div id="app"><div class="splash"><img src="../shinsi-R41/assets/ui/portrait_danbi_idle.webp" alt="" width="88" height="88"><b>단비의 역사 훈련장</b><span>여는 중…</span></div></div>
 <noscript><p class="boot">자바스크립트를 켜야 훈련장을 열 수 있어요.</p></noscript>
-<script src="js/dom.js?v=s24"></script>
-<script src="js/store.js?v=s24"></script>
-<script src="js/data.js?v=s24"></script>
-<script src="js/engine.js?v=s24"></script>
-<script src="js/rewards.js?v=s24"></script>
-<script src="js/puzzles.js?v=s24"></script>
-<script src="js/vault.js?v=s24"></script>
-<script src="js/audio.js?v=s24"></script>
-<script src="js/ui.js?v=s24"></script>
+<script src="js/dom.js?v=s25"></script>
+<script src="js/store.js?v=s25"></script>
+<script src="js/data.js?v=s25"></script>
+<script src="js/engine.js?v=s25"></script>
+<script src="js/rewards.js?v=s25"></script>
+<script src="js/puzzles.js?v=s25"></script>
+<script src="js/vault.js?v=s25"></script>
+<script src="js/audio.js?v=s25"></script>
+<script src="js/ui.js?v=s25"></script>
 <script>
 (function (SS) {
   var app = document.getElementById('app');

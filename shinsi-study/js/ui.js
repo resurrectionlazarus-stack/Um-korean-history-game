@@ -59,6 +59,33 @@
   }
   function music(sc) { if (SS.audio) SS.audio.scene(sc); }
   function unitNo(u) { return two(u.meta.unit_number); }
+  /* ── 손맛(s25) ── 움직임 줄이기를 켠 기기는 연출 없이 결과만 */
+  function calm() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  function snd(k, o) { if (SS.audio) SS.audio.sfx(k, o); }
+  /* 유물 테두리 등급 = 그 단원 숙련(단번에 맞힌 점수 / 만점) · 같은 유물이 단원을 익힐수록 나무 → 청동 → 은 → 금 */
+  var TIERS = [{ k: 'wood', nm: '나무', at: 0 }, { k: 'bronze', nm: '청동', at: 30 }, { k: 'silver', nm: '은', at: 60 }, { k: 'gold', nm: '금', at: 90 }];
+  function unitOfNo(n) { return SS.data.units.filter(function (u) { return u.meta.unit_number === n; })[0]; }
+  function tierOf(unitNumber) {
+    var u = unitOfNo(unitNumber), sm = u ? SS.engine.unitSummary(u.id) : null;
+    var pct = sm && sm.maxPoints ? Math.round(sm.points * 100 / sm.maxPoints) : 0, i = TIERS.length - 1;
+    while (i > 0 && pct < TIERS[i].at) i--;
+    return { k: TIERS[i].k, nm: TIERS[i].nm, pct: pct, next: TIERS[i + 1] || null, u: u };
+  }
+  /* 한 판으로 받을 수 있는 유물이 남았나(= 판 위에 「유물까지」 막대를 띄울지) */
+  function relicLeft(unitNumber) { return SS.vault.unitRelics(unitNumber).filter(function (x) { return x.src !== 'game' && !SS.vault.status(x).owned; }).length; }
+  /* 유물 카드: 손가락 · 마우스 따라 살짝 기울고, 열릴 때 빛이 한 번 지나간다 */
+  function tiltCard(el) {
+    if (calm()) return el;
+    function at(e) {
+      var b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+      el.style.transform = 'rotateX(' + (-y * 16).toFixed(1) + 'deg) rotateY(' + (x * 18).toFixed(1) + 'deg)';
+      el.style.setProperty('--gx', Math.round((x + 0.5) * 100) + '%');
+    }
+    el.addEventListener('pointermove', at);
+    el.addEventListener('pointerdown', at);
+    ['pointerleave', 'pointerup', 'pointercancel'].forEach(function (n) { el.addEventListener(n, function () { el.style.transform = ''; }); });
+    return el;
+  }
   function band(u) { return BAND[(u.meta.unit_number - 1) % BAND.length]; }
   function wrongCount() { return SS.store.wrongQueue().filter(function (x) { return SS.data.qById[x.qid]; }).length; }
 
@@ -148,7 +175,7 @@
     if (stt.game) { art = h('img', { src: SS.vault.gameArt(r.game), alt: '' }); }
     var gl = h('span.glyph', { style: /^\d/.test(r.name) ? { fontSize: '15px' } : null }, stt.owned ? glyph : '?');
     if (art) art.onerror = function () { art.replaceWith(gl); };
-    var box = h('div.rbox' + (stt.owned ? '' : '.lock') + (on ? '.eq' : ''),
+    var box = h('div.rbox' + (stt.owned ? '' : '.lock') + (on ? '.eq' : ''), stt.owned ? { 'data-tier': tierOf(r.unit).k } : null,
       art || gl,
       stt.owned ? h('span.src' + (stt.game ? '.game' : ''), on ? '장착' : stt.game ? '전장' : '훈련장') : null);
     return h((stt.owned && eq ? 'button.vcell.tap' : 'div.vcell') + (stt.owned ? '' : '.lock'),
@@ -222,6 +249,7 @@
 
   function newRound(key, items, title, back, unitId) {
     R = { key: key, title: title, back: back, unitId: unitId || null, items: items, i: 0, res: [], combo: 0, best: 0, st: null, panel: null, relic: null };
+    R.goal = unitId && key !== 'retry' && key !== 'review' && items.length >= ROUND && relicLeft(SS.data.unitById[unitId].meta.unit_number) ? SS.vault.NEED : 0;
     begin();
   }
   function begin() {
@@ -263,9 +291,16 @@
     var bar = h('div.progress', { style: { '--n': n } });
     for (var k = 0; k < n; k++) bar.appendChild(h('i' + (k < R.res.length ? (R.res[k] ? '.ok' : '.no') : k === R.i ? '.now' : '')));
     s.appendChild(bar);
+    var got = R.res.filter(Boolean).length, fresh = R.justAnswered && R.res[R.res.length - 1];
+    var goal = null;
+    if (R.goal) {   // 「유물까지」: 맞힐 때마다 마름모가 하나씩 차고, 다 차면 금빛(유물은 판이 끝나면 들어온다)
+      goal = h('span.goal' + (got >= R.goal ? '.got' : '') + (fresh && got === R.goal ? '.flash' : ''), { 'aria-label': '유물까지 ' + Math.min(got, R.goal) + ' / ' + R.goal, 'data-testid': 'relic-goal' }, h('b', got >= R.goal ? '유물 확보' : '유물까지'));
+      for (var g = 0; g < R.goal; g++) goal.appendChild(h('i' + (g < got ? '.on' : '') + (fresh && g === got - 1 ? '.pop' : '')));
+    }
     s.appendChild(h('div.qmeta',
       h('span', (R.key === 'review' || R.key === 'retry' ? unitNo(u) + ' · ' : '') + q.number + '번'),   // 주제어는 정답을 알려 주므로 풀이 뒤 해설에서만
-      R.combo >= 2 ? h('span.combo', '연속 ' + R.combo) : h('span', q.points + '점')));
+      goal,
+      R.combo >= 2 ? h('span.combo' + (fresh ? '.pop' : ''), '연속 ' + R.combo) : h('span', q.points + '점')));
 
     s.appendChild(sourceView(st));
     var helpers = h('div.helpers',
@@ -288,14 +323,15 @@
     }
 
     s.appendChild(h('p.ask', q.step2_quiz.question));
-    var list = h('ol.choices');
+    var lv = R.combo >= 10 ? '.c3' : R.combo >= 5 ? '.c2' : R.combo >= 3 ? '.c1' : '';   // 연속 정답 도장: 3 굵게 · 5 주홍 채움 · 10 금
+    var list = h('ol.choices' + (fresh && R.combo >= 3 && !calm() ? '.jolt' : ''));
     var ans = q.step2_quiz.answer_index, done = st.phase === 'result';
     q.step2_quiz.choices.forEach(function (c, i) {
       var picked = st.quizWrong.indexOf(i) >= 0;
       var cls = 'choice' + (done && i === ans ? '.right' : '') + (picked ? '.wrong' : '');
       list.appendChild(h('li', h('button.' + cls, { 'data-i': i, disabled: done, onclick: function () { answer(i); } },
         h('span.no', NUMS.charAt(i)), h('span', c),
-        done && i === ans ? h('span.seal.mark' + (R.justAnswered ? '.stamp-in' : ''), '正') : null)));
+        done && i === ans ? h('span.seal.mark' + (R.justAnswered ? '.stamp-in' : '') + (st.result.ok ? lv : ''), '正') : null)));
     });
     s.appendChild(list);
 
@@ -371,6 +407,7 @@
     R.combo = ok ? R.combo + 1 : 0;
     R.best = Math.max(R.best, R.combo);
     if (SS.audio) SS.audio.sfx(ok ? 'stamp' : 'brush', ok ? { semi: Math.min(R.combo - 1, 12) } : null);   // 연속 정답마다 도장 소리 반음씩 위로(한 옥타브까지)
+    if (ok && R.goal && R.res.filter(Boolean).length === R.goal) setTimeout(function () { snd('equip'); }, 260);   // 「유물까지」가 다 찬 순간 — 쇠 찰칵
     R.justAnswered = true;
     renderRound(true);
   }
@@ -383,7 +420,7 @@
   function finish() {
     var correct = R.res.filter(Boolean).length;
     bumpStreak();
-    if (R.unitId && R.key !== 'retry' && R.items.length >= ROUND) R.relic = SS.vault.award(SS.data.unitById[R.unitId].meta.unit_number, correct);
+    if (R.unitId && R.key !== 'retry' && R.items.length >= ROUND) R.relic = SS.vault.award(SS.data.unitById[R.unitId].meta.unit_number, correct, { quiet: true });   // 소리는 결과 화면에서 카드가 뒤집힐 때
     R.retry = R.items.filter(function (_, k) { return !R.res[k]; });
     R.finished = { correct: correct, total: R.items.length };
     R.i = R.items.length;
@@ -399,19 +436,21 @@
     if (!R.jingled) { R.jingled = 1; if (SS.audio) SS.audio.jingle(R.relic ? 'relic' : f.correct / f.total >= 0.5 ? 'good' : 'retry'); }
     s.appendChild(topbar(R.title, R.back));
     s.appendChild(h('p.label.res-label', R.key === 'review' ? '오답 다시 · 결과' : '한 판 결과'));
-    s.appendChild(h('p.score', String(f.correct), h('small', ' / ' + f.total)));
+    var scoreEl = h('p.score', { 'data-testid': 'score' }, String(f.correct), h('small', ' / ' + f.total));
+    s.appendChild(scoreEl);
     var seals = h('div.seals');
     R.res.forEach(function (ok) { seals.appendChild(ok ? h('span.seal', '正') : h('span.empty')); });
     s.appendChild(seals);
+    var card = null;
     var sub = ['최고 연속 ' + R.best];
     if (R.unitId) { var sm = SS.engine.unitSummary(R.unitId); sub.push('단원 ' + unitNo(SS.data.unitById[R.unitId]) + ' 진행 ' + Math.round(sm.solved * 100 / sm.total) + '%'); }
     s.appendChild(h('p.res-sub', sub.join(' · ')));
 
     if (R.relic) {
       var u = SS.data.unitById[R.unitId], r = R.relic;
-      s.appendChild(h('section.relic-new', { 'data-testid': 'relic-new' },
+      s.appendChild(card = h('section.relic-new', { 'data-testid': 'relic-new' },
         h('p.label', '수장고에 들어온 유물'),
-        h('div', { style: { marginTop: '10px' } }, h('div.rbox', h('span.glyph', /^\d/.test(r.name) ? r.name.split(' ')[0] : r.name.charAt(0)))),
+        h('div.card-stage', tiltCard(h('div.rbox.card', { 'data-tier': tierOf(r.unit).k }, h('span.glyph', /^\d/.test(r.name) ? r.name.split(' ')[0] : r.name.charAt(0))))),
         h('p.nm', r.name),
         h('p.where', '단원 ' + unitNo(u) + ' · ' + u.meta.title)));
     } else if (R.unitId && R.key !== 'retry' && f.total >= ROUND) {
@@ -431,12 +470,39 @@
       s.appendChild(wl);
     }
 
+    if (!R.rolled) { R.rolled = 1; rollup(scoreEl, seals, card); }
+
     var again = R.key === 'retry' ? (R.unitId ? 'round/' + R.unitId : 'round/review') : 'round/' + R.key;
     s.appendChild(h('button.btn', { 'data-testid': 'again', onclick: function () { R.finished = null; go(again); } }, '한 판 더'));
     s.appendChild(h('div.btn-row', { style: { marginTop: '8px' } },
       R.retry.length ? h('button.btn.line', { onclick: function () { go('round/retry'); } }, '틀린 것만 다시')
         : h('button.btn.line', { onclick: function () { go(R.unitId ? 'unit/' + R.unitId : 'vault'); } }, R.unitId ? '단원 보기' : '수장고'),
       h('button.btn.line', { onclick: function () { go('home'); } }, '홈')));
+  }
+
+  /* 결과 세기: 도장이 한 칸씩 찍히며 점수가 0 에서 올라가고(틱 소리도 반음씩 위로) · 유물이 있으면 마지막에 카드가 뒤집혀 들어온다 */
+  function rollup(scoreEl, seals, card) {
+    var kids = [].slice.call(seals.children), n = 0, k = 0, num = scoreEl.firstChild;
+    function reveal() {
+      if (!card) return;
+      card.classList.remove('pre'); card.classList.add('reveal');
+      snd('relic_new');
+    }
+    if (calm()) { if (card) snd('relic_new'); return; }
+    num.nodeValue = '0';
+    kids.forEach(function (x) { x.classList.add('pre'); });
+    if (card) card.classList.add('pre');
+    var t = setInterval(function () {
+      if (!scoreEl.isConnected) { clearInterval(t); return; }   // 화면을 떠났으면 그만
+      var x = kids[k++];
+      if (!x) { clearInterval(t); setTimeout(reveal, 160); return; }
+      x.classList.remove('pre'); x.classList.add('in');
+      if (x.classList.contains('seal')) {
+        num.nodeValue = String(++n);
+        scoreEl.classList.remove('bump'); void scoreEl.offsetWidth; scoreEl.classList.add('bump');
+        snd('press_in', { semi: n - 1 });
+      }
+    }, 110);
   }
 
   /* ── 수장고 ── */
@@ -482,11 +548,14 @@
     var eq = SS.vault.equipped(), on = gid && eq.indexOf(gid) >= 0, full = gid && !on && eq.length >= SS.vault.slots();
     var bg = h('div.sheet-bg', { onclick: function (e) { if (e.target === bg) close(); } });
     function close() { bg.classList.add('out'); setTimeout(function () { bg.remove(); }, 180); }
-    var art = gid ? h('img.sheet-art', { src: SS.vault.gameArt(gid), alt: '' }) : h('div.sheet-art.glyph', r.name.charAt(0));
+    var tr = tierOf(r.unit);
+    var art = gid ? h('img', { src: SS.vault.gameArt(gid), alt: '' }) : h('span.glyph', /^\d/.test(r.name) ? r.name.split(' ')[0] : r.name.charAt(0));
     var body = h('div.sheet', { role: 'dialog', 'aria-label': r.name },
-      art,
+      h('div.card-stage.big', tiltCard(h('div.rbox.card.reveal', { 'data-tier': tr.k }, art))),
       h('h2.sheet-name', r.name),
       h('p.sheet-src', gid ? '전장 성물' + (stt.study ? ' · 훈련장에서도 받음' : '') : '훈련장 유물'),
+      h('p.tier-line', { 'data-testid': 'tier' }, h('b.tier-' + tr.k, tr.nm + ' 테두리'),   // 다음 등급까지 남은 숙련 = 다시 풀 이유
+        tr.next ? ' · 단원 ' + two(r.unit) + ' 숙련 ' + tr.pct + '% → ' + tr.next.at + '%면 ' + tr.next.nm : ' · 단원 ' + two(r.unit) + ' 숙련 ' + tr.pct + '% · 최고 등급'),
       gid ? h('div.sheet-eff', h('b', '전장 효과 · 캠페인에서만'), h('span', SS.vault.GAME_EFF[gid] || '')) : h('p.sheet-note', '한 판에 ' + SS.vault.NEED + '문제 이상 맞혀서 받은 유물이에요.'),
       gid ? h('button.btn' + (on ? '.line' : ''), { 'data-testid': 'equip-toggle', disabled: !!full, onclick: function () {
         var res = SS.vault.toggleEquip(gid);

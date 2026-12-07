@@ -90,14 +90,14 @@
   }
 
   /* 한 판 결과로 보상: 그 단원에서 훈련장으로 얻을 수 있고 아직 없는 첫 유물 */
-  function award(unitNumber, correct) {
+  function award(unitNumber, correct, o) {
     if (correct < NEED) return null;
     var m = mine(), g = gameOwned();
     var next = unitRelics(unitNumber).filter(function (r) { return r.src !== 'game' && !status(r, m, g).owned; })[0];
     if (!next) return null;
     m[next.id] = { at: Date.now(), score: correct };
     save(m);
-    SS.emit('relic:new', { relic: next });
+    SS.emit('relic:new', { relic: next, quiet: !!(o && o.quiet) });   // quiet: 소리는 부른 쪽이 알맞은 때 낸다
     return next;
   }
 

@@ -343,3 +343,62 @@ body.land-ok .rotate, body.land-free .rotate { display: none; }
 .choice:not(:disabled):active { box-shadow: 0 1px 1px rgba(60, 45, 20, .06); }
 .choice.right { border-left-color: var(--ok); }
 .choice.wrong { border-left-color: var(--seal); box-shadow: none; }
+
+/* ── 손맛(s25): 유물까지 · 연속 도장 · 결과 세기 · 유물 카드 ── */
+.qmeta { align-items: center; gap: 8px; }
+.goal { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; color: var(--sub); }
+.goal b { font-weight: 600; margin-right: 3px; }
+.goal i { width: 7px; height: 7px; transform: rotate(45deg); border: 1px solid var(--line2); background: transparent; transition: background-color .2s; }
+.goal i.on { background: var(--gold); border-color: var(--gold); }
+.goal i.pop { animation: gemPop .42s cubic-bezier(.34, 1.56, .64, 1); }
+.goal.got b { color: var(--gold); }
+.goal.got i { background: #C9A04A; border-color: #A57E2E; }
+.goal.flash { animation: goalFlash .7s ease-out; border-radius: 99px; }
+@keyframes gemPop { 0% { transform: rotate(45deg) scale(.2); } 60% { transform: rotate(45deg) scale(1.7); } 100% { transform: rotate(45deg) scale(1); } }
+@keyframes goalFlash { 0% { background: #F3E2B3; box-shadow: 0 0 0 6px #F3E2B3; } 100% { background: transparent; box-shadow: 0 0 0 0 transparent; } }
+.combo.pop { display: inline-block; animation: comboPop .4s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes comboPop { from { transform: scale(1.6); } to { transform: none; } }
+
+.choice .mark.c1 { border-width: 2.5px; font-weight: 700; transform: rotate(-8deg) scale(1.12); }
+.choice .mark.c2 { background: var(--seal); color: #fff; font-weight: 700; transform: rotate(-8deg) scale(1.18); }
+.choice .mark.c3 { background: linear-gradient(135deg, #D9B154, #A57E2E); border-color: #8A6A2F; color: #fff; font-weight: 700; transform: rotate(-8deg) scale(1.24); }
+.choice .mark.stamp-in.c1, .choice .mark.stamp-in.c2, .choice .mark.stamp-in.c3 { animation: stampBig .3s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes stampBig { from { transform: rotate(-8deg) scale(2.2); opacity: 0; } }
+.choices.jolt { animation: jolt .18s ease-out; }
+@keyframes jolt { 30% { transform: translateY(2px); } 65% { transform: translateY(-1px); } }
+
+.score.bump { animation: bump .22s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes bump { from { transform: scale(1.14); } to { transform: none; } }
+.seals .pre { opacity: 0; }
+.seals .in.seal { animation: sealIn .24s cubic-bezier(.2, 1.6, .4, 1); }
+.seals .in.empty { animation: fadeIn .2s ease-out; }
+@keyframes sealIn { from { transform: scale(1.9); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* 유물 카드 · 테두리 등급 */
+.card-stage { perspective: 600px; margin-top: 10px; }
+.card-stage.big { margin: 0 0 10px; }
+.rbox.card { width: 112px; margin: 0 auto; border-radius: 8px; overflow: hidden; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); transform-style: preserve-3d; touch-action: none; box-shadow: 0 6px 16px rgba(60, 45, 20, .16); }
+.card-stage.big .rbox.card { width: 150px; }
+.rbox.card .glyph { font-size: 44px; }
+.card-stage.big .rbox.card .glyph { font-size: 58px; }
+.rbox.card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) 30%, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 55%); mix-blend-mode: soft-light; }
+.rbox.card.reveal { animation: cardIn .55s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+.rbox.card.reveal::before { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; z-index: 1; pointer-events: none; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .75), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: sheen .8s .35s ease-out both; }
+@keyframes cardIn { from { transform: rotateY(95deg) scale(.8); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sheen { from { left: -60%; } to { left: 120%; } }
+.relic-new.pre { opacity: 0; }
+.relic-new.reveal { animation: fadeIn .2s ease-out; }
+.relic-new.reveal .rbox.card { animation: cardIn .55s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+.relic-new.reveal .rbox.card::before { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; z-index: 1; pointer-events: none; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .75), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: sheen .8s .35s ease-out both; }
+
+.rbox[data-tier="bronze"] { border: 2px solid #A0683A; background: linear-gradient(160deg, #FCF6EE, #F1E1CF); }
+.rbox[data-tier="silver"] { border: 2px solid #8E99A4; background: linear-gradient(160deg, #FDFDFD, #E7EBEF); }
+.rbox[data-tier="gold"] { border: 2px solid #B08528; background: linear-gradient(160deg, #FFF9E6, #F2DFA6); }
+.rbox[data-tier="gold"] .glyph { color: #7A5A16; }
+.rbox.eq[data-tier] { border-color: var(--seal); }
+.tier-line { margin: -8px 0 12px; font-size: 12px; color: var(--sub); }
+.tier-line b { font-weight: 700; }
+.tier-wood { color: #7A6A50; } .tier-bronze { color: #8A5428; } .tier-silver { color: #5E6973; } .tier-gold { color: #8A6512; }
+@media (prefers-reduced-motion: reduce) {
+  .goal i.pop, .goal.flash, .combo.pop, .choices.jolt, .score.bump, .seals .in, .rbox.card.reveal, .relic-new.reveal .rbox.card, .rbox.card.reveal::before, .relic-new.reveal .rbox.card::before, .choice .mark.stamp-in { animation: none; }
+}
