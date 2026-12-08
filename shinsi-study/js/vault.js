@@ -41,7 +41,7 @@
     { id: 'r_crane', unit: 8, name: '거중기', src: 'study' },
     { id: 'r_map', unit: 8, name: '대동여지도', src: 'study' },
     { id: 'r_coin', unit: 8, name: '상평통보', src: 'study' },
-    { id: 'r_mask', unit: 8, name: '하회탈', src: 'study' },
+    { id: 'r_mask', unit: 8, name: '양반전', src: 'study', pic: 'r_yangban' },   // 2026-12-08 오너: 하회탈(고려 때 제작) → 조선 후기 박지원 「양반전」 · id 는 이미 받은 기록 때문에 그대로
     { id: 'r_cheokhwa', unit: 9, name: '척화비', src: 'study' },
     { id: 'r_jangtae', unit: 9, name: '녹두장군 장태', src: 'game', game: 'jangtae' },
     { id: 'r_dongnip', unit: 9, name: '독립신문', src: 'study' },
@@ -141,7 +141,7 @@
     r_bandal: 1, r_sehyeong: 1, r_gold_crown: 1, r_bell_seongdeok: 1, r_hunyo: 1, r_celadon: 1,
     r_hunmin: 1, r_crane: 1, r_cheokhwa: 1, r_declaration: 1, r_constitution: 1
   };
-  function art(r) { return r.game ? gameArt(r.game) : ART[r.id] ? 'art/relic/' + r.id + '.webp' : null; }
+  function art(r) { return r.game ? gameArt(r.game) : ART[r.id] ? 'art/relic/' + (r.pic || r.id) + '.webp' : null; }   // pic = 그림 파일 이름이 id 와 다를 때(r_mask → r_yangban)
 
   SS.vault = { GAME_EFF: GAME_EFF, slots: slots, equipped: equipped, toggleEquip: toggleEquip, gameArt: gameArt, art: art, ART: ART, RELICS: RELICS, byId: byId, NEED: NEED, mine: mine, gameOwned: gameOwned, status: status, unitRelics: unitRelics, summary: summary, award: award, KEY: KEY };
 })(window.ShinsiStudy = window.ShinsiStudy || {});
