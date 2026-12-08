@@ -139,7 +139,11 @@
      그림이 없으면 null → 화면은 글자 한 자(glyph)로 대신한다. 의뢰서: STUDY_RELIC_ART_ORDER.md */
   var ART = {   // 1차 11장(단원마다 처음 받는 유물 · 2026-12-07)
     r_bandal: 1, r_sehyeong: 1, r_gold_crown: 1, r_bell_seongdeok: 1, r_hunyo: 1, r_celadon: 1,
-    r_hunmin: 1, r_crane: 1, r_cheokhwa: 1, r_declaration: 1, r_constitution: 1
+    r_hunmin: 1, r_crane: 1, r_cheokhwa: 1, r_declaration: 1, r_constitution: 1,
+    // 2차 20장(2026-12-08 · 척화비는 같은 이름으로 다시 그림 · r_mask 의 그림은 r_yangban.webp) → 훈련장 전용 31점 전부 원화
+    r_deongi: 1, r_seokguram: 1, r_wanggeon: 1, r_rain_gauge: 1, r_map: 1, r_dongnip: 1, r_dictionary: 1, r_419: 1,
+    r_myeongdo: 1, r_incense: 1, r_stone_lamp: 1, r_tile: 1, r_jikji: 1, r_turtle: 1, r_coin: 1, r_bond: 1, r_518: 1,
+    r_iron_pot: 1, r_mask: 1, r_gold_ring: 1
   };
   function art(r) { return r.game ? gameArt(r.game) : ART[r.id] ? 'art/relic/' + (r.pic || r.id) + '.webp' : null; }   // pic = 그림 파일 이름이 id 와 다를 때(r_mask → r_yangban)
 
